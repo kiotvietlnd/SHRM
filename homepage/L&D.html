@@ -1,0 +1,2896 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#002957">
+<meta name="description" content="Learning & Development: 38 trang ôn tập, 4 phần theo SHRM People. Mô hình trực quan và bảng so sánh từ LD.docx.">
+<title>Learning &amp; Development · SHRM</title>
+<style>
+:root {
+  --navy: #002957; --blue: #0565d5; --teal: #08776e; --ink: #203b56;
+  --muted: #526b81; --line: #ccddeb; --paper: #f4f8fc;
+  font-family: Arial, 'Helvetica Neue', sans-serif;
+  font-size: 16px; color: var(--ink); font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); line-height: 1.6; }
+[hidden] { display: none !important; }
+button, input { font: inherit; }
+button, a, summary { touch-action: manipulation; }
+button { cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+a { color: var(--blue); text-underline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #b9700a; outline-offset: 4px;
+}
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+h2 { font-size: 22px; margin-bottom: 12px; }
+h3 { font-size: 18px; margin-bottom: 8px; }
+p + p { margin-top: 12px; }
+.primary, .quiet {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 9px 17px; border: 1px solid var(--line);
+  border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none;
+  background: white; color: var(--navy); white-space: nowrap;
+}
+.primary { background: var(--blue); border-color: var(--blue); color: white; }
+.primary:hover:not(:disabled) { background: #004fae; }
+.quiet:hover:not(:disabled) { background: #e7f1fb; border-color: #8eafd0; }
+.skip { position: fixed; top: -80px; left: 15px; z-index: 20; background: white; padding: 12px; }
+.skip:focus { top: 10px; }
+.topbar { min-height: 76px; padding: 12px max(24px, calc((100vw - 1240px)/2)); background: white; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 16px; line-height: 1.25; }
+.brand b { font-size: 23px; letter-spacing: 1px; color: var(--navy); }
+.brand span { border-left: 1px solid var(--line); padding-left: 16px; font-size: 17px; }
+.topbar nav { display: flex; gap: 6px; }
+.topbar .quiet { border-color: transparent; font-size: 14px; padding: 8px 11px; }
+#stage { max-width: 1240px; margin: auto; padding: 28px 28px 120px; }
+.slide { min-height: calc(100vh - 230px); }
+.slide-head { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 24px; }
+.eyebrow { color: var(--blue); font-size: 14px; font-weight: 700; margin-bottom: 9px; }
+.slide-title { font-size: clamp(29px, 3vw, 42px); letter-spacing: -.8px; line-height: 1.18; margin-bottom: 12px; }
+.subtitle { font-size: 18px; color: var(--muted); line-height: 1.5; }
+.content { display: flex; flex-direction: column; gap: 22px; font-size: 17px; }
+.page-source { margin-top: 24px; font-size: 12px; color: var(--muted); }
+.cards { display: grid; gap: 16px; }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards article { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.cards h2 { font-size: 20px; }
+.take { border-left: 4px solid var(--teal); background: #e8f4f1; padding: 17px 21px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.example { background: #e7f0ff; border: 1px solid #c2d9f5; padding: 19px 23px; border-radius: 12px; }
+.example > span { display: block; color: var(--blue); font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.band { background: var(--navy); color: white; border-radius: 12px; padding: 22px 25px; }
+.band h2 { color: white; }
+.band.soft { background: #e7f0ff; color: var(--ink); border: 1px solid #c2d9f5; }
+.band.soft h2 { color: var(--navy); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: white; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16.5px; }
+th, td { padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead { background: var(--navy); color: white; }
+thead th { font-weight: 600; }
+tbody th { color: var(--navy); font-weight: 700; min-width: 175px; }
+tbody tr:nth-child(even) { background: #f3f7fc; }
+tbody tr:last-child > * { border-bottom: 0; }
+.list { padding-left: 23px; display: grid; gap: 12px; margin: 12px 0 0; }
+.list li::marker { color: var(--blue); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.split > * { min-width: 0; }
+.split > section { padding: 24px; background: white; border: 1px solid var(--line); border-radius: 12px; }
+.flow { display: flex; gap: 27px; padding: 0; margin: 0; list-style: none; }
+.flow > li { flex: 1; min-width: 0; background: white; padding: 18px; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 10px; position: relative; }
+.flow > li:not(:last-child)::after { content: '→'; position: absolute; top: calc(50% - 16px); right: -24px; color: #6684a0; font-size: 23px; }
+.flow p { font-size: 16px; }
+.flow.vertical { flex-direction: column; gap: 20px; margin-top: 20px; }
+.flow.vertical li { padding: 12px 17px; border-top: 1px solid var(--line); border-left: 4px solid var(--blue); }
+.flow.vertical li:not(:last-child)::after { content: '↓'; top: auto; bottom: -23px; right: 50%; font-size: 20px; }
+.flow.vertical h3 { margin-bottom: 4px; }
+.diagram { width: 100%; max-width: 1000px; margin: auto; overflow-x: auto; }
+.diagram svg { width: 100%; height: auto; display: block; font-family: Arial, 'Helvetica Neue', sans-serif; }
+.svg-title { fill: #002957; font-weight: bold; font-size: 21px; }
+.svg-small { fill: #35526d; font-size: 18px; }
+.svg-center { fill: #08776e; font-size: 23px; font-weight: bold; }
+.ratio-bar { display: grid; grid-template-columns: 7fr 2fr 1fr; gap: 4px; min-height: 114px; border-radius: 12px; overflow: hidden; }
+.ratio-bar b { background: var(--blue); color: white; display: flex; align-items: center; padding-left: 24px; font-size: 48px; }
+.ratio-bar b:nth-child(2) { background: var(--teal); }
+.ratio-bar b:nth-child(3) { background: var(--navy); padding-left: 15px; }
+.ratio figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.more { border-top: 1px solid var(--line); padding-top: 14px; font-size: 16px; }
+.more summary { cursor: pointer; color: var(--blue); font-weight: bold; }
+.more p { padding-top: 12px; }
+.bloom-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+.bloom-pair h2 { font-size: 20px; }
+.bloom { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.bloom li { padding: 9px 16px; background: #dceaff; border-left: 4px solid var(--blue); border-radius: 4px; font-weight: bold; display: flex; justify-content: space-between; gap: 10px; }
+.bloom li:nth-child(2) { margin-left: 10px; }.bloom li:nth-child(3) { margin-left: 20px; }.bloom li:nth-child(4) { margin-left: 30px; }.bloom li:nth-child(5) { margin-left: 40px; }.bloom li:nth-child(6) { margin-left: 50px; }
+.bloom li span { font-weight: normal; color: #365675; }
+.bloom.revised li { background: #dff2eb; border-color: var(--teal); }
+.game-demo { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 18px; border-bottom: 1px solid var(--line); padding-bottom: 24px; }
+.game-demo > div { border-left: 4px solid var(--blue); padding: 10px 16px; }
+.game-demo span { display: block; color: var(--muted); font-size: 14px; margin-bottom: 9px; }
+.game-demo strong { font-size: 23px; line-height: 1.4; color: var(--navy); }
+.smart-strip { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.smart-strip p { margin: 0; text-align: center; background: white; padding: 16px 9px; border-right: 1px solid var(--line); }
+.smart-strip p:last-child { border: 0; }
+.smart-strip b { display: block; color: var(--blue); font-size: 30px; }
+.smart-strip span { display: block; font-size: 14px; color: var(--muted); }
+.pathing { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 28px; align-items: center; }
+.path-start, .path-end { background: var(--navy); padding: 25px; border-radius: 10px; color: white; text-align: center; font-weight: bold; }
+.path-end { background: var(--teal); }
+.pathing section { background: white; border-left: 4px solid var(--blue); padding: 15px 20px; }
+.pathing section + section { margin-top: 12px; }
+.pathing h2 { font-size: 20px; margin-bottom: 5px; }
+.apprentice-model { display: grid; grid-template-columns: 1fr auto 1fr; gap: 22px; align-items: center; }
+.apprentice-model section { background: #e7f0ff; border-radius: 12px; padding: 22px; }
+.apprentice-model > span { color: var(--blue); font-size: 36px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.compare section { padding: 28px; border-radius: 12px; background: #e1edff; border-top: 5px solid var(--blue); }
+.compare section + section { background: #e1f2ec; border-color: var(--teal); }
+.compare section > span { font-size: 15px; font-weight: bold; color: var(--muted); }
+.compare h2 { font-size: 30px; margin: 15px 0 25px; }
+.stretch-model { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 16px; }
+.stretch-model section { padding: 25px; background: white; border: 1px solid var(--line); border-radius: 12px; }
+.stretch-model section:nth-child(2) { background: var(--navy); color: white; }
+.stretch-model section:nth-child(2) h2 { color: white; }
+.stretch-model span { display: block; font-size: 14px; margin-bottom: 13px; }
+.finish { display: flex; flex-wrap: wrap; gap: 12px; }
+.cover-hero { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 42px; padding: 12px 0 30px; border-bottom: 1px solid var(--line); }
+.cover .slide-title { font-size: clamp(45px, 5vw, 68px); line-height: 1.02; letter-spacing: -2px; margin: 14px 0 22px; }
+.cover .slide-title span { color: var(--blue); }
+.cover-intro { font-size: 20px; color: var(--muted); max-width: 600px; }
+.cover-aside { border-left: 4px solid var(--teal); padding: 14px 0 14px 28px; }
+.cover-aside b { font-size: 24px; color: var(--navy); }
+.cover-aside p { margin: 10px 0 20px; font-size: 17px; color: var(--muted); }
+.overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 25px; }
+.overview-group { background: white; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.group-heading { display: block; width: 100%; padding: 17px 21px; border: 0; border-bottom: 1px solid var(--line); background: #e7f0fc; text-align: left; color: var(--navy); }
+.group-heading b { font-size: 21px; display: block; }
+.group-heading span { font-size: 13px; color: var(--muted); display: block; margin-top: 4px; }
+.group-heading:hover { background: #d8e8fc; }
+.overview-group ul { list-style: none; margin: 7px 14px 12px; padding: 0; }
+.overview-group li button { display: block; text-align: left; width: 100%; background: white; border: 0; padding: 9px 7px; font-size: 15px; color: var(--navy); line-height: 1.4; }
+.overview-group li + li { border-top: 1px solid #e9eff6; }
+.overview-group li button:hover { background: #edf5fd; }
+.overview-group li button span { color: var(--blue); display: inline-block; min-width: 32px; font-weight: bold; }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); z-index: 8; }
+.progress-track { height: 4px; background: #dce6f0; }
+#progress-bar { display: block; height: 100%; background: var(--blue); }
+.dock-inner { max-width: 1240px; margin: auto; padding: 13px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.dock-topic { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 510px; }
+.dock nav { display: flex; gap: 9px; align-items: center; }
+.page-count { min-width: 72px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+dialog { width: min(960px, 94vw); max-height: 88vh; padding: 0 26px 26px; border: 1px solid var(--line); border-radius: 14px; background: white; color: var(--ink); overscroll-behavior: contain; }
+dialog::backdrop { background: #001c3ddd; }
+.dialog-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 18px; background: white; padding: 20px 0; border-bottom: 1px solid var(--line); margin-bottom: 18px; z-index: 1; }
+.dialog-head h2 { margin: 0; font-size: 24px; }
+#toc-search { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 12px 15px; margin: 9px 0 20px; color: var(--ink); }
+.toc-group { margin-top: 18px; }
+.toc-group h3 { background: #e7f0fc; padding: 13px; border-radius: 7px; }
+.toc-group button { display: flex; gap: 17px; width: 100%; padding: 12px; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: white; color: var(--navy); font-size: 16px; }
+.toc-group button > span:first-child { color: var(--blue); font-weight: bold; min-width: 23px; }
+.toc-group button:hover, .toc-group button[aria-current] { background: #e7f0fc; }
+.source-info { padding: 21px; background: #edf4fd; border-radius: 10px; margin-bottom: 22px; }
+.source-info h3 { margin-top: 18px; }
+.source-info h3:first-child { margin-top: 0; }
+.source-info li + li { margin-top: 9px; }
+.source-original { font-size: 16px; }
+.source-original details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.source-original summary { font-weight: 700; color: var(--navy); cursor: pointer; }
+.source-original p { margin: 12px 0 0; }
+.noscript { background: #fff2ce; padding: 20px; }
+@media (max-width: 1000px) {
+  .brand span { display: none; }.dock-topic { display: none; }.dock-inner { justify-content: center; }
+  .topbar { padding: 12px 22px; }.flow { flex-wrap: wrap; gap: 20px; }.flow > li { flex-basis: calc(50% - 20px); }
+  .flow > li::after { display: none; }.stretch-model { grid-template-columns: 1fr; }.stretch-model section { padding: 20px; }
+}
+@media (max-width: 720px) {
+  .topbar { padding: 9px 14px; gap: 7px; min-height: 64px; }.brand b { font-size: 20px; }
+  .topbar nav { gap: 0; }.topbar .quiet { padding: 7px 8px; font-size: 14px; }.topbar #full { display: none; }
+  #stage { padding: 23px 18px 112px; }.slide-title { font-size: 30px; overflow-wrap: anywhere; }.subtitle { font-size: 17px; }
+  .slide-head { padding-bottom: 17px; margin-bottom: 20px; }.content { gap: 19px; }
+  .cols-2, .cols-3, .split, .bloom-pair, .compare, .cover-hero, .overview-grid, .pathing, .game-demo { grid-template-columns: 1fr; }
+  .cards article { padding: 20px; }.table-wrap table { min-width: 620px; font-size: 16px; }th, td { padding: 13px 15px; }
+  .flow { flex-direction: column; gap: 15px; }.flow > li { flex-basis: auto; }.flow h3 { margin-bottom: 5px; }
+  .diagram { border: 1px solid var(--line); border-radius: 10px; background: white; }.diagram svg { min-width: 720px; padding: 10px; }
+  .ratio-bar { min-height: 85px; }.ratio-bar b { padding-left: 15px; font-size: 34px; }.ratio-bar b:nth-child(3) { padding-left: 8px; }
+  .take, .example { padding: 17px 18px; }.band { padding: 21px; }.split { gap: 18px; }.split > section { padding: 20px; }
+  .bloom li { padding: 9px 12px; font-size: 16px; }.bloom li:nth-child(n) { margin-left: 0; }
+  .game-demo { gap: 12px; }.game-demo strong { font-size: 22px; }.smart-strip { grid-template-columns: 1fr; }
+  .smart-strip p { display: grid; grid-template-columns: 40px 1fr 1fr; gap: 10px; align-items: center; padding: 10px 15px; text-align: left; border-right: 0; border-bottom: 1px solid var(--line); }
+  .smart-strip b { font-size: 25px; }.apprentice-model { grid-template-columns: 1fr; gap: 10px; }.apprentice-model > span { text-align: center; }
+  .compare section { padding: 22px; }.compare h2 { font-size: 27px; }.cover-hero { gap: 22px; padding-top: 0; }.cover .slide-title { font-size: 46px; }
+  .cover-aside { padding: 10px 0 10px 20px; }.cover-aside b { font-size: 22px; }.cover-intro { font-size: 19px; }
+  .dock-inner { padding: 11px 7px; }.dock nav { gap: 5px; }.dock button { padding: 10px; font-size: 14px; }.page-count { min-width: 58px; font-size: 14px; }
+  dialog { padding: 0 18px 20px; }.dialog-head { padding: 16px 0; }.dialog-head h2 { font-size: 21px; }.source-info { padding: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body { background: white; font-size: 11pt; }.topbar, .dock, .skip, dialog, .finish, .cover-aside, .page-source { display: none !important; }
+  #stage { padding: 0; max-width: none; }.slide, .slide[hidden] { display: block !important; break-after: page; min-height: 0; }
+  .slide-head { margin-bottom: 15px; padding-bottom: 12px; }.slide-title { font-size: 25pt; }.subtitle, .content { font-size: 11pt; }
+  .content { gap: 14px; }.diagram { max-width: 800px; overflow: visible; }.diagram svg { min-width: 0; max-height: 105mm; }
+  .table-wrap { overflow: visible; }table { font-size: 10pt; min-width: 0 !important; }th, td { padding: 8px 12px; }
+  .cards article, .flow > li { padding: 12px; }.cards h2, h2 { font-size: 14pt; }.cards p, .flow p, .take, .example, .band { font-size: 11pt; }
+  .cover-hero { grid-template-columns: 1fr; padding-bottom: 20px; }.cover .slide-title { font-size: 34pt; }.overview-group li button { padding: 5px; }
+  .overview-group, .table-wrap, .cards article, .diagram { break-inside: avoid; }.more { display: none; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Đến nội dung bài học</a>
+<header class="topbar">
+<div class="brand">
+<b>SHRM</b>
+<span>Learning &amp; Development</span>
+</div>
+<nav aria-label="Công cụ bài học">
+<a class="quiet" href="https://kiotvietlnd.github.io/SHRM/homepage/">Home</a>
+<button class="quiet" id="overview">Tổng quan</button>
+<button class="quiet" id="source">Nguồn</button>
+<button class="quiet" id="full">Toàn màn hình</button>
+</nav>
+</header>
+<main id="stage">
+<section class="slide cover" id="slide-1" data-title="Learning &amp; Development" data-group="Tổng quan">
+<div class="cover-hero">
+<div>
+<p class="eyebrow">SHRM · HR Expertise · People</p>
+<h1 class="slide-title" tabindex="-1">Learning &amp;<br>
+<span>Development</span>
+</h1>
+<p class="cover-intro">Năng lực tổ chức. Thiết kế học tập.<br>Phát triển nghề nghiệp và lãnh đạo.</p>
+</div>
+<div class="cover-aside">
+<b>4 phần · 38 trang</b>
+<p>Mô hình, điểm phân biệt và ứng dụng.<br>Ôn tập theo mạch kiến thức.</p>
+<button class="primary" data-go="1">Bắt đầu bài học</button>
+</div>
+</div>
+<div class="overview-grid">
+<section class="overview-group">
+<button class="group-heading" data-go="1">
+<b>1. L&D trong tổ chức</b>
+<span>Learning and Development in Today’s Organization</span>
+</button>
+<ul>
+<li>
+<button data-go="1">
+<span>1.1</span>Vai trò L&amp;D &amp; môi trường học tập</button>
+</li>
+<li>
+<button data-go="2">
+<span>1.2</span>70–20–10 &amp; Learning Everywhere</button>
+</li>
+<li>
+<button data-go="3">
+<span>1.3</span>Quản trị, chia sẻ &amp; giữ tri thức</button>
+</li>
+</ul>
+</section>
+<section class="overview-group">
+<button class="group-heading" data-go="5">
+<b>2. Thiết kế & triển khai</b>
+<span>Training and Development</span>
+</button>
+<ul>
+<li>
+<button data-go="5">
+<span>2.1</span>Người học trưởng thành</button>
+</li>
+<li>
+<button data-go="7">
+<span>2.2</span>ADDIE, Bloom, SAM &amp; Action Mapping</button>
+</li>
+<li>
+<button data-go="13">
+<span>2.3</span>Tổ chức hành trình học</button>
+</li>
+<li>
+<button data-go="16">
+<span>2.4</span>Phương pháp &amp; học liệu</button>
+</li>
+<li>
+<button data-go="20">
+<span>2.5</span>Công nghệ hỗ trợ</button>
+</li>
+</ul>
+</section>
+<section class="overview-group">
+<button class="group-heading" data-go="22">
+<b>3. Phát triển nghề nghiệp</b>
+<span>Career Development</span>
+</button>
+<ul>
+<li>
+<button data-go="22">
+<span>3.1</span>Định hướng &amp; lộ trình nghề nghiệp</button>
+</li>
+<li>
+<button data-go="25">
+<span>3.2</span>Đánh giá nhu cầu phát triển</button>
+</li>
+<li>
+<button data-go="27">
+<span>3.3</span>IDP &amp; SMART Goals</button>
+</li>
+<li>
+<button data-go="28">
+<span>3.4</span>Trải nghiệm công việc</button>
+</li>
+<li>
+<button data-go="30">
+<span>3.5</span>Coaching &amp; Mentoring</button>
+</li>
+</ul>
+</section>
+<section class="overview-group">
+<button class="group-heading" data-go="31">
+<b>4. Phát triển lãnh đạo</b>
+<span>Developing Leaders</span>
+</button>
+<ul>
+<li>
+<button data-go="31">
+<span>4.1</span>Management &amp; Leadership</button>
+</li>
+<li>
+<button data-go="32">
+<span>4.2</span>Đánh giá &amp; phát triển HiPo</button>
+</li>
+<li>
+<button data-go="35">
+<span>4.3</span>Stretch Assignments &amp; Executive Coaching</button>
+</li>
+</ul>
+</section>
+</div>
+<p class="page-source">LD.docx · Đối chiếu SHRM 2025 People · 04.12.2026</p>
+</section>
+<section class="slide" id="slide-2" data-title="Training, Development &amp; Learning Organization" data-group="Phần 1 / 4 · L&amp;D trong tổ chức" data-cluster="1.1" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 1 / 4 · L&amp;D trong tổ chức · 1.1</p>
+<h1 class="slide-title" tabindex="-1">Training, Development &amp; Learning Organization</h1>
+<p class="subtitle">Từ năng lực thực hiện hiện tại đến khả năng thích ứng trong tương lai.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Góc nhìn</th>
+<th scope="col">Trọng tâm</th>
+<th scope="col">Dấu hiệu nhận biết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Training · Đào tạo</th>
+<td>KSAs cho nhiệm vụ/công việc cụ thể.</td>
+<td>Bù khoảng trống có thể áp dụng ngay.</td>
+</tr>
+<tr>
+<th scope="row">Development · Phát triển</th>
+<td>Năng lực rộng hơn cho trách nhiệm tương lai.</td>
+<td>Trải nghiệm, quan hệ và học tập dài hạn.</td>
+</tr>
+<tr>
+<th scope="row">Learning Organization · Tổ chức học tập</th>
+<td>Học và chia sẻ ở cấp hệ thống.</td>
+<td>Dùng kinh nghiệm để thay đổi cách tổ chức vận hành.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="band">
+<h2>Growth Mindset</h2>
+<p>Ghi nhận nỗ lực và kết quả; xem thử thách là cơ hội; khuyến khích thử cách mới, học từ thất bại và kiên trì cải thiện.</p>
+</div>
+<aside class="take">
+<b>Vai trò HR:</b> kết nối phát triển năng lực với nhu cầu kinh doanh; tạo điều kiện học và áp dụng trong công việc.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 135 | People · PDF 382–390</p>
+</section>
+<section class="slide" id="slide-3" data-title="70–20–10 &amp; Learning Everywhere" data-group="Phần 1 / 4 · L&amp;D trong tổ chức" data-cluster="1.2" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 1 / 4 · L&amp;D trong tổ chức · 1.2</p>
+<h1 class="slide-title" tabindex="-1">70–20–10 &amp; Learning Everywhere</h1>
+<p class="subtitle">Một khung phối hợp trải nghiệm, quan hệ và học tập chính thức.</p>
+</header>
+<div class="content">
+<figure class="ratio" aria-label="70 phần trăm trải nghiệm, 20 phần trăm quan hệ phát triển, 10 phần trăm học tập chính thức">
+<div class="ratio-bar">
+<b>70</b>
+<b>20</b>
+<b>10</b>
+</div>
+<figcaption>70–20–10 là định hướng thiết kế, không phải tỷ lệ bắt buộc cho mọi chương trình.</figcaption>
+</figure>
+<div class="cards cols-3">
+<article>
+<h2>70 · Experience</h2>
+<p>Challenging assignments, OJT, mô phỏng và nhiệm vụ thực tế.</p>
+</article>
+<article>
+<h2>20 · Social</h2>
+<p>Coaching, mentoring, học từ đồng nghiệp và phản hồi.</p>
+</article>
+<article>
+<h2>10 · Education</h2>
+<p>Khóa học, sách, bài giảng, chương trình hội nhập.</p>
+</article>
+</div>
+<div class="band soft">
+<h2>Learning Everywhere</h2>
+<p>Học qua thiết bị số ở nhiều thời điểm và địa điểm; cá nhân hoặc nhóm; tự điều chỉnh tiến độ hoặc theo lịch. Nội dung có thể là module, video, bài trình bày và câu hỏi ôn tập.</p>
+</div>
+</div>
+<p class="page-source">LD.docx · tr. 126 | People · PDF 384–385</p>
+</section>
+<section class="slide" id="slide-4" data-title="Knowledge Management &amp; Knowledge Maps" data-group="Phần 1 / 4 · L&amp;D trong tổ chức" data-cluster="1.3" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 1 / 4 · L&amp;D trong tổ chức · 1.3</p>
+<h1 class="slide-title" tabindex="-1">Knowledge Management &amp; Knowledge Maps</h1>
+<p class="subtitle">Biết tri thức nằm ở đâu, ai nắm giữ và đang di chuyển như thế nào.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Khái niệm</th>
+<th scope="col">Điểm cần nhớ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Knowledge Management</th>
+<td>Hệ thống thực hành, quy trình và công cụ giúp mọi người tiếp cận tri thức cần cho công việc; hạn chế làm lại hoặc thiếu nhất quán.</td>
+</tr>
+<tr>
+<th scope="row">Knowledge Retention</th>
+<td>Giữ lại kinh nghiệm và kỹ năng quan trọng khi nhân sự thay đổi hoặc rời tổ chức.</td>
+</tr>
+<tr>
+<th scope="row">Explicit / Tacit Knowledge</th>
+<td>Tri thức có thể mã hóa, lưu tài liệu / tri thức dựa trên kinh nghiệm, khó diễn đạt và chuyển giao hơn.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="diagram" tabindex="0" role="region" aria-label="Ví dụ knowledge map: chuyên gia kết nối kho tri thức và đội ngũ">
+<svg viewBox="0 0 1000 260" role="img" aria-label="Ví dụ knowledge map: chuyên gia kết nối kho tri thức và đội ngũ" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10Z" fill="#6987a4"/>
+</marker>
+</defs>
+<rect x="365" y="12" width="270" height="87" rx="14" fill="#dcecff" stroke="#b6cce0"/>
+<text x="500.0" y="45" text-anchor="middle" class="svg-title">Chuyên gia nghiệp vụ</text>
+<text x="500.0" y="72" text-anchor="middle" class="svg-small">Tri thức &amp; kinh nghiệm</text>
+<rect x="15" y="155" width="290" height="90" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="160.0" y="188" text-anchor="middle" class="svg-title">Kho quy trình</text>
+<text x="160.0" y="215" text-anchor="middle" class="svg-small">Explicit knowledge</text>
+<rect x="355" y="155" width="290" height="90" rx="14" fill="#e1f2ec" stroke="#b6cce0"/>
+<text x="500.0" y="188" text-anchor="middle" class="svg-title">Nhóm thực hành</text>
+<text x="500.0" y="215" text-anchor="middle" class="svg-small">Tacit knowledge</text>
+<rect x="695" y="155" width="290" height="90" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="840.0" y="188" text-anchor="middle" class="svg-title">Nhân sự mới</text>
+<text x="840.0" y="215" text-anchor="middle" class="svg-small">Tiếp nhận &amp; áp dụng</text>
+<path d="M430 99 L160 150" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-2)"/>
+<path d="M500 99 L500 150" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-2)"/>
+<path d="M635 58 Q840 58 840 150" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-2)"/>
+<path d="M305 200 L350 200" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-2)"/>
+<path d="M645 200 L690 200" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-2)"/>
+</svg>
+</figure>
+<aside class="take">
+<b>Knowledge Map:</b> lập danh mục loại tri thức, xác định người/nơi nắm giữ rồi vẽ các liên kết. Dùng để phát hiện thiếu hụt, điểm nghẽn, phụ thuộc vào một chuyên gia và đầu mối cần tham vấn.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 133 | People · PDF 392–394</p>
+</section>
+<section class="slide" id="slide-5" data-title="Knowledge Cafés &amp; Knowledge Retention" data-group="Phần 1 / 4 · L&amp;D trong tổ chức" data-cluster="1.3" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 1 / 4 · L&amp;D trong tổ chức · 1.3</p>
+<h1 class="slide-title" tabindex="-1">Knowledge Cafés &amp; Knowledge Retention</h1>
+<p class="subtitle">Chuyển hiểu biết của cá nhân thành nguồn lực có thể chia sẻ.</p>
+</header>
+<div class="content">
+<div class="cards cols-3">
+<article>
+<h2>Knowledge Café</h2>
+<p>Cuộc trao đổi hoặc workshop ngắn để chia sẻ kinh nghiệm, góc nhìn và cách làm quanh một chủ đề.</p>
+</article>
+<article>
+<h2>Dùng khi nào?</h2>
+<p>Khởi động dự án, giải quyết vấn đề, chia sẻ thực hành giữa người cùng chuyên môn.</p>
+</article>
+<article>
+<h2>Giá trị thu được</h2>
+<p>Hiểu khả năng của nhau, mở rộng kết nối, tìm được người hỗ trợ và cách tiếp cận mới.</p>
+</article>
+</div>
+<ol class="flow ">
+<li>
+<h3>Nhận diện</h3>
+<p>Tri thức nào có nguy cơ mất?</p>
+</li>
+<li>
+<h3>Kết nối</h3>
+<p>Mentoring, phối hợp liên phòng, liên hệ SME.</p>
+</li>
+<li>
+<h3>Ghi lại</h3>
+<p>Quy trình, lessons learned, kết quả phản tư.</p>
+</li>
+<li>
+<h3>Tái sử dụng</h3>
+<p>Đưa vào công việc và cập nhật khi thay đổi.</p>
+</li>
+</ol>
+<aside class="take">Café không nhất thiết phải tạo một đầu ra định trước. Việc lưu giữ tri thức cần cả <b>hệ thống tài liệu</b> và <b>quan hệ chia sẻ kinh nghiệm</b>.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 133–134 | People · PDF 393–395</p>
+</section>
+<section class="slide" id="slide-6" data-title="Adult Learning · Nguyên tắc &amp; rào cản" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.1" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.1</p>
+<h1 class="slide-title" tabindex="-1">Adult Learning · Nguyên tắc &amp; rào cản</h1>
+<p class="subtitle">Ưu tiên tính liên quan, quyền chủ động, kinh nghiệm và cơ hội áp dụng.</p>
+</header>
+<div class="content">
+<div class="cards cols-3">
+<article>
+<h2>Self-concept & Experience</h2>
+<p>Tăng quyền chủ động; dùng kinh nghiệm sẵn có làm nguồn học.</p>
+</article>
+<article>
+<h2>Readiness & Orientation</h2>
+<p>Gắn với nhiệm vụ thực tế và vấn đề cần giải quyết ngay.</p>
+</article>
+<article>
+<h2>Motivation & Unlearning</h2>
+<p>Làm rõ ý nghĩa; giúp người học xem lại cách nghĩ và thói quen cũ.</p>
+</article>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Rào cản trong PDF</th>
+<th scope="col">Hàm ý thiết kế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Ngại thay đổi; thiếu niềm tin</th>
+<td>Làm rõ mục tiêu và giá trị đối với công việc; cho người học tham gia.</td>
+</tr>
+<tr>
+<th scope="row">Áp lực từ đồng nghiệp; trải nghiệm học kém trước đây</th>
+<td>Tìm nguyên nhân phản đối, tăng tính liên quan và trao đổi an toàn.</td>
+</tr>
+<tr>
+<th scope="row">Thiếu cam kết từ tổ chức</th>
+<td>Bảo đảm thời gian, hỗ trợ của quản lý và cơ hội áp dụng sau học.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="take">
+<b>Điểm nối sang thiết kế:</b> tính sẵn sàng và môi trường chuyển giao học tập ảnh hưởng kết quả, bên cạnh chất lượng nội dung.</aside>
+</div>
+<p class="page-source">Bổ sung từ People · PDF 400–406</p>
+</section>
+<section class="slide" id="slide-7" data-title="Learning Styles · Nhận diện thuật ngữ" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.1" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.1</p>
+<h1 class="slide-title" tabindex="-1">Learning Styles · Nhận diện thuật ngữ</h1>
+<p class="subtitle">Giữ cách phân loại trong tài liệu; dùng đa dạng hình thức theo nhiệm vụ học.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Thuật ngữ trong nguồn</th>
+<th scope="col">Hình thức thường được liên hệ</th>
+<th scope="col">Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Visual</th>
+<td>Thông tin nhìn thấy.</td>
+<td>Sơ đồ, mô hình, tài liệu viết, hình ảnh, ghi chú.</td>
+</tr>
+<tr>
+<th scope="row">Auditory</th>
+<td>Thông tin nghe và trao đổi.</td>
+<td>Bài nói, thảo luận, giải thích thành lời.</td>
+</tr>
+<tr>
+<th scope="row">Tactile / Kinesthetic</th>
+<td>Thao tác và trải nghiệm trực tiếp.</td>
+<td>Thực hành, role-play, mô phỏng, sử dụng công cụ.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="take">
+<b>Lưu ý áp dụng:</b> không gắn người học vào một nhãn cố định. Phối hợp phương thức theo nội dung, kiến thức nền và yêu cầu thực hành.</aside>
+<details class="more">
+<summary>Ghi chú đối chiếu bằng chứng</summary>
+<p>LD.docx và PDF trình bày VAK như các learning styles. Tổng hợp của EEF trong bối cảnh trường học cho biết bằng chứng cho việc dạy theo một “style” cố định còn thiếu; không nên dùng nhãn này để giới hạn hoạt động của người học. Nguồn đối chiếu được dẫn trong mục Nguồn.</p>
+</details>
+</div>
+<p class="page-source">LD.docx · tr. 126 | People · PDF 407–409 | EEF</p>
+</section>
+<section class="slide" id="slide-8" data-title="ADDIE · Quy trình thiết kế tổng thể" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.2" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.2</p>
+<h1 class="slide-title" tabindex="-1">ADDIE · Quy trình thiết kế tổng thể</h1>
+<p class="subtitle">Đọc theo đầu ra của từng bước, đồng thời dùng phản hồi để điều chỉnh.</p>
+</header>
+<div class="content">
+<figure class="diagram" tabindex="0" role="region" aria-label="Chu trình ADDIE gồm Analysis, Design, Development, Implementation và Evaluation">
+<svg viewBox="0 0 1000 345" role="img" aria-label="Chu trình ADDIE gồm Analysis, Design, Development, Implementation và Evaluation" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10Z" fill="#6987a4"/>
+</marker>
+</defs>
+<rect x="15" y="32" width="280" height="95" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="155.0" y="65" text-anchor="middle" class="svg-title">A · Analysis</text>
+<text x="155.0" y="92" text-anchor="middle" class="svg-small">Nhu cầu &amp; khoảng trống</text>
+<rect x="360" y="32" width="280" height="95" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="500.0" y="65" text-anchor="middle" class="svg-title">D · Design</text>
+<text x="500.0" y="92" text-anchor="middle" class="svg-small">Mục tiêu &amp; kiến trúc học</text>
+<rect x="705" y="32" width="280" height="95" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="845.0" y="65" text-anchor="middle" class="svg-title">D · Development</text>
+<text x="845.0" y="92" text-anchor="middle" class="svg-small">Học liệu &amp; hoạt động</text>
+<rect x="705" y="225" width="280" height="95" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="845.0" y="258" text-anchor="middle" class="svg-title">I · Implementation</text>
+<text x="845.0" y="285" text-anchor="middle" class="svg-small">Triển khai &amp; quan sát</text>
+<rect x="15" y="225" width="280" height="95" rx="14" fill="#e1f2ec" stroke="#b6cce0"/>
+<text x="155.0" y="258" text-anchor="middle" class="svg-title">E · Evaluation</text>
+<text x="155.0" y="285" text-anchor="middle" class="svg-small">Kết quả so với mục tiêu</text>
+<path d="M295 80 L352 80" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-6)"/>
+<path d="M640 80 L697 80" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-6)"/>
+<path d="M845 128 L845 218" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-6)"/>
+<path d="M705 273 L302 273" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-6)"/>
+<path d="M155 225 L155 135" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-6)"/>
+<text x="500" y="178" text-anchor="middle" class="svg-center">Phản hồi &amp; điều chỉnh</text>
+</svg>
+</figure>
+<aside class="take">ADDIE có tính chu trình. Bỏ qua phân tích dễ tạo chương trình đúng hình thức nhưng không xử lý đúng nhu cầu.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 124 | People · PDF 409–410</p>
+</section>
+<section class="slide" id="slide-9" data-title="Analysis · Ba cấp độ nhu cầu" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.2" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.2</p>
+<h1 class="slide-title" tabindex="-1">Analysis · Ba cấp độ nhu cầu</h1>
+<p class="subtitle">Xác định khoảng cách hiệu suất trước khi quyết định cần đào tạo.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Cấp độ</th>
+<th scope="col">Câu hỏi</th>
+<th scope="col">Đầu ra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Organization</th>
+<td>Tổ chức cần năng lực gì để thực hiện chiến lược hiện tại và tương lai?</td>
+<td>Ưu tiên, phạm vi, điều kiện và nguồn lực.</td>
+</tr>
+<tr>
+<th scope="row">Task</th>
+<td>Làm tốt nhiệm vụ đòi hỏi những hành động, kiến thức và kỹ năng nào?</td>
+<td>Chuẩn thực hiện và nội dung cần học.</td>
+</tr>
+<tr>
+<th scope="row">Individual</th>
+<td>Ai đang thiếu gì so với yêu cầu?</td>
+<td>Đối tượng, khoảng trống và nhu cầu cụ thể.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cards cols-3">
+<article>
+<h2>Interviews</h2>
+<p>Thông tin sâu, nhiều góc nhìn; đồng thời tạo sự tham gia sớm.</p>
+</article>
+<article>
+<h2>Observation</h2>
+<p>Xem điều kiện và thao tác thực tế, nhất là công việc dựa trên kỹ năng.</p>
+</article>
+<article>
+<h2>Surveys</h2>
+<p>Thu thập rộng, có cấu trúc; dễ bỏ sót vấn đề ngoài câu hỏi.</p>
+</article>
+</div>
+<aside class="take">
+<b>Quyết định cốt lõi:</b> thiếu kiến thức/kỹ năng có thể cần đào tạo; vấn đề về quy trình, công cụ hoặc điều kiện làm việc cần giải pháp tương ứng. Thu thập baseline để đánh giá sau này.</aside>
+</div>
+<p class="page-source">Bổ sung từ People · PDF 411–414</p>
+</section>
+<section class="slide" id="slide-10" data-title="Design · Bloom &amp; learning objectives" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.2" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.2</p>
+<h1 class="slide-title" tabindex="-1">Design · Bloom &amp; learning objectives</h1>
+<p class="subtitle">Mức mục tiêu phải khớp với hoạt động thực hành và cách đánh giá.</p>
+</header>
+<div class="content">
+<div class="bloom-pair">
+<section>
+<h2>Bản gốc trong LD.docx</h2>
+<ol class="bloom">
+<li>Knowledge <span>Nhớ</span>
+</li>
+<li>Comprehension <span>Hiểu</span>
+</li>
+<li>Application <span>Áp dụng</span>
+</li>
+<li>Analysis <span>Phân tích</span>
+</li>
+<li>Synthesis <span>Tổng hợp</span>
+</li>
+<li>Evaluation <span>Đánh giá</span>
+</li>
+</ol>
+</section>
+<section>
+<h2>Đối chiếu thứ tự trong PDF</h2>
+<ol class="bloom revised">
+<li>Remember <span>Nhớ</span>
+</li>
+<li>Understand <span>Hiểu</span>
+</li>
+<li>Apply <span>Áp dụng</span>
+</li>
+<li>Analyze <span>Phân tích</span>
+</li>
+<li>Evaluate <span>Đánh giá</span>
+</li>
+<li>Create <span>Sáng tạo</span>
+</li>
+</ol>
+</section>
+</div>
+<aside class="take">
+<b>Hai phiên bản, không trộn thứ tự:</b> bản gốc kết thúc bằng Synthesis–Evaluation; bản sửa đổi bằng Evaluate–Create. Cột phải dùng nhãn sửa đổi để đối chiếu cách PDF mô tả các mức.</aside>
+<aside class="example">
+<span>Ví dụ từ PDF</span>
+<p>Mục tiêu “xử lý một tình huống bắt nạt tại nơi làm việc” cần thực hành quyết định/phản ứng; chỉ đọc hoặc nhắc lại định nghĩa chưa đáp ứng mục tiêu.</p>
+</aside>
+</div>
+<p class="page-source">LD.docx · tr. 125 | People · PDF 415–416</p>
+</section>
+<section class="slide" id="slide-11" data-title="Development, Implementation &amp; Evaluation" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.2" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.2</p>
+<h1 class="slide-title" tabindex="-1">Development, Implementation &amp; Evaluation</h1>
+<p class="subtitle">Hoàn thiện giải pháp, tổ chức thực hiện và kiểm tra kết quả.</p>
+</header>
+<div class="content">
+<div class="cards cols-3">
+<article>
+<h2>Development</h2>
+<p>Tạo mới, mua hoặc điều chỉnh học liệu; chọn hoạt động phù hợp với mục tiêu, đối tượng và nguồn lực.</p>
+</article>
+<article>
+<h2>Implementation</h2>
+<p>Pilot, chọn giảng viên, chuẩn bị hậu cần và công nghệ; triển khai và quan sát.</p>
+</article>
+<article>
+<h2>Evaluation</h2>
+<p>So kết quả với mục tiêu: phản ứng, kiến thức, áp dụng, hành vi và kết quả tổ chức.</p>
+</article>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Phân biệt</th>
+<th scope="col">Đối tượng cần đánh giá</th>
+<th scope="col">Dùng để</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Developmental Assessment</th>
+<td>Năng lực, kỹ năng, tiềm năng của cá nhân.</td>
+<td>Xác định khoảng trống và hướng phát triển.</td>
+</tr>
+<tr>
+<th scope="row">Training Evaluation</th>
+<td>Hiệu quả chương trình và chuyển giao sau học.</td>
+<td>Xác định nhu cầu đã được giải quyết đến đâu; điều chỉnh chương trình.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="take">Kết quả đánh giá giúp xác định điểm mạnh/yếu, người hưởng lợi, tính phù hợp của phương pháp và hiệu quả chi phí; tạo dữ liệu cho quyết định tiếp theo.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 124 | People · PDF 416–425</p>
+</section>
+<section class="slide" id="slide-12" data-title="SAM · Thiết kế qua các vòng thử và sửa" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.2" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.2</p>
+<h1 class="slide-title" tabindex="-1">SAM · Thiết kế qua các vòng thử và sửa</h1>
+<p class="subtitle">Successive Approximation Model đưa prototype và phản hồi vào sớm.</p>
+</header>
+<div class="content">
+<figure class="diagram" tabindex="0" role="region" aria-label="SAM gồm Preparation, Iterative Design và Iterative Development với các vòng phản hồi">
+<svg viewBox="0 0 1000 290" role="img" aria-label="SAM gồm Preparation, Iterative Design và Iterative Development với các vòng phản hồi" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10Z" fill="#6987a4"/>
+</marker>
+</defs>
+<rect x="10" y="35" width="270" height="112" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="145.0" y="68" text-anchor="middle" class="svg-title">Preparation</text>
+<text x="145.0" y="95" text-anchor="middle" class="svg-small">Phạm vi, nhu cầu</text>
+<text x="145.0" y="119" text-anchor="middle" class="svg-small">Mục tiêu &amp; nguồn lực</text>
+<rect x="345" y="35" width="300" height="112" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="495.0" y="68" text-anchor="middle" class="svg-title">Iterative Design</text>
+<text x="495.0" y="95" text-anchor="middle" class="svg-small">Savvy Start</text>
+<text x="495.0" y="119" text-anchor="middle" class="svg-small">Prototype &amp; phản hồi</text>
+<rect x="710" y="35" width="280" height="112" rx="14" fill="#e1f2ec" stroke="#b6cce0"/>
+<text x="850.0" y="68" text-anchor="middle" class="svg-title">Iterative Development</text>
+<text x="850.0" y="95" text-anchor="middle" class="svg-small">Alpha · Beta · Gold</text>
+<text x="850.0" y="119" text-anchor="middle" class="svg-small">Hoàn thiện &amp; rollout</text>
+<path d="M280 91 L337 91" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-10)"/>
+<path d="M645 91 L702 91" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-10)"/>
+<path d="M600 151 C680 255 310 255 390 151" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-10)"/>
+<path d="M940 151 C1020 255 680 255 755 151" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-10)"/>
+<text x="495" y="265" text-anchor="middle" class="svg-small">Thử — phản hồi — chỉnh</text>
+<text x="850" y="265" text-anchor="middle" class="svg-small">Kiểm thử — hoàn thiện</text>
+</svg>
+</figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Alpha</th>
+<th scope="col">Beta</th>
+<th scope="col">Gold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Bản đầu tiên đầy đủ và hoạt động được.</th>
+<td>Bản đã sửa, bổ sung từ Alpha.</td>
+<td>Bản sẵn sàng phát hành theo tiêu chí đã thống nhất.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="take">
+<b>Điểm mạnh:</b> phản hồi sớm, phát triển nhanh, thử nhiều phương án. <b>Thách thức:</b> nhiều người tham gia dễ thiếu nhất quán; cần quản lý vòng sửa và tích hợp công nghệ.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 124 | People · PDF 425–426</p>
+</section>
+<section class="slide" id="slide-13" data-title="Action Mapping · Từ mục tiêu đến hành động" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.2" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.2</p>
+<h1 class="slide-title" tabindex="-1">Action Mapping · Từ mục tiêu đến hành động</h1>
+<p class="subtitle">Giữ 4 bước cốt lõi; thông tin được chọn để phục vụ thực hành.</p>
+</header>
+<div class="content">
+<figure class="diagram" tabindex="0" role="region" aria-label="Action map ví dụ mục tiêu tăng doanh số 10 phần trăm với hai nhánh hành động">
+<svg viewBox="0 0 1000 445" role="img" aria-label="Action map ví dụ mục tiêu tăng doanh số 10 phần trăm với hai nhánh hành động" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10Z" fill="#6987a4"/>
+</marker>
+</defs>
+<rect x="350" y="8" width="300" height="82" rx="14" fill="#dcecff" stroke="#b6cce0"/>
+<text x="500.0" y="41" text-anchor="middle" class="svg-title">Mục tiêu kinh doanh</text>
+<text x="500.0" y="68" text-anchor="middle" class="svg-small">Tăng doanh số 10% cuối năm</text>
+<rect x="30" y="130" width="420" height="82" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="240.0" y="163" text-anchor="middle" class="svg-title">Hành động 1</text>
+<text x="240.0" y="190" text-anchor="middle" class="svg-small">Hỏi để xác định nhu cầu khách hàng</text>
+<rect x="550" y="130" width="420" height="82" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="760.0" y="163" text-anchor="middle" class="svg-title">Hành động 2</text>
+<text x="760.0" y="190" text-anchor="middle" class="svg-small">Liên hệ lợi ích sản phẩm với nhu cầu</text>
+<rect x="30" y="252" width="420" height="82" rx="14" fill="#e1f2ec" stroke="#b6cce0"/>
+<text x="240.0" y="285" text-anchor="middle" class="svg-title">Thực hành</text>
+<text x="240.0" y="312" text-anchor="middle" class="svg-small">Role-play / branching scenario</text>
+<rect x="550" y="252" width="420" height="82" rx="14" fill="#e1f2ec" stroke="#b6cce0"/>
+<text x="760.0" y="285" text-anchor="middle" class="svg-title">Thực hành</text>
+<text x="760.0" y="312" text-anchor="middle" class="svg-small">Xử lý phản đối &amp; chốt giao dịch</text>
+<path d="M420 90 L240 123" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-11)"/>
+<path d="M580 90 L760 123" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-11)"/>
+<path d="M240 212 L240 245" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-11)"/>
+<path d="M760 212 L760 245" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-11)"/>
+<rect x="170" y="375" width="660" height="55" rx="12" fill="#002957"/>
+<text x="500" y="410" text-anchor="middle" fill="white" font-size="20">Thông tin cần biết: chỉ những gì giúp hoàn thành hoạt động</text>
+<path d="M240 334 L330 369" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-11)"/>
+<path d="M760 334 L670 369" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-11)"/>
+</svg>
+</figure>
+<aside class="take">
+<b>Trình tự:</b> Goal → Actions → Practice → Need-to-know information. Bước bổ sung trong PDF: tổ chức các hoạt động thành <b>activity stream</b>, đưa kiến thức vào xuyên suốt thực hành. Phân tích cả giải pháp đào tạo và ngoài đào tạo.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 124–125 | People · PDF 426–428</p>
+</section>
+<section class="slide" id="slide-14" data-title="Self-paced &amp; Self-directed Learning" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.3" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.3</p>
+<h1 class="slide-title" tabindex="-1">Self-paced &amp; Self-directed Learning</h1>
+<p class="subtitle">Một khái niệm nói về nhịp học; khái niệm kia nói về quyền làm chủ việc học.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Tiêu chí</th>
+<th scope="col">Self-paced</th>
+<th scope="col">Self-directed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Trọng tâm</th>
+<td>Tự điều chỉnh lịch và tốc độ học.</td>
+<td>Chủ động xác định và quản lý quá trình học.</td>
+</tr>
+<tr>
+<th scope="row">Phạm vi chủ động</th>
+<td>Tiến độ trong nội dung/lộ trình có thể đã được thiết kế.</td>
+<td>Nhu cầu, mục tiêu, nguồn lực, cách học và tự đánh giá.</td>
+</tr>
+<tr>
+<th scope="row">Điều kiện</th>
+<td>Quản lý thời gian, kỷ luật; linh hoạt với công việc và cuộc sống.</td>
+<td>Sẵn sàng, có nguồn lực, tự theo dõi và đánh giá trung thực.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="flow ">
+<li>
+<h3>Assess readiness</h3>
+<p>Thời gian, tài chính, hỗ trợ, thói quen học.</p>
+</li>
+<li>
+<h3>Set goals</h3>
+<p>Mục tiêu, thời hạn, nguồn lực và phản hồi.</p>
+</li>
+<li>
+<h3>Engage</h3>
+<p>Chọn cách học và thực hiện.</p>
+</li>
+<li>
+<h3>Evaluate</h3>
+<p>Kiểm tra hiểu biết và kết quả thực tế.</p>
+</li>
+</ol>
+<aside class="take">
+<b>Cách tiếp cận khi học:</b> Surface = đủ để qua bài; Strategic = tối ưu kết quả/điểm; Deep = hiểu bản chất cho chính mình.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 127–128</p>
+</section>
+<section class="slide" id="slide-15" data-title="Just-in-time &amp; Microlearning" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.3" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.3</p>
+<h1 class="slide-title" tabindex="-1">Just-in-time &amp; Microlearning</h1>
+<p class="subtitle">Đúng lúc cần và chia nhỏ nội dung là hai quyết định khác nhau.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Tiêu chí</th>
+<th scope="col">Just-in-time Learning</th>
+<th scope="col">Microlearning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Tập trung vào</th>
+<td>
+<b>Thời điểm:</b> học/tra cứu ngay khi cần giải quyết nhiệm vụ.</td>
+<td>
+<b>Phạm vi:</b> đơn vị nội dung ngắn, tập trung.</td>
+</tr>
+<tr>
+<th scope="row">Đặc điểm</th>
+<td>On-demand, thường tự chủ; dễ truy cập từ kho nội bộ hoặc LMS.</td>
+<td>Text, hình, video, game; LD.docx mô tả các đoạn thường 2–5 phút.</td>
+</tr>
+<tr>
+<th scope="row">Giá trị</th>
+<td>Áp dụng ngay; hạn chế chờ khóa học; hỗ trợ nhiệm vụ cụ thể.</td>
+<td>Dễ tiếp cận, ôn tập và học trong quỹ thời gian ngắn.</td>
+</tr>
+<tr>
+<th scope="row">Giới hạn</th>
+<td>Phải tìm đúng và nhanh thông tin cần dùng.</td>
+<td>Không phù hợp khi chia vụn làm mất logic của nội dung phức tạp; cần học liên tục.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="example">
+<span>Minh họa thêm</span>
+<p>Một video ngắn hướng dẫn thao tác được mở ngay khi xử lý công việc có thể đồng thời là microlearning và just-in-time learning.</p>
+</aside>
+<aside class="take">Không đồng nhất <b>ngắn</b> với <b>đúng lúc</b>. Hai cách có thể kết hợp trong cùng một giải pháp.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 127</p>
+</section>
+<section class="slide" id="slide-16" data-title="Blended Learning" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.3" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.3</p>
+<h1 class="slide-title" tabindex="-1">Blended Learning</h1>
+<p class="subtitle">Phối hợp các phương pháp thành một hành trình có chủ đích.</p>
+</header>
+<div class="content">
+<ol class="flow ">
+<li>
+<h3>Chuẩn bị</h3>
+<p>Tự học kiến thức nền.</p>
+</li>
+<li>
+<h3>Tương tác</h3>
+<p>Thảo luận, phản hồi, xử lý tình huống.</p>
+</li>
+<li>
+<h3>Thực hành</h3>
+<p>Áp dụng vào công việc có hỗ trợ.</p>
+</li>
+<li>
+<h3>Củng cố</h3>
+<p>Ôn lại, đo kết quả, bổ sung theo nhu cầu.</p>
+</li>
+</ol>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Giá trị</th>
+<th scope="col">Điều kiện thiết kế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Linh hoạt thời gian, địa điểm và tốc độ học.</th>
+<td>Các thành phần phải nối với cùng mục tiêu.</td>
+</tr>
+<tr>
+<th scope="row">Giảm tải thời gian trực tiếp; tăng cơ hội luyện tập.</th>
+<td>Không lặp nguyên bài giảng ở cả online và offline.</td>
+</tr>
+<tr>
+<th scope="row">Theo dõi cá nhân, bổ sung đúng điểm yếu.</th>
+<td>Dự tính điều phối, tổng chi phí, khả năng công nghệ và động lực học.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="take">LD.docx nhấn mạnh face-to-face + online. PDF dùng nghĩa rộng hơn: phối hợp <b>instructor-led, self-directed và/hoặc OJT</b>. Hành trình phía trên là minh họa thiết kế, không phải công thức cố định.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 127 | People · PDF 433–434</p>
+</section>
+<section class="slide" id="slide-17" data-title="Experiential &amp; Peer-to-peer Learning" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.4" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.4</p>
+<h1 class="slide-title" tabindex="-1">Experiential &amp; Peer-to-peer Learning</h1>
+<p class="subtitle">Trải nghiệm cần phản tư; chia sẻ đồng nghiệp cần cơ hội tương tác.</p>
+</header>
+<div class="content">
+<div class="split">
+<section>
+<h2>Experiential Learning</h2>
+<p>Học qua trải nghiệm có ý nghĩa, đi kèm phân tích và phản tư về điều vừa làm.</p>
+<ol class="flow vertical">
+<li>
+<h3>Trải nghiệm</h3>
+<p>Thử làm / xử lý tình huống.</p>
+</li>
+<li>
+<h3>Phản tư</h3>
+<p>Nhìn lại cách làm và kết quả.</p>
+</li>
+<li>
+<h3>Điều chỉnh</h3>
+<p>Rút kinh nghiệm cho lần tiếp theo.</p>
+</li>
+</ol>
+</section>
+<section>
+<h2>Peer-to-peer Training</h2>
+<ul class="list">
+<li>Đồng nghiệp cùng cấp hoặc người có kinh nghiệm chia sẻ cách làm.</li>
+<li>Có thể chính thức qua cuộc họp, nhóm trao đổi hoặc tự nhiên trong công việc.</li>
+<li>Lan tỏa thực hành tốt, tăng hợp tác và hiểu đóng góp của nhau.</li>
+</ul>
+</section>
+</div>
+<aside class="take">
+<b>OJT có cấu trúc:</b> giải thích/làm mẫu → người học thực hành → phản hồi → thực hiện lại. Shadowing tạo quan sát; thực hành và phản tư giúp biến quan sát thành năng lực.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 128, 132–133 | People · PDF 431–433</p>
+</section>
+<section class="slide" id="slide-18" data-title="On-the-job &amp; Off-the-job Methods" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.4" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.4</p>
+<h1 class="slide-title" tabindex="-1">On-the-job &amp; Off-the-job Methods</h1>
+<p class="subtitle">Phân biệt bối cảnh học; nhiều hình thức có thể kết hợp cả hai.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">On-the-job · Gắn với công việc</th>
+<th scope="col">Off-the-job · Tách khỏi công việc thực tế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+<b>Job-instruction training:</b> giải thích, làm mẫu/shadowing, sau đó tự thực hiện.</th>
+<td>
+<b>Independent study:</b> tự học qua sách, khóa học, hội thảo.</td>
+</tr>
+<tr>
+<th scope="row">
+<b>Job rotation / Cross-training:</b> mở rộng trải nghiệm và kỹ năng qua vị trí hoặc nhiệm vụ khác.</th>
+<td>
+<b>Corporate universities:</b> học qua chương trình nội bộ với giảng viên, lãnh đạo hoặc chuyên gia.</td>
+</tr>
+<tr>
+<th scope="row">
+<b>Coaching / Counseling:</b> mục tiêu, phản hồi kịp thời, khuyến khích và hỗ trợ.</th>
+<td>
+<b>Vestibule training:</b> khu thực hành riêng mô phỏng môi trường sản xuất thật.</td>
+</tr>
+<tr>
+<th scope="row">
+<b>Apprenticeship / Internship / Cooperative education / Assistantship:</b> học trong trải nghiệm làm việc có hướng dẫn.</th>
+<td>
+<b>Lectures:</b> truyền đạt thông tin cho số đông; cần hoạt động phù hợp để kiểm tra khả năng vận dụng.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="take">
+<b>Hai điểm phân loại:</b> e-learning là cách cung cấp học tập, không tự động là OJT; apprenticeship thường kết hợp trải nghiệm tại việc và học lý thuyết.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 132–133 | People · PDF 431–435, 456</p>
+</section>
+<section class="slide" id="slide-19" data-title="Webinars, Infographics &amp; Podcasts" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.4" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.4</p>
+<h1 class="slide-title" tabindex="-1">Webinars, Infographics &amp; Podcasts</h1>
+<p class="subtitle">Chọn định dạng theo loại thông tin và mức tương tác cần thiết.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Học liệu / hình thức</th>
+<th scope="col">Dùng tốt cho</th>
+<th scope="col">Điểm cần phân biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Webinar</th>
+<td>Bài trình bày có người dẫn, agenda; đào tạo, phát triển, compliance.</td>
+<td>Live có thể Q&A/chat; bản ghi on-demand không có tương tác thời gian thực nếu thiếu kênh bổ trợ.</td>
+</tr>
+<tr>
+<th scope="row">Infographic</th>
+<td>Quy trình, so sánh, timeline, dữ liệu khảo sát, khái quát một chủ đề.</td>
+<td>Kết hợp text, hình và dữ liệu; có thể là informational, comparison, timeline, process, geographic, list, interactive.</td>
+</tr>
+<tr>
+<th scope="row">Podcast</th>
+<td>Nội dung nghe không phụ thuộc hình ảnh; mở đầu, bài học hoặc củng cố sau học.</td>
+<td>Truy cập linh hoạt trên nhiều thiết bị; giọng dẫn giúp duy trì chú ý, nhưng không phù hợp mọi nhiệm vụ cần quan sát.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="take">Webinar là buổi trình bày trực tuyến có cấu trúc; online meeting là hình thức họp rộng hơn. Định dạng thuận tiện chỉ có giá trị khi phù hợp với mục tiêu học.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 128–129 | People · PDF 439–441</p>
+</section>
+<section class="slide" id="slide-20" data-title="Gamification" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.4" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.4</p>
+<h1 class="slide-title" tabindex="-1">Gamification</h1>
+<p class="subtitle">Đưa yếu tố trò chơi vào hoạt động vốn không phải trò chơi.</p>
+</header>
+<div class="content">
+<div class="game-demo">
+<div>
+<span>Hoạt động học</span>
+<strong>Xử lý tình huống</strong>
+</div>
+<div>
+<span>Cơ chế tham gia</span>
+<strong>Điểm · Thử thách · Phản hồi</strong>
+</div>
+<div>
+<span>Kết quả cần theo dõi</span>
+<strong>Chất lượng thực hiện</strong>
+</div>
+</div>
+<div class="cards cols-3">
+<article>
+<h2>Có thể tạo ra</h2>
+<p>Động lực tham gia, cạnh tranh, hợp tác và ghi nhận thành tích cá nhân/nhóm.</p>
+</article>
+<article>
+<h2>Ví dụ trong nguồn</h2>
+<p>Quiz tính điểm, bảng xếp hạng tương tác, mô phỏng gắn phần thưởng.</p>
+</article>
+<article>
+<h2>Điểm cần kiểm soát</h2>
+<p>Quá chú trọng thưởng ngắn hạn; thiết kế phức tạp; chi phí và nguồn lực triển khai.</p>
+</article>
+</div>
+<aside class="take">Theo dõi cả mức tham gia và hiệu quả học. Số điểm, lượt chơi hay vị trí trên bảng xếp hạng không tự chứng minh hành vi đã thay đổi.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 128–129</p>
+</section>
+<section class="slide" id="slide-21" data-title="E-learning &amp; Learning Management Systems" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.5" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.5</p>
+<h1 class="slide-title" tabindex="-1">E-learning &amp; Learning Management Systems</h1>
+<p class="subtitle">Phân biệt cách cung cấp nội dung với hệ thống quản lý học tập.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">E-learning</th>
+<th scope="col">LMS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Cung cấp học tập qua phương tiện điện tử. Có thể live hoặc on-demand.</th>
+<td>Nền tảng lưu trữ, phân phối, theo dõi và quản lý hoạt động học.</td>
+</tr>
+<tr>
+<th scope="row">Linh hoạt truy cập; dùng cho chính sách, thao tác công việc và nhiều nội dung khác.</th>
+<td>Quản lý đăng ký, tiến độ, hoàn thành, kiểm tra, báo cáo và lộ trình.</td>
+</tr>
+<tr>
+<th scope="row">Bản ghi tự học có thể thiếu phản hồi tức thì nếu không có thiết kế bổ trợ.</th>
+<td>Có thể cloud/vendor-hosted hoặc đặt trên máy chủ của công ty.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="diagram" tabindex="0" role="region" aria-label="LMS kết nối nội dung, triển khai và dữ liệu học tập">
+<svg viewBox="0 0 1000 130" role="img" aria-label="LMS kết nối nội dung, triển khai và dữ liệu học tập" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr-19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10Z" fill="#6987a4"/>
+</marker>
+</defs>
+<rect x="15" y="20" width="270" height="90" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="150.0" y="53" text-anchor="middle" class="svg-title">Nội dung</text>
+<text x="150.0" y="80" text-anchor="middle" class="svg-small">Upload / xây dựng / tổ chức</text>
+<rect x="365" y="20" width="270" height="90" rx="14" fill="#dcecff" stroke="#b6cce0"/>
+<text x="500.0" y="53" text-anchor="middle" class="svg-title">Triển khai</text>
+<text x="500.0" y="80" text-anchor="middle" class="svg-small">Phân phối / thông báo / lịch</text>
+<rect x="715" y="20" width="270" height="90" rx="14" fill="#e1f2ec" stroke="#b6cce0"/>
+<text x="850.0" y="53" text-anchor="middle" class="svg-title">Dữ liệu</text>
+<text x="850.0" y="80" text-anchor="middle" class="svg-small">Theo dõi / kiểm tra / phân tích</text>
+<path d="M285 65 L357 65" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-19)"/>
+<path d="M635 65 L707 65" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-19)"/>
+</svg>
+</figure>
+<aside class="take">Ứng dụng xuyên vòng đời nhân viên: onboarding, đào tạo, phát triển chuyên môn và compliance. Chức năng cụ thể phụ thuộc hệ thống.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 132, 135 | People · PDF 435–439</p>
+</section>
+<section class="slide" id="slide-22" data-title="AI, Chatbots &amp; Virtual Reality" data-group="Phần 2 / 4 · Thiết kế &amp; triển khai" data-cluster="2.5" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 2 / 4 · Thiết kế &amp; triển khai · 2.5</p>
+<h1 class="slide-title" tabindex="-1">AI, Chatbots &amp; Virtual Reality</h1>
+<p class="subtitle">Ba vai trò công nghệ: cá nhân hóa, hỗ trợ đối thoại và mô phỏng.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Công nghệ</th>
+<th scope="col">Ứng dụng trong L&D</th>
+<th scope="col">Điểm nhớ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Artificial Intelligence</th>
+<td>Điều chỉnh lộ trình, nội dung, đánh giá; tự động hóa và phân tích dữ liệu học.</td>
+<td>Cá nhân hóa ở quy mô lớn; giá trị tùy dữ liệu và thiết kế sử dụng.</td>
+</tr>
+<tr>
+<th scope="row">Chatbots</th>
+<td>Hỏi đáp theo nhu cầu; chủ động nhắc nội dung; hướng dẫn bước tiếp theo, phản hồi và chuyển tới nguồn phù hợp.</td>
+<td>Là một ứng dụng hỗ trợ đối thoại; có thể chủ động hoặc chờ người học hỏi.</td>
+</tr>
+<tr>
+<th scope="row">Virtual Reality</th>
+<td>Mô phỏng nhập vai để thực hành quyết định/thao tác trong môi trường ít rủi ro hơn.</td>
+<td>Có thể kết hợp gamification, phản hồi và phân tích; cần cân nhắc thiết bị, chi phí, nội dung.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="take">Tài liệu nhấn mạnh tính sẵn có và khả năng tiết kiệm nguồn lực. Khi lựa chọn, đánh giá <b>tổng chi phí và độ phù hợp</b>; không mặc định mọi giải pháp AI/VR đều rẻ hoặc hiệu quả hơn.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 135–136 | People · PDF 442–443</p>
+</section>
+<section class="slide" id="slide-23" data-title="Career Planning &amp; Career Management" data-group="Phần 3 / 4 · Phát triển nghề nghiệp" data-cluster="3.1" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 3 / 4 · Phát triển nghề nghiệp · 3.1</p>
+<h1 class="slide-title" tabindex="-1">Career Planning &amp; Career Management</h1>
+<p class="subtitle">Cá nhân chủ động định hướng; tổ chức cung cấp điều kiện và cơ hội.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Career Planning · Cá nhân</th>
+<th scope="col">Career Management · Tổ chức</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Xác định khả năng, sở thích và mục tiêu nghề nghiệp.</th>
+<td>Xác định nhu cầu nhân lực/năng lực hiện tại và tương lai.</td>
+</tr>
+<tr>
+<th scope="row">Trao đổi nguyện vọng; chọn hướng và chủ động tham gia phát triển.</th>
+<td>Tạo lộ trình, cơ hội phát triển và kết nối nhu cầu với khả năng.</td>
+</tr>
+<tr>
+<th scope="row">Đầu tư vào học tập, networking và trải nghiệm cần thiết.</th>
+<td>Cung cấp đào tạo, công việc phát triển, coaching và nguồn lực.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cards cols-3">
+<article>
+<h2>Employee</h2>
+<p>Chịu trách nhiệm chính về nghề nghiệp của mình.</p>
+</article>
+<article>
+<h2>Manager</h2>
+<p>Coach, appraiser, advisor, referral agent: hỗ trợ, phản hồi, tư vấn, kết nối nguồn lực.</p>
+</article>
+<article>
+<h2>HR</h2>
+<p>Thiết kế hệ thống, hỗ trợ quản lý và kết nối các lựa chọn nghề nghiệp.</p>
+</article>
+</div>
+<aside class="take">Phát triển nghề nghiệp cần đồng thời cân bằng mục tiêu cá nhân với nhu cầu tổ chức.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 131–132 | People · PDF 449–455</p>
+</section>
+<section class="slide" id="slide-24" data-title="Career Stages · Hai cách mô tả" data-group="Phần 3 / 4 · Phát triển nghề nghiệp" data-cluster="3.1" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 3 / 4 · Phát triển nghề nghiệp · 3.1</p>
+<h1 class="slide-title" tabindex="-1">Career Stages · Hai cách mô tả</h1>
+<p class="subtitle">Một mô hình theo vai trò đóng góp; một mô hình theo tiến trình nghề nghiệp.</p>
+</header>
+<div class="content">
+<div class="split">
+<section>
+<h2>Professional career</h2>
+<ol class="flow vertical">
+<li>
+<h3>Intern</h3>
+<p>Học dưới sự hướng dẫn.</p>
+</li>
+<li>
+<h3>Independent contributor</h3>
+<p>Tự chủ thực hiện và đạt mục tiêu.</p>
+</li>
+<li>
+<h3>Mentor</h3>
+<p>Hướng dẫn, giám sát, phát triển người khác.</p>
+</li>
+<li>
+<h3>Sponsor</h3>
+<p>Định hướng và tạo ảnh hưởng ở cấp tổ chức.</p>
+</li>
+</ol>
+</section>
+<section>
+<h2>Working / trade career</h2>
+<ol class="flow vertical">
+<li>
+<h3>Exploration</h3>
+<p>Khám phá khả năng và lựa chọn nghề.</p>
+</li>
+<li>
+<h3>Establishment</h3>
+<p>Xây dựng vị trí và uy tín.</p>
+</li>
+<li>
+<h3>Maintenance</h3>
+<p>Duy trì năng lực, công việc và sự ổn định.</p>
+</li>
+<li>
+<h3>Decline</h3>
+<p>Chuyển dần về cuối sự nghiệp / nghỉ hưu.</p>
+</li>
+</ol>
+</section>
+</div>
+<details class="more">
+<summary>Mốc tuổi minh họa được nêu trong LD.docx</summary>
+<p>Exploration: 15–24; Establishment: 25–44; Maintenance: 45–64; Decline: trên 65. Đây là mô tả theo mô hình trong nguồn, không phải tiêu chuẩn phân loại hay giới hạn cơ hội phát triển của cá nhân.</p>
+</details>
+</div>
+<p class="page-source">LD.docx · tr. 131</p>
+</section>
+<section class="slide" id="slide-25" data-title="Career Pathing / Career Mapping" data-group="Phần 3 / 4 · Phát triển nghề nghiệp" data-cluster="3.1" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 3 / 4 · Phát triển nghề nghiệp · 3.1</p>
+<h1 class="slide-title" tabindex="-1">Career Pathing / Career Mapping</h1>
+<p class="subtitle">Lộ trình nghề nghiệp bao gồm cả tiến lên và di chuyển ngang.</p>
+</header>
+<div class="content">
+<ol class="flow ">
+<li>
+<h3>Tự đánh giá</h3>
+<p>Sở thích, động lực, kiến thức và kỹ năng.</p>
+</li>
+<li>
+<h3>Chọn hướng</h3>
+<p>Vai trò tiềm năng trong tổ chức.</p>
+</li>
+<li>
+<h3>Xác định gap</h3>
+<p>So hiện trạng với yêu cầu vai trò.</p>
+</li>
+<li>
+<h3>Phát triển</h3>
+<p>Kế hoạch bù khoảng trống và trải nghiệm.</p>
+</li>
+</ol>
+<div class="pathing">
+<div class="path-start">Vai trò hiện tại</div>
+<div>
+<section>
+<h2>Vertical move</h2>
+<p>Trách nhiệm và phạm vi lớn hơn.</p>
+</section>
+<section>
+<h2>Lateral move</h2>
+<p>Vai trò khác để mở rộng trải nghiệm.</p>
+</section>
+</div>
+<div class="path-end">Sẵn sàng khi<br>cơ hội xuất hiện</div>
+</div>
+<aside class="take">Lộ trình là định hướng để chuẩn bị; việc chuyển vai trò còn phụ thuộc mức sẵn sàng và cơ hội thực tế.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 132 | People · PDF 456</p>
+</section>
+<section class="slide" id="slide-26" data-title="Skills, Competency &amp; 360° Assessments" data-group="Phần 3 / 4 · Phát triển nghề nghiệp" data-cluster="3.2" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 3 / 4 · Phát triển nghề nghiệp · 3.2</p>
+<h1 class="slide-title" tabindex="-1">Skills, Competency &amp; 360° Assessments</h1>
+<p class="subtitle">Mỗi công cụ trả lời một loại câu hỏi phát triển.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Công cụ</th>
+<th scope="col">Cần biết điều gì?</th>
+<th scope="col">Cách dùng kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Skills Assessment</th>
+<td>Cá nhân thực hiện được kỹ năng cụ thể đến mức nào?</td>
+<td>Xác minh khả năng; nhận diện gap; theo dõi tiến bộ và cá nhân hóa phát triển.</td>
+</tr>
+<tr>
+<th scope="row">Competency Assessment</th>
+<td>Mức đáp ứng yêu cầu năng lực của vai trò hiện tại/tương lai?</td>
+<td>Xác định điểm mạnh, khoảng trống; lập kế hoạch đào tạo, bố trí và phát triển.</td>
+</tr>
+<tr>
+<th scope="row">360-degree Assessment</th>
+<td>Người quản lý, đồng nghiệp, cấp dưới, khách hàng nhìn nhận hành vi/hiệu suất ra sao?</td>
+<td>Đối chiếu nhiều góc nhìn để phản hồi và phát triển.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="take">
+<b>Lưu ý với 360°:</b> chất lượng phụ thuộc tiêu chí, kỹ năng người đánh giá và môi trường phản hồi; quan hệ nội bộ có thể gây thiên lệch. Không dùng một kết quả đơn lẻ làm căn cứ duy nhất cho quyết định nhân sự.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 129–131 | People · PDF 482–483</p>
+</section>
+<section class="slide" id="slide-27" data-title="Simulation &amp; Personality Assessments" data-group="Phần 3 / 4 · Phát triển nghề nghiệp" data-cluster="3.2" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 3 / 4 · Phát triển nghề nghiệp · 3.2</p>
+<h1 class="slide-title" tabindex="-1">Simulation &amp; Personality Assessments</h1>
+<p class="subtitle">Quan sát cách làm và hiểu đặc điểm cá nhân là hai nguồn thông tin khác nhau.</p>
+</header>
+<div class="content">
+<aside class="example">
+<span>Ví dụ trong tài liệu</span>
+<p>Sau đào tạo bán chéo sản phẩm ngân hàng, nhân viên thực hiện mô phỏng mở tài khoản mới. Quan sát cách áp dụng kiến thức, giao tiếp, ra quyết định và giới thiệu sản phẩm phù hợp.</p>
+</aside>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Công cụ tính cách</th>
+<th scope="col">Nội dung nhận diện trong LD.docx</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">MBTI</th>
+<td>4 cặp: Extraversion/Introversion; Sensing/Intuition; Thinking/Feeling; Judging/Perceiving.</td>
+</tr>
+<tr>
+<th scope="row">CliftonStrengths</th>
+<td>Lựa chọn giữa các phát biểu; nhận diện những chủ đề thế mạnh.</td>
+</tr>
+<tr>
+<th scope="row">Big Five</th>
+<td>Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism.</td>
+</tr>
+<tr>
+<th scope="row">Enneagram</th>
+<td>9 nhóm tính cách được đánh số.</td>
+</tr>
+<tr>
+<th scope="row">DiSC</th>
+<td>Dominance, Influence, Steadiness, Conscientiousness.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="take">Personality assessments gợi ý cách tương tác, động lực, stress và giải quyết vấn đề; <b>không thay thế bằng chứng thực hiện kỹ năng</b>. Simulation cho thấy năng lực trong một tình huống mô phỏng.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 129–130 | People · PDF 487–488</p>
+</section>
+<section class="slide" id="slide-28" data-title="IDP &amp; SMART Goals" data-group="Phần 3 / 4 · Phát triển nghề nghiệp" data-cluster="3.3" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 3 / 4 · Phát triển nghề nghiệp · 3.3</p>
+<h1 class="slide-title" tabindex="-1">IDP &amp; SMART Goals</h1>
+<p class="subtitle">Biến khoảng trống thành cam kết phát triển có thể theo dõi.</p>
+</header>
+<div class="content">
+<figure class="diagram" tabindex="0" role="region" aria-label="Chuỗi IDP nối mục tiêu nghề nghiệp với khoảng trống, hoạt động phát triển và kết quả">
+<svg viewBox="0 0 1000 150" role="img" aria-label="Chuỗi IDP nối mục tiêu nghề nghiệp với khoảng trống, hoạt động phát triển và kết quả" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr-26" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10Z" fill="#6987a4"/>
+</marker>
+</defs>
+<rect x="10" y="25" width="220" height="100" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="120.0" y="58" text-anchor="middle" class="svg-title">Đích nghề nghiệp</text>
+<text x="120.0" y="85" text-anchor="middle" class="svg-small">Vai trò / thời hạn</text>
+<rect x="260" y="25" width="220" height="100" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="370.0" y="58" text-anchor="middle" class="svg-title">Khoảng trống</text>
+<text x="370.0" y="85" text-anchor="middle" class="svg-small">So với yêu cầu</text>
+<rect x="520" y="25" width="220" height="100" rx="14" fill="#e5efff" stroke="#b6cce0"/>
+<text x="630.0" y="58" text-anchor="middle" class="svg-title">Hoạt động</text>
+<text x="630.0" y="85" text-anchor="middle" class="svg-small">Trải nghiệm / hỗ trợ</text>
+<rect x="770" y="25" width="220" height="100" rx="14" fill="#e1f2ec" stroke="#b6cce0"/>
+<text x="880.0" y="58" text-anchor="middle" class="svg-title">Kết quả</text>
+<text x="880.0" y="85" text-anchor="middle" class="svg-small">Bằng chứng tiến bộ</text>
+<path d="M230 75 L252 75" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-26)"/>
+<path d="M480 75 L512 75" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-26)"/>
+<path d="M740 75 L762 75" stroke="#6987a4" stroke-width="2.5" fill="none" marker-end="url(#arr-26)"/>
+</svg>
+</figure>
+<div class="smart-strip">
+<p>
+<b>S</b>Specific<span>Cụ thể</span>
+</p>
+<p>
+<b>M</b>Measurable<span>Đo được</span>
+</p>
+<p>
+<b>A</b>Achievable<span>Khả thi</span>
+</p>
+<p>
+<b>R</b>Relevant<span>Phù hợp</span>
+</p>
+<p>
+<b>T</b>Time-bound<span>Có thời hạn</span>
+</p>
+</div>
+<aside class="example">
+<span>Minh họa mục tiêu phát triển</span>
+<p>Trong 6 tuần, thực hiện 3 phiên coaching được quản lý quan sát; đáp ứng các tiêu chí trong rubric đã thống nhất và hoàn thành một lần phản tư sau mỗi phiên.</p>
+</aside>
+<aside class="take">
+<b>IDP:</b> có mục tiêu ngắn/dài hạn, hoạt động, hỗ trợ, mốc thời gian và cách đo; nhân viên làm chủ, quản lý đồng hành. Có thể lập từ đầu kỳ làm việc hoặc qua trao đổi hiệu suất.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 131 | People · PDF 452–454</p>
+</section>
+<section class="slide" id="slide-29" data-title="Rotational Programs &amp; Cross-training" data-group="Phần 3 / 4 · Phát triển nghề nghiệp" data-cluster="3.4" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 3 / 4 · Phát triển nghề nghiệp · 3.4</p>
+<h1 class="slide-title" tabindex="-1">Rotational Programs &amp; Cross-training</h1>
+<p class="subtitle">Cùng mở rộng trải nghiệm nhưng khác trọng tâm tổ chức.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Tiêu chí</th>
+<th scope="col">Rotational Programs</th>
+<th scope="col">Cross-training</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Trọng tâm</th>
+<td>Trải nghiệm nhiều vị trí/bộ phận theo thời gian.</td>
+<td>Học nhiệm vụ hoặc kỹ năng của vai trò khác.</td>
+</tr>
+<tr>
+<th scope="row">Cách thực hiện</th>
+<td>Đảm nhận trách nhiệm thực tế và vai trò tạm thời ở từng vị trí.</td>
+<td>Được hướng dẫn thực hiện các nhiệm vụ để có thể hỗ trợ hoặc thay thế khi cần.</td>
+</tr>
+<tr>
+<th scope="row">Giá trị</th>
+<td>Hiểu tổ chức, khám phá hướng nghề, nhận diện nhân tài.</td>
+<td>Linh hoạt nhân lực, tăng năng lực dự phòng, hiểu đóng góp của nhau.</td>
+</tr>
+<tr>
+<th scope="row">Giao nhau</th>
+<td>Một chương trình rotation có thể tạo ra cross-training.</td>
+<td>Có thể thực hiện mà không cần chuyển hẳn sang một vị trí khác.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="take">Nguồn có chỗ dùng job rotation và cross-training gần như đồng nghĩa. Khi thiết kế, làm rõ mục đích: <b>trải nghiệm nhiều vai trò</b> hay <b>khả năng thực hiện thêm nhiệm vụ</b>.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 129, 132–133 | People · PDF 457</p>
+</section>
+<section class="slide" id="slide-30" data-title="Apprenticeship &amp; Work-based Programs" data-group="Phần 3 / 4 · Phát triển nghề nghiệp" data-cluster="3.4" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 3 / 4 · Phát triển nghề nghiệp · 3.4</p>
+<h1 class="slide-title" tabindex="-1">Apprenticeship &amp; Work-based Programs</h1>
+<p class="subtitle">Học trong công việc có hướng dẫn, có thể kết hợp nền tảng lý thuyết.</p>
+</header>
+<div class="content">
+<div class="apprentice-model">
+<section>
+<h2>On-the-job</h2>
+<p>Thực hành cùng người có chuyên môn; học thao tác, công cụ và cách hoàn thành nhiệm vụ.</p>
+</section>
+<span aria-hidden="true">+</span>
+<section>
+<h2>Related instruction</h2>
+<p>Học lý thuyết qua trường nghề, cơ sở đào tạo hoặc chương trình nội bộ.</p>
+</section>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Hình thức</th>
+<th scope="col">Điểm phân biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Apprenticeship</th>
+<td>Chuẩn bị cho nghề/công việc chuyên môn; thường có mentor, hướng dẫn thực hành và học bổ trợ. Ví dụ: điện, nước, mộc.</td>
+</tr>
+<tr>
+<th scope="row">Internship</th>
+<td>Trải nghiệm thực tập, thường kết nối với trường/cơ sở giáo dục.</td>
+</tr>
+<tr>
+<th scope="row">Cooperative education</th>
+<td>Kết hợp việc học tại cơ sở giáo dục với kinh nghiệm làm việc.</td>
+</tr>
+<tr>
+<th scope="row">Assistantship</th>
+<td>Học và phát triển qua vai trò trợ lý, thường gắn với cơ sở giáo dục.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="take">LD.docx nêu apprentice thường được trả công hoặc trợ cấp. Các chương trình có thể do trường nghề, doanh nghiệp hoặc đối tác phối hợp tổ chức.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 132–133 | People · PDF 456</p>
+</section>
+<section class="slide" id="slide-31" data-title="Coaching &amp; Mentoring" data-group="Phần 3 / 4 · Phát triển nghề nghiệp" data-cluster="3.5" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 3 / 4 · Phát triển nghề nghiệp · 3.5</p>
+<h1 class="slide-title" tabindex="-1">Coaching &amp; Mentoring</h1>
+<p class="subtitle">Chọn theo mục tiêu phát triển và loại quan hệ cần thiết.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Góc nhìn</th>
+<th scope="col">Coaching</th>
+<th scope="col">Mentoring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Trọng tâm</th>
+<td>Cải thiện kỹ năng, hành vi, hiệu suất hoặc xử lý một mục tiêu cụ thể.</td>
+<td>Hướng dẫn phát triển nghề nghiệp rộng hơn qua kinh nghiệm và quan hệ.</td>
+</tr>
+<tr>
+<th scope="row">Quan hệ</th>
+<td>Cá nhân hóa; có mục tiêu và phản hồi.</td>
+<td>Mentor hỗ trợ, khuyến khích, thách thức và mở rộng góc nhìn.</td>
+</tr>
+<tr>
+<th scope="row">Thời gian</th>
+<td>Thường theo một khoảng thời gian/mục tiêu xác định.</td>
+<td>Thường dài hạn hơn; có thể chính thức hoặc tự nhiên.</td>
+</tr>
+<tr>
+<th scope="row">Ứng dụng</th>
+<td>Nhiệm vụ mới, thay đổi hành vi, vượt trở ngại, thích ứng thay đổi.</td>
+<td>Định hướng nghề, phát triển thế mạnh, tăng tiếp xúc và kết nối.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cards cols-2">
+<article>
+<h2>Formal mentoring</h2>
+<p>Có mục tiêu, ghép cặp, theo dõi tiến độ; tích hợp văn hóa nhưng tránh áp đặt cứng nhắc.</p>
+</article>
+<article>
+<h2>Informal mentoring</h2>
+<p>Hình thành tự nhiên; người ít kinh nghiệm tìm lời khuyên từ người họ tin tưởng.</p>
+</article>
+</div>
+<aside class="take">Cả hai cần cách tiếp cận phù hợp với người nhận. Không đồng nhất coaching với việc chỉ đưa lời khuyên hoặc mentoring với quan hệ cấp trên–cấp dưới.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 134–135 | People · PDF 461–465</p>
+</section>
+<section class="slide" id="slide-32" data-title="Management &amp; Leadership Development" data-group="Phần 4 / 4 · Phát triển lãnh đạo" data-cluster="4.1" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 4 / 4 · Phát triển lãnh đạo · 4.1</p>
+<h1 class="slide-title" tabindex="-1">Management &amp; Leadership Development</h1>
+<p class="subtitle">Hai trọng tâm bổ trợ trong việc chuẩn bị người đảm nhận trách nhiệm lớn hơn.</p>
+</header>
+<div class="content">
+<div class="compare">
+<section>
+<span>Management development</span>
+<h2>Vận hành hiệu quả</h2>
+<ul class="list">
+<li>Đảm bảo các chức năng được thực hiện như kỳ vọng.</li>
+<li>Phát triển KSAs để quản lý công việc, con người và nguồn lực.</li>
+</ul>
+</section>
+<section>
+<span>Leadership development</span>
+<h2>Dẫn dắt thích ứng</h2>
+<ul class="list">
+<li>Nhận diện thay đổi và hướng tổ chức cần đi.</li>
+<li>Gây ảnh hưởng, huy động người khác đáp ứng nhu cầu thay đổi.</li>
+</ul>
+</section>
+</div>
+<aside class="take">
+<b>Xuất phát điểm:</b> chiến lược hiện tại/tương lai → năng lực lãnh đạo cần có → khoảng trống → đối tượng và trải nghiệm phát triển. Phát triển lãnh đạo gắn với năng lực tổ chức, không chỉ một chức danh.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 134 | People · PDF 472–480</p>
+</section>
+<section class="slide" id="slide-33" data-title="High Performance &amp; High Potential" data-group="Phần 4 / 4 · Phát triển lãnh đạo" data-cluster="4.2" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 4 / 4 · Phát triển lãnh đạo · 4.2</p>
+<h1 class="slide-title" tabindex="-1">High Performance &amp; High Potential</h1>
+<p class="subtitle">Thành tích hiện tại và khả năng phát triển lên vai trò khác là hai câu hỏi.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">High Performance</th>
+<th scope="col">High Potential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Thực hiện tốt yêu cầu của vai trò hiện tại.</th>
+<td>Có khả năng phát triển để đảm nhiệm vai trò lớn hơn/khác trong tương lai.</td>
+</tr>
+<tr>
+<th scope="row">Bằng chứng chủ yếu từ kết quả và hành vi đang thể hiện.</th>
+<td>Cần xem xét thêm khả năng, động lực và mức sẵn sàng phát triển.</td>
+</tr>
+<tr>
+<th scope="row">Giỏi công việc đang làm.</th>
+<td>Có triển vọng thành công khi phạm vi hoặc độ phức tạp thay đổi.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cards cols-3">
+<article>
+<h2>Đánh giá đa nguồn</h2>
+<p>Kết quả công việc, hành vi, assessment và phản hồi.</p>
+</article>
+<article>
+<h2>Đặt trong bối cảnh</h2>
+<p>Đối chiếu với vai trò mục tiêu, không dùng một bộ đặc điểm cho mọi vị trí.</p>
+</article>
+<article>
+<h2>Kiểm chứng qua trải nghiệm</h2>
+<p>Quan sát cách học và xử lý nhiệm vụ mới, không chỉ nhìn điểm số.</p>
+</article>
+</div>
+<aside class="take">Trong LD.docx, các dấu hiệu đánh giá nội bộ gồm engagement, drive, capability, sociability, morality, innovation, risk-taking, practicality và desire for growth. Chúng là góc quan sát, không phải một thang đo chuẩn duy nhất.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 130 | People · PDF 479–483</p>
+</section>
+<section class="slide" id="slide-34" data-title="HPTI · High Potential Trait Indicator" data-group="Phần 4 / 4 · Phát triển lãnh đạo" data-cluster="4.2" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 4 / 4 · Phát triển lãnh đạo · 4.2</p>
+<h1 class="slide-title" tabindex="-1">HPTI · High Potential Trait Indicator</h1>
+<p class="subtitle">Nhận diện đúng 6 tên đặc điểm; diễn giải trong bối cảnh vai trò.</p>
+</header>
+<div class="content">
+<div class="cards cols-3">
+<article>
+<h2>Conscientiousness</h2>
+<p>Tự thúc đẩy, có tổ chức và theo đuổi mục tiêu.</p>
+</article>
+<article>
+<h2>Adjustment</h2>
+<p>Khả năng giữ ổn định trước áp lực.</p>
+</article>
+<article>
+<h2>Curiosity</h2>
+<p>Cởi mở với ý tưởng và cách làm mới.</p>
+</article>
+<article>
+<h2>Risk Approach</h2>
+<p>Đối diện và xử lý thách thức khó.</p>
+</article>
+<article>
+<h2>Ambiguity Acceptance</h2>
+<p>Chấp nhận sự phức tạp và chưa rõ ràng.</p>
+</article>
+<article>
+<h2>Competitiveness</h2>
+<p>Mong muốn thành tựu và được ghi nhận.</p>
+</article>
+</div>
+<aside class="take">
+<b>Hiệu chỉnh tên thuật ngữ trong LD.docx:</b> “Risk Approach” và “Ambiguity Acceptance” là hai tên ghép; không tách Risk/Approach hoặc Ambiguity/Acceptance thành đặc điểm riêng.</aside>
+<p>HPTI là công cụ tự báo cáo về tính cách. Kết quả là một đầu vào để tìm điểm mạnh và rủi ro phát triển; không thay thế đánh giá năng lực hay bằng chứng công việc.</p>
+</div>
+<p class="page-source">LD.docx · tr. 130 | Thomas International · Personality assessment, 2024</p>
+</section>
+<section class="slide" id="slide-35" data-title="High-potential Development Programs" data-group="Phần 4 / 4 · Phát triển lãnh đạo" data-cluster="4.2" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 4 / 4 · Phát triển lãnh đạo · 4.2</p>
+<h1 class="slide-title" tabindex="-1">High-potential Development Programs</h1>
+<p class="subtitle">Tạo nguồn nhân tài bên trong bằng trải nghiệm và hỗ trợ có chủ đích.</p>
+</header>
+<div class="content">
+<ol class="flow ">
+<li>
+<h3>Xác định</h3>
+<p>Nhân tài và vai trò cần chuẩn bị.</p>
+</li>
+<li>
+<h3>Phát triển</h3>
+<p>Thử thách mới, học vai trò cao hơn.</p>
+</li>
+<li>
+<h3>Tiếp xúc</h3>
+<p>Lãnh đạo cấp cao và góc nhìn rộng hơn.</p>
+</li>
+<li>
+<h3>Theo dõi</h3>
+<p>Kết quả, bài học, mức sẵn sàng tiếp theo.</p>
+</li>
+</ol>
+<div class="cards cols-3">
+<article>
+<h2>Experiences</h2>
+<p>Nhiệm vụ khó hơn; cơ hội tìm hiểu vai trò tương lai.</p>
+</article>
+<article>
+<h2>Relationships</h2>
+<p>Học từ lãnh đạo, coaching và mentoring.</p>
+</article>
+<article>
+<h2>Education</h2>
+<p>Đào tạo nội bộ, workshop và cơ hội học tập bên ngoài.</p>
+</article>
+</div>
+<aside class="take">Đánh giá tiềm năng và chương trình phát triển phải nối với nhau. Dùng IDP để theo dõi tiến bộ và kết nối các hoạt động, thay vì chỉ gắn nhãn “HiPo”.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 134 | People · PDF 489–491</p>
+</section>
+<section class="slide" id="slide-36" data-title="Stretch Assignments" data-group="Phần 4 / 4 · Phát triển lãnh đạo" data-cluster="4.3" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 4 / 4 · Phát triển lãnh đạo · 4.3</p>
+<h1 class="slide-title" tabindex="-1">Stretch Assignments</h1>
+<p class="subtitle">Giao nhiệm vụ vượt mức kinh nghiệm hiện tại để mở rộng năng lực.</p>
+</header>
+<div class="content">
+<div class="stretch-model">
+<section>
+<span>Điểm xuất phát</span>
+<h2>Năng lực hiện tại</h2>
+<p>Những gì đã làm tốt.</p>
+</section>
+<section>
+<span>Khoảng phát triển</span>
+<h2>Thử thách mới</h2>
+<p>Trách nhiệm lớn hơn, nội dung hoặc lĩnh vực chưa quen.</p>
+</section>
+<section>
+<span>Điều kiện hỗ trợ</span>
+<h2>Phản hồi & nguồn lực</h2>
+<p>Coaching, mentoring, ranh giới và mức rủi ro chấp nhận.</p>
+</section>
+</div>
+<aside class="example">
+<span>Ví dụ trong tài liệu</span>
+<p>Đại diện công ty trong một đợt audit hoặc tổ chức một cuộc họp/sự kiện công ty — khi nhiệm vụ đó vượt trải nghiệm hiện tại của người được giao.</p>
+</aside>
+<aside class="take">Quan sát khả năng thích ứng, giải quyết vấn đề và học từ trải nghiệm. Nhiệm vụ phải thực sự có tính “stretch” đối với cá nhân; hỗ trợ đủ để học nhưng không làm thay toàn bộ.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 134 | People · PDF 491–493</p>
+</section>
+<section class="slide" id="slide-37" data-title="Executive Coaching" data-group="Phần 4 / 4 · Phát triển lãnh đạo" data-cluster="4.3" hidden>
+<header class="slide-head">
+<p class="eyebrow">Phần 4 / 4 · Phát triển lãnh đạo · 4.3</p>
+<h1 class="slide-title" tabindex="-1">Executive Coaching</h1>
+<p class="subtitle">Phát triển năng lực lãnh đạo qua quan hệ hỗ trợ được cá nhân hóa.</p>
+</header>
+<div class="content">
+<div class="cards cols-3">
+<article>
+<h2>Mục tiêu</h2>
+<p>Tăng self-awareness, động lực, kỹ năng và đạt mục tiêu phát triển.</p>
+</article>
+<article>
+<h2>Vai trò coach</h2>
+<p>Thách thức giả định, làm rõ mục tiêu, cung cấp nguồn lực và làm sounding board.</p>
+</article>
+<article>
+<h2>Giá trị kỳ vọng</h2>
+<p>Làm việc tốt hơn với điểm mạnh/yếu; hỗ trợ lãnh đạo khác, đội ngũ và chiến lược.</p>
+</article>
+</div>
+<ol class="flow ">
+<li>
+<h3>Làm rõ</h3>
+<p>Mục tiêu và bối cảnh cá nhân.</p>
+</li>
+<li>
+<h3>Khám phá</h3>
+<p>Điểm mạnh, giới hạn, giả định.</p>
+</li>
+<li>
+<h3>Thực hành</h3>
+<p>Hành động trong công việc.</p>
+</li>
+<li>
+<h3>Phản hồi</h3>
+<p>Suy ngẫm và điều chỉnh.</p>
+</li>
+</ol>
+<aside class="take">Thường làm việc với coach/chuyên gia tư vấn chuyên nghiệp. Chuỗi trên minh họa cách nối mục tiêu với thực hành; nội dung và cách hỗ trợ cần phù hợp hoàn cảnh riêng.</aside>
+</div>
+<p class="page-source">LD.docx · tr. 135 | People · PDF 462</p>
+</section>
+<section class="slide" id="slide-38" data-title="Tổng hợp · Các điểm cần phân biệt" data-group="Tổng hợp" data-cluster="" hidden>
+<header class="slide-head">
+<p class="eyebrow">Tổng hợp</p>
+<h1 class="slide-title" tabindex="-1">Tổng hợp · Các điểm cần phân biệt</h1>
+<p class="subtitle">Ôn theo quyết định cần đưa ra, thay vì nhớ rời từng công cụ.</p>
+</header>
+<div class="content">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bảng so sánh">
+<table>
+<thead>
+<tr>
+<th scope="col">Cặp / nhóm</th>
+<th scope="col">Chốt để ghi nhớ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Training / Development</th>
+<td>Nhu cầu thực hiện cụ thể / năng lực rộng và dài hạn.</td>
+</tr>
+<tr>
+<th scope="row">ADDIE / SAM / Action Mapping</th>
+<td>Quy trình tổng thể / phát triển lặp / mục tiêu–hành động–thực hành.</td>
+</tr>
+<tr>
+<th scope="row">Self-paced / Self-directed</th>
+<td>Tự điều chỉnh nhịp / làm chủ quá trình học.</td>
+</tr>
+<tr>
+<th scope="row">Just-in-time / Microlearning</th>
+<td>Thời điểm cần dùng / đơn vị nội dung ngắn.</td>
+</tr>
+<tr>
+<th scope="row">Assessment / Evaluation</th>
+<td>Hiện trạng và nhu cầu cá nhân / hiệu quả chương trình.</td>
+</tr>
+<tr>
+<th scope="row">Career Planning / Career Management</th>
+<td>Trách nhiệm định hướng cá nhân / hệ thống và nhu cầu tổ chức.</td>
+</tr>
+<tr>
+<th scope="row">Coaching / Mentoring</th>
+<td>Mục tiêu cải thiện cụ thể / phát triển nghề nghiệp rộng hơn.</td>
+</tr>
+<tr>
+<th scope="row">High Performance / High Potential</th>
+<td>Thành tích hiện tại / khả năng phát triển cho vai trò tương lai.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="finish">
+<a class="primary" href="https://kiotvietlnd.github.io/SHRM/homepage/">Về Homepage</a>
+<button class="quiet" data-go="0">Về tổng quan</button>
+</div>
+</div>
+<p class="page-source">Tổng hợp từ LD.docx &amp; chương Learning and Development · People</p>
+</section>
+</main>
+<footer class="dock">
+<div id="progress" class="progress-track" role="progressbar" aria-label="Vị trí trong bài" aria-valuemin="1" aria-valuemax="38" aria-valuenow="1">
+<span id="progress-bar">
+</span>
+</div>
+<div class="dock-inner">
+<span id="dock-topic" class="dock-topic">
+</span>
+<nav aria-label="Điều hướng trang">
+<button class="quiet" id="prev">Trang trước</button>
+<button class="quiet" id="menu">Mục lục</button>
+<span class="page-count" id="counter" aria-live="polite">01 / 38</span>
+<button class="primary" id="next">Trang sau</button>
+</nav>
+</div>
+</footer>
+<dialog id="menu-dialog" aria-labelledby="menu-title">
+<div class="dialog-head">
+<h2 id="menu-title">Mục lục bài học</h2>
+<button class="quiet" data-close="menu-dialog">Đóng</button>
+</div>
+<label for="toc-search">Tìm theo chủ đề hoặc thuật ngữ</label>
+<input id="toc-search" type="search" autocomplete="off" placeholder="ADDIE, coaching, tiềm năng…">
+<p id="toc-empty" hidden>Không có trang phù hợp.</p>
+<div id="toc">
+</div>
+</dialog>
+<dialog id="source-dialog" aria-labelledby="source-title">
+<div class="dialog-head">
+<h2 id="source-title">Nguồn &amp; nội dung đối chiếu</h2>
+<button class="quiet" data-close="source-dialog">Đóng</button>
+</div>
+<div class="source-info">
+<h3>Phạm vi</h3>
+<p>Nội dung chính từ LD.docx (trang in 124–136), tổ chức theo 4 phần của chương Learning &amp; Development trong SHRM 2025 People (trang PDF 376–500). Diễn giải được rút gọn cho mục đích ôn tập; các ví dụ thêm được ghi nhãn. Bản tiếng Anh gốc bên dưới giữ để tra cứu.</p>
+<h3>Các điểm đối chiếu</h3>
+<ul>
+<li>Bổ sung ngắn từ PDF: training/development, learning organization, explicit/tacit knowledge, adult learning, ba cấp độ needs analysis, career planning/management và vai trò hỗ trợ.</li>
+<li>Bloom: phân biệt bản gốc trong LD.docx với thứ tự sửa đổi dùng để diễn giải PDF. Action Mapping: giữ 4 bước trong LD.docx, bổ sung activity stream từ PDF.</li>
+<li>HPTI: chuẩn hóa 6 tên đặc điểm từ tài liệu chính thức của <a href="https://www.thomas.co/sites/default/files/thomas-files/2024-01/Science-behind-Thomas-Personality-assessment-Jan-2024.pdf" target="_blank" rel="noopener noreferrer">Thomas International, 2024</a>.</li>
+<li>Learning styles: giữ thuật ngữ trong tài liệu ôn, kèm lưu ý tránh gắn nhãn cố định; tham khảo <a href="https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/learning-styles/" target="_blank" rel="noopener noreferrer">tổng hợp bằng chứng EEF</a> trong bối cảnh trường học.</li>
+</ul>
+</div>
+<div class="source-original" lang="en">
+<h3>LEARNING AND DEVELOPMENT PROGRAM DESIGN AND IMPLEMENTATION</h3>
+<details>
+<summary>ADDIE MODEL OF TRAINING</summary>
+<p>The ADDIE model of training reflects the three primary phases of learning— assessment, training and</p>
+<p>development, and evaluation—in detail:</p>
+<p>A Analysis. Gather data and identify problems, needs, or discrepancies between current capacities and</p>
+<p>desired performance.</p>
+<p>D Design. Determine learning objectives and goals, decide course content or exercises, and plan delivery</p>
+<p>methods.</p>
+<p>D Development. Create training materials or purchase and modify existing training materials to meet</p>
+<p>objectives.</p>
+<p>I Implementation. Deliver the training program tools to the target audience and observe changes.</p>
+<p>E Evaluation. Compare training program results of knowledge and behavior to the course objectives.</p>
+</details>
+<details>
+<summary>SUCCESSIVE APPROXIMATION MODEL</summary>
+<p>Developed as a simplified version of the ADDIE model, the Successive Approximation Model (SAM) aims to</p>
+<p>create quick and cursory working models earlier in the training process, which also allows for earlier feedback</p>
+<p>and makes adjusting and altering the working model easier. There are three major parts to the SAM: the</p>
+<p>preparation phase, the iterative design phase, and the iterative development phase. The use of the key word</p>
+<p>iterative in the second and third phases highlights that each of those two steps is intended to be revisited and</p>
+<p>revised.</p>
+<p>• Preparation phase. Similar to the analysis phase in the ADDIE model, this part of the SAM is all about</p>
+<p>gathering information about the project, such as identifying learning styles, what knowledge exists and</p>
+<p>what knowledge should be developed, current skills and desired skills, and learning outcome targets.</p>
+<p>• Iterative design phase. This phase begins with a “Savvy Start,” a session in which brainstorming,</p>
+<p>sketching, and early prototype development begin. Individuals involved with the Savvy Start can</p>
+<p>include subject-matter experts, learners, project managers, learning designers, and other key</p>
+<p>stakeholders. Once the Savvy Start is complete, an additional design period begins. During the</p>
+<p>additional design period, the best prototypes or drafts are further developed and refined to create a</p>
+<p>final design or product.</p>
+<p>• Iterative development phase. During this phase, several possible and functioning solutions are</p>
+<p>developed, each one improving upon the last. The alpha version is the first fully complete and</p>
+<p>functional version of the proposed solution. The beta version is the product that results from</p>
+<p>corrections, edits, and additions to the alpha version. The gold version is the solution that does not</p>
+<p>need any editing or correction. Each of the three phases of iterative development can be subjected to</p>
+<p>evaluation and feedback from stakeholders and team members to create the best product possible.</p>
+<p>Once the iterative development phase is concluded, rollout and implementation are possible.</p>
+<p>The SAM allows for constant evaluation of materials and proposed solutions, as well as feedback on them. This</p>
+<p>method also allows for rapid development, with time to refine as it moves forward. Many out-of-the-box</p>
+<p>solutions can be developed because this model calls for several working prototypes. This model can lack</p>
+<p>consistency and cohesion due to the number of individuals involved in development. This model can also be a</p>
+<p>little chaotic and difficult to integrate with more-traditional technology.</p>
+</details>
+<details>
+<summary>ACTION MAPPING</summary>
+<p>With the action mapping method of instructional design, a performance issue is analyzed, potential training</p>
+<p>(and non-training) solutions are identified, and activities are created to challenge learners and assist them in</p>
+<p>practicing learned knowledge. An action map is a visual representation of the various steps required to</p>
+<p>complete a task or goal. A complex task is broken down into smaller, more achievable steps, which are</p>
+<p>organized visually using a flow chart or diagram. Separating out steps like this allows for the identification of</p>
+<p>skills or competencies that individuals must master in order to succeed in the task or process. An action map</p>
+<p>can be created by following some basic steps:</p>
+<p>1. Define the goal. This can be done through a needs analysis or a meeting with key stakeholders. Once</p>
+<p>the goal has been clearly defined, the goal goes in the center of the action map. For example, if</p>
+<p>developing training for retail, a goal could be to grow sales by 10% before year end.</p>
+<p>2. Identify the actions needed to achieve the goal. The purpose of the action map is to focus on what</p>
+<p>the learners need to do in order to be successful, not necessarily on what the learners need to know. In</p>
+<p>the example of retail sales growth, actions that the learners could take might include highlighting</p>
+<p>product benefits to customers by detailing how the products might meet current and future needs.</p>
+<p>Retail employees may need to ask probing questions to identify what a customer’s needs are at that</p>
+<p>moment.</p>
+<p>3. Design practice activities. This step is when the learners practice the activities identified in the</p>
+<p>previous step. These practice activities should train the learners in the desired actions. If retail</p>
+<p>employees attend in-person training, they could participate in role-playing scenarios that walk them</p>
+<p>through the steps needed to close a sale. If the training is done digitally, branching scenarios can help</p>
+<p>the learner uncover customer needs or provide the learner with the opportunity to overcome</p>
+<p>objections prior to closing the sale. These are practical exercises that reflect situations they will</p>
+<p>encounter in real-life exchanges.</p>
+<p>4. Identify need-to-know information. Only essential information necessary to complete the task</p>
+<p>should be included on the map. Additional information can be distracting if it does not directly relate</p>
+<p>to identified training goals.</p>
+</details>
+<details>
+<summary>BLOOM’S TAXONOMY OF LEARNING</summary>
+<p>Learning occurs at several different levels. Bloom’s taxonomy of learning is sometimes shown as a pyramid</p>
+<p>containing six domain levels. Knowledge forms the base of the pyramid. It is the stage at which learners can</p>
+<p>only recall previously learned facts. Learners then graduate to the comprehension stage, in which they are</p>
+<p>able to grasp the meaning of the material. The application stage comes next. In the application stage, learners</p>
+<p>can apply information to solve problems in new situations. Following application is the analysis stage, in</p>
+<p>which learners are capable of understanding the context and structure of material. The tip of the pyramid</p>
+<p>comprises synthesis and evaluation. During the synthesis stage, learners are capable of drawing from existing</p>
+<p>knowledge or sources and processing information to form conclusions. Finally, at the evaluation stage,</p>
+<p>learners are capable of judging the value of materials.</p>
+</details>
+<h3>ADULT LEARNING THEORIES</h3>
+<details>
+<summary>LEARNING EVERYWHERE MODEL</summary>
+<p>The learning everywhere model provides the user with an opportunity to learn from anywhere at any time.</p>
+<p>Individuals can use laptops, tablets, smartphones, and desktop computers to access digital learning content. As</p>
+<p>long as there is a way to access the internet, learning can occur. This learning content can come in the form of</p>
+<p>interactive modules, quizzes, presentations, and even videos. Content can be self-paced or follow a prescribed</p>
+<p>timeline. Learning can be done autonomously or within a group. The learning everywhere model expanded</p>
+<p>significantly during the COVID-19 pandemic, when traditional learning methods were halted or altered due to</p>
+<p>lockdowns and limited social interaction.</p>
+</details>
+<details>
+<summary>LEARNING STYLES</summary>
+<p>A learning style is the way in which an individual learns most effectively. Because each person learns</p>
+<p>information differently, some teaching methods are more effective than others. The three main learning styles</p>
+<p>are auditory, tactile, and visual. Training programs need to be designed to take different learning styles into</p>
+<p>consideration so that participants can learn the material as efficiently as possible.</p>
+<p>Review Video: Adult Learning Processes and Theories</p>
+<p>Visit mometrix.com/academy and enter code: 638453</p>
+<p>An auditory learner learns most effectively by hearing information rather than seeing it or using it. Auditory</p>
+<p>learners usually learn most effectively by hearing descriptions or instructions such as lectures, group</p>
+<p>discussions, demonstrations of a particular sound (such as an alarm that might indicate a problem with a piece</p>
+<p>of machinery) or by listening to themselves read aloud.</p>
+<p>A tactile learner learns most effectively by touching or using something rather than hearing it or seeing it.</p>
+<p>Tactile learners usually learn most effectively by using a new tool or process, touching or moving an object, or</p>
+<p>physically applying the information in a controlled situation. They have difficulty learning through verbal</p>
+<p>instructions (e.g., lectures or explanations) and visual methods (e.g., reading a handout). Tactile learning</p>
+<p>activities include practicing techniques, role-playing, simulations, and other activities that allow the individual</p>
+<p>to learn through a hands-on approach.</p>
+<p>A visual learner learns most effectively by seeing information rather than hearing or using it. Visual learners</p>
+<p>learn most effectively by seeing the information on a flashcard, chalkboard, handout, or book; seeing a</p>
+<p>representation in a picture or diagram; watching videos or presentations; or taking detailed notes and then</p>
+<p>rereading those notes. They have difficulty learning through verbal instruction (e.g., lectures and explanations)</p>
+<p>or by performing a task without written instructions or handouts.</p>
+</details>
+<details>
+<summary>70-20-10 MODEL</summary>
+<p>The 70-20-10 model illustrates the ideal balance of three separate methods of learning and development. The</p>
+<p>balance is broken down as:</p>
+<p>• 70% experience: learning through working such as scenario-based on-the-job training, online</p>
+<p>simulations, and gamification.</p>
+<p>• 20% social: learning through coaching, mentoring, or peers using mediums such as webinars, online</p>
+<p>meetings, and face-to-face meetings.</p>
+<p>• 10% education: learning through traditional instruction methods such as textbooks, onboarding</p>
+<p>courses, recordings, and presentations.</p>
+<p>This model can be used to design training that helps each learner reach his or her highest level of</p>
+<p>comprehension through varied content delivery. This model allows individuals to learn in the way that is most</p>
+<p>comfortable and effective for them. Having different training formats is also likely to increase engagement,</p>
+<p>because at least one aspect of the three approaches will appeal to each individual. This model can also help the</p>
+<p>organization create a stronger and more-comprehensive training and development program, by identifying the</p>
+<p>most effective programs that best support employee learning.</p>
+</details>
+<h3>LEARNING AND DEVELOPMENT APPROACHES AND TECHNIQUES</h3>
+<details>
+<summary>JUST-IN-TIME LEARNING</summary>
+<p>Individuals can learn skills or knowledge when it is needed to solve a problem or to complete a specific task</p>
+<p>using just-in-time learning, which allows individuals to access relevant content right when it is needed. It is</p>
+<p>often on-demand, so users can get to the information quickly. Most just-in-time learning is self-directed, so</p>
+<p>users control their own learning and seek out information as they move through tasks. Just-in-time learning</p>
+<p>can be offered in small sections that can be completed quickly, allowing learners to absorb manageable</p>
+<p>amounts of information and then immediately apply it, which also helps the learners retain the information.</p>
+<p>These learning segments can be prepared for different positions, so key duties are taught through modules or</p>
+<p>sessions. This learning approach is budget-friendly as well, as it does not involve a workshop or face-to-face</p>
+<p>session; instead, the content is stored internally or on a learning management system that can be accessed at</p>
+<p>any time.</p>
+</details>
+<details>
+<summary>MICROLEARNING</summary>
+<p>Obstacles to learning include the forgetting curve and short attention spans. Microlearning is an approach to</p>
+<p>training and education that seeks to overcome these obstacles. Microlearning is a training and education</p>
+<p>method that delivers short spurts of content that learners can study at their convenience. The content is</p>
+<p>presented in various formats such as images, text, videos, and games, and each piece of content lasts between</p>
+<p>two and five minutes. The use of multiple formats over that short time span helps to combat wandering</p>
+<p>attention. Microlearning content is easily accessible. Learners can access content on mobile devices and</p>
+<p>computers, allowing for both remote and onsite training. Microlearning requires a commitment from the</p>
+<p>learner, as information is presented in short segments and continued participation is key. Microlearning is not</p>
+<p>the best method to address complex or intricate subject matter, as the sessions are brief and may make such</p>
+<p>explanations confusing or difficult to follow. It is a useful tool for topics like compliance, soft skills, and</p>
+<p>professional skills. Microlearning is an excellent resource as it can be accessed easily, completed within a short</p>
+<p>time period, and promptly applied by the learner.</p>
+</details>
+<details>
+<summary>BLENDED LEARNING</summary>
+<p>A model that allows a more personalized and effective learning path for individuals, blended learning is a</p>
+<p>combination of both face-to-face learning and learning through online use of digital platforms and content.</p>
+<p>Using the blended learning approach, employees can learn from trainers in person, and if there is additional</p>
+<p>work or practice needed, they can access related online content anytime. One of the major benefits of blended</p>
+<p>learning is the flexibility. This approach provides employees with the opportunity to learn at their own pace.</p>
+<p>Not all content needs to be covered during face-to-face training, so there is less information overload. Not all</p>
+<p>employees will learn at the same pace, and the blended model allows more-individualized monitoring, so if an</p>
+<p>employee is struggling in a particular area, his or her struggles can be evaluated and addressed. Blended</p>
+<p>learning also benefits the organization, as having online sessions can make the training more accessible for</p>
+<p>individuals in other working areas, and cut down the cost of travel or organizing an offsite location for training.</p>
+<p>The organization can also conduct a more in-depth analysis of individual learning, and instead of the trainer</p>
+<p>attempting to ascertain whether each employee is on the same page, the online modules can help track</p>
+<p>progress and comprehension.</p>
+</details>
+<details>
+<summary>SELF-PACED LEARNING</summary>
+<p>The self-paced learning method allows individuals to create their own schedules and pace for studying new</p>
+<p>concepts, materials, and content. This type of learning caters to the preferences and learning styles of the</p>
+<p>individual. This particular type of learning requires an individual to practice effective time management, as</p>
+<p>deadlines are not laid out by an instructor and the learner is responsible for completing items and maintaining</p>
+<p>discipline. Self-paced learning can help learners balance education with other aspects of life and</p>
+<p>responsibilities without becoming overwhelmed. Self-paced learning also lowers pressure and anxiety related</p>
+<p>to learning, as items can be completed when the individual feels most confident and best prepared.</p>
+</details>
+<details>
+<summary>SELF-DIRECTED LEARNING</summary>
+<p>When an individual takes initiative and responsibility for his or her own learning, he or she is engaging in self-</p>
+<p>directed learning. This typically occurs through several steps:</p>
+<p>1. Assess readiness to learn. Support, finances, commitments, study habits, and availability can all</p>
+<p>impact independent study and these factors should be identified before beginning the learning</p>
+<p>process.</p>
+<p>2. Establish learning goals. What is the goal for each module, unit, or course? A timeline for completion</p>
+<p>should be set. Required resources for each goal should be outlined. Feedback should be reviewed, and</p>
+<p>goals evaluated accordingly. Applicable areas of improvement should be identified.</p>
+<p>3. Engage in the learning process. The individual must understand that he or she will be the only one</p>
+<p>completing the work. Once this is understood, an approach to learning can be established. Some of the</p>
+<p>main forms of study include the surface approach (learning what is needed to pass the section and</p>
+<p>not much more), the strategic approach (getting the highest result possible), and the deep approach</p>
+<p>(understanding the content for yourself).</p>
+<p>4. Evaluate learning. The learner should review his or her work and assess, without ego or bias, how</p>
+<p>well he or she is actually doing, including what has been learned and the level of comprehension.</p>
+</details>
+<details>
+<summary>EXPERIENTIAL LEARNING</summary>
+<p>Learning through doing, or experiential learning, focuses on the premise that the best way to learn things is</p>
+<p>to have actual and meaningful hands-on experiences. These experiences stand out in memory and allow</p>
+<p>individuals to retain information and facts. This learning method is not just an experience, but also analysis of</p>
+<p>and reflection on the experience. Many organizations use experiential learning throughout the training</p>
+<p>process, such as when an individual shadows another or participates in role-playing exercises. Experiential</p>
+<p>learning can take place throughout an individual’s career through mentorship, stretch assignments, and</p>
+<p>various trainings.</p>
+</details>
+<details>
+<summary>PEER-TO-PEER TRAINING</summary>
+<p>Coworkers teach other coworkers in peer-to-peer training, which typically occurs with employees in the</p>
+<p>same department or who work at the same level sharing what they know with one another. This can also occur</p>
+<p>when more-tenured employees share their knowledge with individuals who were hired more recently.</p>
+<p>Employees can hold a great deal of knowledge about their individual roles or have well-established best</p>
+<p>practices. The organization and employees all benefit when these methods are shared. Additionally, peer-to-</p>
+<p>peer training builds collaboration and helps establish cohesive teams. Peer-to-peer learning can take place in</p>
+<p>formal settings such as committees, focus groups, business meetings, or mentoring programs. It can also occur</p>
+<p>organically through conversation and interaction.</p>
+</details>
+<details>
+<summary>WEBINARS</summary>
+<p>A webinar is a seminar that takes place digitally. Webinars are often educational presentations that are live</p>
+<p>and allow attendees to submit questions or participate in a chat. Other webinars are recorded for on-demand</p>
+<p>access and do not provide opportunities for feedback or interaction. Webinars differ from online meetings as</p>
+<p>they typically have a set speaker (or group of speakers) with an agenda. Webinars are often used for training,</p>
+<p>professional development, and compliance purposes.</p>
+</details>
+<details>
+<summary>GAMIFICATION</summary>
+<p>Learning and development through gamification occurs when game-playing elements are added to</p>
+<p>traditionally non-game environments in order to motivate and engage individuals. This method can help foster</p>
+<p>competition, collaboration, and individual/group achievements. Gamification can use various incentives to</p>
+<p>help encourage participation and dedication. Examples of gamification include points-based quizzes or trivia</p>
+<p>during training, interactive points-based leaderboards, and reward-based simulations. Participation and</p>
+<p>performance can be measured and analyzed, providing insightful data on use and efficacy. Certain gamification</p>
+<p>implementations can place a heavy emphasis on rewards, which can focus more on the short term rather than</p>
+<p>on longer-term behavior changes. Certain offerings can also be complex and require a lot of resources, making</p>
+<p>the programs costly and difficult to implement. There are many different options, and there are ways to create</p>
+<p>gamification methods in house, so gamification can be a useful tool in training and development.</p>
+</details>
+<details>
+<summary>INFOGRAPHICS</summary>
+<p>An infographic is a tool that is used to communicate and demonstrate complex, detailed, key information in a</p>
+<p>format that is easy to follow and understand. Infographics use a combination of text, images, and data to grab</p>
+<p>attention and detail memorable information. Infographics are often used to explain complex processes,</p>
+<p>compare and contrast several options, detail a brief overview of a topic, display analysis or survey findings, or</p>
+<p>to raise awareness about a topic or issue. Infographics can be used in presentations, in white papers, on</p>
+<p>company sites, and sent through internal communications. They are a very effective communication tool, as</p>
+<p>they draw the reader in and keep the reader’s attention. There are many different types of infographics, such</p>
+<p>as informational, comparison, timeline, process, geographic, list, and interactive. Infographics are visually</p>
+<p>appealing, easy to share, and easy to read, and they break down larger content into smaller snippets, which</p>
+<p>makes concepts easier to understand.</p>
+</details>
+<details>
+<summary>PODCASTS</summary>
+<p>Digital audio files in the form of podcasts can be an excellent addition to learning and development initiatives.</p>
+<p>Podcasts are on-demand, and they can be accessed anywhere and anytime. Unlike videos, podcasts do not</p>
+<p>require active watching. A listener can have a podcast on while completing work tasks, traveling, or even</p>
+<p>during downtime. Podcasts can be used to deliver lectures or presentations that do not require visual aids.</p>
+<p>They can present a variety of subjects in an efficient way that is convenient to the creator and listener alike.</p>
+<p>This content can be accessed on many devices and is easier to create and edit than video files. Podcasts can be</p>
+<p>used to introduce a training or development topic, train or educate on the topic, or follow up on a topic</p>
+<p>previously taught. Narration can engage the listener through compelling delivery.</p>
+</details>
+<details>
+<summary>ROTATIONAL PROGRAMS</summary>
+<p>Rotating through different business areas for a specific time period allows both existing and new employees</p>
+<p>the ability to gain experience and exposure throughout several departments and functions by holding actual</p>
+<p>responsibilities and temporary roles in various positions. Rotational programs are excellent for developing</p>
+<p>cross-training, identifying high-level talent, and providing employees with a preview of other roles for future</p>
+<p>development.</p>
+</details>
+<h3>DEVELOPMENTAL ASSESSMENTS</h3>
+<details>
+<summary>360-DEGREE PERFORMANCE APPRAISALS</summary>
+<p>A 360-degree performance appraisal is a developmental assessment technique that involves getting</p>
+<p>feedback from customers, coworkers, managers, and subordinates. It can be an effective tool because it</p>
+<p>involves broad and varied input, with the goal of painting a more holistic picture of employee performance.</p>
+<p>However, human resources must take note of the potential pitfalls of this method. For example, raters may not</p>
+<p>be adequately trained to provide effective feedback, and may not agree on what areas of performance to</p>
+<p>review. Further, office politics could get in the way of meaningful and fair input. For these reasons, human</p>
+<p>resources should be careful about making any employment decisions based on the results of a 360-degree</p>
+<p>assessment.</p>
+</details>
+<details>
+<summary>SIMULATIONS</summary>
+<p>With simulations, employees put their knowledge and skills to the test in life-like situations that mimic those</p>
+<p>they may encounter in their roles. Simulation assessments provide individuals with the opportunity to</p>
+<p>showcase their skills and professional competencies while demonstrating how they would handle a real-life</p>
+<p>situation. For example, if an individual had undergone training in how to cross-sell various banking products</p>
+<p>when opening a new account, a simulation of a new account opening would be designed. The employee would</p>
+<p>then demonstrate the skills and tools that he or she learned over the training and be assessed on how well the</p>
+<p>skills and tools were applied in that scenario. This assessment is very useful when analyzing the application of</p>
+<p>knowledge and skills, decision-making, and communication methods.</p>
+</details>
+<details>
+<summary>HIGH-POTENTIAL ASSESSMENTS</summary>
+<p>There are numerous assessments available to identify high-potential employees. High-potential employees</p>
+<p>and high-performance employees are not the same, though they are often confused with one another. High-</p>
+<p>potential employees are those that are best suited for promotion and advancement within the organization</p>
+<p>versus simply excelling in their current role. The High Potential Trait Indicator (HPTI) is an assessment</p>
+<p>method that functions on the assumption that there are certain personality traits considered “optimal”</p>
+<p>according to a given role&#x27;s requirements. The HPTI measures adjustment, risk, curiosity, ambiguity,</p>
+<p>competitiveness, conscientiousness, acceptance, and approach. Not enough or too much of a particular trait</p>
+<p>will impact the results. Certain trait levels are considered indicative of a high potential for success, and others</p>
+<p>highlight characteristics that could affect that high potential in the individual. There are a wide variety of</p>
+<p>organizations that offer high-potential talent testing. High-potential assessments can also be done internally,</p>
+<p>through measuring characteristics such as engagement, drive, capability, sociability, morality, innovation, risk-</p>
+<p>taking, practicality, and desire for growth.</p>
+</details>
+<details>
+<summary>PERSONALITY ASSESSMENTS</summary>
+<p>Standardized assessments can be used to determine an individual&#x27;s strengths and weaknesses, communication</p>
+<p>type and preferred communication method, sources of both motivation and stress, and problem-solving style.</p>
+<p>These personality assessments also determine how the individual interacts on a team and responds to</p>
+<p>conflicts, and how he or she may fit with the culture of the organization. These tests can help leadership form</p>
+<p>teams, delegate work, assign projects, and identify the employees that may have the best potential for growth.</p>
+<p>Common workplace personality assessments include the following:</p>
+<p>• Myers-Briggs Type Indicator, or MBTI: measures the four dimensions of extroversion/introversion,</p>
+<p>sensing/intuition, thinking/feeling, and judging/perceiving</p>
+<p>• CliftonStrengths Assessment: requires a taker to choose which statement in a pair best describes</p>
+<p>him- or herself</p>
+<p>• Big Five: measures the five dimensions of openness to experience, conscientiousness, extroversion,</p>
+<p>agreeableness, and neuroticism</p>
+<p>• Enneagram: divides people into nine numbered personality types</p>
+<p>• DiSC: measures the four dimensions of dominance, influence, steadiness, and conscientiousness</p>
+</details>
+<details>
+<summary>SKILLS ASSESSMENTS</summary>
+<p>Candidates and employees can list out skills on resumes and describe them during interviews, but verbally</p>
+<p>detailing such skills does not necessarily demonstrate proficiency to an organization looking to hire or</p>
+<p>promote an employee. Skills assessments serve to do just that, evaluate the individual’s ability to perform a</p>
+<p>specific skill or skillset. Typically, these skills assessments are directly related to the skills that will be needed</p>
+<p>to effectively carry out that specific role or duties assigned to the role. Skills assessments can be used in the</p>
+<p>hiring process, promotion process, learning and development, and to address any perceived talent gaps. Skills</p>
+<p>assessments can measure an individual&#x27;s competency and growth and be used to create personalized</p>
+<p>development plans and to keep employees engaged through continued development. Skills assessments are</p>
+<p>widely available online and can even be offered through Employee Assistance Programs.</p>
+</details>
+<details>
+<summary>COMPETENCY ASSESSMENTS</summary>
+<p>A competency assessment or evaluation is used by an employer to review the current skill level of an</p>
+<p>employee against the requirements and duties of his or her role. These evaluations are performed to identify</p>
+<p>potential skills gaps, areas for improvement, and areas where additional training is required. Competency</p>
+<p>assessments can be used to evaluate the strengths and weaknesses of individual employees or teams. This</p>
+<p>information is critical when determining whether certain individuals in the group or the workforce can</p>
+<p>function and effectively perform in their roles. These results can help the organization create better training</p>
+<p>plans, reorganize teams, and create career paths for individuals within the organization.</p>
+</details>
+<h3>GOAL-SETTING BEST PRACTICES</h3>
+<details>
+<summary>INDIVIDUAL DEVELOPMENT PLANS</summary>
+<p>An individual development plan (IDP) is a personalized plan of action that is targeted toward improving an</p>
+<p>employee&#x27;s skills, abilities, knowledge, and competencies. The plan measures where the employee is currently</p>
+<p>performing against role expectations and requirements. An IDP helps the employee and the manager</p>
+<p>collaborate to build a plan for professional development, career growth, and opportunities for advancement.</p>
+<p>IDPs can be created shortly after hire, or they can be created during performance appraisals. IDPs are excellent</p>
+<p>tools because they can help outline both long and short-term goals, along with a plan for how to achieve those</p>
+<p>goals. IDPs detail strengths and weaknesses, so areas can be targeted for improvement. Skill gaps are also</p>
+<p>identified, so the employee can learn important skills to help with advancement. These plans also serve to</p>
+<p>improve engagement, because employees are empowered to develop confidence and invest in themselves.</p>
+</details>
+<details>
+<summary>SPECIFIC, MEASURABLE, ACHIEVABLE, RELEVANT, AND TIME-BOUND (SMART) GOALS</summary>
+<p>Clear and concise goals that help employees focus efforts and increase the likelihood of goal achievement,</p>
+<p>SMART goals are designed to be manageable and trackable, and can be adjusted as needed. SMART goals have</p>
+<p>the following attributes:</p>
+<p>S Specific: unambiguous, well defined, and clear, for effective planning</p>
+<p>M Measurable: contain specific criteria that measure progress toward goal completion</p>
+<p>A Achievable: attainable and can be accomplished in the given time frame.</p>
+<p>R Relevant: within reach and aligned with values and long-term objectives</p>
+<p>T Time-bound: ambitious but realistic end date, to help with prioritization and motivation</p>
+</details>
+<h3>CAREER DEVELOPMENT</h3>
+<details>
+<summary>STAGES OF WORKING AND PROFESSIONAL CAREER DEVELOPMENT</summary>
+<p>Professional careers and trade careers both involve four stages of career development. For professional</p>
+<p>careers, the stages are internship, independent contributor, mentor, and sponsor. Interns are individuals who</p>
+<p>are continuing their learning under the supervision of experienced professionals. Independent contributors</p>
+<p>are autonomous workers whose success is based on how well they take initiative, meet objectives, and exceed</p>
+<p>expectations. Mentors have displayed their ability to perform, supervise, and coach others. Sponsors make</p>
+<p>strategic decisions while providing organizational guidance, influence, and accountability. For trade or</p>
+<p>working careers, the stages are exploration, establishment, maintenance, and decline. The exploration stage</p>
+<p>describes individuals who are just beginning their careers, often between the ages of 15 and 24. They are still</p>
+<p>working on trade programs or courses and may be prone to changing positions while trying to explore</p>
+<p>interests and abilities while meeting job demands. The establishment stage describes individuals, often</p>
+<p>between the ages of 25 and 44, who are striving to create a more stable position within their chosen</p>
+<p>occupation to establish work and build a reputation. The maintenance stage describes individuals, often</p>
+<p>between the ages of 45 and 64, who are concerned with job security and survival. The decline stage describes</p>
+<p>individuals, often older than 65, who are approaching the ends of their careers and entering retirement.</p>
+<p>There are a variety of methods that a manager or supervisor can use to further an employee&#x27;s career</p>
+<p>development. Some commonly used methods are coaching, counseling, mentoring, and evaluating.</p>
+<p>Employees can be coached to perform new tasks, handle certain problems outside of the scope of their current</p>
+<p>positions, and develop communication and leadership. Employees can also be offered counseling, advice, or</p>
+<p>emotional support. Managers or supervisors can act as mentors by helping employees apply for promotions,</p>
+<p>suggesting them for promotions, and offering guidance about other positions. Finally, managers or supervisors</p>
+<p>can help further an employee’s career by candidly evaluating and discussing his or her strengths and</p>
+<p>weaknesses.</p>
+<p>Similarly, individuals can use a variety of methods for their own career development. Some of the most</p>
+<p>important methods include attending training workshops, networking, and seeking additional education. Many</p>
+<p>organizations offer training workshops to help individuals seek management positions or positions in other</p>
+<p>departments, but most of these workshops are optional, so they will only help if an individual takes the time to</p>
+<p>attend the program and learn the material. Networking is essential because it is nearly impossible to progress</p>
+<p>in an organization if the individual is unwilling or unable to establish relationships with managers,</p>
+<p>supervisors, coworkers, and customers. Finally, when the knowledge or educational background required for a</p>
+<p>particular position is lacking, the best way to develop a career is to seek additional education from colleges,</p>
+<p>universities, or seminars.</p>
+</details>
+<details>
+<summary>CAREER PATHING</summary>
+<p>Creating a plan for employees to progress within the organization is called career pathing or career</p>
+<p>mapping. It involves employees performing a management-guided self-assessment of interests, motivations,</p>
+<p>knowledge, and skills. This can help to identify potential matching roles within the organization, whether a</p>
+<p>promotion or a lateral move. Plans to fill gaps in skills and knowledge needed for the potential roles can then</p>
+<p>be made. When the identified opportunities arise, employees will further explore and pursue them if ready.</p>
+</details>
+<details>
+<summary>CROSS-TRAINING</summary>
+<p>Employees are often trained on or taught to perform tasks from a different role or position than their own.</p>
+<p>Cross-training increases an employee&#x27;s skill set, allows for higher flexibility within the organization, and</p>
+<p>provides a better overview of how the business operates at different levels. Cross-training also creates a great</p>
+<p>opportunity for hands-on learning. Identifying major tasks and duties of a certain role, then training employees</p>
+<p>in other roles to also carry out those duties ensures that multiple employees can step in and provide coverage</p>
+<p>when necessary. Cross-training opens opportunities for growth and advancement within the organization, by</p>
+<p>building on the employees&#x27; skills and talents. With a deeper understanding of the tasks required in a certain</p>
+<p>role, employees gain a deeper understanding of each other’s contributions and can assist and communicate</p>
+<p>more efficiently.</p>
+</details>
+<details>
+<summary>ON-THE-JOB TRAINING METHODS</summary>
+<p>Companies frequently prefer to use on-the-job training techniques for employees due to the immediate</p>
+<p>production and lower cost compared to off-the-job trainings, which are designed more for education and long-</p>
+<p>term development.</p>
+<p>Some on-the-job training techniques include the following:</p>
+<p>• Job-instruction training, the most popular method of training, involves introductory explanation and</p>
+<p>demonstration or shadowing before the employee is given the opportunity to try performing the task</p>
+<p>alone.</p>
+<p>• E-learning is generally on-demand training that can be taken anywhere with an internet connection,</p>
+<p>at a time that’s convenient for the learner, although sometimes learners can log on live. E-learning</p>
+<p>modules can cover a range of topics such as company policies, job-related how-to topics, and more. E-</p>
+<p>learning is extremely cost-effective. The main drawback is that learners watching a recording cannot</p>
+<p>provide or receive any real-time feedback.</p>
+<p>• Apprenticeships are the processes of working alongside and under the direction of a skilled</p>
+<p>professional. Apprenticeships are often used by employers in the trades, such as electricians,</p>
+<p>plumbers, and carpenters.</p>
+<p>• Internships, cooperative education, and assistantships are similar to apprenticeships but are often</p>
+<p>paired with colleges or universities.</p>
+<p>• Job rotation and cross-training involve a rotating series of job assignments in different departments</p>
+<p>for specified periods of time to expose individuals to a variety of skills and challenges.</p>
+<p>• Coaching and counseling provide learners with an identifiable and virtuous model in setting goals,</p>
+<p>providing timely feedback, and providing reinforcement and encouragement.</p>
+</details>
+<details>
+<summary>OFF-THE-JOB TRAINING METHODS</summary>
+<p>A few off-the-job techniques include the following:</p>
+<p>• Independent study is when self-motivated people take individual responsibility for learning and train</p>
+<p>themselves by reading books, taking courses, or attending seminars.</p>
+<p>• Corporate universities are where employees attend classes taught by corporate trainers, executives,</p>
+<p>and consultants.</p>
+<p>• Vestibule training is similar to on-the-job training, but occurs in a separate training area identical to</p>
+<p>the actual production area.</p>
+<p>• Lectures are an efficient way to transfer large amounts of information to a large audience.</p>
+</details>
+<details>
+<summary>APPRENTICESHIP</summary>
+<p>An apprenticeship is a program that prepares individuals for a trade or professional job by combining on-the-</p>
+<p>job training and classroom instruction. Apprentices are typically paired with a more-experienced mentor. The</p>
+<p>mentor guides the apprentice on how various tasks and processes work, which tools and resources are needed,</p>
+<p>and the best way to complete tasks. This hands-on training is paired with supplemental learning that often</p>
+<p>occurs in a classroom or instructional setting. Technical schools, trade schools, and community colleges can</p>
+<p>provide additional instructional content. Some companies design their own teaching material and instruct</p>
+<p>apprentices internally. Apprentices are usually compensated, either at an hourly wage or through a stipend of</p>
+<p>some kind. Accredited apprenticeships can be found through the US Department of Labor, which maintains a</p>
+<p>list of accredited programs across the nation.</p>
+</details>
+<details>
+<summary>KNOWLEDGE-SHARING TECHNIQUES AND FACILITATION</summary>
+<p>Knowledge management is a system of initiatives, practices, procedures, and processes used to ensure that</p>
+<p>each member knows or can access all of the information necessary to perform his or her responsibilities.</p>
+<p>Knowledge management can be important when there are many employees working in different departments</p>
+<p>at different times. It is designed to ensure that everyone has the same basic training and access to information</p>
+<p>from other departments to avoid performing the same task multiple times.</p>
+<p>Knowledge retention is a collection of strategies designed to keep important information in-house so that a</p>
+<p>firm doesn’t lose valuable insight or critical skills as employees leave the organization. It can be accomplished</p>
+<p>in several different ways, such as sharing information via mentoring programs and cross-departmental</p>
+<p>collaboration. Additionally, employees should be encouraged to reflect after each project completion and to</p>
+<p>document procedures and lessons learned for future reference. Companies should also make it easy to contact</p>
+<p>subject matter experts so that other employees know who to talk to when they need specialized information.</p>
+<p>This results in a more educated workforce over time.</p>
+</details>
+<details>
+<summary>KNOWLEDGE MAPS</summary>
+<p>A knowledge map is a visual display of where specific knowledge is held in an organization and how that</p>
+<p>knowledge moves across the organization. This helps stakeholders identify where any gaps exist or challenges</p>
+<p>may arise. To create a knowledge map, the organization needs to identify and categorize knowledge types,</p>
+<p>then locate these types within the organization. Then the map is created by linking it all together visually.</p>
+<p>Knowledge maps can demonstrate procedural, competency, or conceptual knowledge. These maps are very</p>
+<p>helpful when onboarding new employees, so the new hires know who to reach out to for specific information.</p>
+<p>They can also be helpful during strategic planning sessions, so various areas can be consulted when developing</p>
+<p>ideas and proposals.</p>
+</details>
+<details>
+<summary>KNOWLEDGE CAFES</summary>
+<p>A knowledge cafe is a conversation or mini workshop that brings individuals together to share their</p>
+<p>experiences and knowledge about a particular topic. Knowledge cafes can be particularly useful for problem</p>
+<p>solving, as they allow multiple perspectives to be shared and explored. They can also be helpful at the start of a</p>
+<p>new project or initiative because people have varying levels of understanding and familiarity with a topic, and</p>
+<p>discussing this can make assigning roles and duties simpler. Knowledge cafes are also helpful for professional</p>
+<p>development because individuals in the same field can share best practices or processes to avoid.</p>
+</details>
+<details>
+<summary>MANAGEMENT AND LEADERSHIP DEVELOPMENT</summary>
+<p>Role-specific training and development is important for employees in management and leadership roles.</p>
+<p>Management development ensures that individuals have all the knowledge, skills, and abilities necessary to</p>
+<p>manage effectively. Leadership development ensures that individuals have all the knowledge, skills, and</p>
+<p>abilities necessary to lead effectively. Management development is designed to teach an individual how to</p>
+<p>ensure each function is carried out as expected, whereas leadership development is designed to teach an</p>
+<p>individual how to predict change within the business environment, identify how the organization needs to</p>
+<p>change to meet those needs, and encourage other individuals to meet the changing needs of the organization.</p>
+</details>
+<details>
+<summary>HIGH-POTENTIAL DEVELOPMENT PROGRAMS</summary>
+<p>Companies want to retain employees that demonstrate high-potential attributes. A high-potential</p>
+<p>development program is an internal talent pipeline that develops identified talent with exposure to more-</p>
+<p>challenging assignments, training in higher-level roles, the opportunity to engage with and learn from senior</p>
+<p>leaders, and opportunities to identify potential future assignments. These programs can be completely internal</p>
+<p>or can utilize external workshops, educational opportunities, and executive coaching.</p>
+</details>
+<details>
+<summary>STRETCH ASSIGNMENTS</summary>
+<p>A stretch assignment is a learning opportunity for an employee to work on a task or a project that exceeds</p>
+<p>that individual’s current level of skill, knowledge, or experience. The stretch assignment helps demonstrate the</p>
+<p>employee&#x27;s adaptability, flexibility, and problem-solving skills to management. Throughout the assignment,</p>
+<p>employees may be given a heightened level of responsibility, and be challenged to work in an unfamiliar area</p>
+<p>or with unfamiliar content. Stretch assignments can also provide the employee with a break from his or her</p>
+<p>norm, opening new opportunities and areas of interest. These assignments can be used by management to test</p>
+<p>an employee who may be ready for promotion or advancement. An example of a stretch assignment could be</p>
+<p>representing the company during an audit or organizing a meeting or company event.</p>
+</details>
+<h3>APPROACHES TO COACHING AND MENTORING</h3>
+<details>
+<summary>COACHING</summary>
+<p>In business, coaching is a method of training in which an experienced individual provides an employee with</p>
+<p>advice to encourage his or her best possible performance and career. Having a strong coaching culture among</p>
+<p>strategic goals often leads to increased organizational performance and engagement. Coaching is a personal,</p>
+<p>one-on-one relationship that takes place over a specific period. Coaching is often used in performance</p>
+<p>management, but it can be applied to many business objectives as well. For example, coaching may be used to</p>
+<p>prepare individuals for new assignments, improve behavior, conquer obstacles, and adapt to change. Coaching</p>
+<p>might also be used to support inclusion and diversity initiatives, such as generational differences, behavioral</p>
+<p>styles, or awareness and inclusion.</p>
+</details>
+<details>
+<summary>MENTORING</summary>
+<p>Similar to coaching, mentoring is a career development method in which a new or less-experienced employee</p>
+<p>is paired with an experienced leader for guidance. Formal mentoring programs need to be measurable and</p>
+<p>integrated into the culture without being seen as a rigid, forced system. These programs typically establish</p>
+<p>goals at the onset and track progress throughout. Like coaching, mentoring is a partnership relationship that</p>
+<p>takes place over a specific period, and both need a customized approach that fits the receiver. However,</p>
+<p>mentoring carries a history of recognition for having considerable impact with the power to positively</p>
+<p>transform a career trajectory. Successful mentors are able to support, encourage, promote, and challenge while</p>
+<p>developing deep connections with the mentee. Mentoring can also happen more informally, where the mentee</p>
+<p>looks up to and takes the advice of the mentor without defined goals or objectives. This happens naturally, and</p>
+<p>often the people involved do not even realize that the mentor–mentee relationship exists until later reflection.</p>
+</details>
+<details>
+<summary>EXECUTIVE COACHING</summary>
+<p>An executive coaching relationship is between an individual and a professional coach or consultant. The goal</p>
+<p>of this relationship is to help the individual develop key skills, improve motivation, gain self-awareness, and</p>
+<p>achieve development objectives. Executive coaches help the individual work with both strengths and</p>
+<p>weaknesses. The coaching or consulting is totally individualized, designed to meet the needs and skillset of the</p>
+<p>individual and his or her unique circumstances. Executive coaches challenge assumptions, provide resources,</p>
+<p>help identify and guide toward meeting and completing goals, and act as a sounding board for the individual.</p>
+<p>Individuals who receive executive coaching are often able to better support other leaders and employees while</p>
+<p>also honing their ability to successfully support business strategies and objectives.</p>
+</details>
+<details>
+<summary>ENCOURAGING A GROWTH MINDSET</summary>
+<p>Leaders who encourage a growth mindset foster an environment of collaboration where both efforts and</p>
+<p>successes are recognized. Team members are challenged to reach their highest levels of potential. Employees</p>
+<p>are encouraged to view challenges as opportunities, to entertain less-conventional approaches, become less</p>
+<p>risk-averse, and accept failure as a steppingstone to success. Employees are guided to persevere through</p>
+<p>setbacks and issues. A growth mindset develops skills, knowledge, and abilities through dedication and effort.</p>
+</details>
+<h3>LEARNING AND DEVELOPMENT TECHNOLOGIES</h3>
+<details>
+<summary>LEARNING MANAGEMENT SYSTEMS</summary>
+<p>A learning management system (LMS) is a software system that handles the creation, management,</p>
+<p>distribution, and analytics of educational content. An LMS can be cloud-based and hosted by a vendor, or it can</p>
+<p>exist on the company server. With an LMS, administrators can upload content, deliver lessons and training,</p>
+<p>send out notifications and announcements, and share data with specific parties. There are many analytic</p>
+<p>features available to administrators, who can track how many individuals have completed training, which</p>
+<p>training leads to the best results, what offerings are popular, and how active employees are on the system. An</p>
+<p>LMS is used throughout multiple aspects of the employee life cycle, including onboarding, training,</p>
+<p>professional development, and compliance training. Specific training can be automated for certain times of the</p>
+<p>year to help establish a training calendar. An LMS allows for on-demand training options and easy access, and</p>
+<p>helps the organization create a culture of learning.</p>
+</details>
+<details>
+<summary>ARTIFICIAL INTELLIGENCE</summary>
+<p>As artificial intelligence (AI) becomes more readily available and evolved, it will have a tremendous impact</p>
+<p>on learning and development. Already, organizations can see how AI has impacted the learning and</p>
+<p>development landscape by helping to personalize learning pathways. AI can help training programs adapt to</p>
+<p>each employee. The learning process can be adjusted to meet the needs of the employee. AI can automate</p>
+<p>learning platforms, so all employee content is stored, delivered, and tracked. AI can also make training more</p>
+<p>accessible, as it is available around the clock without constraints. AI is also more cost-effective than physical</p>
+<p>in-person trainers.</p>
+</details>
+<details>
+<summary>VIRTUAL REALITY</summary>
+<p>Another technology experiencing rapid expansion and improvement is virtual reality (VR). VR can offer many</p>
+<p>benefits to learning and development offerings. It allows the learner to become totally immersed in the</p>
+<p>training, removed from external distractions and stimuli and focused purely on the content, which improves</p>
+<p>retention. VR also heavily relies on simulation, or experiential learning through doing, which is one of the most</p>
+<p>effective ways to present material for retention and comprehension. VR learning can also utilize gamification,</p>
+<p>which makes it more fun and interesting, motivating the learner to complete the module. Immediate feedback</p>
+<p>and analysis are available on VR training, which helps to track its efficacy. VR training is also on-demand and</p>
+<p>does not come with the expense of hosting on or off-site training.</p>
+</details>
+<details>
+<summary>CHATBOTS</summary>
+<p>An effective learning and development tool that can help personalize a user’s learning experience, a chatbot</p>
+<p>can help walk the user through the learning process and help make the learning experience feel more one-on-</p>
+<p>one by creating a back-and-forth dialogue. This tool can be passive, simply waiting in the background until the</p>
+<p>user needs assistance. Alternatively, the tool can be programmed to prompt targeted topics at designated</p>
+<p>times, keeping the process moving. Chatbots are available around the clock and do not lose patience with the</p>
+<p>learner. Additionally, when a chatbot is faced with a question it cannot answer, it can try to redirect or refer</p>
+<p>the learner to other available resources. Chatbots help encourage engagement throughout the learning process</p>
+<p>by prompting the user on what to do and offering relevant feedback. Chatbots are a way to quickly access and</p>
+<p>deliver content and information at a cost that is greatly reduced compared to a live trainer.</p>
+</details>
+</div>
+</dialog>
+<noscript>
+<div class="noscript">Bật JavaScript để dùng điều hướng. Bạn vẫn có thể đọc toàn bộ nội dung bên dưới.</div>
+<style>.slide[hidden]{display:block!important}.dock{display:none}</style>
+</noscript>
+<script>
+'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const $ = id => document.getElementById(id);
+const menu = $('menu-dialog');
+const sources = $('source-dialog');
+const tocButtons = [];
+let page = 0, previousGroup = null, tocGroup = null;
+slides.forEach((slide, i) => {
+  if (slide.dataset.group !== previousGroup) {
+    tocGroup = document.createElement('section');
+    tocGroup.className = 'toc-group';
+    const heading = document.createElement('h3');
+    heading.textContent = slide.dataset.group;
+    tocGroup.append(heading);
+    $('toc').append(tocGroup);
+    previousGroup = slide.dataset.group;
+  }
+  const button = document.createElement('button');
+  button.dataset.go = String(i);
+  const number = document.createElement('span');
+  const title = document.createElement('span');
+  number.textContent = String(i + 1).padStart(2, '0');
+  title.textContent = slide.dataset.title;
+  button.append(number, title);
+  tocGroup.append(button);
+  tocButtons.push(button);
+});
+function showPage(n, focus = false, updateHash = true) {
+  page = Number.isFinite(n) ? Math.max(0, Math.min(slides.length - 1, Math.floor(n))) : 0;
+  slides.forEach((s, i) => { s.hidden = i !== page; });
+  $('counter').textContent = String(page + 1).padStart(2, '0') + ' / ' + slides.length;
+  $('progress-bar').style.width = ((page + 1) / slides.length * 100) + '%';
+  $('progress').setAttribute('aria-valuenow', String(page + 1));
+  $('prev').disabled = page === 0;
+  $('next').disabled = page === slides.length - 1;
+  $('dock-topic').textContent = slides[page].dataset.title;
+  document.title = slides[page].dataset.title + ' | Learning & Development · SHRM';
+  tocButtons.forEach((b, i) => {
+    if (i === page) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  if (updateHash) {
+    try { history.replaceState(null, '', '#trang-' + (page + 1)); } catch (_) {}
+  }
+  if (focus) slides[page].querySelector('.slide-title').focus({preventScroll: true});
+  window.scrollTo(0, 0);
+}
+function normalize(t) {
+  return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+}
+function filterToc() {
+  const query = normalize($('toc-search').value.trim());
+  let count = 0;
+  tocButtons.forEach((button, i) => {
+    const match = normalize(slides[i].textContent + ' ' + (i + 1)).includes(query);
+    button.hidden = !match;
+    if (match) count++;
+  });
+  $('toc').querySelectorAll('.toc-group').forEach(g => {
+    g.hidden = !Array.from(g.querySelectorAll('button')).some(b => !b.hidden);
+  });
+  $('toc-empty').hidden = count > 0;
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-go]');
+  if (button) {
+    if (menu.open) menu.close();
+    showPage(Number(button.dataset.go), true);
+  }
+});
+$('prev').addEventListener('click', () => showPage(page - 1, true));
+$('next').addEventListener('click', () => showPage(page + 1, true));
+$('overview').addEventListener('click', () => showPage(0, true));
+$('menu').addEventListener('click', () => {
+  $('toc-search').value = '';
+  filterToc();
+  menu.showModal();
+  $('toc-search').focus();
+});
+$('toc-search').addEventListener('input', filterToc);
+$('source').addEventListener('click', () => sources.showModal());
+document.querySelectorAll('[data-close]').forEach(b => {
+  b.addEventListener('click', () => $(b.dataset.close).close());
+});
+[menu, sources].forEach(dialog => {
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+});
+$('full').addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch (_) { $('full').textContent = 'Dùng phím F11'; }
+});
+document.addEventListener('fullscreenchange', () => {
+  $('full').textContent = document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+});
+document.addEventListener('keydown', e => {
+  if (menu.open || sources.open || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.target.closest('button, a, input, select, textarea, summary, [contenteditable=true]')) return;
+  const target = {ArrowRight: page + 1, PageDown: page + 1, ArrowLeft: page - 1, PageUp: page - 1, Home: 0, End: slides.length - 1};
+  if (Object.prototype.hasOwnProperty.call(target, e.key)) {
+    e.preventDefault(); showPage(target[e.key], true);
+  }
+});
+function pageFromHash() {
+  const match = location.hash.match(/^#trang-(\d+)$/);
+  return match ? Number(match[1]) - 1 : 0;
+}
+window.addEventListener('hashchange', () => showPage(pageFromHash(), false, false));
+showPage(pageFromHash());
+
+</script>
+</body>
+</html>
