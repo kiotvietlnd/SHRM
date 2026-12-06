@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#002957" name="theme-color"/>
+<meta content="Structure of the HR Function: 18 trang, 4 phần; mô hình tổ chức, vai trò, dịch vụ và đánh giá HR." name="description"/>
+<title>Structure of the HR Function · SHRM</title>
+<style>
+:root {
+  --navy: #002957; --blue: #0565d5; --teal: #08776e; --ink: #203b56;
+  --muted: #526b81; --line: #ccddeb; --paper: #f4f8fc;
+  font-family: Arial, 'Helvetica Neue', sans-serif;
+  font-size: 16px; color: var(--ink); font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); line-height: 1.6; }
+[hidden] { display: none !important; }
+button, input { font: inherit; }
+button, a, summary { touch-action: manipulation; }
+button { cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+a { color: var(--blue); text-underline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #b9700a; outline-offset: 4px;
+}
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+h2 { font-size: 22px; margin-bottom: 12px; }
+h3 { font-size: 18px; margin-bottom: 8px; }
+p + p { margin-top: 12px; }
+.primary, .quiet {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 9px 17px; border: 1px solid var(--line);
+  border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none;
+  background: white; color: var(--navy); white-space: nowrap;
+}
+.primary { background: var(--blue); border-color: var(--blue); color: white; }
+.primary:hover:not(:disabled) { background: #004fae; }
+.quiet:hover:not(:disabled) { background: #e7f1fb; border-color: #8eafd0; }
+.skip { position: fixed; top: -80px; left: 15px; z-index: 20; background: white; padding: 12px; }
+.skip:focus { top: 10px; }
+.topbar { min-height: 76px; padding: 12px max(24px, calc((100vw - 1240px)/2)); background: white; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 16px; line-height: 1.25; }
+.brand b { font-size: 23px; letter-spacing: 1px; color: var(--navy); }
+.brand span { border-left: 1px solid var(--line); padding-left: 16px; font-size: 17px; }
+.topbar nav { display: flex; gap: 6px; }
+.topbar .quiet { border-color: transparent; font-size: 14px; padding: 8px 11px; }
+#stage { max-width: 1240px; margin: auto; padding: 28px 28px 120px; }
+.slide { min-height: calc(100vh - 230px); }
+.slide-head { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 24px; }
+.eyebrow { color: var(--blue); font-size: 14px; font-weight: 700; margin-bottom: 9px; }
+.slide-title { font-size: clamp(29px, 3vw, 42px); letter-spacing: -.8px; line-height: 1.18; margin-bottom: 12px; }
+.subtitle { font-size: 18px; color: var(--muted); line-height: 1.5; }
+.content { display: flex; flex-direction: column; gap: 22px; font-size: 17px; }
+.page-source { margin-top: 24px; font-size: 12px; color: var(--muted); }
+.cards { display: grid; gap: 16px; }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards article { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.cards h2 { font-size: 20px; }
+.take { border-left: 4px solid var(--teal); background: #e8f4f1; padding: 17px 21px; border-radius: 0 10px 10px 0; font-size: 16px; }
+.example { background: #e7f0ff; border: 1px solid #c2d9f5; padding: 19px 23px; border-radius: 12px; }
+.example > span { display: block; color: var(--blue); font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.band { background: var(--navy); color: white; border-radius: 12px; padding: 22px 25px; }
+.band h2 { color: white; }
+.band.soft { background: #e7f0ff; color: var(--ink); border: 1px solid #c2d9f5; }
+.band.soft h2 { color: var(--navy); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: white; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16.5px; }
+th, td { padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead { background: var(--navy); color: white; }
+thead th { font-weight: 600; }
+tbody th { color: var(--navy); font-weight: 700; min-width: 175px; }
+tbody tr:nth-child(even) { background: #f3f7fc; }
+tbody tr:last-child > * { border-bottom: 0; }
+.list { padding-left: 23px; display: grid; gap: 12px; margin: 12px 0 0; }
+.list li::marker { color: var(--blue); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.split > * { min-width: 0; }
+.split > section { padding: 24px; background: white; border: 1px solid var(--line); border-radius: 12px; }
+.flow { display: flex; gap: 27px; padding: 0; margin: 0; list-style: none; }
+.flow > li { flex: 1; min-width: 0; background: white; padding: 18px; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 10px; position: relative; }
+.flow > li:not(:last-child)::after { content: '→'; position: absolute; top: calc(50% - 16px); right: -24px; color: #6684a0; font-size: 23px; }
+.flow p { font-size: 16px; }
+.flow.vertical { flex-direction: column; gap: 20px; margin-top: 20px; }
+.flow.vertical li { padding: 12px 17px; border-top: 1px solid var(--line); border-left: 4px solid var(--blue); }
+.flow.vertical li:not(:last-child)::after { content: '↓'; top: auto; bottom: -23px; right: 50%; font-size: 20px; }
+.flow.vertical h3 { margin-bottom: 4px; }
+.diagram { width: 100%; max-width: 1000px; margin: auto; overflow-x: auto; }
+.diagram svg { width: 100%; height: auto; display: block; font-family: Arial, 'Helvetica Neue', sans-serif; }
+.svg-title { fill: #002957; font-weight: bold; font-size: 21px; }
+.svg-small { fill: #35526d; font-size: 18px; }
+.svg-center { fill: #08776e; font-size: 23px; font-weight: bold; }
+.ratio-bar { display: grid; grid-template-columns: 7fr 2fr 1fr; gap: 4px; min-height: 114px; border-radius: 12px; overflow: hidden; }
+.ratio-bar b { background: var(--blue); color: white; display: flex; align-items: center; padding-left: 24px; font-size: 48px; }
+.ratio-bar b:nth-child(2) { background: var(--teal); }
+.ratio-bar b:nth-child(3) { background: var(--navy); padding-left: 15px; }
+.ratio figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.more { border-top: 1px solid var(--line); padding-top: 14px; font-size: 16px; }
+.more summary { cursor: pointer; color: var(--blue); font-weight: bold; }
+.more p { padding-top: 12px; }
+.bloom-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; }
+.bloom-pair h2 { font-size: 20px; }
+.bloom { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.bloom li { padding: 9px 16px; background: #dceaff; border-left: 4px solid var(--blue); border-radius: 4px; font-weight: bold; display: flex; justify-content: space-between; gap: 10px; }
+.bloom li:nth-child(2) { margin-left: 10px; }.bloom li:nth-child(3) { margin-left: 20px; }.bloom li:nth-child(4) { margin-left: 30px; }.bloom li:nth-child(5) { margin-left: 40px; }.bloom li:nth-child(6) { margin-left: 50px; }
+.bloom li span { font-weight: normal; color: #365675; }
+.bloom.revised li { background: #dff2eb; border-color: var(--teal); }
+.game-demo { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 18px; border-bottom: 1px solid var(--line); padding-bottom: 24px; }
+.game-demo > div { border-left: 4px solid var(--blue); padding: 10px 16px; }
+.game-demo span { display: block; color: var(--muted); font-size: 14px; margin-bottom: 9px; }
+.game-demo strong { font-size: 23px; line-height: 1.4; color: var(--navy); }
+.smart-strip { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.smart-strip p { margin: 0; text-align: center; background: white; padding: 16px 9px; border-right: 1px solid var(--line); }
+.smart-strip p:last-child { border: 0; }
+.smart-strip b { display: block; color: var(--blue); font-size: 30px; }
+.smart-strip span { display: block; font-size: 14px; color: var(--muted); }
+.pathing { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 28px; align-items: center; }
+.path-start, .path-end { background: var(--navy); padding: 25px; border-radius: 10px; color: white; text-align: center; font-weight: bold; }
+.path-end { background: var(--teal); }
+.pathing section { background: white; border-left: 4px solid var(--blue); padding: 15px 20px; }
+.pathing section + section { margin-top: 12px; }
+.pathing h2 { font-size: 20px; margin-bottom: 5px; }
+.apprentice-model { display: grid; grid-template-columns: 1fr auto 1fr; gap: 22px; align-items: center; }
+.apprentice-model section { background: #e7f0ff; border-radius: 12px; padding: 22px; }
+.apprentice-model > span { color: var(--blue); font-size: 36px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.compare section { padding: 28px; border-radius: 12px; background: #e1edff; border-top: 5px solid var(--blue); }
+.compare section + section { background: #e1f2ec; border-color: var(--teal); }
+.compare section > span { font-size: 15px; font-weight: bold; color: var(--muted); }
+.compare h2 { font-size: 30px; margin: 15px 0 25px; }
+.stretch-model { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 16px; }
+.stretch-model section { padding: 25px; background: white; border: 1px solid var(--line); border-radius: 12px; }
+.stretch-model section:nth-child(2) { background: var(--navy); color: white; }
+.stretch-model section:nth-child(2) h2 { color: white; }
+.stretch-model span { display: block; font-size: 14px; margin-bottom: 13px; }
+.finish { display: flex; flex-wrap: wrap; gap: 12px; }
+.cover-hero { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 42px; padding: 12px 0 30px; border-bottom: 1px solid var(--line); }
+.cover .slide-title { font-size: clamp(45px, 5vw, 68px); line-height: 1.02; letter-spacing: -2px; margin: 14px 0 22px; }
+.cover .slide-title span { color: var(--blue); }
+.cover-intro { font-size: 20px; color: var(--muted); max-width: 600px; }
+.cover-aside { border-left: 4px solid var(--teal); padding: 14px 0 14px 28px; }
+.cover-aside b { font-size: 24px; color: var(--navy); }
+.cover-aside p { margin: 10px 0 20px; font-size: 17px; color: var(--muted); }
+.overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 25px; }
+.overview-group { background: white; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.group-heading { display: block; width: 100%; padding: 17px 21px; border: 0; border-bottom: 1px solid var(--line); background: #e7f0fc; text-align: left; color: var(--navy); }
+.group-heading b { font-size: 21px; display: block; }
+.group-heading span { font-size: 13px; color: var(--muted); display: block; margin-top: 4px; }
+.group-heading:hover { background: #d8e8fc; }
+.overview-group ul { list-style: none; margin: 7px 14px 12px; padding: 0; }
+.overview-group li button { display: block; text-align: left; width: 100%; background: white; border: 0; padding: 9px 7px; font-size: 15px; color: var(--navy); line-height: 1.4; }
+.overview-group li + li { border-top: 1px solid #e9eff6; }
+.overview-group li button:hover { background: #edf5fd; }
+.overview-group li button span { color: var(--blue); display: inline-block; min-width: 32px; font-weight: bold; }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); z-index: 8; }
+.progress-track { height: 4px; background: #dce6f0; }
+#progress-bar { display: block; height: 100%; background: var(--blue); }
+.dock-inner { max-width: 1240px; margin: auto; padding: 13px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.dock-topic { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 510px; }
+.dock nav { display: flex; gap: 9px; align-items: center; }
+.page-count { min-width: 72px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+dialog { width: min(960px, 94vw); max-height: 88vh; padding: 0 26px 26px; border: 1px solid var(--line); border-radius: 14px; background: white; color: var(--ink); overscroll-behavior: contain; }
+dialog::backdrop { background: #001c3ddd; }
+.dialog-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 18px; background: white; padding: 20px 0; border-bottom: 1px solid var(--line); margin-bottom: 18px; z-index: 1; }
+.dialog-head h2 { margin: 0; font-size: 24px; }
+#toc-search { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 12px 15px; margin: 9px 0 20px; color: var(--ink); }
+.toc-group { margin-top: 18px; }
+.toc-group h3 { background: #e7f0fc; padding: 13px; border-radius: 7px; }
+.toc-group button { display: flex; gap: 17px; width: 100%; padding: 12px; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: white; color: var(--navy); font-size: 16px; }
+.toc-group button > span:first-child { color: var(--blue); font-weight: bold; min-width: 23px; }
+.toc-group button:hover, .toc-group button[aria-current] { background: #e7f0fc; }
+.source-info { padding: 21px; background: #edf4fd; border-radius: 10px; margin-bottom: 22px; }
+.source-info h3 { margin-top: 18px; }
+.source-info h3:first-child { margin-top: 0; }
+.source-info li + li { margin-top: 9px; }
+.source-original { font-size: 16px; }
+.source-original details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.source-original summary { font-weight: 700; color: var(--navy); cursor: pointer; }
+.source-original p { margin: 12px 0 0; }
+.noscript { background: #fff2ce; padding: 20px; }
+@media (max-width: 1000px) {
+  .brand span { display: none; }.dock-topic { display: none; }.dock-inner { justify-content: center; }
+  .topbar { padding: 12px 22px; }.flow { flex-wrap: wrap; gap: 20px; }.flow > li { flex-basis: calc(50% - 20px); }
+  .flow > li::after { display: none; }.stretch-model { grid-template-columns: 1fr; }.stretch-model section { padding: 20px; }
+}
+@media (max-width: 720px) {
+  .topbar { padding: 9px 14px; gap: 7px; min-height: 64px; }.brand b { font-size: 20px; }
+  .topbar nav { gap: 0; }.topbar .quiet { padding: 7px 8px; font-size: 14px; }.topbar #full { display: none; }
+  #stage { padding: 23px 18px 112px; }.slide-title { font-size: 30px; overflow-wrap: anywhere; }.subtitle { font-size: 17px; }
+  .slide-head { padding-bottom: 17px; margin-bottom: 20px; }.content { gap: 19px; }
+  .cols-2, .cols-3, .split, .bloom-pair, .compare, .cover-hero, .overview-grid, .pathing, .game-demo { grid-template-columns: 1fr; }
+  .cards article { padding: 20px; }.table-wrap table { min-width: 620px; font-size: 16px; }th, td { padding: 13px 15px; }
+  .flow { flex-direction: column; gap: 15px; }.flow > li { flex-basis: auto; }.flow h3 { margin-bottom: 5px; }
+  .diagram { border: 1px solid var(--line); border-radius: 10px; background: white; }.diagram svg { min-width: 720px; padding: 10px; }
+  .ratio-bar { min-height: 85px; }.ratio-bar b { padding-left: 15px; font-size: 34px; }.ratio-bar b:nth-child(3) { padding-left: 8px; }
+  .take, .example { padding: 17px 18px; }.band { padding: 21px; }.split { gap: 18px; }.split > section { padding: 20px; }
+  .bloom li { padding: 9px 12px; font-size: 16px; }.bloom li:nth-child(n) { margin-left: 0; }
+  .game-demo { gap: 12px; }.game-demo strong { font-size: 22px; }.smart-strip { grid-template-columns: 1fr; }
+  .smart-strip p { display: grid; grid-template-columns: 40px 1fr 1fr; gap: 10px; align-items: center; padding: 10px 15px; text-align: left; border-right: 0; border-bottom: 1px solid var(--line); }
+  .smart-strip b { font-size: 25px; }.apprentice-model { grid-template-columns: 1fr; gap: 10px; }.apprentice-model > span { text-align: center; }
+  .compare section { padding: 22px; }.compare h2 { font-size: 27px; }.cover-hero { gap: 22px; padding-top: 0; }.cover .slide-title { font-size: 46px; }
+  .cover-aside { padding: 10px 0 10px 20px; }.cover-aside b { font-size: 22px; }.cover-intro { font-size: 19px; }
+  .dock-inner { padding: 11px 7px; }.dock nav { gap: 5px; }.dock button { padding: 10px; font-size: 14px; }.page-count { min-width: 58px; font-size: 14px; }
+  dialog { padding: 0 18px 20px; }.dialog-head { padding: 16px 0; }.dialog-head h2 { font-size: 21px; }.source-info { padding: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body { background: white; font-size: 11pt; }.topbar, .dock, .skip, dialog, .finish, .cover-aside, .page-source { display: none !important; }
+  #stage { padding: 0; max-width: none; }.slide, .slide[hidden] { display: block !important; break-after: page; min-height: 0; }
+  .slide-head { margin-bottom: 15px; padding-bottom: 12px; }.slide-title { font-size: 25pt; }.subtitle, .content { font-size: 11pt; }
+  .content { gap: 14px; }.diagram { max-width: 800px; overflow: visible; }.diagram svg { min-width: 0; max-height: 105mm; }
+  .table-wrap { overflow: visible; }table { font-size: 10pt; min-width: 0 !important; }th, td { padding: 8px 12px; }
+  .cards article, .flow > li { padding: 12px; }.cards h2, h2 { font-size: 14pt; }.cards p, .flow p, .take, .example, .band { font-size: 11pt; }
+  .cover-hero { grid-template-columns: 1fr; padding-bottom: 20px; }.cover .slide-title { font-size: 34pt; }.overview-group li button { padding: 5px; }
+  .overview-group, .table-wrap, .cards article, .diagram { break-inside: avoid; }.more { display: none; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Đến nội dung bài học</a>
+<header class="topbar">
+<div class="brand">
+<b>SHRM</b>
+<span>Structure of the HR Function</span>
+</div>
+<nav aria-label="Công cụ bài học">
+<a class="quiet" href="https://kiotvietlnd.github.io/SHRM/homepage/">Home</a>
+<button class="quiet" id="overview">Tổng quan</button>
+<button class="quiet" id="source">Nguồn</button>
+<button class="quiet" id="full">Toàn màn hình</button>
+</nav>
+</header>
+<main id="stage">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="slide" data-group="Tổng quan" data-title="Structure of the HR Function" id="slide-1"><header class="slide-head"><p class="eyebrow">Organization · Tổng quan</p><h1 class="slide-title" tabindex="-1">Structure of the HR Function</h1></header><div class="content"><p class="cover-intro">Tổ chức nguồn lực HR để phục vụ chiến lược và tạo giá trị.</p><div class="cards cols-2"><article><h2>01 · Vai trò HR</h2><p>Giá trị cần tạo và phạm vi chức năng.</p></article><article><h2>02 · Các bên liên quan</h2><p>Nhu cầu và kỳ vọng dịch vụ.</p></article><article><h2>03 · Tổ chức HR</h2><p>Con người, mô hình và đối tác.</p></article><article><h2>04 · Đo lường</h2><p>Kết quả, chất lượng và cải tiến.</p></article></div></div><p class="page-source">DOCX; Organization PDF 7–77</p></section><section class="slide" data-group="1 · Vai trò HR" data-title="Ba vai trò của HR" hidden="" id="slide-2"><header class="slide-head"><p class="eyebrow">Organization · 1 · Vai trò HR</p><h1 class="slide-title" tabindex="-1">Ba vai trò của HR</h1></header><div class="content"><div aria-label="Bảng so sánh" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Vai trò</th><th scope="col">Trọng tâm</th><th scope="col">Ví dụ</th></tr></thead><tbody><tr><th scope="row">Strategic</th><td>Tham gia xây dựng chiến lược; liên kết chiến lược HR; hỗ trợ các chức năng khác.</td><td>Xác định năng lực nhân sự cho thị trường mới.</td></tr><tr><th scope="row">Operational</th><td>Tuyển dụng, xử lý quan hệ lao động, tư vấn quản lý và cải thiện hiệu suất.</td><td>Lập kế hoạch tuyển và phát triển đội ngũ.</td></tr><tr><th scope="row">Administrative</th><td>Hồ sơ, giao dịch, báo cáo và tuân thủ.</td><td>Duy trì dữ liệu nhân sự, chấm công và payroll chính xác.</td></tr></tbody></table></div><aside class="take">Ba vai trò cùng tồn tại. Công nghệ, self-service và outsourcing có thể giảm thời gian giao dịch để tăng đóng góp chiến lược.</aside></div><p class="page-source">PDF 10–15</p></section><section class="slide" data-group="1 · Vai trò HR" data-title="10 chức năng cốt lõi" hidden="" id="slide-3"><header class="slide-head"><p class="eyebrow">Organization · 1 · Vai trò HR</p><h1 class="slide-title" tabindex="-1">10 chức năng cốt lõi</h1></header><div class="content"><div class="cards cols-2"><article><h2>Thu hút và phát triển</h2><p><b>Recruiting:</b> tìm nguồn, phỏng vấn, tuyển, onboarding.<br/><b>Training &amp; Development:</b> kiến thức và năng lực cần thiết.</p></article><article><h2>Đãi ngộ</h2><p><b>Compensation &amp; Payroll:</b> lương, khấu trừ, chi trả.<br/><b>Benefits:</b> đăng ký và hướng dẫn sử dụng phúc lợi.</p></article><article><h2>Quan hệ và văn hóa</h2><p><b>Employee Relations:</b> đánh giá, hiệu suất, khiếu nại.<br/><b>Organizational Culture:</b> giá trị, chuẩn mực, thái độ hỗ trợ tầm nhìn.</p></article><article><h2>Quy tắc và tuân thủ</h2><p><b>Policies:</b> nghiên cứu, soạn, truyền thông, thực thi.<br/><b>Legal Compliance:</b> hồ sơ lao động, thuế, an toàn, giấy phép.</p></article><article><h2>Môi trường và thay đổi</h2><p><b>Health &amp; Safety:</b> rà soát thực hành, báo cáo sự cố.<br/><b>Change Management:</b> lập kế hoạch, truyền thông, ổn định thay đổi.</p></article></div></div><p class="page-source">DOCX · Key Elements</p></section><section class="slide" data-group="2 · Các bên liên quan" data-title="HR phối hợp với ai?" hidden="" id="slide-4"><header class="slide-head"><p class="eyebrow">Organization · 2 · Các bên liên quan</p><h1 class="slide-title" tabindex="-1">HR phối hợp với ai?</h1></header><div class="content"><div aria-label="Bảng so sánh" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Đối tác</th><th scope="col">Điểm phối hợp với HR</th></tr></thead><tbody><tr><th scope="row">Executive Management</th><td>Chiến lược, nguồn nhân lực, đãi ngộ lãnh đạo, quản trị và văn hóa.</td></tr><tr><th scope="row">Finance &amp; Accounting</th><td>Chi phí nhân sự, phúc lợi, báo cáo và kiểm soát.</td></tr><tr><th scope="row">Marketing &amp; Sales</th><td>Nhu cầu nhân lực, cơ chế thưởng, đào tạo và chia sẻ kiến thức thị trường.</td></tr><tr><th scope="row">R&amp;D</th><td>Chuyên gia, nhóm đổi mới, năng lực cập nhật và môi trường sáng tạo.</td></tr><tr><th scope="row">Operations</th><td>Kế hoạch nhân lực, quan hệ lao động, yêu cầu địa phương.</td></tr><tr><th scope="row">IT</th><td>HRIS, dữ liệu, an toàn thông tin và triển khai công nghệ.</td></tr></tbody></table></div><aside class="take"><b>Service mindset:</b> xem nhân viên, quản lý và ứng viên là người sử dụng dịch vụ. Hiểu nhu cầu → thống nhất kỳ vọng → phối hợp cung cấp → lấy phản hồi. HR kết nối các chức năng để cùng đạt mục tiêu.</aside></div><p class="page-source">DOCX · Customer Service; PDF 18–37</p></section><section class="slide" data-group="3 · Tổ chức HR" data-title="Ai đảm nhiệm công việc HR?" hidden="" id="slide-5"><header class="slide-head"><p class="eyebrow">Organization · 3 · Tổ chức HR</p><h1 class="slide-title" tabindex="-1">Ai đảm nhiệm công việc HR?</h1></header><div class="content"><div aria-label="Bảng so sánh" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Vai trò</th><th scope="col">Trách nhiệm chính</th></tr></thead><tbody><tr><th scope="row">Leaders</th><td>Tham gia lãnh đạo tổ chức; định hướng chiến lược và ưu tiên HR.</td></tr><tr><th scope="row">Managers</th><td>Lập kế hoạch, điều phối và quản lý một đơn vị/chức năng HR.</td></tr><tr><th scope="row">Specialists</th><td>Chuyên môn sâu: C&amp;B, tuyển dụng, L&amp;D, hệ thống, quan hệ lao động…</td></tr><tr><th scope="row">Generalists</th><td>Hiểu rộng các dịch vụ HR; tư vấn và kết nối chuyên gia.</td></tr><tr><th scope="row">HR Business Partners</th><td>Hiểu sâu đơn vị kinh doanh; liên kết giải pháp HR với mục tiêu đơn vị.</td></tr></tbody></table></div><aside class="take">Administrator/coordinator thường hỗ trợ quản trị và điều phối. Tên chức danh, thâm niên và phạm vi phụ thuộc tổ chức; specialist không mặc nhiên là cấp thấp hơn generalist.</aside></div><p class="page-source">DOCX · Staff Roles; PDF 41–43</p></section><section class="slide" data-group="3 · Tổ chức HR" data-title="Centralized, Decentralized &amp; Hybrid" hidden="" id="slide-6"><header class="slide-head"><p class="eyebrow">Organization · 3 · Tổ chức HR</p><h1 class="slide-title" tabindex="-1">Centralized, Decentralized &amp; Hybrid</h1></header><div class="content"><div class="cards cols-3"><article><h2>Centralized</h2><p><b>Corporate HR → các đơn vị</b><br/>Trung tâm kiểm soát chính sách và cung cấp dịch vụ.<br/>Ưu: nhất quán, hiệu quả quy mô.<br/>Hạn chế: xa nhu cầu địa phương, chậm đáp ứng.</p></article><article><h2>Decentralized</h2><p><b>HR tại từng đơn vị/địa điểm</b><br/>Gần hoạt động, chủ động đáp ứng.<br/>Ưu: linh hoạt, tiếp xúc trực tiếp.<br/>Hạn chế: thiếu nhất quán, trùng nguồn lực.</p></article><article><h2>Hybrid</h2><p><b>Chuẩn chung + quyền thích ứng</b><br/>Trung tâm đặt khung; đơn vị được điều chỉnh trong phạm vi rõ ràng.<br/>Ví dụ sách: quản lý học tập ở trung tâm, nội dung do đơn vị quyết định.</p></article></div><aside class="take">Mức độ tập trung nói về quyền quyết định và cách bố trí dịch vụ, không chỉ là sơ đồ tổ chức cao hay phẳng.</aside></div><p class="page-source">DOCX · Centralized/Decentralized; PDF 44–48</p></section><section class="slide" data-group="3 · Tổ chức HR" data-title="Functional, Dedicated &amp; Global" hidden="" id="slide-7"><header class="slide-head"><p class="eyebrow">Organization · 3 · Tổ chức HR</p><h1 class="slide-title" tabindex="-1">Functional, Dedicated &amp; Global</h1></header><div class="content"><div aria-label="Bảng so sánh" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Cách tổ chức</th><th scope="col">Đặc điểm</th><th scope="col">Điểm cân nhắc</th></tr></thead><tbody><tr><th scope="row">Functional</th><td>Specialists tại trụ sở xây chính sách; generalists tại đơn vị triển khai và thích ứng.</td><td>Nhất quán; tránh để trung tâm xa thực tế kinh doanh.</td></tr><tr><th scope="row">Dedicated</th><td>HR riêng cho từng đơn vị có chiến lược khác nhau; corporate HR giữ giá trị và công cụ chung.</td><td>Bám chiến lược đơn vị; dễ trùng lặp và cô lập tri thức.</td></tr><tr><th scope="row">Global HR</th><td>Quản trị đội ngũ ở nhiều quốc gia: thu hút, hỗ trợ, phân tích, gắn kết.</td><td>Cân bằng chuẩn chung với luật, văn hóa, giờ làm, lương, ngày nghỉ và hình thức hợp đồng địa phương.</td></tr><tr><th scope="row">Global Resources</th><td>Tiếp cận chuyên môn và nguồn lực trên toàn cầu, có thể qua thuê ngoài.</td><td>Mở rộng nguồn lực; quản lý khác biệt văn hóa và nguy cơ hiểu nhầm.</td></tr></tbody></table></div></div><p class="page-source">DOCX · Global HR; PDF 46–50</p></section><section class="slide" data-group="3 · Tổ chức HR" data-title="Shared Services, CoE &amp; HRBP" hidden="" id="slide-8"><header class="slide-head"><p class="eyebrow">Organization · 3 · Tổ chức HR</p><h1 class="slide-title" tabindex="-1">Shared Services, CoE &amp; HRBP</h1></header><div class="content"><div aria-label="Bảng so sánh" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Thành phần</th><th scope="col">Công việc trọng tâm</th><th scope="col">Đầu ra</th></tr></thead><tbody><tr><th scope="row">Shared Services</th><td>Tập trung các giao dịch lặp lại cho nhiều đơn vị: thay đổi dữ liệu HRIS, payroll, đăng ký phúc lợi.</td><td>Dịch vụ chuẩn, giảm trùng lặp và thời gian hành chính; dữ liệu dễ theo dõi.</td></tr><tr><th scope="row">Center of Excellence</th><td>Mạng lưới chuyên gia thiết kế chính sách, giải pháp và thực hành tốt; hỗ trợ vấn đề chuyên sâu.</td><td>Khung chuyên môn, tư vấn, cải tiến liên tục; có thể là nhóm ảo.</td></tr><tr><th scope="row">HR Business Partner</th><td>Tư vấn lãnh đạo đơn vị; dự báo nhu cầu nhân lực; kết nối các dịch vụ HR.</td><td>Giải pháp gắn mục tiêu kinh doanh; phát triển năng lực quản lý con người của line manager.</td></tr></tbody></table></div><aside class="take">Ba thành phần có thể cùng tồn tại. CoE khác Shared Services ở trọng tâm chuyên môn chiến lược. Cần làm rõ phạm vi dịch vụ để tránh không được sử dụng hoặc đùn đẩy trách nhiệm.</aside></div><p class="page-source">DOCX · Structural Models; PDF 45–51</p></section><section class="slide" data-group="3 · Tổ chức HR" data-title="Một yêu cầu, ba vai trò phối hợp" hidden="" id="slide-9"><header class="slide-head"><p class="eyebrow">Organization · 3 · Tổ chức HR</p><h1 class="slide-title" tabindex="-1">Một yêu cầu, ba vai trò phối hợp</h1></header><div class="content"><figure aria-label="Phối hợp HRBP CoE và Shared Services" class="diagram" role="region" tabindex="0"><svg aria-label="Phối hợp HRBP CoE và Shared Services" role="img" viewbox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr-37" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#6987a4"></path></marker></defs><rect fill="#e5efff" height="90" rx="14" stroke="#b6cce0" width="340" x="330" y="10"></rect><text class="svg-title" text-anchor="middle" x="500.0" y="43">Đơn vị cần mở rộng</text><text class="svg-small" text-anchor="middle" x="500.0" y="70">Mục tiêu kinh doanh &amp; nhu cầu người</text><rect fill="#e5efff" height="90" rx="14" stroke="#b6cce0" width="340" x="330" y="145"></rect><text class="svg-title" text-anchor="middle" x="500.0" y="178">HRBP</text><text class="svg-small" text-anchor="middle" x="500.0" y="205">Chẩn đoán nhu cầu, thống nhất giải pháp</text><rect fill="#e5efff" height="90" rx="14" stroke="#b6cce0" width="430" x="30" y="290"></rect><text class="svg-title" text-anchor="middle" x="245.0" y="323">CoE</text><text class="svg-small" text-anchor="middle" x="245.0" y="350">Thiết kế khung tuyển, đãi ngộ, năng lực</text><rect fill="#e5efff" height="90" rx="14" stroke="#b6cce0" width="430" x="540" y="290"></rect><text class="svg-title" text-anchor="middle" x="755.0" y="323">Shared Services</text><text class="svg-small" text-anchor="middle" x="755.0" y="350">Xử lý hồ sơ, cập nhật HRIS, giao dịch</text><path d="M500 100 L500 140" fill="none" marker-end="url(#arr-37)" stroke="#6987a4" stroke-width="2.5"></path><path d="M410 235 L245 285" fill="none" marker-end="url(#arr-37)" stroke="#6987a4" stroke-width="2.5"></path><path d="M590 235 L755 285" fill="none" marker-end="url(#arr-37)" stroke="#6987a4" stroke-width="2.5"></path></svg></figure><aside class="example"><span>Ví dụ minh họa</span><p>Khi mở chi nhánh, HRBP thống nhất nhu cầu với quản lý; CoE thiết kế tiêu chuẩn tuyển và khung đãi ngộ; Shared Services xử lý dữ liệu và hồ sơ. Quản lý trực tiếp vẫn chịu trách nhiệm quản lý đội ngũ.</p></aside></div><p class="page-source">DOCX; Organization PDF 7–77</p></section><section class="slide" data-group="3 · Tổ chức HR" data-title="Matrix · Quan hệ báo cáo kép" hidden="" id="slide-10"><header class="slide-head"><p class="eyebrow">Organization · 3 · Tổ chức HR</p><h1 class="slide-title" tabindex="-1">Matrix · Quan hệ báo cáo kép</h1></header><div class="content"><figure aria-label="Hai tuyến trách nhiệm của recruiting manager" class="diagram" role="region" tabindex="0"><svg aria-label="Hai tuyến trách nhiệm của recruiting manager" role="img" viewbox="0 0 1000 340" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr-37" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#6987a4"></path></marker></defs><rect fill="#e5efff" height="100" rx="14" stroke="#b6cce0" width="440" x="10" y="20"></rect><text class="svg-title" text-anchor="middle" x="230.0" y="53">Quản lý khu vực</text><text class="svg-small" text-anchor="middle" x="230.0" y="80">Hoạt động tuyển tại địa điểm</text><rect fill="#e5efff" height="100" rx="14" stroke="#b6cce0" width="440" x="550" y="20"></rect><text class="svg-title" text-anchor="middle" x="770.0" y="53">VP People Management</text><text class="svg-small" text-anchor="middle" x="770.0" y="80">Dự án triển khai HRIS</text><rect fill="#e5efff" height="100" rx="14" stroke="#b6cce0" width="440" x="280" y="220"></rect><text class="svg-title" text-anchor="middle" x="500.0" y="253">Recruiting Manager</text><text class="svg-small" text-anchor="middle" x="500.0" y="280">Hai phạm vi trách nhiệm</text><path d="M230 120 L420 215" fill="none" marker-end="url(#arr-37)" stroke="#6987a4" stroke-width="2.5"></path><path d="M770 120 L580 215" fill="none" marker-end="url(#arr-37)" stroke="#6987a4" stroke-width="2.5"></path></svg></figure><aside class="take"><b>Lợi ích:</b> linh hoạt, cộng tác, học chéo.<br/><b>Rủi ro:</b> ưu tiên xung đột, mơ hồ người chỉ đạo, tăng tải.<br/><b>Cần thống nhất:</b> phạm vi quyết định, ưu tiên, thời gian và đầu mối giải quyết xung đột. Tuyến báo cáo cụ thể tùy thiết kế tổ chức.</aside></div><p class="page-source">DOCX · Matrix; PDF 52</p></section><section class="slide" data-group="3 · Tổ chức HR" data-title="Outsourcing &amp; Cosourcing" hidden="" id="slide-11"><header class="slide-head"><p class="eyebrow">Organization · 3 · Tổ chức HR</p><h1 class="slide-title" tabindex="-1">Outsourcing &amp; Cosourcing</h1></header><div class="content"><div aria-label="Bảng so sánh" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Outsourcing</th><th scope="col">Cosourcing</th></tr></thead><tbody><tr><th scope="row">Cách làm</th><td>Nhà cung cấp thực hiện hoạt động được chọn.</td><td>Đối tác cung cấp nguồn lực chuyên trách phối hợp với HR, có thể làm tại tổ chức.</td></tr><tr><th scope="row">Đánh đổi</th><td>Có thể tiết kiệm chi phí; giảm kiểm soát trực tiếp.</td><td>Thường kiểm soát nhiều hơn; có thể tốn kém hơn.</td></tr><tr><th scope="row">Ứng dụng</th><td>Payroll, benefits, tuyển dụng, kiểm tra lý lịch.</td><td>Hỗ trợ chuyên sâu hoặc nguồn lực phối hợp dài hơn.</td></tr></tbody></table></div><aside class="take">Cân nhắc giá trị chiến lược, năng lực nội bộ, chi phí toàn bộ, bảo mật và chất lượng. Có thể thuê ngoài dịch vụ pháp lý, điều tra, quản lý hợp đồng, hệ thống L&amp;D và phân tích dữ liệu. HR vẫn phải thẩm định, giám sát thực hành và đạo đức của nhà cung cấp.</aside></div><p class="page-source">DOCX · Outsourcing; PDF 52–55</p></section><section class="slide" data-group="3 · Tổ chức HR" data-title="Outsourcing · 9 bước triển khai" hidden="" id="slide-12"><header class="slide-head"><p class="eyebrow">Organization · 3 · Tổ chức HR</p><h1 class="slide-title" tabindex="-1">Outsourcing · 9 bước triển khai</h1></header><div class="content"><div class="cards cols-3"><article><h2>1–3 · Xác định yêu cầu</h2><p><b>1.</b> Phân tích nhu cầu, xác định mục tiêu.<br/><b>2.</b> Xác định ngân sách, so sánh chi phí nội bộ.<br/><b>3.</b> Soạn RFP: yêu cầu giải pháp và giá theo tiêu chí chung.</p></article><article><h2>4–6 · Lựa chọn</h2><p><b>4.</b> Gửi RFP cho đối tác phù hợp.<br/><b>5.</b> Đánh giá đề xuất: năng lực, chất lượng, giá, lịch, tham chiếu, phù hợp văn hóa.<br/><b>6.</b> Chọn nhà cung cấp.</p></article><article><h2>7–9 · Thực hiện</h2><p><b>7.</b> Đàm phán hợp đồng: đầu ra, thời hạn, mức dịch vụ, thanh toán.<br/><b>8.</b> Triển khai và theo dõi tiến độ.<br/><b>9.</b> Đánh giá kết quả, khắc phục và theo dõi định kỳ.</p></article></div><aside class="example"><span>Ví dụ rút gọn từ sách</span><p>Nhóm HRIS gồm HR, tài chính, marketing và IT khảo sát người dùng trước khi mời đề xuất. Việc đánh giá sau triển khai dựa trên tiêu chí đã xác định như tỷ lệ lỗi và nhu cầu hỗ trợ.</p></aside></div><p class="page-source">PDF 55–63</p></section><section class="slide" data-group="4 · Đo lường và cải tiến" data-title="HR Balanced Scorecard" hidden="" id="slide-13"><header class="slide-head"><p class="eyebrow">Organization · 4 · Đo lường và cải tiến</p><h1 class="slide-title" tabindex="-1">HR Balanced Scorecard</h1></header><div class="content"><div class="cards cols-2"><article><h2>Financial · Tài chính</h2><p>Linh hoạt nhân lực theo nhu cầu sản xuất; kiểm soát chi phí.</p></article><article><h2>Customers · Khách hàng</h2><p>Các bộ phận và nhân viên tiếp cận dịch vụ HR dễ hơn.</p></article><article><h2>Internal Processes · Quy trình</h2><p>Ứng dụng công nghệ tăng hiệu quả, thu thập dữ liệu.</p></article><article><h2>Learning &amp; Growth · Học hỏi, phát triển</h2><p>Chuẩn bị nguồn lãnh đạo kế cận trên toàn tổ chức.</p></article></div><aside class="take">Chiến lược doanh nghiệp → mục tiêu HR → chương trình hành động → chỉ số và mục tiêu đo lường. Scorecard cần người chịu trách nhiệm, dữ liệu đáng tin, chỉ số trọng yếu và hành động từ kết quả.</aside></div><p class="page-source">DOCX · Balanced Scorecards; PDF 67–71</p></section><section class="slide" data-group="4 · Đo lường và cải tiến" data-title="Metrics, KPIs, Leading &amp; Lagging" hidden="" id="slide-14"><header class="slide-head"><p class="eyebrow">Organization · 4 · Đo lường và cải tiến</p><h1 class="slide-title" tabindex="-1">Metrics, KPIs, Leading &amp; Lagging</h1></header><div class="content"><div aria-label="Bảng so sánh" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Khái niệm</th><th scope="col">Cách hiểu</th><th scope="col">Ví dụ minh họa</th></tr></thead><tbody><tr><th scope="row">Metric</th><td>Đại lượng đo hoạt động hoặc kết quả.</td><td>Số giờ đào tạo quản lý.</td></tr><tr><th scope="row">KPI</th><td>Chỉ số được chọn để theo dõi mục tiêu trọng yếu.</td><td>Tỷ lệ vị trí lãnh đạo được bổ nhiệm nội bộ.</td></tr><tr><th scope="row">Leading indicator</th><td>Tín hiệu đi trước kết quả đang xét.</td><td>Tỷ lệ ứng viên kế nhiệm hoàn thành trải nghiệm phát triển.</td></tr><tr><th scope="row">Lagging indicator</th><td>Kết quả đã xảy ra.</td><td>Tỷ lệ bổ nhiệm nội bộ thực tế trong năm.</td></tr></tbody></table></div><aside class="take">Leading/lagging phụ thuộc mục tiêu và quan hệ thời gian. Time to fill đã hoàn tất là kết quả tuyển dụng; không tự động trở thành leading indicator chỉ vì dùng để lập kế hoạch. Theo dõi hoạt động cần đi cùng chất lượng và kết quả.</aside></div><p class="page-source">DOCX · KPIs; PDF 68–73</p></section><section class="slide" data-group="4 · Đo lường và cải tiến" data-title="Scorecard &amp; Dashboard" hidden="" id="slide-15"><header class="slide-head"><p class="eyebrow">Organization · 4 · Đo lường và cải tiến</p><h1 class="slide-title" tabindex="-1">Scorecard &amp; Dashboard</h1></header><div class="content"><div aria-label="Bảng so sánh" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Scorecard</th><th scope="col">Dashboard</th></tr></thead><tbody><tr><th scope="row">Câu hỏi</th><td>Có đạt mục tiêu chiến lược không?</td><td>Hoạt động đang diễn ra thế nào?</td></tr><tr><th scope="row">Nội dung</th><td>Mục tiêu, KPI, đích, kết quả, trách nhiệm và hành động.</td><td>Tập hợp chỉ số, xu hướng, trạng thái và cảnh báo.</td></tr><tr><th scope="row">Ứng dụng</th><td>Đánh giá đóng góp của chương trình phát triển lãnh đạo.</td><td>Theo dõi số vị trí trống, tiến độ tuyển, yêu cầu HR.</td></tr></tbody></table></div><aside class="take">DOCX nêu các nhóm báo cáo strategic, operational, financial, stakeholder. Đây không phải bộ bốn góc nhìn BSC trong sách. Báo cáo chỉ hữu ích khi dẫn tới quyết định và cải tiến.</aside></div><p class="page-source">DOCX · KPIs, Balanced Scorecards; PDF 68–71</p></section><section class="slide" data-group="4 · Đo lường và cải tiến" data-title="Nguồn lực HR &amp; chất lượng dịch vụ" hidden="" id="slide-16"><header class="slide-head"><p class="eyebrow">Organization · 4 · Đo lường và cải tiến</p><h1 class="slide-title" tabindex="-1">Nguồn lực HR &amp; chất lượng dịch vụ</h1></header><div class="content"><div class="cards cols-2"><article><h2>HR staff ratio</h2><p><p class="formula">Số HR FTE / Tổng FTE × 100%</p>Ví dụ: 8 HR FTE / 800 FTE × 100% = <b>1%</b>, tương đương 1 HR FTE trên 100 FTE. Dùng cùng cách quy đổi nguồn lực khi so sánh.</p></article><article><h2>Customer satisfaction</h2><p>Thu thập phản hồi theo dịch vụ và nhóm người dùng; theo dõi thay đổi sau cải tiến.<br/>Ví dụ: khảo sát độ rõ ràng và hữu ích của phản hồi HR, kết hợp thời gian xử lý và tỷ lệ giải quyết.</p></article></div><aside class="take">Không có một tỷ lệ staffing phù hợp mọi doanh nghiệp. Cần đọc cùng độ phức tạp, công nghệ, mức thuê ngoài, phạm vi dịch vụ và chất lượng. Ví dụ số liệu trên là minh họa.</aside></div><p class="page-source">DOCX · HR Function Metrics; PDF 71–73</p></section><section class="slide" data-group="4 · Đo lường và cải tiến" data-title="HR Audit · Từ phát hiện đến cải tiến" hidden="" id="slide-17"><header class="slide-head"><p class="eyebrow">Organization · 4 · Đo lường và cải tiến</p><h1 class="slide-title" tabindex="-1">HR Audit · Từ phát hiện đến cải tiến</h1></header><div class="content"><div aria-label="Bảng so sánh" class="table-wrap" role="region" tabindex="0"><table><thead><tr><th scope="col">Loại audit</th><th scope="col">Trọng tâm</th></tr></thead><tbody><tr><th scope="row">Compliance</th><td>Mức đáp ứng yêu cầu pháp luật và quy định.</td></tr><tr><th scope="row">Best practices</th><td>So sánh với thực hành HR được đánh giá tốt.</td></tr><tr><th scope="row">Strategic</th><td>Mức liên kết của hệ thống và quy trình với chiến lược.</td></tr><tr><th scope="row">Function-specific</th><td>Một mảng cụ thể: payroll, hiệu suất, lưu hồ sơ…</td></tr></tbody></table></div><ol class="flow"><li><h3>Xác định</h3><p>1. Phạm vi và loại audit.<br/>2. Bộ câu hỏi.</p></li><li><h3>Kiểm tra</h3><p>3. Thu thập dữ liệu.<br/>4. Đối chiếu chuẩn.</p></li><li><h3>Hành động</h3><p>5. Phản hồi kết quả, ưu tiên rủi ro.<br/>6. Kế hoạch, chủ sở hữu, thời hạn.</p></li><li><h3>Cải tiến</h3><p>7. Theo dõi thường xuyên và kiểm tra việc khắc phục.</p></li></ol><aside class="take">KPI thấp có thể là tín hiệu cần audit. Audit xem xét có hệ thống chính sách, thực hành, quy trình và chiến lược để phát hiện khoảng trống.</aside></div><p class="page-source">PDF 74–77</p></section><section class="slide" data-group="Tổng hợp" data-title="Thiết kế HR bắt đầu từ nhu cầu" hidden="" id="slide-18"><header class="slide-head"><p class="eyebrow">Organization · Tổng hợp</p><h1 class="slide-title" tabindex="-1">Thiết kế HR bắt đầu từ nhu cầu</h1></header><div class="content"><aside class="example"><span>Tình huống minh họa</span><p>Doanh nghiệp mở thêm ba đơn vị, hồ sơ xử lý chậm, chính sách thiếu nhất quán và quản lý chưa được hỗ trợ kịp thời.</p></aside><ol class="flow"><li><h3>Hiểu mục tiêu</h3><p>Tăng trưởng nhưng giữ chất lượng dịch vụ và kiểm soát.</p></li><li><h3>Hiểu nhu cầu</h3><p>Quản lý cần tư vấn gần; nhân viên cần giao dịch nhanh.</p></li><li><h3>Thiết kế</h3><p>Khung hybrid; Shared Services xử lý giao dịch; CoE chuẩn hóa; HRBP tư vấn đơn vị.</p></li><li><h3>Đánh giá</h3><p>Thời gian, chất lượng, phản hồi, chi phí; audit điểm yếu và điều chỉnh.</p></li></ol><aside class="take">Không chọn mô hình chỉ vì phổ biến. Chọn theo chiến lược, nhu cầu các bên, năng lực và nguồn lực thực tế.</aside><p><a class="primary" href="https://kiotvietlnd.github.io/SHRM/homepage/">Về Homepage</a></p></div><p class="page-source">DOCX; Organization PDF 7–77</p></section></main>
+<footer class="dock">
+<div aria-label="Vị trí trong bài" aria-valuemax="18" aria-valuemin="1" aria-valuenow="1" class="progress-track" id="progress" role="progressbar">
+<span id="progress-bar">
+</span>
+</div>
+<div class="dock-inner">
+<span class="dock-topic" id="dock-topic">
+</span>
+<nav aria-label="Điều hướng trang">
+<button class="quiet" id="prev">Trang trước</button>
+<button class="quiet" id="menu">Mục lục</button>
+<span aria-live="polite" class="page-count" id="counter">01 / 18</span>
+<button class="primary" id="next">Trang sau</button>
+</nav>
+</div>
+</footer>
+<dialog aria-labelledby="menu-title" id="menu-dialog">
+<div class="dialog-head">
+<h2 id="menu-title">Mục lục bài học</h2>
+<button class="quiet" data-close="menu-dialog">Đóng</button>
+</div>
+<label for="toc-search">Tìm theo chủ đề hoặc thuật ngữ</label>
+<input autocomplete="off" id="toc-search" placeholder="ADDIE, coaching, tiềm năng…" type="search"/>
+<p hidden="" id="toc-empty">Không có trang phù hợp.</p>
+<div id="toc">
+</div>
+</dialog>
+<dialog aria-labelledby="source-title" id="source-dialog"><div class="dialog-head"><h2 id="source-title">Nguồn nội dung</h2><button data-close="source-dialog">Đóng</button></div><p>Structure of the HR.docx; SHRM 2025 Organization, chương Structure of the HR Function, trang PDF 7–77. Nội dung được tổng hợp theo cấu trúc đã duyệt. Các ví dụ thêm được ghi nhãn minh họa.</p></dialog>
+<noscript>
+<div class="noscript">Bật JavaScript để dùng điều hướng. Bạn vẫn có thể đọc toàn bộ nội dung bên dưới.</div>
+<style>.slide[hidden]{display:block!important}.dock{display:none}</style>
+</noscript>
+<script>
+'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const $ = id => document.getElementById(id);
+const menu = $('menu-dialog');
+const sources = $('source-dialog');
+const tocButtons = [];
+let page = 0, previousGroup = null, tocGroup = null;
+slides.forEach((slide, i) => {
+  if (slide.dataset.group !== previousGroup) {
+    tocGroup = document.createElement('section');
+    tocGroup.className = 'toc-group';
+    const heading = document.createElement('h3');
+    heading.textContent = slide.dataset.group;
+    tocGroup.append(heading);
+    $('toc').append(tocGroup);
+    previousGroup = slide.dataset.group;
+  }
+  const button = document.createElement('button');
+  button.dataset.go = String(i);
+  const number = document.createElement('span');
+  const title = document.createElement('span');
+  number.textContent = String(i + 1).padStart(2, '0');
+  title.textContent = slide.dataset.title;
+  button.append(number, title);
+  tocGroup.append(button);
+  tocButtons.push(button);
+});
+function showPage(n, focus = false, updateHash = true) {
+  page = Number.isFinite(n) ? Math.max(0, Math.min(slides.length - 1, Math.floor(n))) : 0;
+  slides.forEach((s, i) => { s.hidden = i !== page; });
+  $('counter').textContent = String(page + 1).padStart(2, '0') + ' / ' + slides.length;
+  $('progress-bar').style.width = ((page + 1) / slides.length * 100) + '%';
+  $('progress').setAttribute('aria-valuenow', String(page + 1));
+  $('prev').disabled = page === 0;
+  $('next').disabled = page === slides.length - 1;
+  $('dock-topic').textContent = slides[page].dataset.title;
+  document.title = slides[page].dataset.title + ' | Structure of the HR Function · SHRM';
+  tocButtons.forEach((b, i) => {
+    if (i === page) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  if (updateHash) {
+    try { history.replaceState(null, '', '#trang-' + (page + 1)); } catch (_) {}
+  }
+  if (focus) slides[page].querySelector('.slide-title').focus({preventScroll: true});
+  window.scrollTo(0, 0);
+}
+function normalize(t) {
+  return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+}
+function filterToc() {
+  const query = normalize($('toc-search').value.trim());
+  let count = 0;
+  tocButtons.forEach((button, i) => {
+    const match = normalize(slides[i].textContent + ' ' + (i + 1)).includes(query);
+    button.hidden = !match;
+    if (match) count++;
+  });
+  $('toc').querySelectorAll('.toc-group').forEach(g => {
+    g.hidden = !Array.from(g.querySelectorAll('button')).some(b => !b.hidden);
+  });
+  $('toc-empty').hidden = count > 0;
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-go]');
+  if (button) {
+    if (menu.open) menu.close();
+    showPage(Number(button.dataset.go), true);
+  }
+});
+$('prev').addEventListener('click', () => showPage(page - 1, true));
+$('next').addEventListener('click', () => showPage(page + 1, true));
+$('overview').addEventListener('click', () => showPage(0, true));
+$('menu').addEventListener('click', () => {
+  $('toc-search').value = '';
+  filterToc();
+  menu.showModal();
+  $('toc-search').focus();
+});
+$('toc-search').addEventListener('input', filterToc);
+$('source').addEventListener('click', () => sources.showModal());
+document.querySelectorAll('[data-close]').forEach(b => {
+  b.addEventListener('click', () => $(b.dataset.close).close());
+});
+[menu, sources].forEach(dialog => {
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+});
+$('full').addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch (_) { $('full').textContent = 'Dùng phím F11'; }
+});
+document.addEventListener('fullscreenchange', () => {
+  $('full').textContent = document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+});
+document.addEventListener('keydown', e => {
+  if (menu.open || sources.open || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.target.closest('button, a, input, select, textarea, summary, [contenteditable=true]')) return;
+  const target = {ArrowRight: page + 1, PageDown: page + 1, ArrowLeft: page - 1, PageUp: page - 1, Home: 0, End: slides.length - 1};
+  if (Object.prototype.hasOwnProperty.call(target, e.key)) {
+    e.preventDefault(); showPage(target[e.key], true);
+  }
+});
+function pageFromHash() {
+  const match = location.hash.match(/^#trang-(\d+)$/);
+  return match ? Number(match[1]) - 1 : 0;
+}
+window.addEventListener('hashchange', () => showPage(pageFromHash(), false, false));
+showPage(pageFromHash());
+
+</script>
+</body>
+</html>
