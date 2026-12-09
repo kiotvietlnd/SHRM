@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organizational Effectiveness &amp; Development</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:90px}
+body{margin:0;background:#f4f7fa;color:#1b3446;font:17px/1.55 Arial,Helvetica,sans-serif}
+button,input{font:inherit}button,.button{cursor:pointer;border:1px solid #b9cbd6;border-radius:5px;background:white;color:#123d61;padding:8px 14px;text-decoration:none}
+button:disabled{opacity:.45;cursor:default}a{color:#145d8d}button,a{touch-action:manipulation}
+header.top{background:#fff;border-bottom:1px solid #d7e1e8;padding:12px max(20px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;gap:16px;align-items:center}
+header.top b{font-size:18px}header.top nav{display:flex;gap:16px;align-items:center}
+.parts{display:flex;gap:6px;background:#fff;border-bottom:1px solid #d7e1e8;padding:8px max(16px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:3}
+.parts button{flex:1;font-size:15px}.parts button span{display:block;font-size:12px}.parts button[aria-current]{background:#123d61;border-color:#123d61;color:#fff}
+main{max-width:1180px;margin:auto;padding:28px 28px 110px}.eyebrow{color:#126c66;font-size:14px;font-weight:bold;margin:0 0 8px}.location{font-weight:normal;color:#516a7b}
+h1{font-size:31px;line-height:1.2;color:#123d61;margin:0 0 22px}h2{font-size:20px;line-height:1.3;margin:18px 0 10px}p{margin:10px 0 16px}ul{padding-left:22px}li{margin-bottom:8px}small{font-size:13px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}.cols>div{min-width:0}.definition{border-left:3px solid #2d7e91;background:#eaf2f7;padding:14px 18px;margin:15px 0}.definition p{margin:0 0 8px}.definition .original{font-style:italic;color:#25475c}.definition small{font-size:12px;color:#566f80}
+.table{overflow:auto;margin:18px 0}table{width:100%;border-collapse:collapse;background:#fff;font-size:16px}thead{background:#123d61;color:#fff}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d7e1e8;padding:12px 14px}tbody th{width:25%;min-width:150px}tbody tr:nth-child(even){background:#edf3f7}
+aside{border-left:4px solid #248478;background:#e7f3ef;padding:14px 18px;margin:18px 0;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style-position:inside;padding:0;margin:18px 0}.steps li{background:#e6eef5;padding:16px;margin:0;font-size:16px}.steps.vertical{display:block}.steps.vertical li{margin-bottom:8px}
+.source{border-top:1px solid #d0dee7;margin-top:25px;padding-top:12px;color:#607789;font-size:12px}.end{display:flex;gap:14px;align-items:center;margin-top:25px}
+.bottom{position:fixed;bottom:0;width:100%;background:#fff;z-index:4;border-top:1px solid #c9d8e2}.bottom progress{display:block;width:100%;height:4px;border:0;accent-color:#16746e}.bottom footer{display:flex;justify-content:center;align-items:center;gap:18px;padding:10px 16px}#count{font-size:16px;min-width:55px;text-align:center}
+dialog{width:min(740px,94vw);max-height:85vh;border:1px solid #bacdd8;border-radius:8px;padding:24px}dialog::backdrop{background:#102f4966}dialog header{display:flex;justify-content:space-between;align-items:center}dialog h2{margin:0}#search{width:100%;margin:20px 0 12px;padding:10px;border:1px solid #b9cbd6}#toc h3{font-size:14px;color:#126c66;margin:18px 0 8px}#toc button{display:block;width:100%;text-align:left;margin:5px 0}#toc button[aria-current]{border-color:#16746e;background:#e7f3ef}
+.skip{position:absolute;left:-10000px}.skip:focus{left:10px;top:10px;background:#fff;z-index:8}:focus-visible{outline:3px solid #bf831a;outline-offset:3px}
+.overview,.flow{display:grid;gap:12px;margin:22px 0}
+.overview{grid-template-columns:repeat(3,minmax(0,1fr))}
+.overview button{text-align:left;padding:18px;border-top:3px solid #16746e}
+.overview b,.overview span,.flow span{display:block}
+.overview span,.flow span{margin-top:8px;font-size:15px}
+.flow{grid-template-columns:repeat(4,minmax(0,1fr));list-style-position:inside;padding:0}
+.flow li{background:#eaf2f7;border-top:3px solid #16746e;padding:14px;margin:0}
+.flow li::marker{color:#126c66;font-weight:bold}
+.parts button{min-width:0}
+@media(max-width:720px){header.top{padding:12px 16px}.parts{position:static;padding:8px 10px}.parts button{font-size:12px;padding:7px 4px}main{padding:22px 18px 105px}h1{font-size:26px}.cols,.steps,.overview{grid-template-columns:1fr;gap:10px}.flow{grid-template-columns:1fr 1fr}th,td{padding:10px}.table th{min-width:120px}dialog{padding:18px}.bottom footer{gap:12px}}
+@media(max-width:440px){.flow{grid-template-columns:1fr}table{font-size:15px}}
+@media print{header.top,.parts,.bottom,dialog,.skip,.end{display:none!important}main{max-width:none;padding:0}.slide,.slide[hidden]{display:block!important;break-after:page}.slide:last-child{break-after:auto}body{background:#fff;font-size:11pt}h1{font-size:21pt}h2{font-size:14pt}table,.steps li,.definition,aside{font-size:10pt}.source{font-size:8pt}.table{overflow:visible}tr,.flow li{break-inside:avoid}}
+</style>
+<noscript><style>.slide[hidden]{display:block!important}.parts,.bottom,#menu,.overview{display:none}.slide{margin-bottom:36px}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="top"><b>OED</b><nav aria-label="Điều hướng bài học"><a href="https://kiotvietlnd.github.io/SHRM/homepage/">Home</a><button id="menu">Mục lục</button></nav></header>
+<nav class="parts" aria-label="Ba phần bài học"><button data-page="0">Organizational Development<span>Trang 1–3</span></button><button data-page="3">Improving Organizational Performance<span>Trang 4–7</span></button><button data-page="7">Improving Team Performance<span>Trang 8–12</span></button></nav>
+<main id="main"><section class="slide" id="s1" data-group="0" data-title="Organizational Effectiveness &amp; Development">
+<p class="eyebrow">SHRM · Organization</p>
+<h1 tabindex="-1">Organizational Effectiveness &amp; Development</h1>
+<p>OED xem xét cách tổ chức được cấu trúc và vận hành để cải thiện hiệu quả của con người và quy trình. HR xác định trở ngại đối với mục tiêu chiến lược, rồi cùng các bên liên quan thiết kế và triển khai can thiệp.</p>
+<div class="overview">
+<button data-page="1"><b>1. Organizational Development</b><span>Chẩn đoán vấn đề và thiết kế can thiệp</span></button>
+<button data-page="3"><b>2. Improving Organizational Performance</b><span>Điều chỉnh thiết kế và nâng hiệu suất tổ chức</span></button>
+<button data-page="7"><b>3. Improving Team Performance</b><span>Cải thiện cách nhóm hình thành và làm việc</span></button>
+</div><p class="source">Organization PDF 78–81. Các số trang nguồn trong bài tính theo vị trí trong tệp PDF.</p>
+</section>
+<section class="slide" id="s2" data-group="0" data-title="Organizational Development · Chẩn đoán trước khi can thiệp" hidden>
+<p class="eyebrow">Organizational Development</p>
+<h1 tabindex="-1">Organizational Development · Chẩn đoán trước khi can thiệp</h1>
+<div class="definition"><p class="original" lang="en">“The term organizational development (OD) refers to an organizational management discipline used to maintain and grow organizational effectiveness and efficiency through planned interventions.”</p><p>OD là một lĩnh vực quản trị nhằm duy trì và nâng cao hiệu lực, hiệu suất tổ chức thông qua các can thiệp có kế hoạch.</p><small>Organization PDF 81</small></div>
+<p><b>Effectiveness:</b> Ta đang ở đâu, muốn đến đâu, điều gì cản trở? <b>Development:</b> Cần thay đổi thế nào để tiến tới mục tiêu?</p>
+<div class="table"><table><thead><tr><th scope="col">Yếu tố cần gắn với chiến lược</th><th scope="col">Câu hỏi chẩn đoán</th></tr></thead><tbody><tr><th scope="row">Structure · Cơ cấu</th><td>Các đơn vị được chia và kết nối thế nào?</td></tr><tr><th scope="row">Systems · Hệ thống</th><td>Chính sách, quy trình và công cụ đang hỗ trợ công việc ra sao?</td></tr><tr><th scope="row">Culture · Văn hóa</th><td>Niềm tin, thái độ và hành vi nào được chia sẻ, truyền lại cho người mới?</td></tr><tr><th scope="row">Values · Giá trị</th><td>Tổ chức đã chọn nguyên tắc nào để định hướng quyết định và hành động?</td></tr><tr><th scope="row">Leadership · Lãnh đạo</th><td>Lãnh đạo đang làm gương cho những hành vi nào?</td></tr></tbody></table></div>
+<p>Độ phù hợp giữa các yếu tố này với chiến lược ảnh hưởng đến động lực, gắn kết, kết quả và quản trị rủi ro.</p>
+<aside><b>Ví dụ trong sách.</b> Một hệ thống 15 phòng khám phát hiện chênh lệch năng lực hành chính giữa các cơ sở. Nhân viên được luân chuyển tạm thời sang cơ sở làm tốt để học và mang cách làm về. HR dùng lại các KPI kiến thức và kinh nghiệm ban đầu để kiểm tra kết quả.</aside>
+<p class="source">Organization PDF 78–86, Exhibit 3-8.</p>
+</section>
+<section class="slide" id="s3" data-group="0" data-title="OED Interventions · Thiết kế và đánh giá" hidden>
+<p class="eyebrow">Organizational Development</p>
+<h1 tabindex="-1">OED Interventions · Thiết kế và đánh giá</h1>
+<div class="cols"><div><h2>Proactive intervention</h2>
+<p>Xử lý nguy cơ trước khi ảnh hưởng đến hiệu suất, hoặc chuẩn bị cho cơ hội dự kiến. Ví dụ, xây mạng lưới trao đổi thông tin nhanh để theo kịp thị trường.</p>
+</div><div><h2>Remedial intervention</h2>
+<p>Xử lý vấn đề đang tồn tại để đưa tổ chức trở lại hướng mục tiêu. Ví dụ, củng cố kế hoạch kế nhiệm khi thay đổi lãnh đạo làm chậm triển khai sáng kiến.</p>
+</div></div>
+<h2>Từ hồ sơ đề xuất đến kiểm tra kết quả</h2>
+<ol class="steps"><li><b>Dùng dữ liệu xác định vấn đề.</b> Cùng khách hàng nội bộ thống nhất mục tiêu, KPI và nguồn lực trong business case.</li><li><b>Thiết kế và triển khai.</b> Xử lý nguyên nhân gốc, xem tác động lên đơn vị khác, huy động người thực hiện và lãnh đạo bảo trợ.</li><li><b>Đánh giá sau can thiệp.</b> Chờ đủ thời gian rồi đo KPI của quy trình hoặc đơn vị, hỏi phản hồi khách hàng nội bộ và tự đánh giá cách HR thực hiện.</li></ol>
+<p><b>Điều kiện để duy trì kết quả:</b> Gắn với chiến lược, có nhiều góc nhìn, dùng dữ kiện và bằng chứng, làm rõ giả định, thống nhất công cụ và cách gọi, điều chỉnh khi tình hình thay đổi.</p>
+<p><b>Vì sao dễ thất bại:</b> Phân tích mãi chưa hành động, đoán nguyên nhân từ dữ liệu thiếu, đặt mục tiêu quá sức, hoặc truyền thông thay đổi quá muộn và thiếu sự tham gia của quản lý, nhân viên.</p>
+<p class="source">Organization PDF 85–94, Exhibit 3-9.</p>
+</section>
+<section class="slide" id="s4" data-group="1" data-title="Organizational Design · Các quyết định về cơ cấu" hidden>
+<p class="eyebrow">Improving Organizational Performance</p>
+<h1 tabindex="-1">Organizational Design · Các quyết định về cơ cấu</h1>
+<p>Khi cơ cấu cản trở thực thi chiến lược, HR giúp xác định nguyên nhân, so sánh phương án thiết kế và theo dõi mức độ phù hợp sau triển khai. Cơ cấu cần đi cùng quy trình và hệ thống phân bổ nguồn lực.</p>
+<div class="table"><table><thead><tr><th scope="col">Đặc điểm</th><th scope="col">Ý nghĩa khi thiết kế</th></tr></thead><tbody><tr><th scope="row">Work specialization</th><td>Mức chia đầu việc thành các vị trí riêng. Chuyên môn hóa có thể tăng hiệu suất và chất lượng, nhưng cũng có thể làm giảm phối hợp và đổi mới.</td></tr><tr><th scope="row">Decision-making authority</th><td>Chọn việc gì quyết định tập trung và việc gì giao cho từng cấp hoặc đơn vị để bảo đảm quyết định vừa đúng vừa kịp thời.</td></tr><tr><th scope="row">Layers of hierarchy</th><td>Số tầng từ điều hành đến nhân viên. Ít tầng có thể giúp truyền quyết định nhanh hơn.</td></tr><tr><th scope="row">Span of control</th><td>Số người báo cáo trực tiếp cho một quản lý. Tầm quản lý quá rộng có thể làm nghẽn quyết định ở cấp trên.</td></tr><tr><th scope="row">Chain of command</th><td>Tuyến thẩm quyền và báo cáo. Phân quyền, nhóm dự án và ma trận làm các tuyến phối hợp đa dạng hơn.</td></tr><tr><th scope="row">Formalization</th><td>Mức độ quy tắc, chính sách và thủ tục chi phối hành vi. Hữu ích khi cần nhất quán hoặc tuân thủ, có thể hạn chế cách xử lý ngoại lệ.</td></tr></tbody></table></div>
+<p class="source">Organization PDF 97–105.</p>
+</section>
+<section class="slide" id="s5" data-group="1" data-title="Departmentalization · Chia đơn vị theo tiêu chí nào?" hidden>
+<p class="eyebrow">Improving Organizational Performance</p>
+<h1 tabindex="-1">Departmentalization · Chia đơn vị theo tiêu chí nào?</h1>
+<p><b>Departmentalization</b> là cách tổ chức gom công việc thành các đơn vị để phối hợp nỗ lực. <b>Divisional structure</b> gom các chức năng quanh từng mảng kinh doanh, chẳng hạn sản phẩm, nhóm khách hàng hoặc khu vực.</p>
+<div class="table"><table><thead><tr><th scope="col">Kiểu cơ cấu</th><th scope="col">Cách nhóm và ví dụ</th><th scope="col">Lợi ích</th><th scope="col">Điểm đánh đổi</th></tr></thead><tbody><tr><th scope="row">Functional</th><td>Theo chức năng như bán hàng, vận hành, tài chính, HR.</td><td>Phát triển chuyên môn, dễ hiểu, dễ trao đổi trong cùng chức năng, tận dụng quy mô.</td><td>Dễ hình thành silo, phối hợp xuyên phòng và phản ứng với thay đổi khó hơn.</td></tr><tr><th scope="row">Product / Divisional</th><td>Mỗi dòng sản phẩm, dịch vụ hoặc thương hiệu có các chức năng phục vụ mảng đó. Ví dụ điện tử gia dụng và thiết bị di động.</td><td>Kết hợp chuyên môn sản phẩm với phối hợp liên chức năng trong từng division. Đơn vị có thể quyết định nhanh hơn.</td><td>Có thể trùng nguồn lực, giữ nguồn lực riêng hoặc cạnh tranh khách hàng.</td></tr><tr><th scope="row">Customer</th><td>Theo nhóm có nhu cầu riêng. Ví dụ tổ chức tài chính chia khách thương mại, cá nhân và tổ chức.</td><td>Phục vụ sát nhu cầu từng phân khúc.</td><td>Các division có thể phát triển thủ tục riêng, làm trùng việc hoặc tạo hệ thống khó phối hợp.</td></tr><tr><th scope="row">Geographic</th><td>Theo khu vực hoặc quốc gia, mỗi vùng có các chức năng phục vụ thị trường địa phương.</td><td>Gần khách hàng, thích nghi với thực tiễn địa phương, phản ứng nhanh.</td><td>Tốn nguồn lực để duy trì chức năng ở từng vùng và khó giữ nhất quán toàn tổ chức.</td></tr></tbody></table></div>
+<p>Trong cơ cấu chức năng, <b>line units</b> trực tiếp thực hiện hoạt động kinh doanh chính. <b>Staff units</b> cung cấp dịch vụ chuyên môn hỗ trợ như HR hoặc kế toán.</p>
+<p class="source">Organization PDF 104–110, Exhibits 3-10 đến 3-13. OED(1).docx, Organizational Structures.</p>
+</section>
+<section class="slide" id="s6" data-group="1" data-title="Project, Matrix &amp; RACI · Làm rõ quyền và trách nhiệm" hidden>
+<p class="eyebrow">Improving Organizational Performance</p>
+<h1 tabindex="-1">Project, Matrix &amp; RACI · Làm rõ quyền và trách nhiệm</h1>
+<div class="cols"><div><h2>Project / Program Structure</h2>
+<p>Tổ chức vai trò, luồng công việc và tuyến báo cáo quanh một chương trình hoặc dự án cụ thể. DOCX nhấn mạnh ai có quyền gì, phối hợp với ai và báo cáo cho ai trong dự án.</p>
+</div><div><h2>Matrix Structure</h2>
+<p>Kết hợp chiều chức năng với chiều sản phẩm, division hoặc chương trình. Tuyến báo cáo kép giúp dùng chuyên môn linh hoạt nhưng dễ gây xung đột ưu tiên, tranh nguồn lực và quá tải.</p>
+</div></div>
+<aside><b>Ví dụ từ PDF.</b> Nhà sản xuất hàng không duy trì các phòng chức năng, đồng thời lập nhóm theo hợp đồng hoặc chương trình. Quản lý dự án phụ trách công việc dự án, quản lý chức năng có thể phụ trách đánh giá định kỳ và phát triển nghề nghiệp.</aside>
+<h2>RACI · Ví dụ cập nhật tài liệu thay đổi phần mềm</h2>
+<div class="table"><table><thead><tr><th scope="col">Vai trò</th><th scope="col">Trách nhiệm</th><th scope="col">Ví dụ</th></tr></thead><tbody><tr><th scope="row">R · Responsible</th><td>Trực tiếp thực hiện. Một việc phức tạp có thể có nhiều R cùng phối hợp.</td><td>John cập nhật tài liệu thay đổi.</td></tr><tr><th scope="row">A · Accountable</th><td>Chịu trách nhiệm cuối cùng và phê duyệt nguồn lực. Một hoạt động có một A.</td><td>Mary, trưởng bộ phận phát triển phần mềm, phụ trách kết quả.</td></tr><tr><th scope="row">C · Consulted</th><td>Được hỏi ý kiến hoặc cung cấp thông tin cần thiết.</td><td>Trưởng nhóm ứng dụng hoặc người phát triển cung cấp chi tiết thay đổi.</td></tr><tr><th scope="row">I · Informed</th><td>Nhận thông tin để biết và thực hiện việc liên quan.</td><td>George nhận thông tin để báo cho người dùng bị ảnh hưởng.</td></tr></tbody></table></div>
+<p class="source">Organization PDF 108–113, Exhibits 3-13 và 3-14. OED(1).docx, Matrix; Geographic and Program Organizational Structures.</p>
+</section>
+<section class="slide" id="s7" data-group="1" data-title="Performance Gap Analysis · Chọn can thiệp theo khoảng cách" hidden>
+<p class="eyebrow">Improving Organizational Performance</p>
+<h1 tabindex="-1">Performance Gap Analysis · Chọn can thiệp theo khoảng cách</h1>
+<p>So sánh yêu cầu để đạt mục tiêu với hiện trạng. Xác định khoảng cách đang nằm ở con người, công cụ, cách phối hợp hay văn hóa, rồi chọn giải pháp tương ứng.</p>
+<div class="table"><table><thead><tr><th scope="col">Khoảng cách</th><th scope="col">Cần xem xét</th><th scope="col">Can thiệp trong sách</th></tr></thead><tbody><tr><th scope="row">Knowledge & skills</th><td>Năng lực cần hiện tại hoặc sắp tới so với mô tả công việc và năng lực của người đang đảm nhiệm.</td><td>Cập nhật mô tả công việc và chuẩn hiệu suất. Cân nhắc đào tạo, coaching, mentoring hoặc xây nguồn kế nhiệm.</td></tr><tr><th scope="row">Technology</th><td>Công cụ và hệ thống thông tin hiện tại có giúp làm việc chính xác, hiệu quả?</td><td>Dùng công cụ số giảm lỗi hoặc mở rộng hệ thống quản lý tri thức.</td></tr><tr><th scope="row">Processes</th><td>Bước nào gây chậm, trùng việc hoặc khiến các nhóm theo đuổi mục tiêu khác nhau?</td><td>Rà soát quy trình, thiết kế lại và thử nghiệm.</td></tr><tr><th scope="row">Organizational culture</th><td>Hành vi và giá trị đang thể hiện có hỗ trợ hướng đi của tổ chức?</td><td>Mô tả văn hóa hiện tại, xác định văn hóa mong muốn, tìm khoảng cách, rồi điều chỉnh hành vi lãnh đạo, ghi nhận hoặc nghi thức.</td></tr></tbody></table></div>
+<aside><b>Ví dụ trong sách.</b> Nếu muốn tăng định hướng phục vụ khách hàng, có thể đo thời gian nhân viên đến gặp khách, mức độ tương tác và việc đào tạo dịch vụ trước và sau can thiệp.</aside>
+<p class="source">Organization PDF 113–118, Exhibit 3-15.</p>
+</section>
+<section class="slide" id="s8" data-group="2" data-title="Group Formation · Vì sao nhóm hình thành?" hidden>
+<p class="eyebrow">Improving Team Performance</p>
+<h1 tabindex="-1">Group Formation · Vì sao nhóm hình thành?</h1>
+<div class="table"><table><thead><tr><th scope="col">Lý thuyết trong DOCX</th><th scope="col">Cơ sở hình thành nhóm</th></tr></thead><tbody><tr><th scope="row">Propinquity / Proximity</th><td>Gần nhau về vị trí hoặc địa lý.</td></tr><tr><th scope="row">Exchange / Benefit</th><td>Kỳ vọng nhận được lợi ích hoặc phần thưởng.</td></tr><tr><th scope="row">Balance</th><td>Có thái độ hoặc mối quan tâm tương đồng.</td></tr><tr><th scope="row">Activity</th><td>Có nhiệm vụ hoặc hoạt động nghề nghiệp chung.</td></tr></tbody></table></div>
+<p>Một nhiệm vụ hoặc mục tiêu chung thường là lý do tập hợp nhóm. Thành viên cũng có thể tham gia để có sự ổn định, tăng tự trọng, có cảm giác thuộc về hoặc có thêm vị thế và ảnh hưởng.</p>
+<div class="cols"><div><h2>Ba loại nhóm chính thức trong DOCX</h2>
+<ul><li><b>Command group:</b> hình thành theo tuyến quản lý, như một phòng ban trên sơ đồ tổ chức.</li><li><b>Task group:</b> phối hợp để hoàn thành một nhiệm vụ chung.</li><li><b>Functional group:</b> làm việc theo mục tiêu cụ thể của chức năng trong thời gian chưa xác định điểm kết thúc.</li></ul>
+</div><div><h2>Ba đặc điểm thiết kế nhóm trong PDF</h2>
+<ul><li><b>Skill diversity:</b> mức đa dạng kiến thức, kỹ năng và năng lực của thành viên.</li><li><b>Authority dispersion:</b> quyền quyết định tập trung vào một người hay chia cho cả nhóm.</li><li><b>Permanence:</b> nhóm tồn tại lâu dài hay được lập trong thời gian ngắn.</li></ul>
+</div></div>
+<p class="source">OED(1).docx, Group Formation Theories. Organization PDF 127–128.</p>
+</section>
+<section class="slide" id="s9" data-group="2" data-title="Tuckman · Các giai đoạn phát triển nhóm" hidden>
+<p class="eyebrow">Improving Team Performance</p>
+<h1 tabindex="-1">Tuckman · Các giai đoạn phát triển nhóm</h1>
+<p>Trong <b>Team Formation Process</b>, PDF minh họa bốn giai đoạn. Mâu thuẫn ở giai đoạn đầu có thể làm lộ khác biệt cần xử lý để nhóm tiến tới hợp tác.</p>
+<ol class="flow"><li><b>Forming</b><span>Làm quen, tìm hiểu mục tiêu, nhiệm vụ và giới hạn hành vi. Niềm tin và trải nghiệm chung còn ít.</span></li><li><b>Storming</b><span>Khác biệt về quyền hạn, ưu tiên, phong cách hoặc giá trị bộc lộ. Người dẫn dắt tạo cơ hội trao đổi và giữ nguyên tắc ứng xử.</span></li><li><b>Norming</b><span>Nhóm xây niềm tin, chuẩn mực và nếp làm việc. Thống nhất cách hoàn thành việc, quyết định và giải quyết bất đồng.</span></li><li><b>Performing</b><span>Nhóm có mục đích và cấu trúc rõ, phối hợp hiệu quả và hỗ trợ nhau đạt mục tiêu.</span></li></ol>
+<aside><b>Adjourning · Kết thúc nhóm.</b> DOCX bổ sung giai đoạn giải thể và chia tay khi nhóm hoàn tất công việc. Cách khép lại có ý nghĩa với thành viên.</aside>
+<p>Khi thành viên, quy trình hoặc môi trường thay đổi, nhóm có thể cần củng cố lại cách phối hợp. Người dẫn dắt giúp nhóm xử lý phản ứng với thay đổi và trở lại trạng thái làm việc hiệu quả.</p>
+<p class="source">Organization PDF 124–126, Exhibit 3-16. OED(1).docx, Group Development Stages.</p>
+</section>
+<section class="slide" id="s10" data-group="2" data-title="Intragroup Dynamics · Gắn kết và vai trò trong nhóm" hidden>
+<p class="eyebrow">Improving Team Performance</p>
+<h1 tabindex="-1">Intragroup Dynamics · Gắn kết và vai trò trong nhóm</h1>
+<div class="cols"><div><h2>Task cohesion · Gắn kết trong công việc</h2>
+<p>Mức độ thành viên phối hợp để đạt mục tiêu chung.</p>
+</div><div><h2>Social cohesion · Gắn kết xã hội</h2>
+<p>Mức độ thành viên thấy mình thuộc về nhóm.</p>
+</div></div>
+<p>Sự tương đồng, thiện cảm, cam kết chung và lòng tin có thể củng cố gắn kết. Gắn kết giúp tăng chất lượng, khối lượng công việc và sự tham gia, đồng thời có thể làm nhóm dễ rơi vào <b>groupthink</b>, gạt bỏ ý kiến khác biệt hoặc lan truyền cách làm gây hại.</p>
+<div class="table"><table><thead><tr><th scope="col">Vai trò theo Benne & Sheats</th><th scope="col">Biểu hiện trong nhóm</th></tr></thead><tbody><tr><th scope="row">Task roles</th><td>Đề xuất giải pháp, chia sẻ thông tin và thực hiện nhiệm vụ để nhóm hoàn thành công việc.</td></tr><tr><th scope="row">Social roles</th><td>Giữ quan hệ tích cực, giúp mọi người tham gia và giải quyết bất đồng.</td></tr><tr><th scope="row">Dysfunctional roles</th><td>Tấn công người khác, lấn át thảo luận, chống đối hoặc làm suy giảm sự tập trung và năng suất.</td></tr></tbody></table></div>
+<p>Một người có thể đổi vai trò theo tình huống. Người dẫn dắt cần duy trì cả vai trò công việc lẫn vai trò xã hội, đồng thời xử lý sớm hành vi gây cản trở bằng trao đổi riêng hoặc coaching.</p>
+<p class="source">OED(1).docx, Group Cohesion. Organization PDF 125, 128–130.</p>
+</section>
+<section class="slide" id="s11" data-group="2" data-title="Intergroup Dynamics · Xung đột giữa các nhóm" hidden>
+<p class="eyebrow">Improving Team Performance</p>
+<h1 tabindex="-1">Intergroup Dynamics · Xung đột giữa các nhóm</h1>
+<p><b>Intragroup dynamics</b> diễn ra giữa thành viên trong cùng nhóm. <b>Intergroup dynamics</b> diễn ra giữa hai nhóm. Xung đột liên nhóm có thể biểu hiện qua sự đối đầu hoặc việc một bên cố ý cản trở hoạt động của bên kia.</p>
+<h2>Nguyên nhân cần kiểm tra</h2>
+<ul><li>Cạnh tranh nguồn lực.</li><li>Khác quan điểm hoặc ưu tiên.</li><li>Không thích nghi kịp với thay đổi môi trường.</li><li>Công việc phụ thuộc lẫn nhau nhưng phối hợp kém.</li></ul>
+<div class="cols"><div><h2>Functional conflict</h2>
+<p>Bất đồng có thể tạo ra các phương án thay thế và cải thiện kết quả tổ chức.</p>
+</div><div><h2>Dysfunctional conflict</h2>
+<p>Xung đột gây gián đoạn công việc và làm giảm kết quả. Quản lý cần xử lý khi phát hiện hoặc nhận báo cáo.</p>
+</div></div>
+<aside>Khi cần hòa giải, làm rõ bất đồng qua trao đổi và huy động chuyên môn, nguồn lực của các bên để tìm giải pháp phục vụ mục tiêu chung.</aside>
+<p class="source">OED(1).docx, Intergroup Dynamics. Organization PDF 123–124, 128.</p>
+</section>
+<section class="slide" id="s12" data-group="2" data-title="Team Interventions · Chọn hoạt động theo vấn đề của nhóm" hidden>
+<p class="eyebrow">Improving Team Performance</p>
+<h1 tabindex="-1">Team Interventions · Chọn hoạt động theo vấn đề của nhóm</h1>
+<p>Can thiệp đội nhóm tập trung vào quy trình và tương tác trong hoặc giữa các nhóm. Nhóm mới có thể cần bản sắc chung. Nhóm đang hoạt động có thể cần định nghĩa lại cách làm. Nhóm có xung đột hoặc làm việc từ xa có thể cần củng cố lòng tin và phối hợp.</p>
+<div class="table"><table><thead><tr><th scope="col">Vấn đề quan sát được</th><th scope="col">Hướng can thiệp</th></tr></thead><tbody><tr><th scope="row">Mục tiêu và ưu tiên thiếu thống nhất</th><td>Điều phối buổi làm việc để thống nhất sứ mệnh, mục tiêu, giá trị, chuẩn mực và cách làm việc với các bên liên quan.</td></tr><tr><th scope="row">Vai trò và trách nhiệm chồng chéo</th><td>Giúp thành viên thương lượng và xác định rõ ai làm gì, nhất là khi nhóm mới lập hoặc sáp nhập.</td></tr><tr><th scope="row">Quy trình phối hợp gây chậm hoặc đứt đoạn</th><td>Vẽ đầu vào, yêu cầu và đầu ra để làm rõ giao việc, truyền thông, ra quyết định và theo dõi kết quả.</td></tr><tr><th scope="row">Quan hệ thiếu tin cậy hoặc xung đột kéo dài</th><td>Hỗ trợ trưởng nhóm, tạo điều kiện đối thoại, phát triển kỹ năng giao tiếp và giải quyết xung đột.</td></tr></tbody></table></div>
+<aside><b>Tình huống trong sách.</b> Lãnh đạo yêu cầu team building vì tinh thần nhóm đi xuống. Phỏng vấn riêng cho thấy nhóm vẫn phối hợp tốt, còn nguyên nhân nằm ở hành vi của quản lý. HR bảo vệ người phản ánh, tham vấn pháp chế nội bộ và trình bày rủi ro để lãnh đạo xử lý hành vi.</aside>
+<p class="end"><a class="button" href="https://kiotvietlnd.github.io/SHRM/homepage/">Về trang chủ SHRM</a></p><p class="source">Organization PDF 120–124, 130–132.</p>
+</section>
+</main>
+<div class="bottom"><progress max="12" value="1" aria-label="Vị trí trong bài"></progress><footer><button id="prev">Trang trước</button><span id="count" aria-live="polite">1 / 12</span><button id="next">Trang sau</button></footer></div>
+<dialog aria-labelledby="toc-title"><header><h2 id="toc-title">Mục lục bài học</h2><button id="close">Đóng</button></header><input id="search" type="search" aria-label="Tìm nội dung" placeholder="Tìm nội dung hoặc thuật ngữ"><div id="toc"></div><p id="empty" hidden>Không tìm thấy nội dung.</p></dialog>
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const dlg = document.querySelector('dialog'), toc = document.querySelector('#toc');
+const search = document.querySelector('#search'), parts = [...document.querySelectorAll('.parts button')];
+const groups = ["Organizational Development", "Improving Organizational Performance", "Improving Team Performance"];
+let current = 0;
+const entries = [], norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+groups.forEach((name,g) => {
+  const section = document.createElement('section'), heading = document.createElement('h3');
+  heading.textContent = name; section.append(heading);
+  slides.forEach((slide,i) => {
+    if (Number(slide.dataset.group) !== g) return;
+    const b = document.createElement('button'); b.dataset.page = i;
+    b.textContent = String(i+1).padStart(2,'0')+' · '+slide.dataset.title;
+    section.append(b); entries.push({b,i});
+  });
+  toc.append(section);
+});
+function show(index, focus=false) {
+  current = Math.max(0,Math.min(slides.length-1,Number(index)||0));
+  slides.forEach((s,i) => s.hidden = i !== current);
+  document.querySelector('#count').textContent = (current+1)+' / '+slides.length;
+  document.querySelector('#prev').disabled = current === 0;
+  document.querySelector('#next').disabled = current === slides.length-1;
+  document.querySelector('progress').value = current+1;
+  parts.forEach((b,g) => {
+    if(g === Number(slides[current].dataset.group)) b.setAttribute('aria-current','step');
+    else b.removeAttribute('aria-current');
+  });
+  entries.forEach(({b,i}) => {
+    if(i === current) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
+  document.title = slides[current].dataset.title+' | OED';
+  try { history.replaceState(null,'','#trang-'+(current+1)); } catch(e) {}
+  window.scrollTo(0,0);
+  if(focus) slides[current].querySelector('h1').focus({preventScroll:true});
+}
+function filter() {
+  const query = norm(search.value.trim());
+  entries.forEach(({b,i}) => b.hidden = !norm(slides[i].textContent).includes(query));
+  [...toc.children].forEach(s => s.hidden = ![...s.querySelectorAll('button')].some(b => !b.hidden));
+  document.querySelector('#empty').hidden = entries.some(({b}) => !b.hidden);
+}
+document.addEventListener('click',e => {
+  const b = e.target.closest('[data-page]'); if(!b) return;
+  if(dlg.open) dlg.close(); show(b.dataset.page,true);
+});
+document.querySelector('#prev').onclick = () => show(current-1,true);
+document.querySelector('#next').onclick = () => show(current+1,true);
+document.querySelector('#menu').onclick = () => {search.value=''; filter(); dlg.showModal(); search.focus();};
+document.querySelector('#close').onclick = () => dlg.close();
+search.oninput = filter;
+document.addEventListener('keydown',e => {
+  if(dlg.open || e.ctrlKey || e.altKey || e.metaKey || e.target.closest('a,button,input,textarea,select,summary')) return;
+  const keys = {ArrowRight:current+1,ArrowLeft:current-1,PageDown:current+1,PageUp:current-1,Home:0,End:slides.length-1};
+  if(e.key in keys) {e.preventDefault(); show(keys[e.key],true);}
+});
+const fromHash = () => Number((location.hash.match(/^#trang-(\d+)$/)||[])[1]||1)-1;
+window.onhashchange = () => show(fromHash());
+show(fromHash());
+</script>
+</body>
+</html>
