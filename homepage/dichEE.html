@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHRM-CP · People · Engagement & Retention (EN + VI)</title>
+<meta name="claude:search" content="Trang ôn thi SHRM-CP phần Employee Engagement and Retention, song ngữ Anh Việt. Có sơ đồ mô hình, công thức retention và turnover, bảng dễ nhầm và 20 câu quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#F5F6F7;--surface:#FFFFFF;--surface2:#ECEEF0;--text:#41474D;--ink:#2B2F33;--muted:#69717A;--line:#E1E4E8;--red:#C4343A;--red-d:#A82A30;--red-bg:#FBEFEF;--blue:#C4343A;--blue-bg:#ECEEF0;--green:#2B2F33;--green-bg:#FFFFFF;--amber:#69717A;--amber-bg:#FFFFFF;--accent:#C4343A;--vi:#69717A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191C;--surface:#212428;--surface2:#2A2D31;--text:#D3D5D7;--ink:#F0F0EE;--muted:#A0A6AC;--line:#363A3F;--red:#EE7076;--red-d:#D95A60;--red-bg:#382325;--blue:#EE7076;--blue-bg:#2A2D31;--green:#F0F0EE;--green-bg:#212428;--amber:#A0A6AC;--amber-bg:#212428;--accent:#EE7076;--vi:#A0A6AC}}
+:root[data-theme="dark"]{--bg:#17191C;--surface:#212428;--surface2:#2A2D31;--text:#D3D5D7;--ink:#F0F0EE;--muted:#A0A6AC;--line:#363A3F;--red:#EE7076;--red-d:#D95A60;--red-bg:#382325;--blue:#EE7076;--blue-bg:#2A2D31;--green:#F0F0EE;--green-bg:#212428;--amber:#A0A6AC;--amber-bg:#212428;--accent:#EE7076;--vi:#A0A6AC}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 64px}
+.vi{display:block;color:var(--vi);font-size:.88em;line-height:1.5;margin-top:2px;font-weight:400}
+body.hide-vi .vi{display:none}
+.hero{padding:28px 0 8px}.crumb{color:var(--muted);font-size:14px;margin:0 0 6px}
+.hero h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:0 0 8px}.hero h1 .vi{font-size:.55em}
+.hero p{color:var(--muted)}
+.tgl{font:inherit;font-size:14px;background:var(--surface);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:6px 14px;cursor:pointer;margin-top:12px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);margin:0 -16px;padding:0 16px}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;position:relative}
+.nav ul::-webkit-scrollbar{display:none}.nav li{margin:0}
+.nav a{display:block;padding:12px;font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.nav a.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+section{margin-top:36px}
+h2{font-size:clamp(22px,4vw,28px);line-height:1.25;margin:0 0 8px;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+h3{font-size:18px;margin:30px 0 8px}h4{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px}ul,ol{margin:0 0 10px;padding-left:22px}li{margin:5px 0}
+.box{border:1px solid var(--line);border-left-width:5px;border-radius:10px;padding:12px 14px;margin:12px 0}
+.box>.tag{display:block;font-size:13px;font-weight:600;margin-bottom:4px}.box>:last-child{margin-bottom:0}
+.doc{border-left-color:var(--blue);background:var(--blue-bg)}.doc>.tag{color:var(--blue)}
+.key{border-left-color:var(--red);background:var(--red-bg)}.key>.tag{color:var(--red)}
+.case{border-left-color:var(--green);background:var(--green-bg)}.case>.tag{color:var(--green)}
+.mine{border-left-color:var(--amber);background:var(--amber-bg)}.mine>.tag{color:var(--amber)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.legend span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--surface2)}tr:last-child td{border-bottom:0}td:first-child{font-weight:600}
+.flow{display:flex;gap:24px;margin:14px 0;align-items:stretch}
+.step{flex:1 1 0;min-width:0;position:relative;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:10px;font-size:14.5px}
+.step b{display:block;color:var(--accent);margin-bottom:2px}
+.flow .step:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+@media (max-width:760px){.flow{flex-direction:column}.flow .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-25px;transform:translateX(-50%)}}
+.note{font-size:14px;color:var(--muted);margin:-4px 0 12px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:12px 0}
+.cards>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.cards b{display:block;color:var(--accent)}
+.mx{display:grid;grid-template-columns:84px 1fr 1fr;gap:6px;margin:14px 0;font-size:14.5px}
+.mx .h{font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px}
+.mx .c{border:1px solid var(--line);border-radius:10px;padding:10px}.mx .c b{display:block}
+.s1{background:var(--green-bg)}.s2{background:var(--blue-bg)}.s3{background:var(--amber-bg)}.s4{background:var(--red-bg)}
+@media (max-width:520px){.mx{grid-template-columns:58px 1fr 1fr;gap:4px;font-size:13px}.mx .c{padding:7px}}
+.fx{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px;margin:12px 0;text-align:center}
+.fx>b{display:block;color:var(--accent);margin-bottom:6px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;margin:0 8px;font-size:14.5px}
+.frac span:first-child{border-bottom:2px solid var(--text);padding:0 6px 3px}.frac span:last-child{padding:3px 6px 0}
+.down{text-align:center;color:var(--muted);font-size:20px;line-height:1;margin:4px 0}
+.ctr{text-align:center;background:var(--blue-bg);border:1px solid var(--blue);border-radius:10px;padding:10px;font-weight:600}
+details.pi{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:14px 0}
+details.pi summary{cursor:pointer;padding:10px 14px;font-weight:600;color:var(--accent)}details.pi .in{padding:0 14px 10px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.qt{font-weight:600;margin:0 0 10px}.qn{color:var(--muted);font-size:13px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover{border-color:var(--accent)}.opt.ok{background:var(--green-bg);border-color:var(--green)}.opt.no{background:var(--red-bg);border-color:var(--red)}.opt[disabled]{cursor:default}
+.exp{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--blue-bg);font-size:15px}.q.done .exp{display:block}
+.score{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-align:center;font-weight:600;margin-top:12px}
+.btn{font:inherit;background:var(--accent);color:var(--surface);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+footer{margin-top:40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+
+/* red-grey theme */
+:root{--fh:Manrope,system-ui,sans-serif;--grad:linear-gradient(110deg,#CF3F44,#C4343A 55%,#B02E34)}
+h1,h2,h3,h4{font-family:var(--fh);color:var(--ink);letter-spacing:-.01em}b{color:var(--ink);font-weight:600}
+.wrap{max-width:960px}
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+#top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;padding-bottom:0}
+.brand{font-family:var(--fh);font-weight:800;font-size:15px;color:var(--ink);white-space:nowrap;text-decoration:none}
+.nav{position:static;background:none;border:0;margin:0 0 0 auto;padding:0;min-width:0}
+.nav a{font-family:var(--fh);font-weight:700;font-size:13px;color:var(--ink);padding:6px 11px;border:0;border-radius:999px}
+.nav a.on{background:var(--red);color:#fff;border:0}
+.tgl{font-family:var(--fh);font-weight:700;font-size:12.5px;margin:0;flex:none;color:var(--ink);border:1.5px solid var(--line)}
+#bar{height:4px;background:var(--grad);width:0}
+@media (max-width:640px){.brand{display:none}.nav{margin-left:0;flex:1}}
+.hero{padding-top:40px}.crumb{font-family:var(--fh);font-weight:800;color:var(--red);letter-spacing:.06em}
+.hero h1{font-size:clamp(32px,6vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.rule{width:56px;height:5px;background:var(--grad);border-radius:99px;margin:14px 0 18px}
+section{margin-top:56px;padding-top:8px}
+.sbig{display:inline-block;font-family:var(--fh);font-weight:800;font-size:12.5px;letter-spacing:.1em;color:var(--red);background:var(--red-bg);padding:3px 11px;border-radius:999px;margin-bottom:12px}
+h2{border:0;padding:0;font-weight:800;font-size:clamp(26px,4.4vw,36px)}
+h2::after{content:"";display:block;width:56px;height:5px;background:var(--grad);border-radius:99px;margin-top:12px}
+h3{border-left:5px solid var(--red);padding-left:10px;font-weight:800}
+.step,.cards>div,.mx .c,.tw,.fx,details.pi,.q,.ctr{border-radius:14px}
+.step{border-top:1px solid var(--line)}.step b,.cards b{font-family:var(--fh);font-weight:800;color:var(--ink)}
+.cards>div{border-top:3px solid var(--red)}
+th{font-family:var(--fh);color:var(--ink)}td:first-child{color:var(--ink)}
+.box{border-radius:12px}
+.doc{border-left-color:var(--muted)}.doc>.tag{color:var(--ink)}
+.case{border-left-color:var(--ink)}
+.mine{border:1.5px dashed var(--muted)}
+.s1{background:var(--surface)}.s2{background:var(--surface2)}.s3{background:var(--surface2)}.s4{background:var(--red-bg)}
+.ctr{border-color:var(--red);background:var(--red-bg);color:var(--ink)}
+.opt.ok{background:#E6F4EA;border-color:#1D7A45;color:#14502E}
+.opt.no{background:var(--red-bg);border-color:var(--red)}
+.btn{background:var(--red);color:#fff;border-radius:999px;font-family:var(--fh)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+</style>
+</head>
+<body>
+<div id="top"><div class="wrap"><a class="brand" href="#map">SHRM-CP · E&amp;R</a><nav class="nav" aria-label="Contents"><ul>
+<li><a href="#map">Overview</a></li><li><a href="#s1">1. Understanding</a></li><li><a href="#s2">2. Assessing</a></li><li><a href="#s3">3. Programs</a></li><li><a href="#s4">4. Performance Mgmt</a></li><li><a href="#s5">5. Evaluating</a></li><li><a href="#cheat">Cheat sheet</a></li><li><a href="#quiz">Quiz</a></li>
+</ul></nav><button class="tgl" id="tgl" type="button">Ẩn tiếng Việt</button></div><div id="bar"></div></div>
+<div class="wrap">
+<header class="hero">
+<p class="crumb">SHRM-CP · HR Expertise: People · Weeks 3-4 (plan adapted from a Mometrix study guide)<span class="vi">Tuần 3-4 của lộ trình (nguồn lộ trình: study guide của Mometrix, bên thứ ba)</span></p>
+<h1>Employee Engagement &amp; Retention<span class="vi">Gắn kết và giữ chân nhân viên</span></h1><div class="rule"></div>
+<p>Source: SHRM_2025_People file, Employee Engagement &amp; Retention section. English is the main text; Vietnamese is a study aid. Diagrams are redrawn by me from the text.<span class="vi">Nguồn: file SHRM_2025_People. Hình do mình vẽ lại từ phần chữ, không phải bản gốc của các Exhibit.</span></p>
+<div class="legend"><span><i style="background:var(--muted)"></i>From the source · Từ tài liệu</span><span><i style="background:var(--red)"></i>Key Content</span><span><i style="background:var(--ink)"></i>Case</span><span style="border:1.5px dashed var(--muted)">My additions · Mình bổ sung</span></div>
+</header>
+
+
+<section id="map"><span class="sbig">OVERVIEW</span><br>
+<h2>Overview<span class="vi">Tổng quan</span></h2>
+<p>Activities aimed at retaining talent, improving the employee–organization relationship, creating a thriving and energized workforce, and setting appropriate performance expectations at all levels.<span class="vi">Các hoạt động giữ chân nhân tài, cải thiện quan hệ nhân viên và tổ chức, tạo lực lượng lao động tràn năng lượng, và đặt kỳ vọng hiệu suất phù hợp ở mọi cấp.</span></p>
+<div class="flow">
+<div class="step"><b>1. Understand</b>What engagement and retention are, and what drives them.<span class="vi">Hiểu khái niệm và yếu tố tác động.</span></div>
+<div class="step"><b>2. Assess</b>Surveys and stay interviews.<span class="vi">Đo hiện trạng.</span></div>
+<div class="step"><b>3. Develop programs</b>Across the whole employee life cycle.<span class="vi">Chương trình theo vòng đời nhân viên.</span></div>
+<div class="step"><b>4. Manage performance</b>Standards, appraisal, feedback.<span class="vi">Quản lý hiệu suất.</span></div>
+<div class="step"><b>5. Evaluate</b>Engagement and retention metrics.<span class="vi">Đánh giá chiến lược.</span></div>
+</div>
+<p class="note">The five blocks follow the headings in the file. The arrows are my way of linking them.<span class="vi">Năm khối theo tiêu đề trong file; mũi tên là cách mình nối để dễ nhớ.</span></p>
+</section>
+
+<section id="s1"><span class="sbig">PART 1</span><br>
+<h2>1. Understanding Engagement and Retention<span class="vi">Hiểu về gắn kết và giữ chân</span></h2>
+<p>Employee engagement leverages employees' full talents through a mutually beneficial relationship in which they feel heard and valued. It is <b>broader</b> than satisfaction, commitment and morale, and it is <b>outcome-driven</b>. Most HR professionals define it as organizational commitment (desire to stay) plus willingness to "go the extra mile" (discretionary effort).<span class="vi">Engagement là quan hệ đôi bên cùng có lợi, nhân viên thấy được lắng nghe và coi trọng. Rộng hơn satisfaction, commitment, morale và hướng tới kết quả. Gồm cam kết ở lại và sẵn sàng nỗ lực vượt yêu cầu.</span></p>
+
+<h3>1.1 Two models of engagement<span class="vi">Hai mô hình định nghĩa engagement</span></h3>
+<h4>Schaufeli &amp; Bakker: the opposite of burnout<span class="vi">Đối lập với burnout</span></h4>
+<div class="cards"><div><b>Vigor</b>High energy and effort.<span class="vi">Nhiều năng lượng, bỏ công sức.</span></div><div><b>Dedication</b>Involved, proud, enthusiastic.<span class="vi">Dấn thân, tự hào, nhiệt huyết.</span></div><div><b>Absorption</b>Fully concentrated and engrossed.<span class="vi">Tập trung, đắm chìm.</span></div></div>
+<h4>Macey &amp; Schneider: three facets<span class="vi">Ba khía cạnh</span></h4>
+<div class="flow"><div class="step"><b>Trait engagement</b>Personality: curiosity, desire to be involved. Relevant to recruiting.<span class="vi">Tố chất cá nhân; dùng khi tuyển dụng.</span></div><div class="step"><b>State engagement</b>Shaped by workplace conditions (task variety, participation). Under management's control.<span class="vi">Do điều kiện làm việc; quản lý can thiệp được.</span></div><div class="step"><b>Behavioral engagement</b>Visible effort and higher performance. Can occur when trait AND state are present.<span class="vi">Thể hiện qua nỗ lực; có thể xảy ra khi có cả hai.</span></div></div>
+<div class="box key"><span class="tag">Key Content</span><p><b>Transactional engagement</b> is a façade: people act engaged (long hours, positive survey answers) because it is expected or rewarded, but do not feel it. It is linked to negative well-being. <b>Employee involvement</b> is different from engagement: it means bringing employees into decisions and improvement initiatives, which can boost engagement.<span class="vi">Transactional engagement là gắn kết giả vì phần thưởng hoặc áp lực, gắn với well-being tiêu cực. Involvement khác engagement: là đưa nhân viên vào ra quyết định và cải tiến.</span></p></div>
+
+<h3>1.2 Benefits: Gallup Q12 meta-analysis (2020)<span class="vi">Lợi ích của engagement</span></h3>
+<p>Median difference between top-quartile and bottom-quartile engagement units:<span class="vi">Chênh lệch trung vị giữa nhóm 25% gắn kết cao nhất và 25% thấp nhất:</span></p>
+<div class="tw"><table><tr><th>Higher in engaged units<span class="vi">Chỉ số tốt</span></th><th>Difference</th><th>Problem metrics (lower is better)<span class="vi">Chỉ số xấu, giảm là tốt</span></th><th>Difference</th></tr><tr><td>Customer loyalty/engagement</td><td>10%</td><td>Turnover (high-turnover orgs / low-turnover orgs)</td><td>18% / 43%</td></tr><tr><td>Profitability</td><td>23%</td><td>Safety incidents</td><td>64%</td></tr><tr><td>Sales productivity</td><td>18%</td><td>Shrinkage (thefts)</td><td>28%</td></tr><tr><td>Production records productivity</td><td>14%</td><td>Absenteeism</td><td>81%</td></tr><tr><td>Well-being (thriving)</td><td>66%</td><td>Quality (defects)</td><td>41%</td></tr><tr><td>Organizational citizenship</td><td>13%</td><td></td><td></td></tr></table></div>
+
+<h3>1.3 Drivers of engagement<span class="vi">Yếu tố thúc đẩy engagement</span></h3>
+<h4>Four drivers consistent worldwide<span class="vi">4 yếu tố chung toàn cầu</span></h4>
+<div class="cards"><div><b>The work itself</b>Including development opportunities.<span class="vi">Bản thân công việc, cơ hội phát triển.</span></div><div><b>Leadership</b>Confidence and trust in leaders.<span class="vi">Niềm tin vào lãnh đạo.</span></div><div><b>Recognition &amp; rewards</b><span class="vi">Ghi nhận và phần thưởng.</span></div><div><b>Communication</b>Timely and orderly.<span class="vi">Truyền thông kịp thời, mạch lạc.</span></div></div>
+<p>Globally: avoid an ethnocentric, headquarters-defined approach; use valid research, not stereotypes; interpret survey results against national norms.<span class="vi">Không áp cách của trụ sở; dùng nghiên cứu thay vì định kiến; đọc kết quả theo chuẩn từng quốc gia.</span></p>
+
+<h4>Aon Hewitt: Say – Stay – Strive</h4>
+<div class="cards"><div><b>Say</b>Speaks positively about the organization.<span class="vi">Nói tốt về tổ chức.</span></div><div><b>Stay</b>Strong sense of belonging.<span class="vi">Muốn gắn bó.</span></div><div><b>Strive</b>Motivated, exerts effort.<span class="vi">Nỗ lực vì thành công.</span></div></div>
+<p>Aon's work experience factors (Exhibit 2-45), all within the organization's control: <b>Engaging leadership</b> (senior leadership, manager), <b>Talent focus</b>, <b>The work</b>, <b>The basics</b>, <b>Agility</b>.<span class="vi">Năm nhóm yếu tố trải nghiệm công việc, đều trong tầm kiểm soát của tổ chức. Bảng gốc bị lệch cột trong bản chữ nên mình chỉ ghi tên nhóm và ví dụ chắc chắn; xem Exhibit 2-45 để biết chi tiết.</span></p>
+
+<h3>1.4 Engagement × well-being (Exhibit 2-46)<span class="vi">Gắn kết kết hợp well-being</span></h3>
+<p>Towers Watson: well-being is <b>physical</b> (health, energy), <b>psychological</b> (stress, optimism, control) and <b>social</b> (relationships, work/life balance, respect).<span class="vi">Well-being gồm thể chất, tâm lý và xã hội.</span></p>
+<div class="mx"><div class="h"></div><div class="h">High well-being</div><div class="h">Low well-being</div>
+<div class="h">High engagement</div><div class="c s1"><b>Most productive and happiest</b><span class="vi">Năng suất và hạnh phúc nhất.</span></div><div class="c s3"><b>Burnout and flight risk</b>Productive, but more likely to leave.<span class="vi">Năng suất cao nhưng dễ kiệt sức, dễ nghỉ.</span></div>
+<div class="h">Low engagement</div><div class="c s2"><b>Stay but not committed</b>Less committed to goals.<span class="vi">Ở lại nhưng ít cam kết.</span></div><div class="c s4"><b>Contribute the least</b><span class="vi">Đóng góp ít nhất.</span></div></div>
+<p>Well-being is also affected by forces outside the organization's control (economy, technology, environment); adapt practices to them.<span class="vi">Well-being còn chịu yếu tố ngoài tầm kiểm soát; cần thích ứng.</span></p>
+
+<h3>1.5 Engagement and culture (Exhibit 2-47)<span class="vi">Gắn kết và văn hóa tổ chức</span></h3>
+<div class="tw"><table><tr><th>Culture type</th><th>Characteristics</th></tr><tr><td>Authoritarian</td><td>Power sits with top management; no employee involvement in decisions or goals.<span class="vi">Quyền lực ở cấp cao nhất.</span></td></tr><tr><td>Mechanistic</td><td>Clear tasks, formal rules and SOPs; accountability is key.<span class="vi">Quy tắc, quy trình, trách nhiệm rõ.</span></td></tr><tr><td>Participative</td><td>Collaborative decisions and group problem solving.<span class="vi">Cùng ra quyết định.</span></td></tr><tr><td>Learning</td><td>Shared, continuous learning; room to experiment and take some risks.<span class="vi">Học liên tục, được thử nghiệm.</span></td></tr><tr><td>High-performance</td><td>Talent is championed; innovation, performance, customer focus, personalized experience driven bottom-up.<span class="vi">Đề cao nhân tài, dẫn dắt từ dưới lên.</span></td></tr></table></div>
+<p>HR asks: What culture have we created? Does it support strategic goals? How can it be expressed to increase engagement?<span class="vi">Ta đã tạo văn hóa gì? Có hỗ trợ chiến lược không? Thể hiện thế nào để tăng gắn kết?</span></p>
+
+<h3>1.6 Managers and engagement<span class="vi">Vai trò của quản lý</span></h3>
+<div class="box key"><span class="tag">Key Content</span><p>Managers are one of the most important components of engagement. They show gratitude, amplify accomplishments and communicate well and often, emphasizing positive feedback. HR actively supports managers.<span class="vi">Quản lý là một trong những yếu tố quan trọng nhất: biết cảm ơn, nêu bật thành tích, trao đổi thường xuyên. HR hỗ trợ quản lý.</span></p></div>
+<h4>Ryan &amp; Deci: three psychological needs<span class="vi">3 nhu cầu tâm lý</span></h4>
+<div class="cards"><div><b>Competence</b><span class="vi">Cảm thấy đủ năng lực.</span></div><div><b>Autonomy</b><span class="vi">Được tự chủ.</span></div><div><b>Relatedness</b><span class="vi">Được kết nối.</span></div></div>
+<h4>Lewis et al.: 11 management competencies in 3 themes (Exhibit 2-49)<span class="vi">11 năng lực quản lý, 3 nhóm</span></h4>
+<div class="tw"><table><tr><th>Theme</th><th>Competencies</th></tr><tr><td>Supporting employee growth<span class="vi">Hỗ trợ phát triển</span></td><td>Autonomy and empowerment; Development; Feedback, praise and recognition</td></tr><tr><td>Interpersonal style and integrity<span class="vi">Ứng xử và chính trực</span></td><td>Individual interest; Availability (regular one-to-ones); Personal manner; Ethics</td></tr><tr><td>Monitoring direction<span class="vi">Định hướng và giám sát</span></td><td>Reviewing and guiding; Clarifying expectations; Managing time and resources; Following processes and procedures</td></tr></table></div>
+<h4>Corporate Leadership Council: top levers (Exhibit 2-48)<span class="vi">Đòn bẩy gắn kết; nhóm quản lý chiếm đa số</span></h4>
+<div class="tw"><table><tr><th>Group</th><th>Examples</th></tr><tr><td>Culture and performance traits</td><td>Internal communication; reputation of integrity; innovation</td></tr><tr><td>Day-to-day work</td><td>Connection to strategy; job's importance to success; knowing how to complete projects</td></tr><tr><td>Manager characteristics</td><td>Commitment to diversity; honesty; sets realistic expectations; right people in right roles; cares about employees; defends direct reports</td></tr></table></div>
+
+<h3>1.7 Challenges and business case<span class="vi">Thách thức và business case</span></h3>
+<p><b>External:</b> global competition, economic pressure, technology and digitization, restructuring, blurred work/life boundaries. <b>Internal:</b> leaders believe there is no time or resource for engagement, so HR must make the business case.<span class="vi">Bên ngoài: cạnh tranh, kinh tế, số hóa, tái cấu trúc. Bên trong: lãnh đạo cho là không đủ thời gian, nguồn lực.</span></p>
+<p>Against digitization, HR should: understand the legacy workforce; identify new skills needed; use simulation and scenario planning; sustain a strong employee value proposition (EVP); champion systems thinking and collaboration.<span class="vi">Ứng phó số hóa: hiểu lực lượng hiện có, xác định kỹ năng mới, dự báo bằng kịch bản, giữ EVP mạnh, cổ vũ tư duy hệ thống.</span></p>
+<h4>A sustainable engagement strategy<span class="vi">5 điều kiện để duy trì</span></h4>
+<div class="cards"><div><b>Commit long-term</b>More than just a survey.</div><div><b>Measure consistently</b>Predictable schedule.</div><div><b>Connect to business results</b></div><div><b>Seek employee input</b>E.g. quarterly town hall.</div><div><b>Gain leadership support</b>Make engagement a core value.</div></div>
+<h4>Profit chain (Exhibit 2-50)<span class="vi">Chuỗi tác động lên lợi nhuận</span></h4>
+<div class="ctr">Employee engagement</div><div class="down">↓</div>
+<div class="cards"><div><b>Retention</b></div><div><b>Customer loyalty</b></div><div><b>Productivity</b></div><div><b>Safety</b></div></div>
+<div class="down">↓</div><div class="ctr">Healthier bottom line (indirect impact)<span class="vi">Tác động chủ yếu là gián tiếp</span></div>
+<div class="box doc"><span class="tag">From the source · Từ tài liệu</span><p>Great Place to Work: engaged employees who trust management perform 20% better; half the voluntary turnover of competitors; listed "100 Best" companies outperform major stock indices by 300%. Hewitt: 60–70% engaged → 24.2% total shareholder return (TSR); 49–60% → 9.1%; 25% or fewer → negative TSR.</p></div>
+
+<h3>1.8 Retention<span class="vi">Giữ chân</span></h3>
+<div class="box key"><span class="tag">Key Content</span><p>Retention is the ability to keep talented employees. Organizations aim to <b>keep high performers and exit low performers</b>.<span class="vi">Giữ người giỏi, để người kém rời đi.</span></p></div>
+<div class="tw"><table><tr><th>Turnover type</th><th>Examples</th></tr><tr><td>Voluntary<span class="vi">Tự nguyện</span></td><td>Better job, following a partner, returning to school, dissatisfaction</td></tr><tr><td>Involuntary<span class="vi">Không tự nguyện</span></td><td>Dismissal for poor performance, job eliminated by merger or restructuring</td></tr></table></div>
+<p><b>Consequences:</b> wasted hiring investment; lost training, knowledge and skills; lower morale and productivity; harder to sustain a diverse workforce; time to rehire and retrain; lost opportunity cost.<span class="vi">Hậu quả: mất chi phí tuyển, mất tri thức, giảm tinh thần, khó duy trì đa dạng, mất cơ hội.</span></p>
+<p><b>High performers stay when:</b> work is meaningful; extra effort is recognized; they have tools and resources; performance management is fair, consistent, transparent; incentives and perks are appealing.<span class="vi">Người giỏi ở lại khi: việc có ý nghĩa, được ghi nhận, đủ công cụ, đánh giá công bằng, đãi ngộ hấp dẫn.</span></p>
+<p><b>Embeddedness:</b> the more embedded in job and community, the more likely to stay (e.g. "friend at work"). Retention starts at branding and recruiting: clear KSAs, cultural fit, competitive pay and benefits, realistic job previews.<span class="vi">Càng gắn rễ càng khó rời. Giữ chân bắt đầu từ thương hiệu và tuyển dụng.</span></p>
+<div class="box doc"><span class="tag">From the source · Từ tài liệu: Exhibit 2-51</span><ul><li>Treat retention of key employees as a strategic part of talent management.</li><li>Know what motivates each workforce segment; research trends continuously.</li><li>Understand why people stay and why they leave.</li><li>Link retaining and developing talent to managers' evaluations and rewards.</li><li>Keep employees informed of direction and plans.</li><li>Monitor retention and turnover rates; align systems and processes.</li></ul><span class="vi">Coi giữ chân là chiến lược, hiểu động lực từng nhóm, gắn với đánh giá quản lý, theo dõi chỉ số.</span></div>
+<div class="box case"><span class="tag">Case in the source · Case trong tài liệu: engineering company</span><p>Highly skilled workers were leaving over low pay and stressful schedules. The HR business partner showed leaders the <b>bottom-line cost of acting and of not acting</b>, and focused on two quick actions (salary adjustment, schedule framework). Approved unanimously, implemented within four weeks.<span class="vi">HRBP nêu chi phí của cả làm và không làm, tập trung hai hành động nhanh: chỉnh lương và lịch làm việc.</span></p></div>
+<details class="pi"><summary>Proficiency indicators &amp; key concepts</summary><div class="in"><ul><li>Coaches supervisors on positive working relationships.</li><li>Collaborates with business leaders on a strategy for a positive employee experience and engaged workforce.</li><li>Key concepts: developing culture; culture's influence on outcomes; job-attitude theories (engagement, satisfaction, commitment, involvement); culture types.</li></ul></div></details>
+</section>
+<section id="s2"><span class="sbig">PART 2</span><br>
+<h2>2. Assessing Employee Engagement<span class="vi">Đánh giá mức độ gắn kết</span></h2>
+<div class="tw"><table><tr><th></th><th>Employee surveys<span class="vi">Khảo sát</span></th><th>Stay interviews<span class="vi">Phỏng vấn giữ chân</span></th></tr><tr><td>Strength</td><td>Large amount of analyzable data.<span class="vi">Nhiều dữ liệu.</span></td><td>One-on-one depth; builds trust and two-way communication.<span class="vi">Đi sâu, tạo niềm tin.</span></td></tr><tr><td>Who runs it</td><td>Internal or third-party vendor</td><td>Ideally the employee's manager (HR trains managers)</td></tr><tr><td>Format</td><td>Opinion or engagement survey</td><td>Structured questions, conversational, usually under 30 minutes</td></tr></table></div>
+<p>The two tools are <b>complementary</b>. A stay interview is preferable to an exit interview: at exit, it is usually too late.<span class="vi">Hai công cụ bổ sung nhau. Stay interview tốt hơn exit interview vì còn kịp thay đổi. Sau phỏng vấn, HR và quản lý debrief để tìm mẫu chung.</span></p>
+
+<h3>2.1 Job design: four techniques<span class="vi">4 kỹ thuật thiết kế công việc</span></h3>
+<div class="mx" style="grid-template-columns:1fr 1fr">
+<div class="c s2"><b>Job enlargement → horizontal</b>More tasks at the same skill and responsibility level.<span class="vi">Mở rộng ngang: thêm việc cùng cấp.</span></div>
+<div class="c s1"><b>Job enrichment ↑ vertical</b>More responsibility, decision making and control.<span class="vi">Làm giàu dọc: thêm trách nhiệm, quyền quyết định.</span></div>
+<div class="c s3"><b>Job rotation ⇄</b>Moving between different jobs.<span class="vi">Luân chuyển.</span></div>
+<div class="c s4"><b>Work simplification ↓</b>Less complexity and bureaucracy, more efficiency.<span class="vi">Giảm phức tạp, thủ tục.</span></div></div>
+
+<h3>2.2 What to assess<span class="vi">Đánh giá những gì</span></h3>
+<h4>Four key areas (Exhibit 2-52)</h4>
+<div class="tw"><table><tr><th>Area</th><th>Characteristics</th></tr><tr><td>Leadership characteristics</td><td>Cares about employees; communicates goals; trustworthy</td></tr><tr><td>Team practices</td><td>Understands customers; excels at strategy; rewards added value</td></tr><tr><td>Organizational values</td><td>Values employees; customer-focused; gives back</td></tr><tr><td>Work itself</td><td>Connected to strategy; challenging and meaningful</td></tr></table></div>
+<h4>SHRM categories<span class="vi">Nhóm hoạt động theo SHRM</span></h4>
+<div class="tw"><table><tr><th>Category</th><th>Examples</th></tr><tr><td>Career development</td><td>Job design changes, dual career ladders, fast-track programs, mentoring, cross-training, tuition reimbursement, internal mobility</td></tr><tr><td>Relationship with management</td><td>Communication with senior management, autonomy, recognition</td></tr><tr><td>Compensation and benefits</td><td>Overall pay, market competitiveness, flexibility, medical benefits</td></tr><tr><td>Work environment</td><td>Meaningful job, culture, coworkers, link to business goals, interesting work</td></tr></table></div>
+<p><b>Dual career ladder:</b> career path for professional and technical people outside management.<span class="vi">Lộ trình thăng tiến chuyên môn, không cần làm quản lý.</span></p>
+
+<h3>2.3 Surveys<span class="vi">Khảo sát</span></h3>
+<div class="cards"><div><b>Opinion survey</b>Specific issues (a process, safety). Almost always internal.<span class="vi">Hỏi ý kiến về vấn đề cụ thể.</span></div><div><b>Engagement survey</b>Satisfaction, commitment, morale, culture perceptions.<span class="vi">Đo mức gắn kết.</span></div><div><b>Pulse survey</b>Brief, frequent, specific issue or segment, between annual surveys.<span class="vi">Khảo sát nhanh giữa kỳ.</span></div></div>
+<p>Internal design focuses on your organization; third-party saves time and allows benchmarking. The real value is <b>measuring improvement over regular periods</b>.<span class="vi">Giá trị thật nằm ở việc đo tiến bộ theo chu kỳ.</span></p>
+<p><b>Benefits:</b> direct assessment; shows views matter; builds trust <b>if results are acted on</b>; can improve customer satisfaction; early warning of problems.<span class="vi">Lợi ích: tạo "voice of the employee", phát hiện sớm vấn đề.</span></p>
+<div class="box doc"><span class="tag">From the source · Từ tài liệu: Gallup Q12 questions</span><ol><li>Know what is expected of you?</li><li>Have materials and equipment?</li><li>Opportunity to do what you do best every day?</li><li>Recognition or praise in the past seven days?</li><li>Someone cares about you as a person?</li><li>Someone encourages your development?</li><li>Do your opinions count?</li><li>Does the mission make your job feel important?</li><li>Coworkers committed to quality?</li><li>Have a best friend at work?</li><li>Progress discussed in the past six months?</li><li>Opportunities to learn and grow in the past year?</li></ol></div>
+
+<h3>2.4 Running a survey<span class="vi">Triển khai khảo sát</span></h3>
+<div class="flow"><div class="step"><b>Plan</b>Timeline and resources for all phases before launch.</div><div class="step"><b>Design</b>Link questions to business objectives.</div><div class="step"><b>Administer</b>Explain purpose; protect confidentiality and anonymity.</div><div class="step"><b>Communicate</b>Aggregate and by business unit.</div><div class="step"><b>Act</b>Prioritize, act, track, report.</div></div>
+<p class="note">Sequence arranged by me from the text.<span class="vi">Trình tự do mình sắp xếp từ nội dung chữ.</span></p>
+<h4>Design guidelines<span class="vi">Nguyên tắc thiết kế</span></h4>
+<ul><li>Repeat some questions yearly to keep a baseline.<span class="vi">Giữ câu hỏi cố định để so sánh.</span></li><li>Neutral or positive wording; avoid loaded questions.<span class="vi">Từ ngữ trung tính, tránh câu gài.</span></li><li>Focus on everyday behaviors.<span class="vi">Hỏi về hành vi hằng ngày.</span></li><li>Reasonable length; tailor vendor questions.<span class="vi">Độ dài hợp lý, tùy chỉnh.</span></li><li>Question choice signals what the organization values; add a few open comments.</li></ul>
+<h4>Issues to expect<span class="vi">Vấn đề thường gặp</span></h4>
+<ul><li>Honest criticism: if management cannot accept it, consider not surveying.</li><li>Pay, cafeteria food and appraisal process are usually rated low; ask only if prepared to address them.</li><li>HR is usually criticized too.</li><li>Translation accuracy; cultural acceptance (e.g. some hierarchical Asian cultures).</li></ul>
+<div class="box key"><span class="tag">Key Content</span><p>The organization <b>must act, and be seen to act</b>. Poorly handled surveys can harm engagement. Not every issue can be fixed: prioritize and explain what, why and how.<span class="vi">Phải hành động và để nhân viên thấy. Khảo sát mà bỏ xó còn làm giảm gắn kết.</span></p></div>
+<p><b>Finding drivers:</b> statistical modeling, focus groups, or survey items. Identify drivers every survey (they change and differ by group); choose those realistic to address; make plans measurable; track and communicate.<span class="vi">Xác định driver ở mỗi lần khảo sát, chọn việc khả thi, đo được.</span></p>
+
+<h3>2.5 Online surveys (Exhibit 2-53)</h3>
+<div class="tw"><table><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Higher response rates, no lost mail</td><td>Everyone needs a computer and basic literacy</td></tr><tr><td>Faster, real-time results</td><td>Accurate email addresses required</td></tr><tr><td>Better open-ended answers, easy analysis</td><td>Pilot testing critical; secure server needed</td></tr><tr><td>No interviewer bias</td><td>May be confidential but NOT anonymous</td></tr></table></div>
+<p>An independent third party that reports only group results can provide both confidentiality and anonymity.<span class="vi">Muốn vừa bảo mật vừa ẩn danh: dùng bên thứ ba, chỉ trả kết quả theo nhóm.</span></p>
+
+<h3>2.6 Bob Kelleher's 11 lessons<span class="vi">11 bài học</span></h3>
+<ol><li>Don't survey unless leaders commit to act.</li><li>Partner with a consulting firm (benchmark, confidentiality).</li><li>Set the stage with a communication plan.</li><li>Have the consultant brief top leaders.</li><li>Form a cross-sectional committee (leaders and employees equally).</li><li>Form local subcommittees and champions.</li><li>Use a common action plan template.</li><li>Keep it simple; execute; budget what you promise.</li><li>Plan follow-up feedback.</li><li>No new survey until you have a response plan.</li><li>Invest less in technology, more in post-survey action.</li></ol>
+<span class="vi">Ý chính: cam kết hành động trước khi khảo sát; không hứa quá khả năng; đầu tư vào khâu sau khảo sát.</span>
+<div class="box case"><span class="tag">Case in the source · Case trong tài liệu: auto parts manufacturer</span><p>An OED director saw turnover (ages 25–34), low engagement, weak manager feedback, grievances, absenteeism and exit data in engineering. She built a <b>"wall of data"</b>: one data point can be dismissed, not all of them together.<span class="vi">Ghép nhiều nguồn dữ liệu để chứng minh nhân viên nghỉ không chỉ vì tiền.</span></p></div>
+<details class="pi"><summary>Proficiency indicators &amp; key concepts</summary><div class="in"><ul><li>Identifies opportunities for more engaging jobs (enrichment, enlargement).</li><li>Communicates survey results; designs and communicates action plans.</li><li>Key concepts: job design principles; methods (focus groups, stay interviews, surveys).</li></ul></div></details>
+</section>
+
+<section id="s3"><span class="sbig">PART 3</span><br>
+<h2>3. Engagement and Retention Programs<span class="vi">Chương trình gắn kết và giữ chân</span></h2>
+<p>Programs cover the <b>entire employee life cycle (ELC)</b>, from hiring to exit.<span class="vi">Phủ toàn bộ vòng đời nhân viên.</span></p>
+<h3>3.1 Employee life cycle (Exhibit 2-54)<span class="vi">Vòng đời nhân viên</span></h3>
+<div class="flow"><div class="step"><b>Recruitment</b>Relationship begins.<br><i>RJP</i><span class="vi">Mọi quy trình đến khi tuyển.</span></div><div class="step"><b>Integration</b>Tools, information, culture, people.<br><i>Personalized onboarding</i><span class="vi">Hội nhập.</span></div><div class="step"><b>Development</b>Training, goals, performance.<br><i>L&amp;D, recognition, WLB</i><span class="vi">Phát triển.</span></div><div class="step"><b>Transition / Departure</b>Promotion, transfer, resignation, retirement...<br><i>Exit interview, alumni</i><span class="vi">Chuyển tiếp hoặc rời đi.</span></div></div>
+<p class="note">The text calls phase four "Transition" and also "departure"; models vary. Italic practices are my mapping.<span class="vi">Tài liệu dùng cả hai tên. Dòng in nghiêng là mình ghép để dễ nhớ.</span></p>
+
+<h3>3.2 Practices during employment (Exhibit 2-55)<span class="vi">Thực hành trong thời gian làm việc</span></h3>
+<div class="tw"><table><tr><th>Area</th><th>To increase engagement</th><th>To increase commitment</th></tr><tr><td>Job enrichment</td><td>Meaning, variety, autonomy, coworker respect</td><td>Connect jobs to strategy; recruit internally</td></tr><tr><td>Learning and development</td><td>Skill training for performance, satisfaction, self-efficacy</td><td>Company investment in training; delivery that fits other commitments</td></tr><tr><td>Strategic compensation</td><td>Equitable pay; competitive pay; pay for performance (possible unintended effects); competency-based pay</td><td>Equitable exchange; flexible benefits and perks; retirement and seniority-graded pay</td></tr><tr><td>Performance and career management</td><td>Challenging aligned goals; positive feedback; unbiased appraisal; recognize voluntary contributions</td><td>Enable long-term success; facilitate work/life balance; value experienced employees</td></tr></table></div>
+<p>Retention issues can be diagnosed with <b>predictive attrition analysis</b>. Practices: career plans, job redesign, up/re-skilling, RJP, onboarding, suggestion mechanisms, work/life balance, rewards and recognition.<span class="vi">Dùng phân tích dự báo nghỉ việc để tìm nguyên nhân.</span></p>
+
+<h3>3.3 Realistic job preview (RJP)<span class="vi">Xem trước công việc thực tế</span></h3>
+<div class="box key"><span class="tag">Key Content</span><p>Any part of selection giving an applicant honest, complete information about the job and environment. Three objectives: (1) informed decision by the candidate; (2) portray the job objectively, <b>favorable and unfavorable</b>; (3) better match.<span class="vi">Thông tin trung thực cả mặt tốt và chưa tốt.</span></p></div>
+<p><b>Formats:</b> videos, tours, interviews with coworkers, simulations. <b>Effects:</b> realistic expectations, self-selection, higher satisfaction, less post-entry stress, lower turnover.<span class="vi">Giúp ứng viên tự sàng lọc và giảm nghỉ việc. "It pays to tell the truth."</span></p>
+<div class="box mine"><span class="tag">My addition · Mình bổ sung: example outside the source (hypothetical)</span><p>A Vietnamese design consultancy shows a candidate architect a typical week before a design submission deadline: revision rounds, overtime, site visits.<span class="vi">Công ty tư vấn thiết kế cho ứng viên KTS xem trước một tuần cao điểm nộp hồ sơ thiết kế: sửa phương án, làm thêm giờ, đi công trường.</span></p></div>
+<h3>3.4 Onboarding and suggestion mechanisms<span class="vi">Hội nhập và kênh góp ý</span></h3>
+<p><b>Personalized onboarding</b> introduces culture, structure and practices, adapted to the person; shortens time to performance; raises engagement and retention. Collect data to improve it.<span class="vi">Điều chỉnh theo từng người, đưa vào nhịp nhanh nhưng không vội.</span></p>
+<p><b>Suggestion mechanisms</b> (box, email, Slack): say which ideas are considered, which are not and why, and the timeline.<span class="vi">Phải phản hồi: ý nào làm, ý nào không, vì sao, khi nào.</span></p>
+
+<h3>3.5 Work/life balance (Exhibit 2-57)</h3>
+<div class="tw"><table><tr><th>Program</th><th>Examples</th></tr><tr><td>Flexible work arrangements</td><td>Flextime (core hours); job sharing; part-time; telecommuting; compressed workweek</td></tr><tr><td>Family assistance</td><td>Child care, elder care, adoption assistance</td></tr><tr><td>Employee assistance/development</td><td>Coaching, counseling referrals, financial and legal help, tuition</td></tr><tr><td>Convenience services</td><td>Banking, laundry, grocery, subsidized cafeteria</td></tr><tr><td>Leave and working hours</td><td>Parental leave, self-funded leave, overtime limits, sick and vacation days</td></tr><tr><td>Wellness and miscellaneous</td><td>Fitness, disease management, commuting, affinity groups, ergonomics</td></tr></table></div>
+<p><b>Affected by:</b> law, labor relations, organizational culture, national culture, maturity, market practice, employee needs, HR formalization.<span class="vi">Việc triển khai phụ thuộc luật, văn hóa, thị trường, nhu cầu nhân viên.</span></p>
+<div class="tw"><table><tr><th>Benefits to employers</th><th>Benefits to employees</th></tr><tr><td>Employer brand, attracts talent</td><td>Job and life satisfaction</td></tr><tr><td>Less absenteeism and turnover</td><td>Less stress</td></tr><tr><td>Lower health-care costs</td><td>Manage work and family</td></tr><tr><td>Engagement, productivity, customer retention</td><td>Commitment, self-esteem</td></tr></table></div>
+<div class="box key"><span class="tag">Key Content: Flexible staffing</span><ol><li>Select people suited to these roles.</li><li>Communicate expectations, reporting, outcomes.</li><li>Get IT support.</li><li>Performance management that covers flexible work.</li><li>Evaluate satisfaction and contribution continuously.</li><li>Evaluate cost-effectiveness against strategic goals.</li></ol></div>
+
+<h3>3.6 Rewards and recognition<span class="vi">Khen thưởng và ghi nhận</span></h3>
+<div class="tw"><table><tr><th>Recognition<span class="vi">Ghi nhận</span></th><th>Reward<span class="vi">Phần thưởng</span></th></tr><tr><td>Psychological needs: approval, distinction, growth</td><td>More transactional: financial and nonfinancial benefits in exchange for performance</td></tr></table></div>
+<p>Both are needed. Forms: year-end bonus, points-based system, <b>spot award</b> (one notable contribution), <b>peer recognition</b>.<span class="vi">Cần cả hai. Spot award là thưởng nóng.</span></p>
+<h4>B. F. Skinner (behaviorism)</h4>
+<div class="cards"><div><b>Positive reinforcement</b>ADD something valued (time off).<span class="vi">Thêm điều được thích.</span></div><div><b>Negative reinforcement</b>REMOVE something disliked (casual dress day).<span class="vi">Bỏ điều không thích. Không phải phạt.</span></div></div>
+<p><b>Nonfinancial:</b> praise, involvement, special training access, project teams, autonomy, awards, flexible schedule, better tools. Personalize and ask preferences.<span class="vi">Hỏi nhân viên thích được ghi nhận kiểu nào.</span></p>
+<div class="box key"><span class="tag">Key Content: Two design criteria</span><ol><li>Tie recognition to performance toward strategic goals and to values.</li><li>The form must be meaningful to the recipient.</li></ol><span class="vi">Gắn với mục tiêu, giá trị; hình thức có ý nghĩa với người nhận.</span></div>
+<div class="box doc"><span class="tag">From the source · Từ tài liệu: Research</span><p>Values-tied programs were nine times more likely to be rated excellent. Spending 1% or more of payroll on recognition: better recruiting, retention, financial results. HR's role: promote strategic recognition, tie it to values, encourage spending. Performance study: broad appraisal outcomes, resources, involvement in target setting and organizational justice link to engagement.</p></div>
+
+<h3>3.7 Separation and alumni<span class="vi">Nghỉ việc và mạng lưới cựu nhân viên</span></h3>
+<p>Layoffs: fair, humane, compliant (those who remain are watching). Voluntary exits: exit interviews reveal obstacles to engagement.<span class="vi">Cắt giảm công bằng, nhân văn, đúng luật; exit interview tìm rào cản.</span></p>
+<div class="cards"><div><b>Branding</b>Brand ambassadors.</div><div><b>New business</b>May return as clients.</div><div><b>Industry intelligence</b></div><div><b>Boomerangs</b>Former employees who return.</div><div><b>Referrals</b></div></div>
+<div class="box case"><span class="tag">Case in the source · Case trong tài liệu: IT/consulting</span><p>Competitors were winning employees. The HR director benchmarked pay, added work/life policies, appreciation, education perks and trained managers in ongoing feedback.<span class="vi">Chuẩn hóa lương theo thị trường, thêm WLB, ghi nhận, đào tạo quản lý phản hồi.</span></p></div>
+<details class="pi"><summary>Proficiency indicators &amp; key concepts</summary><div class="in"><ul><li>Designs and administers programs for experience and engagement (social events, telecommuting, recognition, job design, flexibility).</li><li>Surveys using best practices; monitors attitude, turnover, retention metrics.</li><li>Key concepts: recognition approaches; wellness (mental, financial, stress); life-cycle phases; retention practices; workplace flexibility.</li></ul></div></details>
+</section>
+<section id="s4"><span class="sbig">PART 4</span><br>
+<h2>4. Performance Management<span class="vi">Quản lý hiệu suất</span></h2>
+<p>The process of maintaining or improving job performance: standards, measurements and processes to discuss past and improve future performance. Done well, it drives engagement. Skill gaps → HR gap analysis → training, coaching, feedback.<span class="vi">Duy trì và nâng hiệu suất. Phát hiện thiếu kỹ năng thì HR phân tích gap và đề xuất can thiệp.</span></p>
+<h3>4.1 The system (Exhibit 2-60)<span class="vi">Hệ thống</span></h3>
+<div class="flow"><div class="step"><b>Organizational strategy and goals</b></div><div class="step"><b>Individual goals and contributions</b></div><div class="step"><b>Business results</b></div></div>
+<p class="note">↺ Results feed back into organizational goals.<span class="vi">Kết quả tác động trở lại mục tiêu tổ chức.</span></p>
+<p><b>Dashboard:</b> visual key metrics; keep only goal-relevant data; allows earlier correction; train users.<span class="vi">Dashboard giúp điều chỉnh sớm, không đợi hết chu kỳ.</span></p>
+<div class="box key"><span class="tag">Key Content: Fully effective only if</span><ol><li>Senior leaders support it.</li><li>Managers accept its value and know how to use it.</li><li>Employees are educated about it, including their right to respond.</li><li>It is regularly evaluated and realigned with strategy and culture.</li></ol></div>
+<h3>4.2 Performance standards<span class="vi">Tiêu chuẩn hiệu suất</span></h3>
+<div class="cards"><div><b>Behaviors</b>What to DO.<span class="vi">Làm gì.</span></div><div><b>Results</b>What to DELIVER.<span class="vi">Tạo ra gì.</span></div></div>
+<p>Standards must be objective, measurable, realistic, written.<span class="vi">Khách quan, đo được, thực tế, thành văn.</span></p>
+<div class="cards"><div><b>Quality</b>How well.</div><div><b>Quantity</b>How much.</div><div><b>Timeliness</b>By when.</div><div><b>Cost-effectiveness</b>Savings, budget.</div></div>
+<p><b>High-performance workplace:</b> executive support; positive, challenging environment; engagement; manager training (incl. legal) and accountability; continual feedback from many sources; resources; consistency.<span class="vi">Phản hồi liên tục, không chỉ lúc đánh giá.</span></p>
+<p><b>Evaluate the system (Pulakos):</b> track training and PM activity completion; managers review standards; senior review of alignment; check appraisal results match pay and promotion; get user feedback.<span class="vi">Kiểm tra kết quả đánh giá có khớp với tăng lương, thăng chức.</span></p>
+
+<h3>4.3 Appraisal purposes<span class="vi">Mục đích đánh giá</span></h3>
+<div class="cards"><div><b>Feedback and counseling</b></div><div><b>Allocate rewards and opportunities</b></div><div><b>Learn aspirations, plan development</b></div></div>
+<p>Communicate continuously; the appraisal should never be a surprise. 360-degree adds peers and subordinates.<span class="vi">Không để nhân viên bị bất ngờ.</span></p>
+<h3>4.4 Appraisal methods<span class="vi">Phương pháp đánh giá</span></h3>
+<div class="tw"><table><tr><th>Family</th><th>Method</th><th>Idea</th></tr><tr><td>Category rating</td><td>Graphic scale</td><td>Check a point on a scale (e.g. 1–5)</td></tr><tr><td>Category rating</td><td>Checklist</td><td>Tick statements that describe the employee</td></tr><tr><td>Category rating</td><td>Forced choice</td><td>Of four statements, mark most like and least like</td></tr><tr><td>Comparative</td><td>Ranking</td><td>Order from best to poorest</td></tr><tr><td>Comparative</td><td>Paired comparison</td><td>Compare each with every other; more information than ranking</td></tr><tr><td>Comparative</td><td>Forced distribution</td><td>Place along a bell curve</td></tr><tr><td>Narrative</td><td>Essay</td><td>Written description</td></tr><tr><td>Narrative</td><td>Critical incidents</td><td>Log positive and negative actions all period</td></tr><tr><td>Narrative</td><td>Field review</td><td>HR interviews the supervisor, compiles ratings</td></tr><tr><td>Special</td><td>MBO</td><td>Employee and manager agree objectives linked to organizational goals</td></tr><tr><td>Special</td><td>BARS</td><td>Behavior examples anchor each rating level</td></tr></table></div>
+<p><b>MBO assumes:</b> a strategic plan exists; self-set goals raise commitment; clear, measurable objectives.</p>
+<h4>BARS: how to develop<span class="vi">Cách xây BARS</span></h4>
+<div class="flow"><div class="step"><b>1</b>Generate critical incidents</div><div class="step"><b>2</b>Develop performance dimensions</div><div class="step"><b>3</b>Scale the incidents</div><div class="step"><b>4</b>Develop final instrument</div></div>
+<p>BARS: accurate, clear standards, but costly; each job needs its own; best when many people do the same tasks.<span class="vi">Chính xác nhưng tốn công; mỗi vị trí một bộ.</span></p>
+<div class="tw"><table><tr><th>Tool (Dessler, Exhibit 2-62)</th><th>Advantage</th><th>Disadvantage</th></tr><tr><td>Graphic scales</td><td>Simple, quantitative</td><td>Standards may be unclear</td></tr><tr><td>Ranking</td><td>Simple</td><td>Disagreements; unfair if all are excellent</td></tr><tr><td>Forced distribution</td><td>Preset number per group</td><td>Depends on cutoff points</td></tr><tr><td>Critical incidents</td><td>Specific; ongoing evaluation</td><td>Hard to rate people against each other</td></tr><tr><td>MBO</td><td>Jointly agreed objectives</td><td>Time-consuming</td></tr><tr><td>BARS</td><td>Very accurate anchors</td><td>Hard to develop</td></tr></table></div>
+
+<h3>4.5 Appraisal errors<span class="vi">Lỗi đánh giá</span></h3>
+<div class="tw"><table><tr><th>Error</th><th>What happens</th></tr><tr><td>Halo / horn</td><td>One strength → high everywhere; one weakness → low everywhere<span class="vi">Một điểm kéo cả bảng.</span></td></tr><tr><td>Recency</td><td>Recent events weigh more<span class="vi">Nặng chuyện gần đây.</span></td></tr><tr><td>Primacy</td><td>Early performance weighs more<span class="vi">Nặng ấn tượng đầu kỳ.</span></td></tr><tr><td>Bias</td><td>Values, beliefs or prejudices distort ratings<span class="vi">Định kiến.</span></td></tr><tr><td>Strictness</td><td>Reluctance to give high ratings<span class="vi">Quá khắt khe.</span></td></tr><tr><td>Leniency</td><td>Reluctance to give low scores<span class="vi">Quá dễ dãi.</span></td></tr><tr><td>Central tendency</td><td>Everyone rated in a narrow middle range<span class="vi">Dồn vào giữa.</span></td></tr><tr><td>Contrast</td><td>Rated against another person, not the standard<span class="vi">So người với người.</span></td></tr></table></div>
+<div class="box key"><span class="tag">Key Content</span><p><b>Calibration:</b> managers meet to agree metrics and criteria; helps prevent bias. Can happen before appraisals; can also inform a nine-box grid.<span class="vi">Hiệu chỉnh: thống nhất tiêu chí để giảm thiên lệch.</span></p></div>
+<div class="box case"><span class="tag">Case in the source · Case trong tài liệu: retail chain</span><p>A manager rates everyone "meets expectations" so all get raises. HR explains this is unfair to the business and to employees (including low performers, who miss chances to improve), then plans development for the manager. Competencies: Ethical Practice, Communication.<span class="vi">Đánh giá đồng loạt là không công bằng; HR coach quản lý.</span></p></div>
+<h3>4.6 Meeting and documentation<span class="vi">Buổi trao đổi và hồ sơ</span></h3>
+<div class="flow"><div class="step"><b>Agree</b>Ratings</div><div class="step"><b>Set</b>Objectives for next period</div><div class="step"><b>Plan</b>How to meet them</div><div class="step"><b>Follow up</b>How and when</div></div>
+<p>Also discuss development needs and aspirations. Documentation: close in time, <b>specific, objective, accurate, consistent</b>. Poorly written records can be worse than none.<span class="vi">Ghi sớm, cụ thể, khách quan. Hồ sơ viết kém còn rủi ro hơn không có.</span></p>
+<details class="pi"><summary>Proficiency indicators &amp; key concepts</summary><div class="in"><ul><li>Helps stakeholders understand performance and performance management; trains users.</li><li>Designs systems and measures their effectiveness.</li><li>Key concepts: components (dashboard, calibration, user training, goal recording); appraisal principles (goal setting, frequent feedback).</li></ul></div></details>
+</section>
+
+<section id="s5"><span class="sbig">PART 5</span><br>
+<h2>5. Evaluating the Strategy<span class="vi">Đánh giá chiến lược</span></h2>
+<div class="flow"><div class="step"><b>Identify</b>Meaningful indicators</div><div class="step"><b>Collect</b>Data</div><div class="step"><b>Analyze</b></div><div class="step"><b>Act</b>Plan improvements</div></div>
+<h3>5.1 Engagement metrics</h3>
+<p><b>Most important: impact on the business.</b> Also: Net Promoter score; monthly voluntary turnover (rising trend usually correlates with low engagement); revenue per employee; wellness.<span class="vi">Quan trọng nhất là tác động lên kinh doanh.</span></p>
+<h3>5.2 Formulas<span class="vi">Công thức</span></h3>
+<div class="fx"><b>Retention rate (stability index)</b><span class="frac"><span>Employees present on BOTH first and last day</span><span>Employees on first day</span></span> × 100</div>
+<div class="fx"><b>Turnover rate</b><span class="frac"><span>Separations in the period</span><span>Average number of employees</span></span> × 100</div>
+<div class="fx"><b>Monthly voluntary turnover rate</b><span class="frac"><span>Voluntary separations in the month</span><span>Average employees in the month</span></span> × 100</div>
+<div class="box mine"><span class="tag">My addition · Mình bổ sung</span><p>The formula images are not in the text version. The first two are rebuilt from the written definitions; the monthly voluntary formula is my inference. Check the book.<span class="vi">Hình công thức không có trong bản chữ. Hai công thức đầu dựng từ định nghĩa; công thức thứ ba là mình suy ra. Bạn đối chiếu sách.</span></p></div>
+<div class="box mine"><span class="tag">My addition · Mình bổ sung: worked example</span><p>Source case: 10 employees, 2 leave and are replaced. My calculation: retention = 8/10 = <b>80%</b>; turnover = 2/10 average = <b>20%</b>.<span class="vi">Người mới tuyển thay không tính vào retention.</span></p></div>
+<p>Use <b>both</b>: retention misses people who joined and left within the period.<span class="vi">Retention không bắt được người vào rồi nghỉ trong kỳ.</span></p>
+<div class="box key"><span class="tag">Key Content: Questions about turnover</span><ul><li>Current rate? Versus previous years? Versus industry?</li><li>What does it cost? Who is leaving?</li><li>Impact on morale of those who stay?</li></ul></div>
+<h3>5.3 Other measures<span class="vi">Chỉ số và cách đo khác</span></h3>
+<div class="tw"><table><tr><th>Measure</th><th>What it tells you</th></tr><tr><td>Vacancy rate</td><td>Share of positions being actively filled that remain vacant</td></tr><tr><td>Quality of hire</td><td>Effectiveness over efficiency; specific to each organization</td></tr><tr><td>Absenteeism, discrimination complaints</td><td>Possible indicators of retention strategy impact</td></tr><tr><td>ROI, cost-benefit analysis</td><td>Financial payback</td></tr><tr><td>Independent audit</td><td>Effectiveness, efficiency, impact; which groups leave more</td></tr><tr><td>Exit information</td><td>Reasons for leaving; mind culture, law, data privacy</td></tr><tr><td>Onboarding metrics</td><td>Turnover, performance, new-hire feedback, retention threshold (when new hires leave)</td></tr></table></div>
+<p>There are <b>no typical benchmark costs</b> for retention programs. True turnover cost has many untracked, intangible parts; HR, finance and operations must collaborate.<span class="vi">Không có chuẩn chi phí chung; tính chi phí thật cần HR, tài chính, vận hành cùng làm.</span></p>
+<div class="box case"><span class="tag">Case in the source · Case trong tài liệu: attrition 39% → 13%</span><p>Causes: constant strategy changes, missed targets, overwhelmed new hires. Actions: raise with leadership, assessment center for internal candidates, new orientation, buddy program (first three months). Down to 13% (industry average) within two years.<span class="vi">Tỷ lệ nghỉ giảm từ 39% còn 13% sau hai năm.</span></p></div>
+<details class="pi"><summary>Proficiency indicators &amp; key concepts</summary><div class="in"><ul><li>Monitors turnover and retention changes and keeps leadership aware.</li><li>Holistically monitors attitude and retention metrics.</li><li>Key concepts: assessment methods; metrics (quality of hire, voluntary turnover, turnover by location or level, vacancy rate).</li></ul></div></details>
+</section>
+
+<section id="cheat"><span class="sbig">REVIEW</span><br>
+<h2>Cheat sheet: easy to confuse<span class="vi">Cặp dễ nhầm</span></h2>
+<div class="tw"><table><tr><th>Pair</th><th>Difference</th></tr><tr><td>Engagement vs. involvement</td><td>Relationship and effort vs. participation in decisions</td></tr><tr><td>Real vs. transactional engagement</td><td>Thinks and feels engaged vs. façade</td></tr><tr><td>Enlargement vs. enrichment</td><td>Horizontal (more tasks) vs. vertical (more control)</td></tr><tr><td>Opinion vs. engagement survey</td><td>Specific issue vs. satisfaction, commitment, morale</td></tr><tr><td>Confidential vs. anonymous</td><td>Not disclosed vs. cannot be traced</td></tr><tr><td>Stay vs. exit interview</td><td>While you can still act vs. usually too late</td></tr><tr><td>Recognition vs. reward</td><td>Psychological vs. transactional</td></tr><tr><td>Positive vs. negative reinforcement</td><td>Add something liked vs. remove something disliked</td></tr><tr><td>Retention vs. turnover rate</td><td>Who stayed from day one vs. separations over average headcount</td></tr><tr><td>Halo vs. contrast</td><td>One trait colors all vs. compared with another person</td></tr><tr><td>Recency vs. primacy</td><td>Recent vs. early performance</td></tr></table></div>
+<div class="box mine"><span class="tag">My addition · Mình bổ sung: memory hooks</span><ul><li>Aon: <b>3S</b> = Say, Stay, Strive.</li><li>Schaufeli &amp; Bakker: <b>VDA</b> = Vigor, Dedication, Absorption.</li><li>Ryan &amp; Deci: <b>CAR</b> = Competence, Autonomy, Relatedness.</li><li>Standards: <b>QQTC</b> = Quality, Quantity, Timeliness, Cost.</li></ul></div>
+<div class="box mine"><span class="tag">My addition · Mình bổ sung: Updates outside the 4 files</span><p>Not stated. I have not checked official SHRM sources for 2026/2027 changes.<span class="vi">Không nêu rõ. Mình chưa tra nguồn SHRM; trang chỉ phản ánh bản 2025.</span></p></div>
+</section>
+
+<section id="quiz"><span class="sbig">PRACTICE</span><br>
+<h2>Quiz: 20 situational questions<span class="vi">Quiz tình huống</span></h2>
+<p>Tap an answer to see the result and explanation.<span class="vi">Bấm đáp án để xem giải thích.</span></p>
+<div id="qbox"></div><div class="score" id="score"></div>
+<p style="margin-top:12px"><button class="btn" id="reset" type="button">Restart · Làm lại</button></p>
+</section>
+<footer>Source: SHRM_2025_People, Employee Engagement &amp; Retention (2025 version). Dashed boxes are my additions.<span class="vi">Nguồn: file SHRM_2025_People (bản 2025). Hộp viền nét đứt là phần mình bổ sung.</span></footer>
+</div>
+<script>
+(function(){
+var t=document.getElementById('tgl');
+t.addEventListener('click',function(){var h=document.body.classList.toggle('hide-vi');t.textContent=h?'Hiện tiếng Việt':'Ẩn tiếng Việt'});
+var links=[].slice.call(document.querySelectorAll('.nav a')),ul=document.querySelector('.nav ul'),cur;
+function spy(){var id=links[0].hash;links.forEach(function(a){var s=document.querySelector(a.hash);if(s.getBoundingClientRect().top<140)id=a.hash});
+if(id===cur)return;cur=id;links.forEach(function(a){var on=a.hash===id;a.classList.toggle('on',on);if(on)ul.scrollLeft=a.parentNode.offsetLeft-(ul.clientWidth-a.offsetWidth)/2})}
+var bar=document.getElementById('bar');window.addEventListener('scroll',function(){var d=document.documentElement;bar.style.width=(window.pageYOffset/(d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});window.addEventListener('scroll',spy,{passive:true});spy();
+var Q=[{"q": "Employees work long hours and score high on the engagement survey, mainly because they fear being penalized otherwise. What is this?", "o": ["Employee involvement", "Transactional engagement", "Trait engagement", "State engagement"], "a": 1, "e": "Gắn kết giả do áp lực hoặc phần thưởng, gắn với well-being tiêu cực.", "s": "1.1"}, {"q": "A team is highly engaged and productive but reports very low well-being. What is the MOST likely risk?", "o": ["Contributing the least of all groups", "Becoming less productive but more loyal", "Staying but not committing to goals", "Burnout and leaving the organization"], "a": 3, "e": "Gắn kết cao, well-being thấp: dễ kiệt sức và nghỉ. 'Ở lại nhưng ít cam kết' là nhóm ngược lại.", "s": "1.4"}, {"q": "A multinational plans to apply the headquarters engagement action plan to all countries, based on survey data from two of them. What should HR advise?", "o": ["Translate the plan and launch it everywhere", "Stop surveying outside the home country", "Proceed, since the four drivers are universal", "Compare a broad cross section of countries against national norms before acting"], "a": 3, "e": "Không áp cách của trụ sở; đọc dữ liệu theo chuẩn quốc gia và nhiều nước.", "s": "1.3"}, {"q": "Leaders say there is no budget for engagement during a downturn. What should HR do FIRST?", "o": ["Run a survey anyway and publish the results", "Introduce low-cost social events", "Build a business case linking engagement to measurable organizational outcomes", "Wait for conditions to improve"], "a": 2, "e": "Key Content: chứng minh bằng kết quả đo được gắn mục tiêu tổ chức.", "s": "1.7"}, {"q": "A customer service representative receives two extra tasks at the same level of skill and responsibility. This is:", "o": ["Job rotation", "Work simplification", "Job enrichment", "Job enlargement"], "a": 3, "e": "Mở rộng ngang. Enrichment là thêm trách nhiệm và quyền quyết định.", "s": "2.1"}, {"q": "Senior engineers want to advance but do not want to manage people. Which solution fits BEST?", "o": ["Job rotation into administration", "Forced distribution", "Dual career ladder", "Fast-track leadership program"], "a": 2, "e": "Dual career ladder tạo lộ trình cho người chuyên môn ngoài vị trí quản lý.", "s": "2.2"}, {"q": "The CEO wants an engagement survey but says no changes will be made this year. What is the BEST advice?", "o": ["Survey now and keep the results private", "Survey twice to confirm results", "Survey only about pay", "Do not survey until leadership is ready to listen and act"], "a": 3, "e": "Khảo sát mà không hành động sẽ làm giảm gắn kết và tỷ lệ tham gia.", "s": "2.4"}, {"q": "An online survey links each response to an employee ID, and results are kept private by HR. The survey is:", "o": ["Both anonymous and confidential", "Neither confidential nor anonymous", "Anonymous but not confidential", "Confidential but not anonymous"], "a": 3, "e": "Có thể truy về cá nhân nên không ẩn danh. Muốn cả hai thì dùng bên thứ ba.", "s": "2.5"}, {"q": "Who should ideally conduct a stay interview?", "o": ["An external auditor", "The CEO", "The employee's manager", "A peer on the same team"], "a": 2, "e": "Quản lý tác động được điều kiện làm việc nhiều nhất; HR đào tạo quản lý.", "s": "2"}, {"q": "Many new hires resign within three months, saying the job differs from what they expected. Which practice addresses this MOST directly?", "o": ["Realistic job preview", "360-degree appraisal", "Year-end bonus", "Employee alumni network"], "a": 0, "e": "RJP loại bỏ kỳ vọng không thực tế và giúp ứng viên tự sàng lọc.", "s": "3.3"}, {"q": "A manager removes a Saturday reporting task the team dislikes, as a response to excellent work. This is:", "o": ["Punishment", "Negative reinforcement", "A spot award", "Positive reinforcement"], "a": 1, "e": "Bỏ điều không thích để củng cố hành vi là negative reinforcement.", "s": "3.6"}, {"q": "A recognition program gives gift cards for random events and has little impact. Which change is MOST important?", "o": ["Announce awards once a year only", "Tie recognition to values and strategic performance, in a form meaningful to recipients", "Raise the gift card value", "Limit recognition to top managers"], "a": 1, "e": "Hai tiêu chí thiết kế recognition.", "s": "3.6"}, {"q": "Which statement about performance standards is correct?", "o": ["They should be objective, measurable, realistic and recorded", "They should describe only results, not behaviors", "They should stay flexible and unwritten", "They should be set after the appraisal"], "a": 0, "e": "Standards gồm cả behaviors và results.", "s": "4.2"}, {"q": "A rater gives a high score on every factor because the employee presents extremely well. This is:", "o": ["Halo effect", "Contrast error", "Central tendency", "Leniency"], "a": 0, "e": "Một điểm mạnh kéo cao mọi tiêu chí.", "s": "4.5"}, {"q": "Managers in different departments rate similar performance very differently. What should HR introduce?", "o": ["Annual-only appraisals", "Calibration sessions", "Essay appraisals", "A suggestion box"], "a": 1, "e": "Calibration thống nhất tiêu chí và giảm thiên lệch.", "s": "4.5"}, {"q": "Which appraisal method describes examples of desirable and undesirable behavior at each rating level?", "o": ["MBO", "Graphic scale", "BARS", "Paired comparison"], "a": 2, "e": "BARS neo mỗi mức bằng hành vi cụ thể.", "s": "4.4"}, {"q": "A unit starts with 50 employees. 45 of them remain at year end. 10 people were also hired during the year. What is the retention rate?", "o": ["110%", "90%", "82%", "75%"], "a": 1, "e": "45/50 = 90%. Người tuyển trong kỳ không tính.", "s": "5.2"}, {"q": "In a month there were 6 separations and an average of 200 employees. What is the turnover rate?", "o": ["3%", "6%", "0.3%", "33%"], "a": 0, "e": "6/200 × 100 = 3%.", "s": "5.2"}, {"q": "HR wants to know which employee groups leave at higher rates so interventions can be targeted. Which method fits BEST?", "o": ["Independent retention audit", "Gantt chart", "Revenue per employee", "Forced choice"], "a": 0, "e": "Audit đo tác động theo từng nhóm nhân viên.", "s": "5.3"}, {"q": "Appraisal results show many low ratings, yet those employees received the largest pay increases. What does this indicate?", "o": ["Calibration is no longer needed", "Managers should stop documenting", "The link between appraisal results and rewards should be examined", "The system is working as designed"], "a": 2, "e": "Pulakos: định kỳ đối chiếu kết quả đánh giá với lương và thăng chức.", "s": "4.2"}],box=document.getElementById('qbox'),sc=document.getElementById('score');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+function render(){var n=0,r=0;box.innerHTML='';
+function upd(){sc.textContent='Answered '+n+'/'+Q.length+' · Correct '+r}
+Q.forEach(function(it,i){var d=el('div','q');d.appendChild(el('div','qn','Question '+(i+1)+'/'+Q.length));d.appendChild(el('p','qt',it.q));
+it.o.forEach(function(o,j){var b=el('button','opt',String.fromCharCode(65+j)+'. '+o);b.type='button';b.addEventListener('click',function(){d.classList.add('done');var bs=d.querySelectorAll('.opt');bs.forEach(function(x){x.disabled=true});bs[it.a].classList.add('ok');n++;if(j===it.a)r++;else b.classList.add('no');upd()});d.appendChild(b)});
+d.appendChild(el('div','exp','Đáp án '+String.fromCharCode(65+it.a)+'. '+it.e+' (mục '+it.s+')'));box.appendChild(d)});upd()}
+render();
+document.getElementById('reset').addEventListener('click',function(){render();window.scrollTo(0,document.getElementById('quiz').getBoundingClientRect().top+window.pageYOffset-60)});
+})();
+</script>
+</body>
+</html>
