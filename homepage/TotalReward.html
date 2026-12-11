@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Total Rewards · SHRM People</title>
+<style>
+:root{color-scheme:light;--ink:#172b30;--muted:#486368;--teal:#126559;--paper:#fff;--line:#d7e5e0;--soft:#eaf4ef}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f4;color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select{font:inherit}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #176eaa;outline-offset:3px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top,main,.controls{max-width:1080px;margin:auto}
+.top{min-height:64px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top strong{display:block;line-height:1.35}
+.top small{color:var(--muted);font-size:.76rem}
+.top select{width:min(100%,370px);min-height:44px;background:white;color:var(--ink);border:1px solid #9dbab3;border-radius:8px;padding:7px}
+main{padding:22px 22px 6px}
+.slide{background:var(--paper);padding:clamp(18px,4vw,46px);border:1px solid var(--line);border-radius:16px;margin-bottom:18px}
+.slide[hidden],[hidden]{display:none}
+.eyebrow{margin:0;color:var(--teal);font-weight:750;font-size:.88rem}
+h1{font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.13;letter-spacing:-.03em;margin:.35em 0 .64em}
+p{margin:.8em 0}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.parts a{text-decoration:none;padding:10px 12px;border-radius:8px;background:var(--soft);line-height:1.4}
+.parts a:hover{background:#d7ece3}
+.parts small{display:block;color:var(--muted);margin-top:4px}
+.flow{display:flex;flex-wrap:wrap;list-style:none;gap:8px;margin:16px 0;padding:0}
+.flow li{padding:8px 12px;border:1px solid #a7cec2;border-radius:8px;background:var(--soft);font-weight:650}
+.flow li:not(:last-child)::after{content:" →";color:var(--teal);padding-left:6px}
+.table-wrap{overflow:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.96rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:#124e45}
+tbody tr:nth-child(even){background:#f7faf8}
+td:first-child{font-weight:650}
+.note{background:#fff5df;border-left:4px solid #ad7a23;padding:9px 14px}
+.formula{background:var(--soft);padding:8px 14px;font-weight:700;border-radius:8px}
+.source{font-size:.82rem;color:var(--muted);margin:20px 0 0}
+figure{padding:14px 20px;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:#fbfdfb}
+figcaption{font-size:.87rem;color:var(--muted);margin-top:8px}
+.range-row{display:grid;grid-template-columns:105px 1fr;align-items:center;gap:8px}
+.range-axis{position:relative;height:62px;margin-inline:18px}
+.band{position:absolute;top:18px;left:var(--left);right:var(--right);height:9px;border-radius:8px;background:#97cbb7}
+.marker{position:absolute;top:28px;left:var(--x);transform:translateX(-50%);white-space:nowrap;font-size:.8rem}
+.marker::before{content:"";position:absolute;top:-13px;left:50%;height:12px;border-left:2px solid #126559}
+.market-title{font-weight:700}
+.plot{height:170px;position:relative;border-bottom:1px solid #9cb2ac;border-left:1px solid #9cb2ac;margin-top:8px;overflow:hidden}
+.line{position:absolute;width:75%;left:0;top:0;height:100%}
+.lead{background:#08745f;clip-path:polygon(0 36%,100% 9%,100% 11%,0 38%)}
+.match{background:#344d82;clip-path:polygon(0 66%,100% 35%,100% 37%,0 68%)}
+.lag{background:#946217;clip-path:polygon(0 88%,100% 70%,100% 72%,0 90%)}
+.cycle{background:#9e3a61;clip-path:polygon(0 52%,100% 52%,100% 54%,0 54%)}
+.label{position:absolute;left:76%;font-size:.78rem;white-space:nowrap;transform:translateY(-50%)}
+.lead-label{top:10%;color:#08745f}
+.match-label{top:36%;color:#344d82}
+.lag-label{top:71%;color:#734c13}
+.cycle-label{top:53%;color:#923656}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}
+.controls{padding:0 22px 18px;display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:14px}
+.counter{text-align:center;color:var(--muted);font-size:.91rem}
+progress{display:block;width:min(100%,170px);height:6px;margin:4px auto;background:var(--line);accent-color:var(--teal)}
+button,.home{min-height:44px;padding:7px 14px;border:1px solid #9dbab3;border-radius:8px;background:var(--paper);color:var(--teal);font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+button:enabled{cursor:pointer}
+button:enabled:hover,.home:hover{background:var(--soft)}
+button:disabled{opacity:.5}
+@media(max-width:520px){.top,main,.controls{padding-inline:12px}.top select{width:100%}th,td{padding:7px}.range-row{display:block}.range-axis{margin-inline:24px}.marker{font-size:.66rem}.label{left:65%}.line{width:64%}figure{padding-inline:10px}}
+@media print{header,.controls,.parts{display:none!important}.slide[hidden]{display:block}.slide{break-after:page;border:none;margin:0;padding:10px}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div><strong>Total Rewards</strong><small>SHRM People</small></div>
+<select id="contents" aria-label="Chọn trang trong mục lục">
+<optgroup label="Total Rewards Strategy">
+<option value="1">01 · Total Rewards Overview</option>
+<option value="2">02 · Understanding Total Rewards</option>
+<option value="3">03 · Components of Total Rewards</option>
+<option value="4">04 · Total Rewards Strategy &amp; Philosophy</option>
+<option value="5">05 · Compensation Philosophies</option>
+<option value="6">06 · Developing a Total Rewards Strategy</option>
+<option value="7">07 · Strategic Objectives &amp; Equity</option>
+<option value="8">08 · Global Considerations &amp; Legal Compliance</option>
+<option value="9">09 · Communication, Payroll &amp; Financial Management</option>
+</optgroup>
+<optgroup label="Compensation System Design">
+<option value="10">10 · Designing a Compensation System</option>
+<option value="11">11 · Job Analysis &amp; Documentation</option>
+<option value="12">12 · Job Evaluation Overview</option>
+<option value="13">13 · Nonquantitative Methods</option>
+<option value="14">14 · Quantitative Methods</option>
+<option value="15">15 · Market-Based Job Evaluation</option>
+<option value="16">16 · Remuneration Surveys</option>
+<option value="17">17 · Analyzing Compensation Data</option>
+<option value="18">18 · Pay Grades &amp; Pay Ranges</option>
+<option value="19">19 · Compa-Ratio</option>
+<option value="20">20 · Broadbanding</option>
+</optgroup>
+<optgroup label="Compensation Systems">
+<option value="21">21 · Compensation Systems Overview</option>
+<option value="22">22 · Base Pay Systems</option>
+<option value="23">23 · Pay Adjustments</option>
+<option value="24">24 · Differential Pay</option>
+<option value="25">25 · Incentive &amp; Variable Pay</option>
+<option value="26">26 · Company-wide &amp; Long-term Incentives</option>
+<option value="27">27 · Executive &amp; Director Compensation</option>
+<option value="28">28 · Sales &amp; Special Workforce Compensation</option>
+<option value="29">29 · Global &amp; Expatriate Compensation</option>
+<option value="30">30 · Monitoring Pay Structures</option>
+<option value="31">31 · Pay Equity &amp; Transparency</option>
+</optgroup>
+<optgroup label="Benefits and Perquisites">
+<option value="32">32 · Benefits &amp; Perquisites Overview</option>
+<option value="33">33 · Benefits Needs Assessment &amp; Flexible Benefits</option>
+<option value="34">34 · Leave Plans &amp; PTO</option>
+<option value="35">35 · Health &amp; Welfare Benefits</option>
+<option value="36">36 · Employee Support &amp; Well-being</option>
+<option value="37">37 · Severance, Unemployment &amp; Outplacement</option>
+<option value="38">38 · Retirement Benefits &amp; Perquisites</option>
+<option value="39">39 · Benefits Metrics</option>
+</optgroup>
+<optgroup label="Knowledge Map">
+<option value="40">40 · Total Rewards Knowledge Map</option>
+</optgroup>
+</select>
+</div>
+</header>
+<main>
+<section class="slide" id="p1" aria-labelledby="title1">
+<p class="eyebrow">Total Rewards Strategy</p>
+<h1 id="title1" tabindex="-1">Total Rewards Overview</h1>
+<nav class="parts" aria-label="Các phần của bài"><a href="#p1"><strong>Total Rewards Strategy</strong><small>Chọn nguyên tắc và phân bổ nguồn lực</small></a>
+<a href="#p10"><strong>Compensation System Design</strong><small>Từ giá trị công việc đến dải lương</small></a>
+<a href="#p21"><strong>Compensation Systems</strong><small>Áp dụng và theo dõi mức trả cá nhân</small></a>
+<a href="#p32"><strong>Benefits and Perquisites</strong><small>Chọn và đánh giá các quyền lợi</small></a>
+<a href="#p40"><strong>Knowledge Map</strong><small>Hệ thống hóa quyết định của HR</small></a></nav>
+<p>Mục tiêu của bài là theo dõi cách HR chuyển mục tiêu thu hút, gắn kết và giữ chân nhân viên thành quyết định về lương và phúc lợi.</p>
+<ol class="flow"><li>Chiến lược</li><li>Thiết kế khung lương</li><li>Vận hành tiền lương</li><li>Phúc lợi và đặc quyền</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Đối tượng</th><th scope="col">Câu hỏi</th><th scope="col">Kết quả</th></tr></thead><tbody><tr><td>Organization</td><td>Muốn định vị mức trả ở đâu?</td><td>Compensation Philosophy</td></tr><tr><td>Job</td><td>Công việc có giá trị bao nhiêu?</td><td>Job Evaluation, Market Pricing, Pay Grade</td></tr><tr><td>Employee</td><td>Mức trả phù hợp cho cá nhân là bao nhiêu?</td><td>Base Pay, Compa-ratio, Merit, Incentive</td></tr></tbody></table></div>
+<p class="note">Khi đọc tình huống, hãy xác định vấn đề nằm ở chính sách, giá trị công việc hay mức trả của cá nhân.</p>
+<p class="source">Nguồn · PDF 501–503</p>
+
+</section>
+<section class="slide" id="p2" aria-labelledby="title2">
+<p class="eyebrow">Total Rewards Strategy</p>
+<h1 id="title2" tabindex="-1">Understanding Total Rewards</h1>
+
+<p><strong>Total Rewards</strong> là tổng giá trị người lao động nhận được trong quan hệ việc làm. Một chương trình hiệu quả hỗ trợ tuyển dụng, giữ chân và gắn kết, đồng thời giúp doanh nghiệp quản lý nguồn lực và tuân thủ các yêu cầu áp dụng.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Khái niệm</th><th scope="col">Cách nhận diện</th></tr></thead><tbody><tr><td>Compensation</td><td>Giá trị tài chính như lương và phụ cấp</td></tr><tr><td>Benefits</td><td>Khoản chi hoặc dịch vụ dành cho nhóm nhân viên, như bảo hiểm, nghỉ có lương và hưu trí</td></tr><tr><td>Rewards</td><td>Các hình thức ghi nhận hoặc tưởng thưởng có thể mang giá trị tài chính hay phát triển</td></tr><tr><td>Incentives</td><td>Khoản khuyến khích gắn với mục tiêu cụ thể trong một khoảng thời gian</td></tr><tr><td>Perquisites</td><td>Hàng hóa hoặc dịch vụ dành riêng theo cá nhân hay vị trí, như ô tô công ty</td></tr></tbody></table></div>
+<p class="source">Nguồn · PDF 505–507 · DOCX</p>
+
+</section>
+<section class="slide" id="p3" aria-labelledby="title3">
+<p class="eyebrow">Total Rewards Strategy</p>
+<h1 id="title3" tabindex="-1">Components of Total Rewards</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Góc nhìn</th><th scope="col">Nhóm</th><th scope="col">Ví dụ</th></tr></thead><tbody><tr><td>Hình thức nhận</td><td>Direct / Indirect</td><td>Lương, thưởng bằng tiền / bảo hiểm hoặc quyền lợi có giá trị</td></tr><tr><td>Tính chất</td><td>Financial / Nonfinancial</td><td>Khoản chi tài chính / ghi nhận, cơ hội phát triển</td></tr><tr><td>Sự ổn định</td><td>Base / Variable</td><td>Lương cơ bản / tiền thưởng theo kết quả</td></tr><tr><td>Thời điểm</td><td>Current / Deferred</td><td>Lương kỳ hiện tại / thu nhập hoãn đến kỳ tương lai</td></tr></tbody></table></div>
+<p class="note">Một khoản thưởng trả bằng tiền theo kết quả có thể đồng thời là Direct Compensation và Variable Pay. Mỗi cặp thuật ngữ trả lời một câu hỏi khác nhau.</p>
+<p class="source">Nguồn · PDF 507–508 · DOCX</p>
+
+</section>
+<section class="slide" id="p4" aria-labelledby="title4">
+<p class="eyebrow">Total Rewards Strategy</p>
+<h1 id="title4" tabindex="-1">Total Rewards Strategy &amp; Philosophy</h1>
+
+<ol class="flow"><li>Philosophy: Nguyên tắc trả</li><li>Strategy: Phân bổ nguồn lực</li><li>Program: Chính sách cụ thể</li></ol>
+<p><strong>Compensation Philosophy</strong> giải thích vì sao tổ chức trả như vậy. <strong>Total Rewards Strategy</strong> xác định cách sử dụng nguồn lực để đạt mục tiêu. <strong>Program</strong> cụ thể hóa bằng các chính sách lương, thưởng và phúc lợi.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mô hình SHRM · Exhibit 2-81</th><th scope="col">Nội dung</th></tr></thead><tbody><tr><td>Đầu vào</td><td>Mục tiêu tuyển dụng, gắn kết, giữ chân</td></tr><tr><td>Căn chỉnh</td><td>Chiến lược, văn hóa, thị trường, quy định</td></tr><tr><td>Đầu ra</td><td>Chiến lược lương, phúc lợi, ghi nhận và khuyến khích</td></tr></tbody></table></div>
+<p class="note">DOCX lưu ý bốn yếu tố khi lập chiến lược gồm cạnh tranh, kinh tế, nguồn cung lao động và môi trường pháp lý.</p>
+<p class="source">Nguồn · PDF 505–512 · DOCX</p>
+
+</section>
+<section class="slide" id="p5" aria-labelledby="title5">
+<p class="eyebrow">Total Rewards Strategy</p>
+<h1 id="title5" tabindex="-1">Compensation Philosophies</h1>
+
+<figure class="market">
+<div class="market-title">Mức trả tương đối theo thời gian</div>
+<div class="plot" aria-hidden="true">
+<i class="line lead"></i><b class="label lead-label">Lead</b>
+<i class="line match"></i><b class="label match-label">Market · Match</b>
+<i class="line lag"></i><b class="label lag-label">Lag</b>
+<i class="line cycle"></i><b class="label cycle-label">Lead-Lag</b>
+</div>
+<div class="axis"><span>Đầu chu kỳ</span><span>Cuối chu kỳ</span></div>
+<figcaption>Minh họa xu hướng. Đường Lead-Lag cắt đường thị trường trong chu kỳ.</figcaption>
+</figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Cách định vị</th><th scope="col">Diễn giải</th></tr></thead><tbody><tr><td>Lead</td><td>Trả cao hơn thị trường. Phù hợp khi cần cạnh tranh mạnh để thu hút nhân lực khan hiếm.</td></tr><tr><td>Match</td><td>Duy trì mức trả tương ứng thị trường, cân bằng sức cạnh tranh và chi phí.</td></tr><tr><td>Lag</td><td>Duy trì mức thấp hơn thị trường. Cần cân nhắc khả năng thu hút và duy trì nhân sự.</td></tr><tr><td>Lead-Lag</td><td>Cao hơn thị trường đầu chu kỳ và thấp hơn về cuối chu kỳ khi thị trường tăng.</td></tr></tbody></table></div>
+<p class="source">Nguồn · PDF 509–512 · DOCX</p>
+
+</section>
+<section class="slide" id="p6" aria-labelledby="title6">
+<p class="eyebrow">Total Rewards Strategy</p>
+<h1 id="title6" tabindex="-1">Developing a Total Rewards Strategy</h1>
+
+<ol class="flow"><li>Assessment</li><li>Design</li><li>Implementation</li><li>Evaluation ↺</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bước</th><th scope="col">Việc HR làm</th><th scope="col">Kết quả</th></tr></thead><tbody><tr><td>Assessment</td><td>Xem mục tiêu, chi phí, thực trạng, thị trường và nhu cầu nhân viên</td><td>Khoảng cách cần xử lý</td></tr><tr><td>Design</td><td>Chọn gói chính sách và phân bổ nguồn lực</td><td>Phương án đãi ngộ</td></tr><tr><td>Implementation</td><td>Chuẩn bị quy trình, phối hợp và truyền thông</td><td>Chương trình được áp dụng</td></tr><tr><td>Evaluation</td><td>Đo hiệu quả, chi phí và phản hồi</td><td>Dữ liệu cho lần đánh giá tiếp theo</td></tr></tbody></table></div>
+<p class="note">Khi đánh giá, hỏi chương trình có hỗ trợ mục tiêu kinh doanh, đáp ứng nhu cầu nhân viên và duy trì được trong ngân sách hay không.</p>
+<p class="source">Nguồn · PDF 513–518</p>
+
+</section>
+<section class="slide" id="p7" aria-labelledby="title7">
+<p class="eyebrow">Total Rewards Strategy</p>
+<h1 id="title7" tabindex="-1">Strategic Objectives &amp; Equity</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Mục tiêu</th><th scope="col">Câu hỏi kiểm tra</th></tr></thead><tbody><tr><td>Strategic alignment</td><td>Chương trình hỗ trợ mục tiêu kinh doanh và nhân sự nào?</td></tr><tr><td>Cultural alignment</td><td>Cách thưởng có củng cố hành vi tổ chức coi trọng?</td></tr><tr><td>Workforce preferences</td><td>Nhân viên thực sự đánh giá cao quyền lợi nào?</td></tr><tr><td>Internal alignment</td><td>Giá trị tương đối của các công việc có được phản ánh nhất quán?</td></tr><tr><td>External competitiveness</td><td>Mức trả cạnh tranh đến đâu trên thị trường tham chiếu?</td></tr></tbody></table></div>
+<p><strong>Comparable worth</strong> xem xét mức trả của những công việc khác nhau có giá trị tương đương. Dữ liệu thị trường, nội dung công việc và việc áp dụng chính sách là các nguồn bằng chứng khác nhau khi đánh giá công bằng.</p>
+<p class="source">Nguồn · PDF 519–529 · DOCX</p>
+
+</section>
+<section class="slide" id="p8" aria-labelledby="title8">
+<p class="eyebrow">Total Rewards Strategy</p>
+<h1 id="title8" tabindex="-1">Global Considerations &amp; Legal Compliance</h1>
+
+<ol class="flow"><li>Nguyên tắc chung</li><li>Đối chiếu bối cảnh địa phương</li><li>Điều chỉnh và rà soát</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Yếu tố</th><th scope="col">Hàm ý</th></tr></thead><tbody><tr><td>Thị trường lao động và chiến lược bố trí nhân sự</td><td>Chọn thị trường so sánh và nhóm lao động phù hợp</td></tr><tr><td>Văn hóa và kỳ vọng của người lao động</td><td>Quyền lợi có giá trị ở nơi này có thể có mức ưu tiên khác ở nơi khác</td></tr><tr><td>Kinh tế, tiền tệ và chi phí sinh hoạt</td><td>Kiểm tra khả năng chi trả và sức mua</td></tr><tr><td>Quy định tại các địa bàn</td><td>Rà soát yêu cầu về trả lương, thuế, quyền lợi và báo cáo theo nơi áp dụng</td></tr></tbody></table></div>
+<p class="note">Trong tình huống có nhiều quốc gia hoặc địa phương, xác định các quy định liên quan trước khi áp dụng chính sách chung.</p>
+<p class="source">Nguồn · PDF 519–532, 542–545</p>
+
+</section>
+<section class="slide" id="p9" aria-labelledby="title9">
+<p class="eyebrow">Total Rewards Strategy</p>
+<h1 id="title9" tabindex="-1">Communication, Payroll &amp; Financial Management</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Công việc</th><th scope="col">Kết quả</th></tr></thead><tbody><tr><td>Truyền thông</td><td>Giải thích cách xác định đãi ngộ, điều kiện hưởng và kênh hỗ trợ bằng thông điệp nhất quán</td></tr><tr><td>Total Compensation Statement</td><td>Bảng kê cá nhân thể hiện lương, thưởng và giá trị quyền lợi do doanh nghiệp tài trợ</td></tr><tr><td>Payroll</td><td>Xử lý dữ liệu lương, thời gian, khấu trừ, thuế và chi trả đúng kỳ</td></tr><tr><td>Employee burden</td><td>Tổng chi phí sử dụng lao động, gồm lương, phúc lợi và thuế liên quan</td></tr></tbody></table></div>
+<p class="formula">Compensation % = Tổng compensation ÷ Tổng chi phí hoạt động × 100</p>
+<p class="formula">Benefits % = Tổng chi phí phúc lợi ÷ Tổng chi phí hoạt động × 100</p>
+<p>Ví dụ minh họa theo công thức DOCX. Chi phí hoạt động 1.000.000 USD, tổng compensation 400.000 USD và chi phí phúc lợi 100.000 USD cho hai tỷ lệ tương ứng 40% và 10%. Đọc cùng định nghĩa từng khoản chi trước khi đối chiếu hoặc cộng tỷ lệ.</p>
+<p class="source">Nguồn · PDF 533–550 · DOCX</p>
+
+</section>
+<section class="slide" id="p10" aria-labelledby="title10">
+<p class="eyebrow">Compensation System Design</p>
+<h1 id="title10" tabindex="-1">Designing a Compensation System</h1>
+
+<ol class="flow"><li>Phân tích công việc</li><li>Tài liệu hóa</li><li>Định giá nội bộ và đối chiếu thị trường</li><li>Xếp ngạch</li><li>Lập dải lương</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Hoạt động</th><th scope="col">Đầu ra dùng cho bước sau</th></tr></thead><tbody><tr><td>Job Analysis &amp; Documentation</td><td>Dữ liệu chuẩn về nhiệm vụ, trách nhiệm và yêu cầu</td></tr><tr><td>Job Evaluation</td><td>Giá trị tương đối và căn cứ đối chiếu</td></tr><tr><td>Market Research</td><td>Dữ liệu trả lương cho các vai trò tương đương</td></tr><tr><td>Pay Grades</td><td>Nhóm công việc có giá trị tương đương</td></tr><tr><td>Pay Ranges</td><td>Minimum, Midpoint và Maximum cho từng ngạch</td></tr></tbody></table></div>
+<p class="note">Định giá nội bộ và nghiên cứu thị trường có thể tiến hành song song. Cả hai cung cấp căn cứ khi thiết kế cơ cấu lương.</p>
+<p class="source">Nguồn · PDF 552–555</p>
+
+</section>
+<section class="slide" id="p11" aria-labelledby="title11">
+<p class="eyebrow">Compensation System Design</p>
+<h1 id="title11" tabindex="-1">Job Analysis &amp; Documentation</h1>
+
+<ol class="flow"><li>Thu thập dữ liệu</li><li>Xác minh nội dung công việc</li><li>Tài liệu hóa</li></ol>
+<p><strong>Job Analysis</strong> làm rõ nhiệm vụ, trách nhiệm, kiến thức, kỹ năng và năng lực cần thiết. <strong>Job Documentation</strong> ghi lại kết quả ở dạng có thể sử dụng nhất quán, chẳng hạn bản mô tả công việc.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Cần ghi</th><th scope="col">Dùng để</th></tr></thead><tbody><tr><td>Nhiệm vụ và trách nhiệm chính</td><td>So sánh phạm vi công việc</td></tr><tr><td>Kiến thức, kỹ năng, năng lực</td><td>Xác định yêu cầu và yếu tố định giá</td></tr><tr><td>Điều kiện thực hiện công việc</td><td>Ghi nhận các đặc điểm ảnh hưởng đến định giá hoặc tuân thủ</td></tr></tbody></table></div>
+<p class="note">Khi đối chiếu khảo sát lương, dựa vào nội dung và phạm vi công việc thực tế. Cùng chức danh có thể có trách nhiệm rất khác nhau.</p>
+<p class="source">Nguồn · PDF 555–557</p>
+
+</section>
+<section class="slide" id="p12" aria-labelledby="title12">
+<p class="eyebrow">Compensation System Design</p>
+<h1 id="title12" tabindex="-1">Job Evaluation Overview</h1>
+
+<p>“Job evaluation (also called job valuation) determines the value and price of a job”</p>
+<p><strong>Job Evaluation</strong> xác định giá trị tương đối của công việc để so sánh trong nội bộ và hỗ trợ định giá trên thị trường. Đối tượng đánh giá là công việc. Kinh nghiệm và hiệu suất của người đảm nhiệm được xem xét khi xác định mức trả cá nhân.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Hướng định giá</th><th scope="col">Dữ liệu chính</th><th scope="col">Đầu ra</th></tr></thead><tbody><tr><td>Job-content-based</td><td>Nhiệm vụ, trách nhiệm và yêu cầu công việc</td><td>Tương quan giá trị nội bộ</td></tr><tr><td>Market-based</td><td>Mức trả thị trường cho công việc tương đương</td><td>Giá tham chiếu bên ngoài</td></tr></tbody></table></div>
+<ol class="flow"><li>Job-content-based</li><li>Job Ranking · Job Classification · Point-factor</li></ol>
+<p class="source">Nguồn · PDF 557–567</p>
+
+</section>
+<section class="slide" id="p13" aria-labelledby="title13">
+<p class="eyebrow">Compensation System Design</p>
+<h1 id="title13" tabindex="-1">Nonquantitative Methods</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Tiêu chí</th><th scope="col">Job Ranking</th><th scope="col">Job Classification</th></tr></thead><tbody><tr><td>Cách làm</td><td>Xếp các công việc theo giá trị tương đối</td><td>Đối chiếu công việc với mô tả cấp hoặc nhóm đã định nghĩa</td></tr><tr><td>Kết quả</td><td>Thứ tự cao đến thấp</td><td>Công việc thuộc cấp nào</td></tr><tr><td>Phù hợp</td><td>Ít công việc, dễ so sánh tổng thể</td><td>Nhiều công việc có thể gom theo cấp</td></tr><tr><td>Hạn chế</td><td>Khó giải thích khoảng cách giữa hai thứ hạng</td><td>Khó xếp nếu vai trò nằm giữa hai mô tả cấp</td></tr></tbody></table></div>
+<p class="note">Khi so ba vai trò hỗ trợ, chuyên viên và quản lý, Ranking trả về thứ tự. Classification đối chiếu từng vai trò với chuẩn cấp có sẵn.</p>
+<p class="source">Nguồn · PDF 558–565</p>
+
+</section>
+<section class="slide" id="p14" aria-labelledby="title14">
+<p class="eyebrow">Compensation System Design</p>
+<h1 id="title14" tabindex="-1">Quantitative Methods</h1>
+
+<p><strong>Point-factor Method</strong> chấm công việc theo các yếu tố tạo giá trị (compensable factors). Chọn yếu tố, mô tả các mức, quy đổi điểm, rồi cộng điểm để so sánh công việc.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Yếu tố minh họa</th><th scope="col">Công việc A</th><th scope="col">Công việc B</th></tr></thead><tbody><tr><td>Kỹ năng</td><td>40</td><td>60</td></tr><tr><td>Trách nhiệm</td><td>30</td><td>50</td></tr><tr><td>Nỗ lực và điều kiện làm việc</td><td>20</td><td>20</td></tr><tr><td>Tổng điểm</td><td>90</td><td>130</td></tr></tbody></table></div>
+<p class="note">Bảng minh họa cách cộng điểm. Yếu tố thực tế cần phản ánh công việc, có tài liệu làm căn cứ và được rà soát định kỳ. Điểm hỗ trợ xếp ngạch, sau đó cần thêm dữ liệu để định giá bằng tiền.</p>
+<p class="source">Nguồn · PDF 561–565</p>
+
+</section>
+<section class="slide" id="p15" aria-labelledby="title15">
+<p class="eyebrow">Compensation System Design</p>
+<h1 id="title15" tabindex="-1">Market-Based Job Evaluation</h1>
+
+<ol class="flow"><li>Xác định thị trường</li><li>Chọn benchmark jobs</li><li>Đối chiếu nội dung</li><li>Thu thập mức trả</li><li>Xác định vị thế</li></ol>
+<p><strong>Market pricing</strong> dùng dữ liệu thị trường để định giá công việc. <strong>Benchmark jobs</strong> có nội dung đủ phổ biến và ổn định để so sánh. <strong>Benchmarking</strong> giúp đối chiếu thực hành hoặc vị thế trả lương với thị trường tham chiếu.</p>
+<p class="note">Với vai trò chuyên môn khan hiếm, kiểm tra doanh nghiệp đang tuyển từ đâu, cạnh tranh với nhóm nào và dữ liệu đang phản ánh địa bàn nào trước khi chọn mức tham chiếu.</p>
+<p class="source">Nguồn · PDF 565–577 · DOCX</p>
+
+</section>
+<section class="slide" id="p16" aria-labelledby="title16">
+<p class="eyebrow">Compensation System Design</p>
+<h1 id="title16" tabindex="-1">Remuneration Surveys</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Nguồn</th><th scope="col">Điểm mạnh</th><th scope="col">Cân nhắc</th></tr></thead><tbody><tr><td>Internal survey</td><td>Tổ chức chủ động chọn dữ liệu và cách hỏi</td><td>Cần thời gian, chuyên môn, khả năng tiếp cận và xử lý dữ liệu</td></tr><tr><td>External survey</td><td>Có thể tận dụng thông tin đã thu thập từ nhiều đơn vị</td><td>Kiểm tra uy tín, tính cập nhật, phạm vi mẫu và chi phí</td></tr></tbody></table></div>
+<p><strong>Internal survey</strong> ở đây là khảo sát do tổ chức tự thực hiện để thu thập dữ liệu so sánh. Khi cần đối chiếu quốc tế, kiểm tra địa bàn, đơn vị tiền tệ, thành phần thu nhập và loại hình doanh nghiệp.</p>
+<p class="source">Nguồn · PDF 567–575 · DOCX</p>
+
+</section>
+<section class="slide" id="p17" aria-labelledby="title17">
+<p class="eyebrow">Compensation System Design</p>
+<h1 id="title17" tabindex="-1">Analyzing Compensation Data</h1>
+
+<ol class="flow"><li>Kiểm tra mẫu</li><li>Ghép đúng công việc</li><li>Chuẩn hóa thành phần lương</li><li>Chọn điểm tham chiếu</li><li>So với chính sách</li></ol>
+<p>Khi hai khảo sát cho kết quả khác nhau, kiểm tra ngày dữ liệu, phạm vi thị trường, định nghĩa công việc và loại thu nhập. Ưu tiên nguồn khớp với mục tiêu đối chiếu. Cùng là số tiền hằng năm, một nguồn có thể chỉ ghi base pay, nguồn khác đã gồm tiền thưởng.</p>
+<p class="note">Phân vị thị trường là một điểm tham chiếu. Mức trả cụ thể còn phụ thuộc triết lý lương và vị trí công việc trong cơ cấu nội bộ.</p>
+<p class="source">Nguồn · PDF 573–578 · DOCX</p>
+
+</section>
+<section class="slide" id="p18" aria-labelledby="title18">
+<p class="eyebrow">Compensation System Design</p>
+<h1 id="title18" tabindex="-1">Pay Grades &amp; Pay Ranges</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Khái niệm</th><th scope="col">Đầu ra</th></tr></thead><tbody><tr><td>Pay grade</td><td>Nhóm công việc có giá trị tương đương</td></tr><tr><td>Pay range</td><td>Khoảng trả áp dụng cho ngạch đó</td></tr><tr><td>Minimum</td><td>Mức thấp nhất của dải</td></tr><tr><td>Midpoint</td><td>Mức giữa dải, có thể được căn chỉnh với mục tiêu thị trường</td></tr><tr><td>Maximum</td><td>Mức cao nhất của dải</td></tr></tbody></table></div>
+<figure><div class="range-row"><b>Ngạch A</b><div class="range-axis"><i class="band" style="--left:5%;--right:40%"></i><span class="marker" style="--x:5%">25.000</span><span class="marker" style="--x:32.5%">35.000</span><span class="marker" style="--x:60%">45.000</span></div></div><div class="range-row"><b>Ngạch B</b><div class="range-axis"><i class="band" style="--left:32.5%;--right:12.5%"></i><span class="marker" style="--x:32.5%">35.000</span><span class="marker" style="--x:60%">45.000</span><span class="marker" style="--x:87.5%">55.000</span></div></div><figcaption>Ví dụ minh họa hai dải chồng lấn, đơn vị USD/năm. Mỗi dải có một midpoint riêng.</figcaption></figure>
+<p class="note">Các dải có thể chồng lấn. Hai nhân viên ở hai ngạch liền kề có thể nhận mức lương giống nhau tùy vị trí trong dải.</p>
+<p class="source">Nguồn · PDF 578–583 · DOCX</p>
+
+</section>
+<section class="slide" id="p19" aria-labelledby="title19">
+<p class="eyebrow">Compensation System Design</p>
+<h1 id="title19" tabindex="-1">Compa-Ratio</h1>
+
+<p class="formula">Compa-ratio cá nhân = Base pay ÷ Midpoint của dải × 100</p>
+<p class="formula">Compa-ratio nhóm = Tổng base pay của nhóm ÷ Tổng midpoint tương ứng × 100</p>
+<figure><div class="range-row"><b>USD/năm</b><div class="range-axis"><i class="band" style="--left:6%;--right:6%"></i><span class="marker" style="--x:6%">Min · 25.000</span><span class="marker" style="--x:28%">Base · 30.000</span><span class="marker" style="--x:50%">Mid · 35.000</span><span class="marker" style="--x:94%">Max · 45.000</span></div></div><figcaption>Marker Base nằm dưới Midpoint nhưng vẫn trên Minimum.</figcaption></figure>
+<p>Ví dụ DOCX dùng dải 25.000–45.000 USD, midpoint 35.000 USD. Nhân viên nhận 30.000 USD, tương đương <strong>85,7% midpoint</strong>, và vẫn nằm trong dải.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Kết quả</th><th scope="col">Ý nghĩa</th></tr></thead><tbody><tr><td>Dưới 100%</td><td>Lương thấp hơn midpoint</td></tr><tr><td>Bằng 100%</td><td>Lương đúng midpoint</td></tr><tr><td>Trên 100%</td><td>Lương vượt midpoint</td></tr></tbody></table></div>
+<p class="note">Đọc cùng kinh nghiệm, hiệu suất và chính sách. Dùng cùng kỳ và đơn vị cho cả tử số lẫn mẫu số.</p>
+<p class="source">Nguồn · PDF 583–585 · DOCX</p>
+
+</section>
+<section class="slide" id="p20" aria-labelledby="title20">
+<p class="eyebrow">Compensation System Design</p>
+<h1 id="title20" tabindex="-1">Broadbanding</h1>
+
+<ol class="flow"><li>Nhiều pay grades với dải hẹp</li><li>Ít pay bands với dải rộng hơn</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Cấu trúc</th><th scope="col">Tác động</th></tr></thead><tbody><tr><td>Ngạch truyền thống</td><td>Nhiều mốc để phân biệt cấp độ, dễ theo dõi thăng tiến theo ngạch</td></tr><tr><td>Broadbanding</td><td>Linh hoạt điều chuyển và phát triển ngang, quản lý có nhiều dư địa quyết định mức trả</td></tr></tbody></table></div>
+<p class="note">Khi dải rộng hơn, cần nguyên tắc rõ về mức trả và điều kiện tăng lương để hạn chế quyết định thiếu nhất quán hoặc mất kiểm soát chi phí.</p>
+<p class="source">Nguồn · PDF 586–588 · DOCX</p>
+
+</section>
+<section class="slide" id="p21" aria-labelledby="title21">
+<p class="eyebrow">Compensation Systems</p>
+<h1 id="title21" tabindex="-1">Compensation Systems Overview</h1>
+
+<p><strong>System Design</strong> tạo ngạch và dải lương. <strong>System Operation</strong> dùng cơ cấu đã thiết kế để ra quyết định trả lương, điều chỉnh và theo dõi từng trường hợp.</p>
+<ol class="flow"><li>Cơ cấu lương</li><li>Mức trả cá nhân</li><li>Điều chỉnh và khuyến khích</li><li>Theo dõi cơ cấu</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Câu hỏi vận hành</th><th scope="col">Hạng mục kiểm tra</th></tr></thead><tbody><tr><td>Trả cho thời gian hay công việc như thế nào?</td><td>Lương giờ hoặc lương cố định</td></tr><tr><td>Khi nào có khoản trả thêm?</td><td>Điều kiện làm việc, kết quả hoặc chính sách</td></tr><tr><td>Có yêu cầu bắt buộc nào?</td><td>Lương tối thiểu, giờ làm, làm thêm, phân loại và hồ sơ</td></tr></tbody></table></div>
+<p class="note">Dùng nội dung về wage and hour như khung nhận diện vấn đề trong bài SHRM. Mỗi tình huống phải xác định nơi áp dụng và điều kiện của quy định liên quan.</p>
+<p class="source">Nguồn · PDF 590–596</p>
+
+</section>
+<section class="slide" id="p22" aria-labelledby="title22">
+<p class="eyebrow">Compensation Systems</p>
+<h1 id="title22" tabindex="-1">Base Pay Systems</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Hệ thống</th><th scope="col">Căn cứ trả</th><th scope="col">Ví dụ nhận diện</th></tr></thead><tbody><tr><td>Single-rate / Flat-rate</td><td>Một mức chung cho công việc</td><td>Nhân viên cùng vai trò nhận cùng đơn giá sau giai đoạn học việc</td></tr><tr><td>Time-based step-rate</td><td>Tăng theo nấc và thời gian</td><td>Đủ thâm niên theo lịch thì chuyển nấc</td></tr><tr><td>Performance / Merit-based</td><td>Kết quả đánh giá hiệu suất</td><td>Kết quả đánh giá ảnh hưởng mức tăng lương</td></tr><tr><td>Productivity-based</td><td>Mức sản lượng</td><td>Khoản trả dựa trên số đơn vị hoàn thành</td></tr><tr><td>Person-based</td><td>Kỹ năng, kiến thức hoặc năng lực của người lao động</td><td>Mức trả tăng khi chứng minh được kỹ năng có giá trị</td></tr></tbody></table></div>
+<p class="note">Merit dựa vào đánh giá hiệu suất. Productivity dùng đầu ra đo được. Person-based dựa vào năng lực người lao động có thể mang vào công việc.</p>
+<p class="source">Nguồn · PDF 596–604</p>
+
+</section>
+<section class="slide" id="p23" aria-labelledby="title23">
+<p class="eyebrow">Compensation Systems</p>
+<h1 id="title23" tabindex="-1">Pay Adjustments</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Điều chỉnh</th><th scope="col">Căn cứ</th><th scope="col">Tác động thường gặp</th></tr></thead><tbody><tr><td>COLA</td><td>Chi phí sinh hoạt</td><td>Điều chỉnh mức trả nhằm bảo vệ sức mua</td></tr><tr><td>General increase</td><td>Quyết định áp dụng rộng</td><td>Tăng mức trả cho nhóm đủ điều kiện</td></tr><tr><td>Seniority increase</td><td>Thời gian làm việc</td><td>Tăng theo nấc hoặc mốc</td></tr><tr><td>Merit increase</td><td>Hiệu suất cá nhân</td><td>Tăng base pay</td></tr><tr><td>Lump-sum increase</td><td>Khoản chi một lần theo chính sách</td><td>Base pay giữ nguyên</td></tr><tr><td>Market-based increase</td><td>Thay đổi vị thế so với thị trường</td><td>Điều chỉnh base pay cho vai trò hoặc nhóm cần thiết</td></tr></tbody></table></div>
+<p>Ví dụ minh họa cùng mức 30.000 USD. Nếu tăng merit 3% vào base pay, lương năm mới là 30.900 USD. Nếu nhận lump sum 900 USD, khoản chi phát sinh một lần và base pay vẫn là 30.000 USD. Bonus cũng có thể trả một lần, thường căn cứ vào kết quả hoặc mục tiêu của chương trình thưởng.</p>
+<p class="source">Nguồn · PDF 604–610 · DOCX</p>
+
+</section>
+<section class="slide" id="p24" aria-labelledby="title24">
+<p class="eyebrow">Compensation Systems</p>
+<h1 id="title24" tabindex="-1">Differential Pay</h1>
+
+<p><strong>Differential Pay</strong> là khoản chênh lệch mức trả theo điều kiện làm việc. Khoản này có thể được áp dụng theo thời gian hoặc địa điểm.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Trường hợp</th><th scope="col">Căn cứ</th></tr></thead><tbody><tr><td>Time-based / Shift differential</td><td>Ca đêm hoặc khung giờ ít người muốn làm</td></tr><tr><td>Geographic differential</td><td>Khác biệt về thị trường lao động hoặc chi phí theo địa bàn</td></tr><tr><td>Overtime pay</td><td>Giờ làm thêm theo điều kiện áp dụng</td></tr></tbody></table></div>
+<p class="note">Ca đêm và làm thêm có thể xuất hiện cùng lúc. Xác định căn cứ riêng cho mỗi khoản trước khi tính mức trả.</p>
+<p class="source">Nguồn · PDF 609–613 · DOCX</p>
+
+</section>
+<section class="slide" id="p25" aria-labelledby="title25">
+<p class="eyebrow">Compensation Systems</p>
+<h1 id="title25" tabindex="-1">Incentive &amp; Variable Pay</h1>
+
+<p><strong>Variable pay</strong> thay đổi theo điều kiện hoặc kết quả. <strong>Incentive pay</strong> liên kết khoản trả với mục tiêu đã xác định để khuyến khích kết quả hoặc hành vi cụ thể.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Cấp áp dụng</th><th scope="col">Ví dụ</th><th scope="col">Lưu ý</th></tr></thead><tbody><tr><td>Cá nhân</td><td>Hoa hồng, thưởng thành tích cá nhân</td><td>Chọn tiêu chí người lao động có thể tác động</td></tr><tr><td>Nhóm</td><td>Thưởng khi nhóm đạt mục tiêu năng suất</td><td>Làm rõ cách phân bổ để hỗ trợ hợp tác</td></tr><tr><td>Tổ chức</td><td>Thưởng theo kết quả toàn doanh nghiệp</td><td>Giải thích điều kiện chi trả và mối liên hệ với kết quả chung</td></tr></tbody></table></div>
+<p class="note">Khi thiết kế bonus, xác định kết quả được tính, thời kỳ đo, điều kiện đủ và thời điểm trả. Khoản thưởng thường nằm ngoài base pay.</p>
+<p class="source">Nguồn · PDF 612–620 · DOCX</p>
+
+</section>
+<section class="slide" id="p26" aria-labelledby="title26">
+<p class="eyebrow">Compensation Systems</p>
+<h1 id="title26" tabindex="-1">Company-wide &amp; Long-term Incentives</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Hình thức</th><th scope="col">Điều gì quyết định quyền lợi?</th></tr></thead><tbody><tr><td>Profit Sharing</td><td>Lợi nhuận của doanh nghiệp và quy tắc chia</td></tr><tr><td>Gainsharing</td><td>Cải thiện năng suất hoặc tiết kiệm đo được so với mốc, phần lợi ích được chia lại</td></tr><tr><td>Deferred Compensation</td><td>Cam kết trả khoản thu nhập vào thời điểm tương lai theo điều kiện chương trình</td></tr><tr><td>ESOP</td><td>Người lao động có quyền lợi sở hữu cổ phần thông qua chương trình</td></tr><tr><td>ESPP</td><td>Nhân viên có cơ hội mua cổ phiếu theo điều kiện của kế hoạch</td></tr></tbody></table></div>
+<p class="note">Một đơn vị giảm chi phí vận hành so với mốc và chia phần tiết kiệm là ví dụ minh họa Gainsharing. Quỹ thưởng hình thành từ lợi nhuận doanh nghiệp minh họa Profit Sharing. ESOP và ESPP khác nhau ở cách nhân viên có được quyền lợi cổ phần.</p>
+<p class="source">Nguồn · PDF 612–620 · DOCX</p>
+
+</section>
+<section class="slide" id="p27" aria-labelledby="title27">
+<p class="eyebrow">Compensation Systems</p>
+<h1 id="title27" tabindex="-1">Executive &amp; Director Compensation</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Cấu phần</th><th scope="col">Mục đích</th></tr></thead><tbody><tr><td>Base salary</td><td>Trả cho vai trò và trách nhiệm điều hành</td></tr><tr><td>Short-term incentives</td><td>Gắn với kết quả của kỳ đánh giá</td></tr><tr><td>Long-term incentives</td><td>Gắn lợi ích lãnh đạo với kết quả dài hạn</td></tr><tr><td>Benefits và perquisites</td><td>Bổ sung giá trị theo vị trí và chính sách</td></tr></tbody></table></div>
+<p><strong>Outside directors</strong> có vai trò quản trị. Các hình thức trả có thể gồm khoản cố định, phí tham dự và cổ phần theo chính sách. HR hỗ trợ bằng dữ liệu đối chiếu, kiến nghị thiết kế và phối hợp với bên chịu trách nhiệm phê duyệt.</p>
+<p class="source">Nguồn · PDF 620–625 · DOCX</p>
+
+</section>
+<section class="slide" id="p28" aria-labelledby="title28">
+<p class="eyebrow">Compensation Systems</p>
+<h1 id="title28" tabindex="-1">Sales &amp; Special Workforce Compensation</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Đối tượng hoặc mô hình</th><th scope="col">Cách tiếp cận</th></tr></thead><tbody><tr><td>Sales · Salary only</td><td>Thu nhập ổn định, hữu ích khi kết quả phụ thuộc nhiều vào đội hoặc chu kỳ dài</td></tr><tr><td>Sales · Commission only</td><td>Khoản trả gắn trực tiếp với kết quả bán hàng</td></tr><tr><td>Sales · Salary plus commission/bonus</td><td>Kết hợp ổn định với phần khuyến khích</td></tr><tr><td>Shift workers</td><td>Xem xét khoản trả chênh lệch theo ca hoặc khung giờ</td></tr><tr><td>Part-time workers</td><td>Căn cứ vào giờ, chính sách và điều kiện hưởng quyền lợi</td></tr><tr><td>Domestic workers</td><td>Xác định quy định về mức trả và làm thêm áp dụng cho công việc</td></tr></tbody></table></div>
+<p class="note">Chọn cơ cấu cho sales dựa trên hành vi muốn thúc đẩy và mức độ cá nhân kiểm soát kết quả.</p>
+<p class="source">Nguồn · PDF 625–629 · DOCX</p>
+
+</section>
+<section class="slide" id="p29" aria-labelledby="title29">
+<p class="eyebrow">Compensation Systems</p>
+<h1 id="title29" tabindex="-1">Global &amp; Expatriate Compensation</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Thành phần</th><th scope="col">Vai trò</th></tr></thead><tbody><tr><td>Base salary</td><td>Nền tảng mức trả theo phương án bố trí</td></tr><tr><td>Foreign service / hardship premiums</td><td>Bù đắp hoặc khuyến khích khi nhận nhiệm vụ quốc tế</td></tr><tr><td>Cost of living, housing, travel</td><td>Xử lý các chênh lệch và chi phí phát sinh</td></tr><tr><td>Relocation, education, spousal assistance</td><td>Hỗ trợ việc chuyển nơi sống và gia đình</td></tr><tr><td>Tax differential</td><td>Xử lý chênh lệch về thuế theo chính sách</td></tr></tbody></table></div>
+<p><strong>Localization</strong> căn chỉnh gói đãi ngộ theo thị trường nước sở tại. Khi xem xét gói expatriate, xác định phần trả cho công việc và phần hỗ trợ do việc di chuyển tạo ra.</p>
+<p class="source">Nguồn · PDF 629–630 · DOCX</p>
+
+</section>
+<section class="slide" id="p30" aria-labelledby="title30">
+<p class="eyebrow">Compensation Systems</p>
+<h1 id="title30" tabindex="-1">Monitoring Pay Structures</h1>
+
+<figure><div class="range-row"><b>Ngoài dải</b><div class="range-axis"><i class="band" style="--left:22%;--right:22%"></i><span class="marker" style="--x:10%">Green</span><span class="marker" style="--x:22%">Min</span><span class="marker" style="--x:78%">Max</span><span class="marker" style="--x:90%">Red</span></div></div><div class="range-row"><b>Trong dải</b><div class="range-axis"><i class="band" style="--left:22%;--right:22%"></i><span class="marker" style="--x:47%">Mới</span><span class="marker" style="--x:60%">Lâu năm</span></div></div><figcaption>Hàng trên so lương cá nhân với giới hạn dải. Hàng dưới so mức trả của hai nhân viên.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Dấu hiệu</th><th scope="col">Cách kiểm tra</th><th scope="col">Hướng xử lý</th></tr></thead><tbody><tr><td>Red-circle rate</td><td>Lương cá nhân vượt maximum</td><td>Xem lại xếp ngạch và chính sách, cân nhắc kiểm soát tăng base pay</td></tr><tr><td>Green-circle rate</td><td>Lương cá nhân dưới minimum</td><td>Xác minh ngạch và kế hoạch đưa mức trả về dải</td></tr><tr><td>Pay Compression</td><td>Chênh lệch lương giữa các nhóm hoặc cấp bị thu hẹp</td><td>Phân tích lương tuyển mới, mức tăng hiện tại và dải thị trường</td></tr></tbody></table></div>
+<p class="note">Nhân viên mới và nhân viên lâu năm cùng nằm trong dải vẫn có thể gặp Pay Compression nếu khoảng cách lương thu hẹp so với khác biệt đáng kể về kinh nghiệm hoặc trách nhiệm.</p>
+<p class="source">Nguồn · PDF 630–634 · DOCX</p>
+
+</section>
+<section class="slide" id="p31" aria-labelledby="title31">
+<p class="eyebrow">Compensation Systems</p>
+<h1 id="title31" tabindex="-1">Pay Equity &amp; Transparency</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Khía cạnh</th><th scope="col">Việc HR làm</th></tr></thead><tbody><tr><td>Pay equity</td><td>Đối chiếu vai trò tương đương và kiểm tra căn cứ của chênh lệch lương</td></tr><tr><td>Pay transparency</td><td>Truyền đạt tiêu chí xác định mức trả và thông tin về dải lương theo phạm vi chính sách</td></tr><tr><td>Rà soát chính sách</td><td>Kiểm tra các quyết định tuyển mới, tăng lương, thăng chức và ngoại lệ có được áp dụng nhất quán</td></tr></tbody></table></div>
+<ol class="flow"><li>Phát hiện chênh lệch</li><li>Kiểm tra công việc và dữ liệu</li><li>Xem căn cứ quyết định</li><li>Điều chỉnh và theo dõi</li></ol>
+<p class="note">Compa-ratio giúp xác định vị trí trong dải. Rà soát công bằng cần thêm dữ liệu so sánh và lý do hình thành mức trả.</p>
+<p class="source">Nguồn · PDF 519–529, 630–634 · DOCX</p>
+
+</section>
+<section class="slide" id="p32" aria-labelledby="title32">
+<p class="eyebrow">Benefits and Perquisites</p>
+<h1 id="title32" tabindex="-1">Benefits &amp; Perquisites Overview</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Nhóm</th><th scope="col">Đối tượng và mục đích</th><th scope="col">Ví dụ</th></tr></thead><tbody><tr><td>Benefits</td><td>Nhóm nhân viên đủ điều kiện, hỗ trợ nhu cầu chung</td><td>Nghỉ có lương, bảo hiểm, hưu trí</td></tr><tr><td>Perquisites</td><td>Thường theo vị trí hoặc cá nhân, bổ sung giá trị cho gói đãi ngộ</td><td>Xe công ty, hội viên, khoản hỗ trợ bữa ăn</td></tr></tbody></table></div>
+<p>Khi lựa chọn phúc lợi, xem xét yêu cầu áp dụng, nhu cầu người lao động, thông lệ thị trường, mục tiêu tổ chức và ngân sách. Thiết kế gồm cả điều kiện hưởng, cách cung cấp và cách giải thích giá trị.</p>
+<p class="source">Nguồn · PDF 637–644, 673–675</p>
+
+</section>
+<section class="slide" id="p33" aria-labelledby="title33">
+<p class="eyebrow">Benefits and Perquisites</p>
+<h1 id="title33" tabindex="-1">Benefits Needs Assessment &amp; Flexible Benefits</h1>
+
+<ol class="flow"><li>Xem hiện trạng</li><li>Thu thập nhu cầu</li><li>Phân tích khoảng cách và chi phí</li><li>Chọn phương án</li><li>Đánh giá sử dụng</li></ol>
+<p>Kết hợp dữ liệu sử dụng, phản hồi nhân viên, chi phí và thông tin so sánh. Một quyền lợi ít được sử dụng có thể do nhu cầu thấp, truyền thông chưa đủ hoặc điều kiện tiếp cận chưa phù hợp.</p>
+<p><strong>Flexible benefits</strong> cho nhân viên chọn theo nhu cầu trong phạm vi chính sách. <strong>Cafeteria plan</strong> trong ví dụ DOCX là chương trình tại Hoa Kỳ cho phép chọn một số quyền lợi đủ điều kiện với xử lý thuế theo quy định. Chẳng hạn người cần hỗ trợ chăm sóc người phụ thuộc có thể chọn quyền lợi khác với người ưu tiên bảo hiểm sức khỏe.</p>
+<p class="source">Nguồn · PDF 644–648 · DOCX</p>
+
+</section>
+<section class="slide" id="p34" aria-labelledby="title34">
+<p class="eyebrow">Benefits and Perquisites</p>
+<h1 id="title34" tabindex="-1">Leave Plans &amp; PTO</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Chính sách</th><th scope="col">Cách nhận diện</th></tr></thead><tbody><tr><td>Traditional leave</td><td>Có số dư riêng cho nghỉ phép, nghỉ ốm và các nhóm nghỉ khác</td></tr><tr><td>PTO bank</td><td>Gộp một số loại nghỉ có lương vào quỹ ngày nghỉ chung</td></tr><tr><td>Open leave</td><td>Không ấn định trước một số ngày nghỉ cụ thể, vẫn theo quy trình và điều kiện áp dụng</td></tr><tr><td>Unpaid leave</td><td>Nghỉ không lương theo điều kiện luật hoặc chính sách</td></tr><tr><td>Holidays</td><td>Ngày lễ được xác định theo lịch và chính sách tại địa bàn</td></tr><tr><td>Family-oriented leave</td><td>Nghỉ theo nhu cầu chăm sóc gia đình, sinh hoặc nhận con</td></tr></tbody></table></div>
+<p class="note">Khi so sánh hai chương trình, kiểm tra điều kiện hưởng, tích lũy, cách duyệt, chuyển số dư và những loại nghỉ được quản lý riêng.</p>
+<p class="source">Nguồn · PDF 648–659 · DOCX</p>
+
+</section>
+<section class="slide" id="p35" aria-labelledby="title35">
+<p class="eyebrow">Benefits and Perquisites</p>
+<h1 id="title35" tabindex="-1">Health &amp; Welfare Benefits</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Phúc lợi</th><th scope="col">Rủi ro được bảo vệ</th></tr></thead><tbody><tr><td>Health insurance</td><td>Chi phí chăm sóc sức khỏe theo phạm vi bảo hiểm</td></tr><tr><td>Life insurance</td><td>Chi trả cho người thụ hưởng khi nhân viên qua đời</td></tr><tr><td>Short-term disability (STD)</td><td>Bù một phần thu nhập khi mất khả năng làm việc trong thời gian ngắn</td></tr><tr><td>Long-term disability (LTD)</td><td>Bù một phần thu nhập khi tình trạng kéo dài và đạt điều kiện</td></tr><tr><td>Workers’ Compensation</td><td>Thương tật hoặc bệnh có liên quan đến công việc theo chương trình áp dụng</td></tr></tbody></table></div>
+<ol class="flow"><li>Mất khả năng làm việc</li><li>Giai đoạn ngắn (STD)</li><li>Tình trạng kéo dài (LTD nếu đủ điều kiện)</li></ol>
+<p class="note">So sánh theo rủi ro, thời gian chờ và điều kiện hưởng. Thời hạn STD/LTD phụ thuộc chương trình.</p>
+<p class="source">Nguồn · PDF 659–664 · DOCX</p>
+
+</section>
+<section class="slide" id="p36" aria-labelledby="title36">
+<p class="eyebrow">Benefits and Perquisites</p>
+<h1 id="title36" tabindex="-1">Employee Support &amp; Well-being</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Nhu cầu</th><th scope="col">Hình thức hỗ trợ</th></tr></thead><tbody><tr><td>Khó khăn cá nhân, gia đình hoặc công việc</td><td>Employee Assistance Program (EAP), tư vấn và giới thiệu dịch vụ</td></tr><tr><td>Sức khỏe và phòng ngừa</td><td>Wellness programs, hoạt động và nguồn lực nâng cao sức khỏe</td></tr><tr><td>Mục tiêu cá nhân</td><td>Life coaching</td></tr><tr><td>Học tập</td><td>Tuition assistance theo điều kiện chương trình</td></tr><tr><td>Chăm sóc gia đình</td><td>Dependent care, hỗ trợ chăm trẻ hoặc lịch làm việc linh hoạt</td></tr><tr><td>Nhà ở</td><td>Housing partnership hoặc chương trình hỗ trợ liên quan</td></tr></tbody></table></div>
+<p class="note">Chọn theo nhu cầu và khả năng tiếp cận. Đánh giá bằng mức sử dụng, phản hồi và chi phí.</p>
+<p class="source">Nguồn · PDF 653–664, 673–675 · DOCX</p>
+
+</section>
+<section class="slide" id="p37" aria-labelledby="title37">
+<p class="eyebrow">Benefits and Perquisites</p>
+<h1 id="title37" tabindex="-1">Severance, Unemployment &amp; Outplacement</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Công cụ</th><th scope="col">Giá trị hỗ trợ</th><th scope="col">Điều cần phân biệt</th></tr></thead><tbody><tr><td>Severance</td><td>Khoản chi hoặc quyền lợi gắn với chấm dứt việc làm</td><td>Căn cứ theo chính sách, thỏa thuận hoặc yêu cầu áp dụng</td></tr><tr><td>Unemployment benefits</td><td>Hỗ trợ thu nhập trong thời gian tìm việc</td><td>Có điều kiện đủ, thời hạn và giới hạn chi trả</td></tr><tr><td>Outplacement</td><td>Hỗ trợ tìm việc, như tư vấn nghề, CV, phỏng vấn</td><td>Dịch vụ chuyển tiếp nghề nghiệp</td></tr></tbody></table></div>
+<p class="note">Một chương trình giảm biên chế có thể đồng thời gồm severance và outplacement. Điều kiện nhận unemployment benefits được xét theo cơ chế riêng.</p>
+<p class="source">Nguồn · PDF 664–669 · DOCX</p>
+
+</section>
+<section class="slide" id="p38" aria-labelledby="title38">
+<p class="eyebrow">Benefits and Perquisites</p>
+<h1 id="title38" tabindex="-1">Retirement Benefits &amp; Perquisites</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Tiêu chí</th><th scope="col">Defined Benefit (DB)</th><th scope="col">Defined Contribution (DC)</th></tr></thead><tbody><tr><td>Điều xác định trước</td><td>Công thức tính quyền lợi hưu trí</td><td>Khoản đóng góp theo quy định của kế hoạch</td></tr><tr><td>Quyền lợi cuối cùng</td><td>Theo công thức, ví dụ dựa trên thời gian công tác và thu nhập</td><td>Tùy số dư tài khoản và kết quả đầu tư</td></tr><tr><td>Rủi ro đầu tư điển hình</td><td>Đơn vị tài trợ chịu phần lớn</td><td>Người tham gia chịu phần lớn</td></tr></tbody></table></div>
+<p><strong>Perquisites</strong> là một nhóm quyền lợi riêng, thường gắn với vai trò. Ví dụ trong sách có xe, hội viên và hỗ trợ ăn uống.</p>
+<p class="source">Nguồn · PDF 669–675 · DOCX</p>
+
+</section>
+<section class="slide" id="p39" aria-labelledby="title39">
+<p class="eyebrow">Benefits and Perquisites</p>
+<h1 id="title39" tabindex="-1">Benefits Metrics</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Chỉ số</th><th scope="col">Công thức hoặc cách dùng</th></tr></thead><tbody><tr><td>Benefits % of payroll</td><td>Chi phí phúc lợi ÷ tổng chi phí payroll × 100</td></tr><tr><td>Health-care expense per employee</td><td>Chi phí chăm sóc sức khỏe ÷ số nhân viên theo phạm vi đo. So với kỳ trước và dự báo.</td></tr><tr><td>Biến động chi phí y tế</td><td>So mức hiện tại và dự báo với kỳ trước để đánh giá nhu cầu kiểm soát chi phí.</td></tr><tr><td>Insurance participation rate</td><td>Số đăng ký ÷ số người đủ điều kiện theo định nghĩa kế hoạch × 100</td></tr><tr><td>Utilization review</td><td>Kiểm tra việc sử dụng và tính chính xác của hóa đơn theo phạm vi rà soát</td></tr></tbody></table></div>
+<p>Ví dụ DOCX giả định ngưỡng tham gia 70%. Với 40 người đủ điều kiện, cần 28 người. Nếu chương trình cho loại 19 người đã có bảo hiểm khác khỏi mẫu số, còn 21 người và cần ít nhất 15 người vì 70% × 21 = 14,7. Ngưỡng và cách xác định mẫu số thuộc điều kiện của ví dụ.</p>
+<p class="note">Khi báo cáo, ghi rõ mẫu số. Benefits % of payroll dùng chi phí payroll, còn Benefits % of operating expense ở phần 1 dùng chi phí hoạt động.</p>
+<p class="source">Nguồn · PDF 675–677 · DOCX</p>
+
+</section>
+<section class="slide" id="p40" aria-labelledby="title40">
+<p class="eyebrow">Knowledge Map</p>
+<h1 id="title40" tabindex="-1">Total Rewards Knowledge Map</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Quyết định</th><th scope="col">Công cụ phù hợp</th></tr></thead><tbody><tr><td>Định vị mức trả</td><td>Compensation philosophy, Lead / Lag / Match / Lead-Lag</td></tr><tr><td>Xác định giá trị công việc</td><td>Job analysis, Job evaluation, Market pricing</td></tr><tr><td>Dựng cơ cấu lương</td><td>Pay grades, Pay ranges, Broadbanding</td></tr><tr><td>Đọc vị trí và điều chỉnh lương</td><td>Compa-ratio, Pay adjustments</td></tr><tr><td>Khuyến khích kết quả</td><td>Incentive pay, Profit Sharing, Gainsharing</td></tr><tr><td>Rà soát bất thường</td><td>Red-circle, Green-circle, Pay Compression, Pay Equity</td></tr><tr><td>Chọn và đánh giá phúc lợi</td><td>Benefits needs assessment, Benefits metrics</td></tr></tbody></table></div>
+<p class="note">Tự ôn. Khi lương tuyển mới tiến sát lương nhân viên lâu năm, xác định vấn đề trong tương quan mức trả. Sau đó chọn dữ liệu về dải lương, thị trường và quyết định trả lương để phân tích.</p>
+<p class="source">Nguồn · PDF 501–677 · DOCX</p>
+<p><a class="home" href="https://kiotvietlnd.github.io/SHRM/homepage/">Về trang chủ SHRM</a></p>
+</section>
+</main>
+<nav class="controls" aria-label="Điều hướng trang">
+<button id="previous" type="button">Trang trước</button>
+<div class="counter"><span id="page" aria-live="polite"></span><progress aria-label="Vị trí trong bài" id="progress"></progress></div>
+<button id="next" type="button">Trang sau</button>
+</nav>
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const contents = document.querySelector('#contents');
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const page = document.querySelector('#page');
+const progress = document.querySelector('#progress');
+let current = 1;
+progress.max = slides.length;
+
+function displayPage(moveFocus) {
+  const match = location.hash.match(/^#p(\d+)$/);
+  const requested = match ? Number(match[1]) : 1;
+  current = Math.max(1, Math.min(slides.length, requested));
+  slides.forEach((slide, index) => { slide.hidden = index + 1 !== current; });
+  contents.value = String(current);
+  previous.disabled = current === 1;
+  next.hidden = current === slides.length;
+  page.textContent = current + ' / ' + slides.length;
+  progress.value = current;
+  if (moveFocus) {
+    window.scrollTo(0, 0);
+    slides[current - 1].querySelector('h1').focus({preventScroll: true});
+  }
+}
+
+function goToPage(number) {
+  if (number >= 1 && number <= slides.length) location.hash = 'p' + number;
+}
+
+previous.addEventListener('click', () => goToPage(current - 1));
+next.addEventListener('click', () => goToPage(current + 1));
+contents.addEventListener('change', () => goToPage(Number(contents.value)));
+window.addEventListener('hashchange', () => displayPage(true));
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target.closest('select, input, textarea, .table-wrap, [contenteditable]')) return;
+  if (event.key === 'ArrowLeft') goToPage(current - 1);
+  if (event.key === 'ArrowRight') goToPage(current + 1);
+});
+displayPage(false);
+</script>
+</body>
+</html>
