@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workforce Management · SHRM Organization</title>
+<style>
+:root{color-scheme:light;--ink:#172b30;--muted:#486368;--teal:#126559;--paper:#fff;--line:#d7e5e0;--soft:#eaf4ef}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f4;color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select{font:inherit}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #176eaa;outline-offset:3px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top,main,.controls{max-width:1080px;margin:auto}
+.top{min-height:64px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top strong{display:block;line-height:1.35}
+.top small{color:var(--muted);font-size:.76rem}
+.top select{max-width:100%;width:min(100%,370px);min-height:44px;background:white;color:var(--ink);border:1px solid #9dbab3;border-radius:8px;padding:7px}
+main{padding:22px 22px 6px}
+.slide{background:var(--paper);padding:clamp(18px,4vw,46px);border:1px solid var(--line);border-radius:16px;margin-bottom:18px}
+.slide[hidden],[hidden]{display:none}
+.eyebrow{margin:0;color:var(--teal);font-weight:750;font-size:.88rem}
+h1{font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.13;letter-spacing:-.03em;margin:.35em 0 .64em}
+p{margin:.8em 0}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.parts a{text-decoration:none;padding:10px 12px;border-radius:8px;background:var(--soft);line-height:1.4}
+.parts a:hover{background:#d7ece3}
+.parts small{display:block;color:var(--muted);margin-top:4px}
+.flow{display:flex;flex-wrap:wrap;list-style:none;gap:8px;margin:16px 0;padding:0}
+.flow li{padding:8px 12px;border:1px solid #a7cec2;border-radius:8px;background:var(--soft);font-weight:650}
+.flow li:not(:last-child)::after{content:" →";color:var(--teal);padding-left:6px}
+.table-wrap{overflow:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.96rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:#124e45}
+tbody tr:nth-child(even){background:#f7faf8}
+td:first-child{font-weight:650}
+.note{background:#fff5df;border-left:4px solid #ad7a23;padding:9px 14px}
+.formula{background:var(--soft);padding:8px 14px;font-weight:700;border-radius:8px}
+.source{font-size:.82rem;color:var(--muted);margin:20px 0 0}
+figure{padding:14px 20px;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:#fbfdfb}
+figcaption{font-size:.87rem;color:var(--muted);margin-top:8px}
+
+.bar{display:grid;grid-template-columns:15fr 85fr;text-align:center;color:white}
+.bar b,.bar strong{padding:10px 0;background:#126559}
+.bar strong{background:#f5dcb3;color:#68400f}
+#p18 table{table-layout:fixed;border-spacing:4px;border-collapse:separate}
+#p18 th:first-child{width:16%}
+#p18 td{background:#eef1f6;border:0;border-radius:6px}
+#p18 td strong{display:block;color:#184c55}
+#p18 tr:nth-child(1) td:nth-child(n+3),#p18 tr:nth-child(2) td:last-child{background:#d6eee3}
+#p18 tbody td:nth-child(2){background:#faebdc}
+#p18 td:first-child{background:#f3f6f5}
+#p2 .flow{display:grid;grid-template-columns:repeat(6,1fr)}
+#p2 .flow li{font-size:.9rem;display:flex;align-items:center;justify-content:space-between}
+#p2 .flow li:first-child,#p2 .flow li:last-child{background:#17564d;color:white}
+#p2 .flow li:first-child:after{color:white}
+.parts a{padding:17px}
+.parts small{margin-top:10px}
+.controls{position:sticky;bottom:0;background:#f4f7f4;padding-block:10px}
+@media(max-width:820px){#p2 .flow{grid-template-columns:repeat(2,1fr)}#p18 table{min-width:630px}.top select{min-width:0}td,th{overflow-wrap:anywhere}.controls{gap:5px;padding-inline:10px}button{font-size:14px;padding:6px 9px}}
+figcaption{font-size:.87rem;color:var(--muted);margin-top:8px}
+.range-row{display:grid;grid-template-columns:105px 1fr;align-items:center;gap:8px}
+.range-axis{position:relative;height:62px;margin-inline:18px}
+.band{position:absolute;top:18px;left:var(--left);right:var(--right);height:9px;border-radius:8px;background:#97cbb7}
+.marker{position:absolute;top:28px;left:var(--x);transform:translateX(-50%);white-space:nowrap;font-size:.8rem}
+.marker::before{content:"";position:absolute;top:-13px;left:50%;height:12px;border-left:2px solid #126559}
+.controls{padding:10px 12px;display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:8px}
+.counter{text-align:center;color:var(--muted);font-size:.91rem}
+progress{display:block;width:min(100%,170px);height:6px;margin:4px auto;background:var(--line);accent-color:var(--teal)}
+button,.home{min-height:44px;padding:7px 14px;border:1px solid #9dbab3;border-radius:8px;background:var(--paper);color:var(--teal);font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+button:enabled{cursor:pointer}
+button:enabled:hover,.home:hover{background:var(--soft)}
+button:disabled{opacity:.5}
+@media(max-width:520px){.top,main,.controls{padding-inline:12px}.top select{width:100%}th,td{padding:7px} }@media print{header,.controls,.parts{display:none!important}.slide[hidden]{display:block}.slide{break-after:page;border:none;margin:0;padding:10px}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div><strong>Workforce Management</strong><small>SHRM Organization</small></div>
+<select id="contents" aria-label="Chọn trang trong mục lục">
+<optgroup label="Workforce Planning">
+<option value="1">01 · Workforce Management</option>
+<option value="2">02 · Strategic Focus &amp; Planning Process</option>
+<option value="3">03 · Staffing Supply &amp; Workforce Profile</option>
+<option value="4">04 · Turnover Analysis</option>
+<option value="5">05 · Staffing Demand &amp; Forecasting</option>
+<option value="6">06 · Staffing Gap Analysis</option>
+<option value="7">07 · Build, Buy, Borrow &amp; Bridge</option>
+<option value="8">08 · Staffing Plan &amp; Impact Evaluation</option>
+</optgroup>
+<optgroup label="Workforce Management Strategies">
+<option value="9">09 · Choosing a Workforce Strategy</option>
+<option value="10">10 · Flexible Staffing Alternatives</option>
+<option value="11">11 · External Staffing Arrangements</option>
+<option value="12">12 · Organizational Restructuring &amp; Job Redesign</option>
+<option value="13">13 · M&amp;A and Divestiture</option>
+<option value="14">14 · Downsizing, RIF &amp; Alternatives</option>
+<option value="15">15 · HR’s Role Before, During &amp; After RIF</option>
+<option value="16">16 · Talent Management &amp; Talent Pools</option>
+<option value="17">17 · Succession vs. Replacement Planning</option>
+<option value="18">18 · Nine-Box Grid</option>
+</optgroup>
+<optgroup label="Knowledge Management">
+<option value="19">19 · Knowledge Capture, Retention &amp; Transfer</option>
+<option value="20">20 · Formal Knowledge Management System</option>
+<option value="21">21 · Social Sharing of Knowledge</option>
+<option value="22">22 · Workforce Management Knowledge Map</option>
+</optgroup>
+</select>
+</div>
+</header>
+<main>
+<section class="slide" id="p1" aria-labelledby="title1">
+<p class="eyebrow">Workforce Planning</p>
+<h1 id="title1" tabindex="-1">Workforce Management</h1>
+<nav class="parts" aria-label="Các phần của bài"><a href="#p1"><strong>Workforce Planning</strong><small>01–08 · Xác định nhu cầu và khoảng cách</small></a>
+<a href="#p9"><strong>Workforce Management Strategies</strong><small>09–18 · Lựa chọn phương án nhân lực</small></a>
+<a href="#p19"><strong>Knowledge Management</strong><small>19–22 · Giữ và chuyển giao tri thức</small></a></nav>
+<p>Một công ty vận tải muốn toàn bộ quản lý cấp cao tại văn phòng Trung Quốc sử dụng được tiếng Trung ở mức yêu cầu. Kết quả rà soát cho thấy chỉ <strong>15%</strong> đạt chuẩn. Công ty đã có người ở các vị trí quản lý, nhưng còn thiếu một năng lực cần thiết để thực hiện chiến lược.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Góc nhìn</th><th scope="col">Quyết định của HR</th></tr></thead><tbody><tr><td>Hoạch định</td><td>Đến thời điểm thực hiện chiến lược, tổ chức sẽ có bao nhiêu người đáp ứng yêu cầu? Khoảng cách nào cần xử lý trước?</td></tr><tr><td>Quản trị nhân lực</td><td>Ai có thể học thêm, ai có thể điều chuyển và khi nào cần tuyển hoặc thuê chuyên gia?</td></tr><tr><td>Quản trị tri thức</td><td>Khi người có kinh nghiệm chuyển vị trí, ai sẽ tiếp nhận cách làm và có thể tiếp tục công việc?</td></tr></tbody></table></div>
+<p class="note">Ví dụ về năng lực ngoại ngữ lấy từ trang 153. Các trang sau dùng tình huống này để minh họa cách phân tích và lựa chọn phương án.</p>
+<p class="source">Nguồn · Organization · PDF 133–214</p>
+
+</section>
+<section class="slide" id="p2" aria-labelledby="title2">
+<p class="eyebrow">Workforce Planning</p>
+<h1 id="title2" tabindex="-1">Strategic Focus &amp; Planning Process</h1>
+
+<p><strong>Workforce planning</strong> xuất phát từ kế hoạch kinh doanh. HR cùng quản lý xác định công việc sẽ thay đổi thế nào, cần bao nhiêu người có năng lực phù hợp, ở đâu và vào thời điểm nào.</p>
+<ol class="flow"><li>1 · Strategic Focus</li><li>2 · Supply</li><li>3 · Demand</li><li>4 · Gap</li><li>5 · Solution</li><li>6 · Evaluation</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Giai đoạn</th><th scope="col">Câu hỏi cần trả lời</th><th scope="col">Việc HR làm và kết quả</th></tr></thead><tbody><tr><td><strong>1. Định hướng chiến lược</strong> (Strategic Focus)</td><td>Trong 1–3 năm tới, tổ chức muốn đi theo hướng nào? Đội ngũ có điểm mạnh và điểm yếu gì? Công nghệ, thị trường và bối cảnh toàn cầu có thể tác động ra sao?</td><td>Cùng lãnh đạo xác định ưu tiên kinh doanh và các yếu tố có thể làm thay đổi kế hoạch. Kết quả là phạm vi và mốc thời gian cần hoạch định.</td></tr><tr><td><strong>2. Phân tích cung</strong> (Supply Analysis)</td><td>Hiện có những ai, ở đâu, với kỹ năng gì? Có thể phát huy nhóm có thành tích hoặc tiềm năng cao ra sao? Nghỉ việc đang ảnh hưởng đến mục tiêu nào?</td><td>Rà hồ sơ nhân lực và biến động như tuyển mới, thăng chức, điều chuyển, nghỉ việc. Kết quả là dự báo số người và năng lực có thể huy động tại thời điểm cần.</td></tr><tr><td><strong>3. Phân tích cầu</strong> (Demand Analysis)</td><td>Để đạt mục tiêu, cần bao nhiêu người, có kỹ năng và cấp độ nào, ở bộ phận nào, vào lúc nào? Có thể tìm được họ với chi phí phù hợp không?</td><td>Chuyển mục tiêu kinh doanh và thay đổi dự kiến bên ngoài thành yêu cầu về khối lượng công việc, quy mô và năng lực cho từng bộ phận.</td></tr><tr><td><strong>4. Phân tích khoảng trống</strong> (Gap Analysis)</td><td>So với nhu cầu, ta thiếu hoặc dư bao nhiêu người? Kiến thức, kỹ năng hay khả năng nào còn thiếu? Bộ phận nào chịu ảnh hưởng nhiều nhất?</td><td>Đặt cung dự báo cạnh cầu ở cùng thời điểm và cùng tiêu chuẩn năng lực. Kết quả là danh sách khoảng trống cần ưu tiên.</td></tr><tr><td><strong>5. Phân tích giải pháp</strong> (Solution Analysis)</td><td>Với ngân sách hiện có, nên phát triển nội bộ, tuyển mới hay thuê ngoài? Cần người làm được ngay hay có thể đào tạo? Nhu cầu ngắn hay dài hạn, toàn thời gian hay bán thời gian?</td><td>So sánh nguồn tại chỗ và nơi khác, cân nhắc chi phí, lợi ích, thời gian và độ chuyên biệt của kỹ năng. Chọn phương án khả thi cho từng khoảng trống ưu tiên.</td></tr><tr><td><strong>6. Đánh giá tác động</strong> (Evaluating Workforce Planning Impact)</td><td>Đo thành công bằng gì? Khâu nào hiệu quả, trở ngại nào cản trở mục tiêu và sáng kiến nào cần thiết kế lại?</td><td>Đối chiếu kết quả thực tế với mục tiêu, chẳng hạn tỷ lệ người đạt chuẩn năng lực. Dùng kết quả để điều chỉnh kế hoạch kỳ tiếp theo.</td></tr></tbody></table></div>
+<p class="note">Cung cho biết đến mốc kế hoạch ta có thể huy động gì. Cầu cho biết tại mốc đó công việc cần gì. So hai kết quả sẽ thấy khoảng trống cần xử lý.</p>
+<p><strong>Kỳ dự báo trong DOCX</strong> gồm ngắn hạn dưới 1 năm để bố trí nhân sự, trung hạn 1–5 năm để phối hợp nhu cầu trước mắt và dài hạn, dài hạn 5–10 năm để xem xét thay đổi chiến lược và môi trường.</p>
+<p class="source">Nguồn · PDF 137–141 · Exhibit 3-17 · DOCX</p>
+
+</section>
+<section class="slide" id="p3" aria-labelledby="title3">
+<p class="eyebrow">Workforce Planning</p>
+<h1 id="title3" tabindex="-1">Staffing Supply &amp; Workforce Profile</h1>
+
+<p><strong>Workforce profile</strong> mô tả cơ cấu nhân sự ở một thời điểm. <strong>Supply analysis</strong> dùng hồ sơ đó để dự báo lực lượng có thể đáp ứng công việc trong tương lai.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Dữ liệu</th><th scope="col">Cách sử dụng</th></tr></thead><tbody><tr><td>Cơ cấu</td><td>Phân theo đơn vị, địa điểm, ngạch, loại hợp đồng, thời gian làm việc và đặc điểm nhân khẩu học để thấy nguồn lực tập trung ở đâu.</td></tr><tr><td>Năng lực</td><td>Đối chiếu hồ sơ HR với đánh giá hiệu suất, kỹ năng và nhận xét của quản lý. Khi công nghệ thay đổi, kiểm tra thêm kỹ năng số.</td></tr><tr><td>Nguy cơ thiếu hụt</td><td>Xem thâm niên, thời điểm dự kiến nghỉ hưu và kỹ năng trọng yếu do ít người nắm giữ. Một người nghỉ có thể ảnh hưởng nhiều quy trình.</td></tr></tbody></table></div>
+<ol class="flow"><li>Nhân sự hiện có</li><li>Cộng người vào nhóm</li><li>Trừ người rời nhóm</li><li>Nguồn cung dự báo</li></ol>
+<p><strong>Markov analysis</strong> theo dõi tỷ lệ ở lại, thăng tiến, điều chuyển hoặc rời từng nhóm công việc qua các kỳ. HR dùng quy luật dịch chuyển đó để ước tính cơ cấu kỳ tới và rà soát lại khi chiến lược thay đổi.</p>
+<p class="note">Một người chuyển từ A sang B làm nguồn cung của A giảm và của B tăng. Tổng nhân sự toàn công ty vẫn như cũ.</p>
+<p class="source">Nguồn · PDF 139–146 · DOCX</p>
+
+</section>
+<section class="slide" id="p4" aria-labelledby="title4">
+<p class="eyebrow">Workforce Planning</p>
+<h1 id="title4" tabindex="-1">Turnover Analysis</h1>
+
+<p><strong>Attrition</strong> mô tả sự hao hụt nhân lực khi có người rời tổ chức, chẳng hạn nghỉ hưu hoặc thôi việc. Khi dự báo, HR cần biết những kỹ năng nào sẽ mất đi và vị trí nào cần được tuyển bù.</p>
+<p class="formula">Turnover rate = Tổng lượt rời tổ chức trong kỳ ÷ Số nhân viên bình quân trong kỳ × 100%</p>
+<p><strong>ABC Medical</strong> ghi nhận 65 lượt rời công ty trong năm. Cộng quy mô nhân sự của 12 tháng được 2.704. Một người làm đủ năm có thể được ghi nhận trong cả 12 tháng.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Phép tính</th><th scope="col">Kết quả</th></tr></thead><tbody><tr><td>Quy mô bình quân tháng</td><td>2.704 ÷ 12 = 225,33 người</td></tr><tr><td>Tỷ lệ cả năm, giữ số chính xác đến cuối</td><td>65 ÷ 225,33 × 100% ≈ <strong>28,8%</strong></td></tr><tr><td>Nếu làm tròn bình quân thành 225 như sách</td><td>65 ÷ 225 × 100% ≈ <strong>28,9%</strong></td></tr></tbody></table></div>
+<p class="note">Tách kết quả theo công việc hoặc địa bàn. Nếu người nghỉ tập trung ở một nhóm kỹ năng khó tuyển, HR phải dự báo thời gian thay thế và thu xếp chuyển giao trước khi họ rời đi.</p>
+<p class="source">Nguồn · PDF 144–146 · Exhibit 3-18 · DOCX</p>
+
+</section>
+<section class="slide" id="p5" aria-labelledby="title5">
+<p class="eyebrow">Workforce Planning</p>
+<h1 id="title5" tabindex="-1">Staffing Demand &amp; Forecasting</h1>
+
+<p><strong>Demand analysis</strong> bắt đầu từ công việc cần hoàn thành. Khi dự kiến quy mô dịch vụ tăng, quản lý ước tính khối lượng từng loại việc, thời gian cần thiết và kỹ năng để xử lý.</p>
+<p><strong>Headcount</strong> đếm số người. <strong>Full-time equivalent (FTE)</strong> quy đổi khối lượng thời gian làm việc theo chuẩn toàn thời gian. Trong mô hình job sharing, hai người mỗi người làm nửa thời gian có thể cùng đảm nhận một vị trí tương đương 1 FTE.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Phương pháp</th><th scope="col">Cách ước tính</th></tr></thead><tbody><tr><td>Judgmental forecasts</td><td>Thu thập nhận định của quản lý và chuyên gia qua phỏng vấn, bảng hỏi hoặc thảo luận. Có thể đi từ mục tiêu toàn công ty xuống hoặc tổng hợp đề xuất từ từng đơn vị.</td></tr><tr><td>Delphi</td><td>Người điều phối tổng hợp ước tính của chuyên gia qua nhiều vòng. Khi có chênh lệch, chuyên gia giải thích giả định và xem xét lại ước tính sau khi đọc tổng hợp.</td></tr><tr><td>Statistical forecasts</td><td>Phân tích xu hướng để xem nhu cầu biến động qua thời gian. Hồi quy ước tính quan hệ giữa nhu cầu nhân lực và yếu tố kinh doanh. Mô phỏng giúp thử nhiều kịch bản.</td></tr></tbody></table></div>
+<p class="note">Khi công nghệ thay đổi năng suất, cùng một khối lượng công việc có thể cần ít giờ hơn nhưng đòi hỏi kỹ năng mới. Rà lại cả FTE lẫn yêu cầu năng lực.</p>
+<p class="source">Nguồn · PDF 146–150 · DOCX</p>
+
+</section>
+<section class="slide" id="p6" aria-labelledby="title6">
+<p class="eyebrow">Workforce Planning</p>
+<h1 id="title6" tabindex="-1">Staffing Gap Analysis</h1>
+
+<p>So sánh cung và cầu <strong>cùng kỳ, cùng nhóm công việc và cùng tiêu chuẩn năng lực</strong>. Một đơn vị có thể dư người ở công việc cũ trong khi thiếu người thực hiện công việc mới.</p>
+<figure><div class="bar"><b>15%</b><strong>85%</strong></div><figcaption>15% đã đạt chuẩn tiếng Trung · 85% còn cần phát triển</figcaption></figure>
+<p>Ở văn phòng Trung Quốc, mục tiêu là 100% quản lý cấp cao đạt chuẩn tiếng Trung. Hiện có 15% đạt. Khoảng cách tại thời điểm rà soát là <strong>85 điểm phần trăm</strong>. Khi dự báo kỳ sau, cần cập nhật cả số quản lý dự kiến ở lại và trình độ của họ.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Dấu hiệu</th><th scope="col">Loại khoảng cách theo Exhibit 3-19</th></tr></thead><tbody><tr><td>Công việc mới đòi hỏi kỹ năng hoặc hành vi khác</td><td>Skill gap · Abilities gap</td></tr><tr><td>Nhân tài phân bố chưa phù hợp, khó điều động hoặc cơ cấu quá đồng nhất</td><td>Distribution · Deployment · Diversity</td></tr><tr><td>Đạt kết quả quá chậm hoặc chi phí thu hút và phát triển quá cao</td><td>Time · Cost</td></tr><tr><td>Kiến thức ít được chia sẻ, thiếu người kế nhiệm hoặc người giỏi rời đi</td><td>Knowledge sharing · Succession · Retention</td></tr></tbody></table></div>
+<p class="note">Ưu tiên dựa trên 5 câu hỏi. Vấn đề kéo dài bao lâu? Tác động lớn đến đâu? Ta có thể can thiệp với nguồn lực hiện có không? Dữ liệu chắc chắn đến mức nào? Nguyên nhân gốc là gì?</p>
+<p class="source">Nguồn · PDF 150–153 · Exhibit 3-19 · DOCX</p>
+
+</section>
+<section class="slide" id="p7" aria-labelledby="title7">
+<p class="eyebrow">Workforce Planning</p>
+<h1 id="title7" tabindex="-1">Build, Buy, Borrow &amp; Bridge</h1>
+
+<p><strong>Solution analysis</strong> đánh giá cách thu hẹp khoảng cách trong giới hạn thời gian và ngân sách. Với từng phương án, hãy xác định ai sẽ đảm nhiệm công việc ngay và năng lực nào sẽ còn lại sau đó.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Phương án</th><th scope="col">Khi nào phù hợp?</th><th scope="col">Cách thực hiện và giới hạn</th></tr></thead><tbody><tr><td>Build · Phát triển</td><td>Có người có thể học và còn thời gian chuẩn bị</td><td>Upskilling nâng kỹ năng cho vai trò hiện tại. Reskilling chuẩn bị cho công việc khác. Cần thời gian thực hành đến khi làm được việc.</td></tr><tr><td>Buy · Tuyển ngoài</td><td>Cần năng lực lâu dài mà nội bộ chưa kịp phát triển</td><td>Tuyển người đã có kỹ năng. Cân nhắc chi phí, độ khan hiếm và thời gian tuyển.</td></tr><tr><td>Borrow · Thuê theo nhu cầu</td><td>Cần chuyên môn trong thời gian giới hạn</td><td>Dùng nhân sự tạm thời hoặc chuyên gia hợp đồng. Sau khi kết thúc, nguồn lực đó có thể rời đi.</td></tr><tr><td>Bridge · Chuyển tiếp</td><td>Có thể bố trí lại người hoặc dùng chuyên gia để giúp đội ngũ chuyển sang vai trò mới</td><td>Điều chuyển nhân viên phù hợp hoặc đưa chuyên gia vào vị trí có thể kèm cặp, hướng dẫn đội ngũ hiện tại.</td></tr></tbody></table></div>
+<p class="note">Cùng thuê một chuyên gia, nếu mục tiêu là hoàn thành dự án ngắn hạn thì phù hợp với Borrow. Nếu nhiệm vụ chính là chuẩn bị để nhân viên nội bộ tiếp quản, phương án mang đặc trưng của Bridge.</p>
+<p class="source">Nguồn · PDF 153–157 · DOCX</p>
+
+</section>
+<section class="slide" id="p8" aria-labelledby="title8">
+<p class="eyebrow">Workforce Planning</p>
+<h1 id="title8" tabindex="-1">Staffing Plan &amp; Impact Evaluation</h1>
+
+<p><strong>Staffing plan</strong> chuyển phương án đã chọn thành mục tiêu, trách nhiệm, nguồn lực, mốc kiểm tra và cách đo. Dưới đây là cách áp dụng cho ví dụ của công ty vận tải.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Phân tích</th><th scope="col">Kết quả và quyết định</th></tr></thead><tbody><tr><td>Supply</td><td>15% quản lý đạt chuẩn tại lần rà soát. HR cập nhật dự báo theo biến động nhân sự.</td></tr><tr><td>Demand</td><td>Mọi quản lý cấp cao tại văn phòng Trung Quốc cần đạt cùng chuẩn ngoại ngữ.</td></tr><tr><td>Gap</td><td>Khoảng cách ban đầu là 85 điểm phần trăm. Xác định nhóm cần sử dụng tiếng Trung sớm nhất.</td></tr><tr><td>Solution</td><td>Có thể chọn Build cho quản lý hiện tại và đưa tiêu chuẩn ngoại ngữ vào tuyển mới khi có vị trí trống.</td></tr><tr><td>Implementation</td><td>HR thống nhất tiêu chí đánh giá với quản lý, phân bổ thời gian học, thông báo đối tượng và lịch đánh giá lại.</td></tr><tr><td>Evaluation</td><td>Theo dõi tỷ lệ đạt chuẩn ở từng kỳ. Nếu tỷ lệ hoàn thành khóa học cao nhưng tỷ lệ đạt chuẩn tăng ít, rà lại nội dung, cơ hội thực hành và thời gian.</td></tr></tbody></table></div>
+<p class="note">Số người hoàn thành khóa học phản ánh tiến độ triển khai. Tỷ lệ quản lý đạt chuẩn cho biết khoảng cách năng lực đã thu hẹp đến đâu.</p>
+<p class="source">Nguồn · PDF 153–162 · Exhibits 3-20, 3-21 · DOCX</p>
+
+</section>
+<section class="slide" id="p9" aria-labelledby="title9">
+<p class="eyebrow">Workforce Management Strategies</p>
+<h1 id="title9" tabindex="-1">Choosing a Workforce Strategy</h1>
+
+<p>Hai bộ phận cùng báo thiếu người có thể cần hai cách xử lý khác nhau. Trước khi chọn phương án, HR cần xác định nhu cầu kéo dài bao lâu, công việc có thay đổi về bản chất và nguồn lực nào có thể huy động.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Dấu hiệu</th><th scope="col">Hướng xử lý</th><th scope="col">Câu hỏi cần giải quyết</th></tr></thead><tbody><tr><td>Khối lượng tăng vào một mùa hoặc có người tạm nghỉ</td><td>Flexible staffing</td><td>Cần bổ sung bao nhiêu giờ làm trong giai đoạn nào?</td></tr><tr><td>Công nghệ, sáp nhập hoặc thay đổi chiến lược làm dịch chuyển nhiệm vụ</td><td>Organizational restructuring</td><td>Công việc nào còn cần, cần gộp, tách hay phân bổ lại?</td></tr><tr><td>Thiếu năng lực sẽ cần lâu dài</td><td>Talent management</td><td>Ai có thể phát triển, cần trải nghiệm gì và làm sao giữ họ?</td></tr><tr><td>Vị trí trọng yếu có nguy cơ bỏ trống</td><td>Succession planning</td><td>Ai có thể tiếp quản ngay và ai cần thêm thời gian chuẩn bị?</td></tr></tbody></table></div>
+<p class="note">Một quản lý sắp nghỉ hưu có thể tạo ra ba nhu cầu cùng lúc. Đơn vị cần người phụ trách tạm thời, ứng viên kế nhiệm lâu dài và kế hoạch bàn giao kinh nghiệm.</p>
+<p class="source">Nguồn · PDF 163–168, 176–203 · DOCX</p>
+
+</section>
+<section class="slide" id="p10" aria-labelledby="title10">
+<p class="eyebrow">Workforce Management Strategies</p>
+<h1 id="title10" tabindex="-1">Flexible Staffing Alternatives</h1>
+
+<p>Bố trí nhân lực linh hoạt giúp doanh nghiệp sử dụng nguồn lực vào thời điểm phát sinh công việc. Hãy đọc từng phương án theo thời hạn, lịch làm, địa điểm và mục đích của vị trí.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Hình thức</th><th scope="col">Cách tổ chức công việc</th></tr></thead><tbody><tr><td>Temporary assignment / Temporary employee</td><td>Giao một đầu việc trong thời gian xác định hoặc tuyển người ngắn hạn có thể luân phiên giữa nhiều bộ phận.</td></tr><tr><td>Seasonal / On-call</td><td>Seasonal đáp ứng chu kỳ cao điểm dự kiến trước. On-call chỉ đến làm khi có yêu cầu.</td></tr><tr><td>Part-time / Job sharing</td><td>Part-time có lịch ít giờ hơn tuần làm việc chuẩn. Job sharing có hai người làm bán thời gian và cùng chịu trách nhiệm cho một vị trí toàn thời gian.</td></tr><tr><td>Remote worker</td><td>Làm việc ngoài văn phòng chính. Người làm từ xa có thể làm toàn thời gian, bán thời gian hoặc theo mùa.</td></tr><tr><td>Internship</td><td>Thực tập sinh có trải nghiệm nghề nghiệp thực tế. Doanh nghiệp có cơ hội quan sát và phát triển nguồn ứng viên tương lai.</td></tr><tr><td>Phased retirement</td><td>Nhân viên giảm dần hoặc thay đổi lịch làm trước khi nghỉ hưu, tạo thời gian chuyển giao kinh nghiệm.</td></tr></tbody></table></div>
+<p class="note">Với job sharing, hai người cần thống nhất cách bàn giao, cập nhật tiến độ và trách nhiệm đối với các việc còn dang dở giữa hai ca.</p>
+<p class="source">Nguồn · PDF 168–171 · Exhibit 3-22 · DOCX</p>
+
+</section>
+<section class="slide" id="p11" aria-labelledby="title11">
+<p class="eyebrow">Workforce Management Strategies</p>
+<h1 id="title11" tabindex="-1">External Staffing Arrangements</h1>
+
+<p>Khi sử dụng nhà cung cấp, cần xác định <strong>ai tuyển và quản lý người lao động</strong>, sau đó xác định <strong>ai chịu trách nhiệm về kết quả của chức năng được giao</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Phương án</th><th scope="col">Vai trò của các bên</th></tr></thead><tbody><tr><td>Agency temporary / Temp-to-hire</td><td>Công ty cung ứng tuyển và cử người đến làm trong thời hạn nhất định. Temp-to-hire mở khả năng tuyển chính thức sau thời gian đánh giá.</td></tr><tr><td>Payrolling</td><td>Doanh nghiệp chọn người. Công ty cung ứng đứng ra tuyển dụng và bố trí người đó trở lại doanh nghiệp làm việc.</td></tr><tr><td>Employee leasing / PEO</td><td>Theo mô hình trong sách, PEO quản lý nhiều nghiệp vụ nhân sự như lương và phúc lợi cho nhóm lao động làm việc tại doanh nghiệp. Temp-to-lease chuyển từ trạng thái tạm thời sang mô hình này.</td></tr><tr><td>Contractor / Gig worker</td><td>Cá nhân hoặc đơn vị cung cấp kỹ năng cho dự án hay đầu việc cụ thể. Cần làm rõ sản phẩm bàn giao và quyền tự chủ khi thực hiện.</td></tr><tr><td>Outsourcing / Managed services</td><td>Nhà cung cấp nhận trách nhiệm vận hành cả chức năng, chẳng hạn dịch vụ ăn uống hoặc quản lý hệ thống IT.</td></tr></tbody></table></div>
+<p><strong>Co-employment</strong> liên quan đến việc các bên cùng chia sẻ trách nhiệm đối với người lao động. <strong>Misclassification</strong> là rủi ro phân loại sai khi cách tổ chức công việc thực tế khác với tư cách ghi trong hợp đồng. HR cần rà lại quyền kiểm soát thời gian, địa điểm và phương pháp làm việc.</p>
+<p class="source">Nguồn · PDF 169–176 · Exhibits 3-22, 3-23 · DOCX</p>
+
+</section>
+<section class="slide" id="p12" aria-labelledby="title12">
+<p class="eyebrow">Workforce Management Strategies</p>
+<h1 id="title12" tabindex="-1">Organizational Restructuring &amp; Job Redesign</h1>
+
+<p><strong>Restructuring</strong> điều chỉnh cách tổ chức phân chia công việc và nguồn lực. <strong>Job redesign</strong> đi sâu vào nhiệm vụ, trách nhiệm và kỹ năng của từng vị trí. Hai quyết định này liên quan khi thay đổi quy trình làm dịch chuyển công việc giữa các nhóm.</p>
+<ol class="flow"><li>Rà soát nhiệm vụ</li><li>Xác định thay đổi</li><li>Thiết kế lại vai trò</li><li>Dự báo lại nhu cầu</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Khi đưa robotics vào công việc</th><th scope="col">HR cần làm rõ</th></tr></thead><tbody><tr><td>Nhiệm vụ lặp lại được tự động hóa</td><td>Những thao tác nào còn cần con người? Tổng số giờ làm thay đổi ra sao?</td></tr><tr><td>Phát sinh nhiệm vụ vận hành hoặc theo dõi thiết bị</td><td>Ai có kỹ năng phù hợp? Nhóm nào cần học thêm trước khi nhận nhiệm vụ?</td></tr><tr><td>Một phần công việc được chuyển sang nhóm khác</td><td>Ai chịu trách nhiệm về đầu ra và ai xử lý khi có sự cố?</td></tr></tbody></table></div>
+<p class="note">Nếu nhân viên tiếp tục vai trò hiện tại với kỹ năng vận hành mới, cân nhắc upskilling. Nếu công việc cũ thu hẹp và họ chuyển sang nghề khác, cần đánh giá khả năng reskilling.</p>
+<p class="source">Nguồn · PDF 142–144, 176–179 · DOCX</p>
+
+</section>
+<section class="slide" id="p13" aria-labelledby="title13">
+<p class="eyebrow">Workforce Management Strategies</p>
+<h1 id="title13" tabindex="-1">M&amp;A and Divestiture</h1>
+
+<p>Trong <strong>mergers and acquisitions</strong> (sáp nhập và mua lại), HR tham gia thẩm định từ đầu để nhận diện rủi ro nhân sự, ước tính chi phí và chuẩn bị tích hợp. Với <strong>divestiture</strong> (thoái vốn hoặc tách bán đơn vị), cần xác định phần năng lực sẽ rời tổ chức cùng đơn vị đó.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">HR due diligence</th><th scope="col">Cần xem xét trước khi quyết định</th></tr></thead><tbody><tr><td>Con người và năng lực</td><td>Những quản lý hoặc chuyên gia nào giữ vai trò thiết yếu? Nếu họ rời đi, hoạt động nào bị ảnh hưởng?</td></tr><tr><td>Chi phí và cam kết</td><td>Đối chiếu chính sách lương, phúc lợi và hợp đồng để ước tính nghĩa vụ hiện hữu và chi phí hài hòa chính sách.</td></tr><tr><td>Văn hóa và cách vận hành</td><td>Xác định khác biệt trong ra quyết định, phối hợp và quản lý có thể cản trở tích hợp.</td></tr><tr><td>Kế hoạch chuyển đổi</td><td>Phân công trách nhiệm mới, giữ nhân sự trọng yếu, truyền thông thay đổi và theo dõi ảnh hưởng sau giao dịch.</td></tr></tbody></table></div>
+<p class="note">Khi tách bán một đơn vị đang phục vụ cả các bộ phận khác, HR cần ước tính chi phí thay thế chức năng dùng chung. Khoản này có thể làm thay đổi lợi ích tài chính của giao dịch.</p>
+<p class="source">Nguồn · PDF 179–186 · Exhibit 3-24 · DOCX</p>
+
+</section>
+<section class="slide" id="p14" aria-labelledby="title14">
+<p class="eyebrow">Workforce Management Strategies</p>
+<h1 id="title14" tabindex="-1">Downsizing, RIF &amp; Alternatives</h1>
+
+<p><strong>Reduction in force (RIF)</strong> hay downsizing là cắt giảm nhân sự do nhu cầu kinh tế hoặc thay đổi cơ cấu. Trước khi triển khai, HR làm rõ mức chi phí cần giảm, thời gian khó khăn dự kiến và năng lực tổ chức cần giữ.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Phương án</th><th scope="col">Cơ chế và giới hạn</th></tr></thead><tbody><tr><td>Attrition / Hiring freeze</td><td>Giảm quy mô bằng cách hạn chế tuyển bù khi nhân viên rời đi hoặc tạm dừng tuyển mới. Tốc độ giảm phụ thuộc vào biến động thực tế.</td></tr><tr><td>Reduced hours / Giảm tăng ca</td><td>Giảm số giờ sử dụng lao động. Cần xem phần việc còn lại có thể hoàn thành đúng hạn hay không.</td></tr><tr><td>Furlough</td><td>Tạm cho nghỉ, thường không hưởng lương, trong lúc tổ chức xử lý khó khăn. Người lao động có thể tìm việc khác trước ngày được gọi lại.</td></tr><tr><td>Voluntary separation / Retirement</td><td>Đề nghị quyền lợi bổ sung để khuyến khích tự nguyện nghỉ việc hoặc nghỉ hưu. Kiểm tra nguy cơ mất kỹ năng trọng yếu.</td></tr><tr><td>Layoff / RIF</td><td>Sách mô tả layoff có thể tạm thời hoặc lâu dài. Kế hoạch cần xác định phạm vi, tiêu chí lựa chọn và cách duy trì hoạt động.</td></tr></tbody></table></div>
+<p class="note">Khi khối lượng giảm tạm thời, giảm giờ hoặc furlough có thể giúp giữ quan hệ việc làm. Nếu một chức năng bị loại bỏ lâu dài, cần xem xét lại cơ cấu và khả năng điều chuyển.</p>
+<p class="source">Nguồn · PDF 186–188 · DOCX</p>
+
+</section>
+<section class="slide" id="p15" aria-labelledby="title15">
+<p class="eyebrow">Workforce Management Strategies</p>
+<h1 id="title15" tabindex="-1">HR’s Role Before, During &amp; After RIF</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Thời điểm</th><th scope="col">Hành động của HR</th></tr></thead><tbody><tr><td>Trước khi lựa chọn</td><td>Xác định mục tiêu tiết giảm và năng lực cần giữ. Đánh giá các phương án thay thế, sau đó lập tiêu chí có thể kiểm chứng như kỹ năng, hồ sơ công việc, thâm niên và vị trí.</td></tr><tr><td>Rà soát quyết định</td><td>Kiểm tra tính nhất quán, tác động bất lợi và nguy cơ trả đũa. Đối chiếu thỏa ước, yêu cầu tại địa bàn và phương án hỗ trợ người bị ảnh hưởng.</td></tr><tr><td>Khi thông báo</td><td>Chuẩn bị tài liệu cho từng cuộc gặp, giải thích quyết định và quyền lợi với thái độ tôn trọng. Làm rõ đầu mối hỗ trợ, trợ cấp, tư vấn hoặc dịch vụ tìm việc nếu có.</td></tr><tr><td>Sau thay đổi</td><td>Giải thích mục tiêu và cơ cấu mới, phân lại trách nhiệm, rà khối lượng công việc và điều chỉnh ghi nhận. Hỗ trợ quản lý giải đáp lo lắng về an toàn việc làm.</td></tr></tbody></table></div>
+<p><strong>Survivor guilt</strong> là cảm giác có lỗi của người ở lại khi đồng nghiệp mất việc. Họ còn có thể mất người hướng dẫn và phải tiếp nhận nhiệm vụ mới. Quản lý cần làm rõ thứ tự ưu tiên và bố trí hỗ trợ thực hiện công việc.</p>
+<p class="note">Trong tình huống Hoa Kỳ của DOCX, WARN gợi nhắc việc rà soát nghĩa vụ thông báo, OWBPA liên quan đến thỏa thuận từ bỏ quyền khiếu kiện về tuổi và COBRA xuất hiện trong phương án hỗ trợ bảo hiểm.</p>
+<p class="source">Nguồn · PDF 186–188 · DOCX</p>
+
+</section>
+<section class="slide" id="p16" aria-labelledby="title16">
+<p class="eyebrow">Workforce Management Strategies</p>
+<h1 id="title16" tabindex="-1">Talent Management &amp; Talent Pools</h1>
+
+<p>“Talent management refers to the development and integration of HR processes that retain the knowledge, skills, and abilities of employees that will meet current and future organizational needs.”</p>
+<p>HR kết nối các hoạt động nhận diện, phát triển và giữ chân để duy trì năng lực cần cho cả hiện tại và tương lai. <strong>Talent pool</strong> tập hợp những người đáp ứng tiêu chí đã xác định cho một nhóm nhu cầu, chẳng hạn dự án quốc tế hoặc vị trí trọng yếu.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Góc đánh giá</th><th scope="col">Bằng chứng và quyết định</th></tr></thead><tbody><tr><td>High performance</td><td>Chất lượng và mức độ hoàn thành công việc hiện tại. Ghi nhận đóng góp, tìm hiểu động lực và mở cơ hội phát triển chuyên môn.</td></tr><tr><td>High potential</td><td>Khả năng đảm nhận phạm vi lớn hơn trong tương lai. Kiểm tra qua nhiệm vụ thử thách, phản hồi và khả năng học trong bối cảnh mới.</td></tr><tr><td>Retention / Internal transfer</td><td>Nếu nhân viên muốn rời đi, tìm hiểu điều họ muốn thay đổi. Khi nguyên nhân nằm ở vai trò hiện tại, điều chuyển kết hợp phát triển có thể đáp ứng nhu cầu hai bên.</td></tr></tbody></table></div>
+<p class="note">Theo dõi tỷ lệ vị trí có ứng viên kế nhiệm nội bộ, số tuyển ngoài so với thăng tiến nội bộ và tỷ lệ giữ chân nhóm tiềm năng cao. Đọc cùng dữ liệu nghỉ việc ở các cấp để nhận diện nơi nguồn nhân tài đang suy giảm.</p>
+<p class="source">Nguồn · PDF 189–195 · DOCX</p>
+
+</section>
+<section class="slide" id="p17" aria-labelledby="title17">
+<p class="eyebrow">Workforce Management Strategies</p>
+<h1 id="title17" tabindex="-1">Succession vs. Replacement Planning</h1>
+
+<p>Một vị trí trọng yếu cần cả người có thể tiếp nhận khi đột ngột bỏ trống và nguồn ứng viên có thể phát triển để đảm nhiệm lâu dài. Phạm vi gồm cả chuyên gia nghiệp vụ và quản lý.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tiêu chí</th><th scope="col">Replacement planning</th><th scope="col">Succession planning</th></tr></thead><tbody><tr><td>Mục tiêu</td><td>Duy trì hoạt động khi cần thay thế ngay</td><td>Chuẩn bị nguồn năng lực cho các vai trò tương lai</td></tr><tr><td>Khung thời gian minh họa trong sách</td><td>0–12 tháng</td><td>12–36 tháng</td></tr><tr><td>Chọn người</td><td>Người phù hợp nhất đang sẵn có cho vị trí cụ thể</td><td>Nhóm ứng viên có tiềm năng phát triển cho nhiều nhiệm vụ</td></tr><tr><td>Cách chuẩn bị</td><td>Quản lý xác định người dự phòng, điểm mạnh và hạn chế</td><td>Nhiều quản lý cùng rà soát, đặt mục tiêu phát triển và theo dõi mức sẵn sàng</td></tr></tbody></table></div>
+<ol class="flow"><li>Vị trí trọng yếu</li><li>Tiêu chí năng lực</li><li>Nhóm ứng viên</li><li>Trải nghiệm phát triển</li><li>Đánh giá lại</li></ol>
+<p><strong>Cross-training</strong> cần mục tiêu cụ thể và công việc liên quan. Đánh giá kỹ năng ban đầu, chọn người phù hợp, tổ chức thực hành rồi ghi nhận ai đã làm được việc nào. Kết hợp mentoring và phản hồi để thu hẹp khoảng cách còn lại.</p>
+<p class="note">Khi đánh giá kế nhiệm, hỏi quản lý về mức sẵn sàng của ứng viên, xem mục tiêu phát triển đã đạt đến đâu và mất bao lâu để người mới đảm nhận trọn vẹn công việc.</p>
+<p class="source">Nguồn · PDF 195–203 · Exhibits 3-25, 3-26 · DOCX</p>
+
+</section>
+<section class="slide" id="p18" aria-labelledby="title18">
+<p class="eyebrow">Workforce Management Strategies</p>
+<h1 id="title18" tabindex="-1">Nine-Box Grid</h1>
+
+<p>Đọc <strong>Performance</strong> theo chiều ngang từ trái sang phải để xác định kết quả hiện tại. Đọc <strong>Potential</strong> từ dưới lên để xem khả năng đảm nhiệm phạm vi lớn hơn. Giao điểm gợi ý nội dung cần thảo luận với nhân viên.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tiềm năng ↑</th><th scope="col">Chưa đạt</th><th scope="col">Đạt yêu cầu</th><th scope="col">Vượt trội</th></tr></thead><tbody><tr><td>Cao</td><td><strong>Ô 5</strong> · Tìm trở ngại trong vai trò hiện tại. Kết hợp coaching và mentoring.</td><td><strong>Ô 2</strong> · Giao nhiệm vụ thử thách để chuẩn bị cho cấp tiếp theo.</td><td><strong>Ô 1</strong> · Xem xét mức sẵn sàng cho vai trò lớn hơn và giao nhiệm vụ đa dạng.</td></tr><tr><td>Trung bình</td><td><strong>Ô 8</strong> · Coaching và đặt mục tiêu thử thách trong cấp hiện tại.</td><td><strong>Ô 6</strong> · Mở rộng nhiệm vụ cùng cấp, hỗ trợ thêm kỹ năng quản lý người.</td><td><strong>Ô 3</strong> · Phát triển tư duy chiến lược từ thế mạnh triển khai.</td></tr><tr><td>Thấp</td><td><strong>Ô 9</strong> · Rà mức phù hợp với công việc, cân nhắc bố trí lại hoặc thay đổi vai trò.</td><td><strong>Ô 7</strong> · Khuyến khích cách giải quyết mới và tư duy đa chiều.</td><td><strong>Ô 4</strong> · Ghi nhận chuyên môn, phát triển giao tiếp và ủy quyền.</td></tr></tbody></table></div>
+<p class="note">Ô 1 và ô 4 cùng có hiệu suất vượt trội. Khác biệt nằm ở mức tiềm năng cho vai trò mở rộng. Số ô theo ví dụ SHRM, từng tổ chức có thể dùng cách đánh số khác.</p>
+<p class="source">Nguồn · PDF 199–201 · Exhibit 3-27 · DOCX</p>
+
+</section>
+<section class="slide" id="p19" aria-labelledby="title19">
+<p class="eyebrow">Knowledge Management</p>
+<h1 id="title19" tabindex="-1">Knowledge Capture, Retention &amp; Transfer</h1>
+
+<p>“Knowledge management is the process, policy, and procedures for capturing, storing, and disseminating institutional information.”</p>
+<p><strong>Quản trị tri thức</strong> giúp nhân viên tìm thấy, học và sử dụng kinh nghiệm đã tích lũy trong tổ chức. Rủi ro mất tri thức có thể xuất hiện cả khi nhân viên chuyển sang bộ phận khác.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Khi một chuyên gia muốn rời vị trí</th><th scope="col">Kết quả mong đợi</th></tr></thead><tbody><tr><td>Employee retention</td><td>Trao đổi về động lực, cơ hội học tập, thăng tiến và cách tổ chức công việc để xem điều gì có thể giúp họ ở lại.</td></tr><tr><td>Employee transfer</td><td>Nếu mong muốn của họ phù hợp với một vai trò khác trong công ty, bố trí điều chuyển và chuẩn bị người tiếp nhận việc cũ.</td></tr><tr><td>Knowledge retention</td><td>Xác định quy trình, mối quan hệ và kinh nghiệm xử lý ngoại lệ có nguy cơ mất đi. Ghi lại tài liệu và nơi có thể tìm người am hiểu.</td></tr><tr><td>Knowledge transfer</td><td>Người có kinh nghiệm hướng dẫn người tiếp nhận áp dụng cách xử lý vào công việc, giải thích vì sao chọn phương án đó.</td></tr></tbody></table></div>
+<p class="note">Khi thời gian bàn giao ngắn, ưu tiên phỏng vấn về quyết định quan trọng và rủi ro. Khi còn đủ thời gian, sắp xếp mentoring để người tiếp nhận quan sát, thực hành và nhận phản hồi.</p>
+<p class="source">Nguồn · PDF 205–208, 213–214 · DOCX</p>
+
+</section>
+<section class="slide" id="p20" aria-labelledby="title20">
+<p class="eyebrow">Knowledge Management</p>
+<h1 id="title20" tabindex="-1">Formal Knowledge Management System</h1>
+
+<p>Trong hệ thống phi chính thức, nhân viên thường dựa vào quan hệ cá nhân để biết cần hỏi ai. Hệ thống chính thức bổ sung quy trình thu thập, nơi lưu trữ và danh mục tra cứu chung.</p>
+<ol class="flow"><li>1 · Kiểm kê</li><li>2 · Lập kho và danh mục</li><li>3 · Khuyến khích sử dụng</li><li>4 · Cập nhật</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bước</th><th scope="col">Việc cần làm</th><th scope="col">Dấu hiệu kiểm tra</th></tr></thead><tbody><tr><td>Inventory knowledge assets</td><td>Liệt kê tài liệu, thực hành tốt, kinh nghiệm dự án và người có kỹ năng chuyên biệt.</td><td>Biết tri thức nào đang nằm ở một người duy nhất.</td></tr><tr><td>Repository &amp; directory</td><td>Tổ chức kho tài liệu và danh bạ chuyên gia theo cách người dùng có thể tìm nhanh.</td><td>Tìm được tài liệu phù hợp hoặc người có thể giải đáp.</td></tr><tr><td>Encourage use</td><td>Hướng dẫn tra cứu, cho thấy lợi ích của việc chia sẻ và tạo cơ hội đóng góp sau khi áp dụng.</td><td>Người dùng vừa khai thác vừa bổ sung kinh nghiệm.</td></tr><tr><td>Update</td><td>Rà soát tài liệu khi quy trình, nhân sự hoặc công nghệ thay đổi.</td><td>Nội dung đủ tin cậy để tiếp tục sử dụng.</td></tr></tbody></table></div>
+<p><strong>Benchmarking</strong> bắt đầu bằng đánh giá cách quản trị tri thức hiện tại, sau đó đối chiếu với tổ chức làm tốt để xác định khoảng cách cần ưu tiên. Khi triển khai quốc tế, cân nhắc ngôn ngữ và cách người dùng tiếp cận thông tin.</p>
+<p class="source">Nguồn · PDF 208–211 · Exhibit 3-28 · DOCX</p>
+
+</section>
+<section class="slide" id="p21" aria-labelledby="title21">
+<p class="eyebrow">Knowledge Management</p>
+<h1 id="title21" tabindex="-1">Social Sharing of Knowledge</h1>
+
+<p>Nhân viên học qua quan sát, được hướng dẫn và cùng giải quyết vấn đề. <strong>Social learning</strong> giúp người tiếp nhận hiểu hoàn cảnh áp dụng một cách làm, nhất là khi ngoại lệ đòi hỏi phán đoán.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tri thức cần chuyển</th><th scope="col">Cách chia sẻ phù hợp</th></tr></thead><tbody><tr><td>Trình tự xử lý một công việc thường gặp</td><td>Ghi thành hướng dẫn, lưu ở kho chung và chỉ rõ nơi tìm phiên bản mới.</td></tr><tr><td>Cách xử lý khi tình huống khác quy trình</td><td>Cho người mới quan sát chuyên gia, hỏi về căn cứ ra quyết định, sau đó tự xử lý và nhận coaching.</td></tr><tr><td>Hiểu biết về thị trường sau một đợt công tác</td><td>Tổ chức buổi chia sẻ về nhu cầu địa phương, cách phối hợp và kinh nghiệm dự án. Cập nhật hồ sơ chuyên gia để đơn vị khác biết cần hỏi ai.</td></tr><tr><td>Thought leadership</td><td>Người có chuyên môn chia sẻ cách nhìn dựa trên trải nghiệm thực tế, giúp đồng nghiệp đặt câu hỏi và tìm phương án mới.</td></tr></tbody></table></div>
+<p class="note">Chu trình chia sẻ hoàn chỉnh khi người học thử cách làm, phản hồi điều đã hiệu quả và đưa kinh nghiệm mới trở lại kho chung. HR có thể lồng hoạt động này vào đào tạo và quản lý hiệu suất.</p>
+<p class="source">Nguồn · PDF 210–214 · DOCX</p>
+
+</section>
+<section class="slide" id="p22" aria-labelledby="title22">
+<p class="eyebrow">Knowledge Management</p>
+<h1 id="title22" tabindex="-1">Workforce Management Knowledge Map</h1>
+
+<p><strong>Tình huống ôn tập</strong> dựa trên ví dụ trong sách. Một quản lý chủ chốt thông báo sẽ nghỉ hưu. Đơn vị chưa có người kế nhiệm rõ ràng và nhiều kinh nghiệm xử lý công việc đang tập trung ở người này.</p>
+<ol class="flow"><li>Workforce Planning</li><li>Management Strategies</li><li>Knowledge Management</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Quyết định</th><th scope="col">Áp dụng vào tình huống</th></tr></thead><tbody><tr><td>1. Dự báo nguồn cung</td><td>Xác nhận thời điểm rời vị trí, kỹ năng có nguy cơ mất và những ai đã có kinh nghiệm liên quan.</td></tr><tr><td>2. Xác định nhu cầu</td><td>Cùng quản lý dự kiến nhiệm vụ và năng lực của vị trí sau khi chiến lược hoặc quy trình thay đổi.</td></tr><tr><td>3. Nhận diện khoảng cách</td><td>Có thể đồng thời thiếu người đảm nhiệm ngay, thiếu ứng viên kế nhiệm dài hạn và thiếu cơ chế chia sẻ tri thức.</td></tr><tr><td>4. Chọn giải pháp</td><td>Xác định người dự phòng cho thời gian chuyển tiếp. Dùng Nine-Box cùng yêu cầu vị trí để thảo luận ứng viên dài hạn, giao nhiệm vụ thử thách và bố trí người hướng dẫn.</td></tr><tr><td>5. Chuyển giao</td><td>Ghi lại quy trình và các ngoại lệ quan trọng. Cho người tiếp nhận tự xử lý một nhiệm vụ trong khi quản lý cũ còn có thể phản hồi.</td></tr><tr><td>6. Đánh giá</td><td>Kiểm tra khả năng xử lý độc lập, mức độ sẵn sàng, thời gian đạt yêu cầu và khả năng tìm lại thông tin khi phát sinh ngoại lệ.</td></tr></tbody></table></div>
+<p class="note">Nếu ngày mai vị trí bỏ trống, ai có thể phụ trách ngay? Ai cần được phát triển để đảm nhiệm lâu dài? Kinh nghiệm nào cần chuyển giao trước ngày bàn giao?</p>
+<p class="source">Nguồn · PDF 139–162, 189–214 · DOCX</p>
+<p><a class="home" href="https://kiotvietlnd.github.io/SHRM/homepage/">Về trang chủ SHRM</a></p>
+</section>
+</main>
+<nav class="controls" aria-label="Điều hướng trang">
+<button id="previous" type="button">Trang trước</button>
+<div class="counter"><span id="page" aria-live="polite"></span><progress aria-label="Vị trí trong bài" id="progress"></progress></div>
+<button id="next" type="button">Trang sau</button>
+</nav>
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const contents = document.querySelector('#contents');
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const page = document.querySelector('#page');
+const progress = document.querySelector('#progress');
+let current = 1;
+progress.max = slides.length;
+
+function displayPage(moveFocus) {
+  const match = location.hash.match(/^#p(\d+)$/);
+  const requested = match ? Number(match[1]) : 1;
+  current = Math.max(1, Math.min(slides.length, requested));
+  slides.forEach((slide, index) => { slide.hidden = index + 1 !== current; });
+  contents.value = String(current);
+  previous.disabled = current === 1;
+  next.hidden = current === slides.length;
+  page.textContent = current + ' / ' + slides.length;
+  progress.value = current;
+  if (moveFocus) {
+    window.scrollTo(0, 0);
+    slides[current - 1].querySelector('h1').focus({preventScroll: true});
+  }
+}
+
+function goToPage(number) {
+  if (number >= 1 && number <= slides.length) location.hash = 'p' + number;
+}
+
+previous.addEventListener('click', () => goToPage(current - 1));
+next.addEventListener('click', () => goToPage(current + 1));
+contents.addEventListener('change', () => goToPage(Number(contents.value)));
+window.addEventListener('hashchange', () => displayPage(true));
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target.closest('select, input, textarea, .table-wrap, [contenteditable]')) return;
+  if (event.key === 'ArrowLeft') goToPage(current - 1);
+  if (event.key === 'ArrowRight') goToPage(current + 1);
+});
+displayPage(false);
+</script>
+</body>
+</html>
