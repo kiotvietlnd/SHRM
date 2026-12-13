@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" data-mode="both">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,10 +25,6 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline:2p
 .top { position:sticky; z-index:1; top:0; background:var(--surface); border-bottom:1px solid var(--line); }
 .top-row { display:flex; align-items:center; justify-content:space-between; padding-block:9px; gap:12px; }
 .brand { color:var(--ink); font-size:.85rem; font-weight:750; text-decoration:none; }
-#mode { display:flex; gap:4px; }
-#mode button { cursor:pointer; white-space:nowrap; font:inherit; font-size:.8rem; font-weight:650;
-  padding:4px 9px; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:99px; }
-#mode button[aria-pressed="true"] { color:var(--accent); background:var(--tint); border-color:var(--accent); }
 nav { display:flex; gap:20px; overflow-x:auto; padding:0 2px 6px; scrollbar-width:thin; }
 nav a { white-space:nowrap; font-weight:650; font-size:.84rem; color:var(--text); text-decoration:none; }
 .progress { display:block; height:3px; background:var(--accent); width:0; }
@@ -48,7 +44,9 @@ h1 span { display:block; margin-top:6px; font-size:.49em; color:var(--muted); le
 .chapter-heading h2 .original { margin-top:4px; font-size:.75em; color:var(--muted); font-weight:600; }
 .page { background:var(--surface); border:1px solid var(--line); border-radius:10px; margin:0 0 12px; overflow:hidden; }
 .page-ref { display:block; padding:5px 15px; font-size:.79rem; font-weight:700; background:var(--subtle); text-decoration:none; }
-.reading { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.original-panel { margin:0 18px 12px; border-top:1px solid var(--line); }
+.original-panel summary { cursor:pointer; font-weight:650; color:var(--ink); padding:8px 0; }
+.original-panel .original-text { padding:0 0 6px; border:0; }
 .translation,.original-text { padding:15px 18px; min-width:0; }
 .original-text { border-inline-start:1px solid var(--line); color:var(--muted); font-size:.94rem; }
 .reading p { margin:0 0 .85em; }
@@ -71,11 +69,6 @@ tbody th { width:23%; color:var(--ink); }
 tr:last-child > * { border-bottom:0; }
 .table-source { font-size:.82rem; color:var(--muted); margin-top:7px!important; }
 footer { margin:24px 0 44px; }
-[data-mode="vi"] .original,[data-mode="en"] .translation,[data-mode="en"] .vn { display:none; }
-[data-mode="vi"] .reading,[data-mode="en"] .reading { display:block; }
-[data-mode="en"] .original-text { border:0; font-size:1rem; }
-[data-mode="en"] .chapter-heading h2 .original { color:var(--ink); font-size:1em; }
-[data-mode="vi"] .chapter-heading h2 .original,[data-mode="en"] .chapter-heading h2 .vn { display:none; }
 @media (max-width:810px) {
   .reading { display:block; }
   .original-text { border:0; border-top:1px solid var(--line); }
@@ -96,11 +89,6 @@ footer { margin:24px 0 44px; }
   <div class="wrap">
     <div class="top-row">
       <a class="brand" href="#start">SHRM · Organization</a>
-      <div id="mode" role="group" aria-label="Ngôn ngữ hiển thị">
-        <button type="button" data-mode="vi" aria-pressed="false">Tiếng Việt</button>
-        <button type="button" data-mode="both" aria-pressed="true">VI + EN</button>
-        <button type="button" data-mode="en" aria-pressed="false">English</button>
-      </div>
     </div>
     <nav aria-label="Các phần trong chương"><a href="#overview">Tổng quan</a>
 <a href="#role">Vai trò của HR</a>
@@ -141,13 +129,13 @@ footer { margin:24px 0 44px; }
 <p>Chuyên gia HR cần hiểu các bộ phận trong tổ chức, mục tiêu kinh doanh, văn hóa và cách các bộ phận phối hợp để tạo giá trị. Tổ chức có thể có quy mô lớn, nhiều tầng quản lý, hoạt động ở nhiều địa bàn và đa dạng văn hóa. HR cần hiểu mục tiêu kinh doanh và kỳ vọng dịch vụ của các bên liên quan, đồng thời linh hoạt tìm cách hợp tác với họ.</p>
 <p>Khi hiểu rõ năng lực của mình và nhu cầu của các bên liên quan, HR có thể chọn cơ cấu phù hợp. Hai quyết định chính là bố trí dịch vụ HR ở đâu và kiểm soát chính sách, thực hành HR ở mức nào.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Structure of the HR Function</p>
 <p>Structure of the HR Function encompasses the people, processes and activities involved in the delivery of HR-related services that create and drive organizational effectiveness.</p>
 <p>Structure of the HR Function is about the way HR organizes its assets to provide services to internal business partners in a way that aligns with the organization’s own structure and strategy. The structural model HR leaders choose balances efficiency with quality of customer service and consistency with adaptability.</p>
 <p>To do this, HR professionals must understand the structure of their own organizations—their parts, their business goals and cultures, the ways in which they are coordinated to produce value to the organization. The organization may be large and multi-layered. It may be geographically dispersed and culturally diverse. HR professionals must understand the business goals and service expectations of their fellow stakeholders in the organization and apply creativity to collaborating with these stakeholders.</p>
 <p>Equipped with a knowledge of its own capabilities and its stakeholders’ needs, the HR function can choose an appropriate structure. Key decisions are the location of HR services and the level</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -158,10 +146,10 @@ footer { margin:24px 0 44px; }
 <p>Nên tập trung nguồn lực và dịch vụ tại trụ sở hay bố trí ngay trong các đơn vị? HR sẽ xây dựng và triển khai chính sách ra sao? HR tại trụ sở sẽ quyết định mọi việc hay trao quyền cho các đầu mối địa phương điều chỉnh chính sách theo nhu cầu thực tế?</p>
 <p>Lãnh đạo HR cũng phải đo hiệu quả dịch vụ và thực hiện những thay đổi cơ cấu cần thiết để khắc phục vấn đề, cải thiện chất lượng phục vụ và thích ứng khi chiến lược hoặc môi trường hoạt động thay đổi.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>of control over HR policies and practices. Should assets and services be located within a headquarters or embedded in the divisions of the organization? How will HR develop and implement policies? Will HR headquarters control all decisions, or will satellite HR functions be allowed to adapt policies to local needs?</p>
 <p>HR leaders must also measure the effectiveness of the services HR delivers and commit to making structural changes that can correct and improve its customer service and align it with changed strategy or environmental conditions.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 </section>
@@ -185,14 +173,14 @@ footer { margin:24px 0 44px; }
 <li>Bảo đảm các bộ phận HR thống nhất và phối hợp với nhau để phục vụ các bên liên quan đúng lúc, nhất quán.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Role of HR</p>
 <p>Proficiency indicators related to this section include:</p>
 <p>Consults with all levels of leadership and management on HR issues.</p>
 <p>Coordinates with other HR functions to ensure timely and consistent delivery of services to stakeholders.</p>
 <p>Seeks feedback from stakeholders to identify opportunities to improve HR function.</p>
 <p>Ensures that all elements of the HR function are aligned and integrated, and that they provide timely and consistent delivery of services to stakeholders.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -205,12 +193,12 @@ footer { margin:24px 0 44px; }
 <p>Vai trò cốt lõi của HR là tạo giá trị cho tổ chức bằng chuyên môn nhân sự. Một chuyên viên HR mới có chứng chỉ đã nhanh chóng vận dụng các năng lực hành vi HR khi gia nhập một công ty đang phát triển với khoảng 80 nhân viên và chưa có bộ phận HR.</p>
 <p>Cô khá lo khi phải đảm nhiệm quản trị lực lượng lao động, tuyển dụng, phát triển và tư vấn. Cô bắt đầu bằng việc tìm hiểu cơ cấu, tuyến chỉ huy, chính sách và mục tiêu của công ty. Tiếp đó, cô phân tích khoảng cách giữa nguồn lực hiện có và nhu cầu kinh doanh để xác định các điểm thiếu hụt.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Role of HR HR’s focus will always be people: acquiring, developing, and retaining talent. The roles that HR plays in today’s organizations are complex, however. They include administrative and operational tasks and also more strategically oriented activities. This complex role requires the competencies of a professional.</p>
 <p>Competency Connection The essential role of HR is to provide value to the organization through the application of HR expertise. A newly certified HR professional was able to put the HR Behavioral Competencies to work quickly in her new position.</p>
 <p>The HR professional was hired to support a growing company with about 80 employees. The company had no HR department.</p>
 <p>The HR professional was nervous to jump into her workforce management, recruitment, development, and consultation roles but decided to begin by learning about the company’s structure, chain of command, policies, and goals. Then she performed a gap analysis, evaluating current resources against the business’s needs and identifying deficiencies.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -223,13 +211,13 @@ footer { margin:24px 0 44px; }
 <h3>Strategic Role of HR · Vai trò chiến lược của HR</h3>
 <p>Quy trình và hoạt động HR phải phù hợp với chiến lược chung và nhu cầu của các đối tác kinh doanh để tổ chức hoạt động vững hơn và tập trung hơn vào chiến lược.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>She chose to tackle a specific task first: figuring out a time-capturing system to align with the current payroll system. She researched time-capturing systems, compared them, and made a thoughtful decision. She was able to launch a cost-effective electronic time sheet system within two months. It helped to improve payroll accuracy and employee accountability. Efficiency grew tremendously.</p>
 <p>In delivering value, the HR professional approached her position as a consultant to the organization—seeing a problem and designing and implementing necessary changes, thereby helping the organization improve its effectiveness and efficiency. Her Analytical Aptitude skills were indispensable as well.</p>
 <p>Strategic and Administrative Roles of HR</p>
 <p>Strategic Role of HR HR processes and activities must be aligned with the organization’s overall strategy and business partners’ needs to create a stronger and more strategically focused organization.</p>
 <p>HR’s strategic role includes:</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -249,14 +237,14 @@ footer { margin:24px 0 44px; }
 <h4>Dùng công nghệ để thu thập và phân tích dữ liệu</h4>
 <p>Hệ thống thông tin nhân sự (HRIS) giúp HR tham gia quản trị chiến lược bằng cách cung cấp dữ liệu phục vụ tư vấn lãnh đạo. Tích hợp dữ liệu HR vào hệ thống quản trị doanh nghiệp giúp các bộ phận truy cập dữ liệu dùng chung kịp thời hơn.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Participation in creating the organization’s strategy.</p>
 <p>Aligning the HR strategy with the organization’s strategy.</p>
 <p>Supporting other functions in their strategic roles.</p>
 <p>This role requires HR practitioners to broaden their focus to include global, long-term, and forward-thinking considerations. As an organization seeks new opportunities, HR provides a valuable perspective on the human factors inherent in any strategic decision.</p>
 <p>Administrative Role of HR The HR focus in this role is twofold: managing compliance issues and record keeping. Often referred to as “transactional activities,” these responsibilities continue to be central to the HR function, but they can be performed in a strategic manner.</p>
 <p>Using technology to capture and analyze data. Technology, such as human resource information systems (HRIS), facilitates the integration of HR in strategic management by providing information that can drive HR’s role as a consultant to the organization’s leaders. HR data can be integrated into an enterprise management tool that enables more timely access to shared data throughout the organization. This also allows HR to</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -270,10 +258,10 @@ footer { margin:24px 0 44px; }
 <h4>Tập trung vào năng lực cốt lõi</h4>
 <p>HR có thể thuê ngoài các công việc có giá trị chiến lược thấp và nằm ngoài nhóm chức năng cốt lõi để dành thời gian cho hoạt động chiến lược. Nhà cung cấp có thể quản trị kế hoạch phúc lợi, xử lý bảng lương, xác minh thông tin ứng viên và thực hiện các nghiệp vụ tương tự. HR cần có năng lực đàm phán, thẩm định, giám sát và chấn chỉnh hiệu suất nhà cung cấp.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>analyze data, identify issues and developing trends, and begin planning. Using technology to reduce transactional time. HRIS is used to manage HR data (for example, employee records) and create compliance reports. HR and management software applications (for example, applicant tracking software, project management) increase productivity. In many organizations, managers and employees can complete their own transactions (for example, updating records, changing benefits) through self-service portals.</p>
 <p>Focusing on core capabilities. Tasks that are low in strategic value and are not necessarily considered core HR functions can be outsourced to allow HR to focus on strategic activities. Third- party vendors can provide benefit plan administration, payroll administration, background checks, and other less strategic tasks. This means, however, that HR professionals must develop skills and knowledge associated with outsourcing, such as negotiating and performing due diligence and monitoring and correcting vendor performance.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -289,12 +277,12 @@ footer { margin:24px 0 44px; }
 <li><strong>Thu hút và phát triển nhân tài có trọng tâm.</strong> HR có thể dùng dữ liệu, kỹ năng phân tích công việc và tư vấn để nhận ra sự chênh lệch giữa mô tả công việc hiện tại và năng lực thực tế mà công việc đòi hỏi.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Operational Role of HR Many HR activities—recruiting and hiring, resolution of employment issues, employee communication—attend to the day-to-day management of people. In addition, HR is called upon to interact with line managers, consulting on specific issues and providing advice on improving performance, productivity, and job satisfaction. This often requires HR to develop performance assessment and improvement processes and design effective reward systems.</p>
 <p>HR can transform these operational activities by aligning them with the organization’s strategic objectives:</p>
 <p>Knowledge management can help the organization capture and share the wisdom and experience of all its members. In addition, HR can show leaders what and where talent and specialized knowledge reside in the organization so that it can be deployed toward attaining strategic objectives. This is especially important in large and diverse organizations.</p>
 <p>Targeted talent acquisition and development focus on bringing the organization closer to its goals. For example, HR can use data and its organizational skills (such as job analysis and consultative skills) to identify potential disconnects between current job descriptions and actual job competencies.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -307,10 +295,10 @@ footer { margin:24px 0 44px; }
 <li><strong>Employee Engagement Programs (Chương trình gắn kết nhân viên).</strong> Hướng tới năng suất và giữ chân nhân viên, chẳng hạn bằng cách nâng kỹ năng giám sát hoặc chuyển từ cách chỉ đạo sang dẫn dắt một đội ngũ được trao quyền.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Incentive systems can be designed to promote rather than discourage desired behavior—for example, rewarding increased customer satisfaction rather than decreased call time or rewarding the size of single sales rather than the number of smaller sales.</p>
 <p>Employee engagement programs target increased productivity and retention—perhaps by improving supervisory skills or promoting a change in leadership model from directing to leading an empowered team.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 </section>
@@ -337,7 +325,7 @@ footer { margin:24px 0 44px; }
 <li>Thiết kế, triển khai và điều chỉnh mô hình dịch vụ HR để phục vụ các bên liên quan hiệu quả và sử dụng nguồn lực hợp lý.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>HR’s Internal Stakeholders</p>
 <p>Proficiency indicators related to this section include:</p>
 <p>Acts as HR point-of-service contact for key stakeholders within a division or group.</p>
@@ -347,7 +335,7 @@ footer { margin:24px 0 44px; }
 <p>Works collaboratively with departments outside of HR to deliver and support HR-related functions (such as working with IT to implement an HR information system).</p>
 <p>Creates long-term goals and implements changes that address feedback from stakeholders identifying opportunities for HR function improvements.</p>
 <p>Designs, implements and adjusts the HR service model for the organization to ensure efficient and effective delivery of services to stakeholders.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -359,9 +347,9 @@ footer { margin:24px 0 44px; }
 <li>Bảo đảm các bộ phận HR thống nhất và phối hợp với nhau để cung cấp dịch vụ đúng lúc, nhất quán.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Ensures that all elements of the HR function are aligned and integrated, and that they provide timely and consistent delivery of services to stakeholders.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -373,10 +361,10 @@ footer { margin:24px 0 44px; }
 <h3>Competency Connection · Vận dụng năng lực</h3>
 <p>Tại một công ty hàng tiêu dùng, lãnh đạo HR tham gia thiết kế và triển khai cơ cấu mới nhằm tập trung nguồn lực kỹ thuật dùng chung vốn phân tán ở nhiều đơn vị vận hành. Đầu mối tập trung sẽ xây dựng quy trình thiết kế chung, tổ chức áp dụng và điều phối kỹ sư tới các đơn vị qua cơ cấu ma trận. HR cần thuyết phục lãnh đạo các đơn vị từng toàn quyền quản lý nguồn lực kỹ thuật ủng hộ mô hình này.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>HR’s Internal Stakeholders Understanding the perspectives, challenges, and objectives of internal stakeholders is essential to HR’s role as a strategic business partner within the organization. This awareness allows HR professionals to identify ways in which HR processes and abilities can be used to help other functions achieve their strategic objectives and plans and, in that way, strengthen the organization’s strategic posture. In doing this, HR also demonstrates its value to its stakeholders and strengthens relationships throughout the organization.</p>
 <p>Competency Connection The HR leader of a consumer products company has been involved in the design and implementation of a new organizational design structure that involves a significant change in centralizing common engineering resources that had previously been dispersed across multiple operating divisions. This new central resource, which would define common design processes and their deployment, would use a matrix structure to assign engineers to different divisions. HR must get division leaders who previously had full control of their engineering resources to support the centralized engineering resource design.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -392,13 +380,13 @@ footer { margin:24px 0 44px; }
 <li>Xác định cách yêu cầu và bố trí nguồn lực kỹ thuật kịp thời.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>As changes like this begin, tension levels and doubt will be high. HR professionals can apply their Relationship Management competency to identify and defuse possible conflicts.</p>
 <p>The HR leader meets individually with the division heads representing product design, manufacturing, and packaging and the new head of the centralized engineering function to surface specific personal concerns (those that would inhibit accomplishing the operating goals) and organizational concerns (the practicality of making this work). The HR leader summarizes all inputs, identifies and surfaces legitimate operating concerns, and designs a process to alleviate individual concerns.</p>
 <p>HR then conducts one-on-one meetings and facilitates a group design and decision-making process to collectively identify operating guidelines and determine service-level agreements between the shared engineering resource and each division. This effort allows:</p>
 <p>Division leaders to surface reservations and identify risk management plans to address their concerns that they can share with the engineering division.</p>
 <p>Definition of how required engineering resources will be requested and made available in a timely manner.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -421,7 +409,7 @@ footer { margin:24px 0 44px; }
 <li>Tạo cơ hội và không gian kết nối nhân viên có chủ đích.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Determination of service-level agreements to set expectations for service quality and measurement.</p>
 <p>Identification of a conflict resolution process for issues that arise after implementation.</p>
 <p>The HR leader demonstrates the ability to manage interactions with key stakeholders and provide appropriate recommendations and solutions based on in-depth organizational knowledge and expertise by:</p>
@@ -432,7 +420,7 @@ footer { margin:24px 0 44px; }
 <p>Fostering a culture that supports intraorganizational relationships.</p>
 <p>Fostering effective team building among stakeholders.</p>
 <p>Designing strategic opportunities and venues for building employee networks and relationships.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -450,11 +438,11 @@ footer { margin:24px 0 44px; }
 </figure>
 
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>HR and the Organization’s Core Functions All organizations include certain core functions—to a greater or lesser extent, depending on the size and nature of the organization. These core business functions are illustrated in Exhibit 3-1.</p>
 <p>Exhibit 3-1: Core Business Functions</p>
 <p>The six core business functions shown as equal portions of a circle are Human Resources, Finance and Accounting, Marketing and Sales, Research and Development, Operations, and Information Technology. (Long Description Appendix.)</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -471,13 +459,13 @@ footer { margin:24px 0 44px; }
 <li>Nhận diện và hỗ trợ nhu cầu bổ sung nguồn lực hoặc đào tạo.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Key Content Organizations today realize that the most effective strategies are not driven by a single function, such as marketing/sales or operations, but are produced by cross-functional collaboration. Because it participates in the strategic planning process for the organization, HR understands the value the organization is trying to generate and the role each function plays in producing that value.</p>
 <p>Because its mission as a core function is to deliver the talent and services required by the other functions, HR also understands the specific challenges each function faces. As a result, HR is well positioned to serve as a cross-functional bridge. It can:</p>
 <p>Facilitate the high degree of cross-functional understanding and collaboration required to deliver results.</p>
 <p>Use its mission to advise core functions on how to align with the organization’s strategy and the best ways to elevate organizational performance.</p>
 <p>Identify and support the need for additional resources or training.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -491,7 +479,7 @@ footer { margin:24px 0 44px; }
 <p>Bảng 3-2 tóm tắt mối quan hệ giữa HR với các đối tác kinh doanh cốt lõi.</p>
 <figure class="exhibit"><figcaption id="exhibit-3-2">Bảng 3-2. Cross-Functional Relationships with HR · Quan hệ liên chức năng với HR</figcaption><div class="table-wrap" tabindex="0" role="region" aria-labelledby="exhibit-3-2"><table><thead><tr><th scope="col">Đối tác</th><th scope="col">Hỗ trợ về nhân sự và vận hành</th><th scope="col">Hỗ trợ về chiến lược và phối hợp</th></tr></thead><tbody><tr><th scope="row">Executive Management and Board of Directors (Ban điều hành và hội đồng quản trị)</th><td>Tuyển ứng viên cấp điều hành trong thị trường cạnh tranh. Đàm phán gói đãi ngộ hấp dẫn, có trách nhiệm và tuân thủ quy định.</td><td>Tuyển và đào tạo thành viên hội đồng. Tư vấn quản trị nhân tài, hiệu quả tổ chức và văn hóa.</td></tr><tr><th scope="row">Finance and Accounting (Tài chính và kế toán)</th><td>Điều phối yêu cầu từng thị trường về tiền tệ, thuế, phúc lợi và báo cáo. Phối hợp khởi động hoạt động như mở tài khoản, nộp giấy tờ. Quản lý chi phí phúc lợi và giảm gánh nặng thuế cho nhân sự được cử đi công tác quốc tế.</td><td>Đào tạo hội đồng về quản trị tốt hoặc phối hợp kiểm toán nội bộ đào tạo về tuân thủ. Chọn kiểm toán viên bên ngoài. Thúc đẩy đưa đạo đức vào hệ giá trị và môi trường làm việc.</td></tr><tr><th scope="row">Marketing and Sales (Marketing và bán hàng)</th><td>Gắn chính sách khuyến khích và đãi ngộ với chiến lược, văn hóa và thông lệ địa phương. Quản lý bố trí nhân sự. Điều phối quản trị tri thức giữa các thị trường, ví dụ bảo đảm đào tạo sản phẩm có nhiều ngôn ngữ.</td><td>Thúc đẩy chia sẻ kiến thức qua internet hoặc mạng nội bộ. Hỗ trợ các nhóm mà marketing giữ vai trò chủ chốt.</td></tr><tr><th scope="row">Research and Development (R&amp;D)</th><td>Xây dựng nguồn nhân tài có chuyên môn và kỹ năng cập nhật. Xác định nhân viên có kỹ năng cần thiết trong toàn tổ chức. Chọn thành viên cho nhóm toàn cầu và xây dựng nhóm hiệu quả. Thúc đẩy môi trường coi trọng đổi mới và cải tiến liên tục.</td><td>Thiết kế quy trình giúp R&amp;D dành thêm thời gian cho đổi mới. Xác định đối tác liên minh, liên doanh, đối tượng mua lại hoặc nhà cung cấp yếu tố thiết yếu. Bảo vệ bằng sáng chế và sở hữu trí tuệ.</td></tr><tr><th scope="row">Operations (Vận hành)</th><td>Xây dựng kế hoạch nhân sự. Quản lý quan hệ lao động ở các thị trường khác nhau. Xử lý vấn đề quyền sở hữu trí tuệ.</td><td>Bảo đảm an ninh vật lý của hoạt động vận hành. Phối hợp đáp ứng yêu cầu pháp luật, quy định và văn hóa địa phương.</td></tr><tr><th scope="row">Information Technology (IT)</th><td>Chọn và triển khai HRIS. Phân tích cơ sở dữ liệu để hỗ trợ quyết định và sáng kiến chiến lược.</td><td>Dùng internet và extranet để cải thiện giao tiếp, chia sẻ tri thức và phối hợp với các bên trong và ngoài tổ chức.</td></tr></tbody></table></div></figure>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <pre tabindex="0">    Deliver necessary talent throughout the organization.
 
 Exhibit 3-2 summarizes the information about HR and its core
@@ -525,7 +513,7 @@ business partners.
                 programs with strategies and    technology
                 local cultures and practices    Supporting teams in which
                 Managing staffing               marketing plays a key role</pre>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -535,7 +523,7 @@ business partners.
       <div class="translation" lang="vi">
 <p>Bảng 3-2 tiếp nối nội dung về Marketing và bán hàng, R&amp;D, Vận hành và IT ở trang trước.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <pre tabindex="0">                 Cross-Functional Relationships with HR
 
               Coordinating knowledge
@@ -567,7 +555,7 @@ technology    system and implementing it        foster better communication,
               Using database analysis to        knowledge sharing, and
               support decision making and       coordination among internal
               strategic initiatives             and external stakeholders</pre>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -585,14 +573,14 @@ technology    system and implementing it        foster better communication,
 </ul>
 <p>Ban điều hành thường có một người có thẩm quyền và trách nhiệm cao nhất đối với nguồn lực tổ chức. Chức danh có thể là CEO, chủ tịch điều hành hoặc giám đốc điều hành (executive/managing director). Tại công ty đại chúng, người này có thể báo cáo cho hội đồng quản trị, gồm các thành viên bên ngoài được trả thù lao. Tổ chức phi lợi nhuận cũng có thể có hội đồng với thành viên được hoàn trả chi phí.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Executive Management Executive management (often referred to as the C-suite) is ultimately responsible for all of the core business functions and their effect on the organization’s performance. The primary responsibilities of executive management are to:</p>
 <p>Develop and communicate strategy to the organization’s components.</p>
 <p>Monitor and control implementation of strategic and operational activities through control of financial resources.</p>
 <p>Be the primary interface with the organization’s stakeholders, from investors and regulators to customers and communities.</p>
 <p>Lead the organization through a shared vision and the values they model in all interactions.</p>
 <p>Executive management commonly includes an individual who holds ultimate control of organizational resources and responsibility. Titles vary—for example, chief executive officer (CEO), president, or executive/managing director. In a publicly held company, this individual may report to a board of directors, compensated individuals from outside the organization. (Nonprofit organizations may also have boards whose members are compensated for expenses.) The board is responsible for reviewing and approving</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -607,12 +595,12 @@ technology    system and implementing it        foster better communication,
 <h3>Finance and Accounting Functions · Tài chính và kế toán</h3>
 <p>Cả hai chức năng cùng quan tâm đến kết quả tài chính của tổ chức và đảm nhiệm các vai trò riêng.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>strategic plans, appointing and approving compensation of executive management, and overseeing organizational governance.</p>
 <p>The heads of the organization’s financial operations and day-to-day operations are also at the executive level. According to an organization’s mission and values, there may be other positions in executive management, such as heads of information, innovation, or risk management. Some of these positions may be “double-hatted”— they may be held by someone in the organization in addition to that person’s primary responsibilities.</p>
 <p>How HR Interacts with Executive Management HR leadership interacts directly with executive management. HR contributes to the development of organizational strategy, advising on the human capital implications of strategic decisions. It may work directly with the board to advise on executive compensation and matters of governance and with other members of the C-suite as they manage the development and implementation of operations and strategic initiatives.</p>
 <p>Finance and Accounting Functions Finance and accounting both reflect an interest in an organization’s financial performance, although the functions play different roles.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -631,14 +619,14 @@ technology    system and implementing it        foster better communication,
 <li>Theo dõi doanh thu và chi phí. Quy trình kế toán phải tuân theo các chuẩn mực áp dụng, ví dụ IFRS hoặc GAAP tại Hoa Kỳ.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Finance focuses on how the organization uses its financial assets to operate in the short and long term. Finance activities include:</p>
 <p>Supporting operations and strategic initiatives through the creation and monitoring of operating and capital expenditure budgets.</p>
 <p>Providing financial analysis used in strategic planning. For example, finance is involved in decisions regarding global expansion, technology investments, and structuring strategic alliances.</p>
 <p>Managing the organization’s “treasury” through short- and long- term investments and borrowing.</p>
 <p>Accounting focuses on tracking financial transactions and reporting financial information to finance (to support its strategic planning and management decisions) and to external stakeholders (to support compliance and demonstrate governance). Accounting activities include:</p>
 <p>Tracking revenue and expenses through accounting. Accounting procedures must comply with applicable standards, such as the International Financial Reporting Standards (IFRS) and the generally accepted accounting principles (GAAP) in the U.S.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -655,13 +643,13 @@ technology    system and implementing it        foster better communication,
 <h4>HR phối hợp với tài chính và kế toán</h4>
 <p>Các hoạt động hiện tại và dự kiến của HR đều cần sự phối hợp với tài chính và kế toán.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Supporting governance by maintaining records of finances and arranging periodic audits. The internal auditing function often resides within accounting.</p>
 <p>Producing financial statements, such as the income or P&amp;L statement.</p>
 <p>Complying with financial requirements and reporting information to government agencies (such as for taxes), regulatory bodies overseeing publicly traded companies, and investors/stockholders. Public interest has demanded greater transparency of fiduciary responsibilities and actions and greater accuracy and completeness of financial reports. A number of countries now have laws requiring varying degrees of corporate governance.</p>
 <p>The finance and accounting functions are challenged by changes in laws and regulations, new technology that affects processes and creates new vulnerabilities, and changes in workplace ethics that make fraudulent behavior and abuse of fiduciary responsibilities more common.</p>
 <p>How HR Interacts with Finance and Accounting HR depends on finance and accounting for everything it does or would like to do. HR works with finance and accounting to plan and</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -674,12 +662,12 @@ technology    system and implementing it        foster better communication,
 <p>Đây là các chức năng mang doanh thu về cho tổ chức. Tùy cách tổ chức, marketing và bán hàng có thể hoạt động ngang cấp hoặc một bộ phận nằm trong bộ phận kia.</p>
 <p>Marketing định vị còn bán hàng đưa sản phẩm và dịch vụ tới khách hàng. Vai trò marketing thường được mô tả qua 4P: giá (price), sản phẩm (product), xúc tiến (promotion) và phân phối (place). Vì thế, marketing thường hiểu rõ nhất về khách hàng, nhu cầu thị trường và sức ép cạnh tranh. Doanh nghiệp toàn cầu cần cân bằng lợi ích của nhận diện và chiến lược marketing toàn cầu với sở thích và nhu cầu địa phương.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>monitor annual functional and special project budgets and to manage relationships with suppliers. This internal customer is especially interested in governance. HR can help provide governance and ethics training to board members and employees, participate in risk prevention programs (such as screening job applicants, fraud investigations), and support the conduct of external and internal audits.</p>
 <p>Marketing and Sales Functions This is the part of the organization that brings in revenue. Depending on the organization, these functions may be separated into two equal areas or one may be included as a sub-function inside the other.</p>
 <p>Marketing is responsible for positioning (marketing) and selling products and services (sales) to customers. The responsibility of marketing is often described as managing the 4 Ps: price, product, promotion, and place. Consequently, marketing usually has the best intelligence about and the highest awareness of customers, market needs, and competitive threats. For global companies, this may mean balancing the advantages of a brand identity and a global marketing strategy with local preferences and needs.</p>
 <p>Marketing strategies are often characterized as “push” or “pull”:</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -695,12 +683,12 @@ technology    system and implementing it        foster better communication,
 <h4>HR hỗ trợ marketing và bán hàng</h4>
 <p>HR có thể gắn các hoạt động của mình với bản sắc thương hiệu do marketing xây dựng và dùng bản sắc đó để thu hút nhân viên tương lai.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>A “push” strategy focuses on getting products/services in front of customers. For example, companies may have showrooms or create a strong point-of-sales presence at the retail level.</p>
 <p>A “pull” strategy attracts customers to the product. An example of this is the carbonated drinks industry, which invests heavily in advertising and promotion to create brands and boost sales.</p>
 <p>The sales strategy and its workforce characteristics are heavily influenced by an industry’s customary distribution practices and the company’s marketing strategy. Some companies may sell to consumers (B2C, or business to consumer) or to businesses (B2B, or business to business). They may sell directly (through their own sales forces or a sales force shared with a strategic partner) or indirectly (through distributors who sell to retailers, agents, or representatives). The organization’s sales strategy affects its human resource needs, including talent acquisition and compensation.</p>
 <p>How HR Supports Marketing and Sales Marketing’s work focuses on the creation of brand identity. HR can ensure that its activities are aligned with the identity that marketing is creating and use this brand identity to attract future employees. HR can collaborate with marketing in creating teams and team cultures</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -714,13 +702,13 @@ technology    system and implementing it        foster better communication,
 <p>Khu vực công cũng có R&amp;D, chẳng hạn các viện nghiên cứu quốc gia hoặc trung tâm thuộc trường đại học. Nghiên cứu vì lợi ích công cộng thường tập trung vào nghiên cứu lý thuyết, thúc đẩy khoa học và công nghệ mới, nghiên cứu các vấn đề công cộng như sức khỏe cộng đồng và phát triển công nghệ bền vững.</p>
 <p>Một số tổ chức tập trung R&amp;D, ví dụ để phục vụ chiến lược toàn cầu.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>that embody brand characteristics (for example, customer service, awareness of and use of cutting-edge technologies).</p>
 <p>Sales may look to HR to design compensation systems that motivate sales behavior and to provide skills and knowledge training.</p>
 <p>Research and Development Function In a commercial enterprise, research and development (R&amp;D) or new product design and development is responsible for future revenue. Investment in R&amp;D will vary by industry. When an organization’s primary value is created through intellectual property, R&amp;D is a logical investment. In the past decade, the leaders in R&amp;D investment have been in the computing and electronics, health care, software and Internet systems, and industrial sectors.</p>
 <p>R&amp;D also exists in the public sector, in the form of national research institutes or centers associated with universities. Public-interest R&amp;D often focuses on performing theoretical research (as opposed to applied research), promoting science and new technologies, performing public-interest scientific research (such as research into public health issues), and developing sustainable technologies.</p>
 <p>Some organizations conduct R&amp;D in a centralized manner (for example, with a globalized strategy), while others focus R&amp;D in</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -733,12 +721,12 @@ technology    system and implementing it        foster better communication,
 <h4>HR hỗ trợ R&amp;D</h4>
 <p>R&amp;D cần nhân sự có kiến thức và kỹ năng tiên tiến. HR hỗ trợ tìm ứng viên, xây dựng đãi ngộ hấp dẫn và phát triển văn hóa đa dạng, hòa nhập. HR cũng giúp bảo vệ đầu tư R&amp;D bằng cách bảo đảm hợp đồng có điều khoản bảo vệ quyền sở hữu trí tuệ.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>business units so that projects stay focused on customer needs.</p>
 <p>R&amp;D spending is not directly related to levels of innovation and performance. “The 2018 Global Innovation 1000 Study” (conducted by PwC’s strategy consulting division, Strategy&amp;) noted that, when one considered three financial performance metrics (revenue growth; earnings before interest, taxes, and depreciation, or EBITDA; and market capitalization growth), the top ten innovators outperformed the top ten R&amp;D spenders. This may be because these organizations excel at aligning their investments with their strategy—making sure they focus on highly impactful innovation (such as Tesla’s electric car) but also on retaining the right people, understanding trends, and implementing lean product development.</p>
 <p>How HR Supports R&amp;D R&amp;D thrives on cutting-edge employee skills and knowledge. HR is a partner in sourcing good job candidates and creating attractive compensation packages. HR’s efforts to create inclusive and diverse cultures are also important to R&amp;D. HR can protect the organization’s investment in R&amp;D by ensuring that contracts protect intellectual property rights.</p>
 <p>HR can consult with R&amp;D on designing processes that support a culture of collaboration and innovation through, for example, creating</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -751,12 +739,12 @@ technology    system and implementing it        foster better communication,
 <p>Vận hành phát triển, sản xuất và cung cấp sản phẩm hoặc dịch vụ cho khách hàng. Bộ phận này tạo ra sản phẩm hoặc dịch vụ do marketing và R&amp;D xác định và do sales thương mại hóa, qua đó tạo nguồn doanh thu cho doanh nghiệp. Sản phẩm có thể là hàng hóa hữu hình như ô tô, sản phẩm vô hình như phần mềm hoặc dịch vụ như tư vấn.</p>
 <p>Con người là nguồn lực quan trọng đối với vận hành. Thách thức thường là bố trí đúng số người, đúng lúc và đúng kỹ năng. Vận hành luôn quan tâm đến hiệu suất sử dụng nguồn lực, đồng thời phải xử lý vấn đề chất lượng, tác động môi trường, sức khỏe và an toàn người lao động. Bộ phận có thể phải đáp ứng chuẩn mực của khách hàng, cơ quan quản lý, ngành và nghề nghiệp.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>career development paths for non-managers, revising job descriptions to reduce bureaucratic burdens on R&amp;D employees, and designing systems and processes that support agile decision making.</p>
 <p>Operations Function This part of the organization develops, produces, and delivers products and services to customers. The operations function is responsible for building the products and services that marketing and R&amp;D define and that sales monetizes. It is therefore the source of the revenue for the enterprise. “Products” can cover a far-ranging spectrum from the tangible (automobiles) to intangible (software) to services (consulting engagements).</p>
 <p>Human resources are an important asset for operations, but the function is often challenged by having a workforce of the right size at the right time and equipped with the right skills.</p>
 <p>Operations is almost always concerned with efficient use of resources, but issues of quality, environmental impact, and worker health and safety are also important. Operations may need to satisfy standards from customers and regulating agencies as well as industry and professional standards.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -769,11 +757,11 @@ technology    system and implementing it        foster better communication,
 <p>HR phân tích dữ liệu quá khứ, dự báo và đề xuất cách xử lý thiếu hụt hoặc dư thừa nhân lực, từ tuyển thêm đến thu gọn quy mô. HR phối hợp thực hiện thỏa ước công đoàn và tư vấn cách giải quyết khiếu nại, kỷ luật và vấn đề hiệu suất trong môi trường có công đoàn.</p>
 <p>Nhu cầu tuân thủ ở chức năng này cao hơn. HR chuẩn bị cho quản lý và giám sát viên đảm nhiệm trách nhiệm tuân thủ, trực tiếp triển khai và lưu hồ sơ đào tạo an toàn, báo cáo và lập hồ sơ về tai nạn và điều kiện nơi làm việc.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Global organizations may have plants and operations in different countries, with each potentially serving different markets and customers. In addition, operations departments may be tasked with locating manufacturing in countries with lower cost structures than the headquarters country. The logistics, planning, and coordination among global operations is frequently complex and sophisticated.</p>
 <p>How HR Supports Operations Operations managers may have complex workforce planning needs that can be addressed through HR’s ability to analyze historical data and predict and creatively manage gaps in resources. This includes hiring as well as downsizing. HR collaborates with operations managers to implement union contracts and advises on managing grievances and discipline and performance issues in an organized work environment.</p>
 <p>Compliance issues are greater in this function, and HR helps prepare managers and supervisors for these responsibilities and performs many compliance activities, such as delivering and documenting safety training and reporting and documenting workplace accidents and conditions.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -791,14 +779,14 @@ technology    system and implementing it        foster better communication,
 <li><strong>Chuỗi cung ứng.</strong> Các quy trình từ lựa chọn đến thanh toán yêu cầu.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Information Technology Function The information technology (IT) area manages the storage, access, exchange, and analysis of information across the enterprise through hardware and software systems. IT often oversees networks used for voice and data communication as well as hardware components and supports data storage and processing needs throughout the organization.</p>
 <p>Increasingly, IT’s major task is to support integration of data from different organizational processes through an enterprise resource planning (ERP) system. Through integration, IT helps make an organization’s data more visible to decision makers in real time. ERPs can include different modules according to an organization’s needs:</p>
 <p>Financials—examples include the general ledger, an assets register, accounts payable and receivable, and financial statements.</p>
 <p>Management—examples include budgeting and costing.</p>
 <p>Operations—examples include inventory management, work flow management, work orders, quality control.</p>
 <p>Supply chain management—processes from selection to claims payment.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -818,7 +806,7 @@ technology    system and implementing it        foster better communication,
 <li><strong>Hiệu suất.</strong> IT cần cân nhắc công suất và tính năng hệ thống với lợi ích của nhu cầu lưu trữ, xử lý bổ sung.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Customer relationship management—examples include sales account information and activity.</p>
 <p>Project management—processes from schedules and budgets to resource tracking.</p>
 <p>Human resources—examples include employee records, payroll, benefit programs, training, and performance management.</p>
@@ -826,7 +814,7 @@ technology    system and implementing it        foster better communication,
 <p>First, IT systems grow over time. This means that some modules may be proprietary while the rest come from an assortment of vendors. Achieving smooth integration is often difficult or impossible.</p>
 <p>Second, IT is charged with maintaining the security and reliability of the organization’s data—an ethical, legal, and business requirement. Systems must be made secure against internal and external tampering, and IT management must plan for disasters that could interrupt access to critical data. Failure to secure information can damage an organization’s reputation and have legal and economic consequences.</p>
 <p>Third, IT must manage the information systems for efficiency as well as security. System capacity and function must be weighed against the benefit of added storage and processing tasks. The Internet has</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -839,11 +827,11 @@ technology    system and implementing it        foster better communication,
 <p>HR cung cấp nguồn ứng viên đủ năng lực cho IT. Để hỗ trợ quản trị rủi ro công nghệ, HR có thể xây dựng, truyền thông chính sách công nghệ, ví dụ chính sách bảo vệ mạng khỏi truy cập trái phép. IT hỗ trợ công nghệ và tư vấn các dự án của HR.</p>
 <p>Khi triển khai HRIS, HR cần phối hợp chủ động với IT ngay từ phân tích nhu cầu để định hướng thiết kế và triển khai. HR tiếp tục góp ý trong khi ra quyết định thiết kế, mua hệ thống và triển khai. Mức độ tham gia của HR ảnh hưởng đến độ suôn sẻ của triển khai và hiệu quả hệ thống sau khi đưa vào sử dụng.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>helped in this area by making both off-site data processing applications and data storage available. Software as a service (SaaS) is a cost-effective way for IT to support some specialized applications. The vendor is responsible for maintaining the software and the servers on which it is stored, and the user pays only a subscription fee.</p>
 <p>How HR Works with IT HR can assist IT by providing a pipeline of qualified employees. In terms of IT’s efforts to manage the organization’s technology risks, HR can develop and communicate technology policies, such as policies related to safeguarding the organization’s networks from unauthorized access. In return, IT supports HR’s technology and consults on HR’s technology projects.</p>
 <p>For example, in order to implement a human resources information system (HRIS), HR needs to be an active partner with IT from the beginning of the process, starting with a needs analysis that informs the rest of the design and an implementation process for the HRIS system. Following that, HR continues to work with IT, providing input as design decisions are made and systems are acquired, through the implementation process. HR’s level of involvement in this process will determine how smooth the implementation process is and how successful the HRIS system is once implemented.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 </section>
@@ -873,7 +861,7 @@ technology    system and implementing it        foster better communication,
 <li>Các mảng công việc HR, ví dụ tuyển dụng, quản trị nhân tài, đãi ngộ và phúc lợi.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>HR Organization</p>
 <p>Proficiency indicators related to this section include:</p>
 <p>Adapts work style to fit the organization’s HR service model to ensure timely and consistent delivery of services to stakeholders.</p>
@@ -884,7 +872,7 @@ technology    system and implementing it        foster better communication,
 <p>Approaches to HR function/service models (examples include centralized; decentralized; global resources).</p>
 <p>Approaches to HR structural models (examples include center of excellence; shared services; business partners; matrix).</p>
 <p>Elements of the HR function (examples include recruiting; talent management; compensation; benefits).</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -897,10 +885,10 @@ technology    system and implementing it        foster better communication,
 <li>Thuê ngoài các chức năng như tuyển dụng, quản trị phúc lợi, tính lương, pháp lý, quản lý hợp đồng và điều tra.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>HR staff roles, responsibilities and functions (examples include generalists; specialists; HR business partners).</p>
 <p>Outsourcing of HR functions (examples include recruiting; benefits administration; payroll; legal; contract management; investigations).</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -913,11 +901,11 @@ technology    system and implementing it        foster better communication,
 <p>Năng lực Consultation (Tư vấn) giúp HR chủ động phát hiện cơ hội cải thiện hiệu quả tổ chức, lắng nghe lãnh đạo và đối tác kinh doanh, đồng thời sáng tạo trong thiết kế giải pháp. Tình huống sau minh họa cách lãnh đạo HR vận dụng nguyên tắc thiết kế cơ cấu để giảm rủi ro pháp lý.</p>
 <p>Tại một công ty, lãnh đạo đơn vị thường tự quyết định biện pháp chấn chỉnh và kỷ luật mà không tham vấn HR. Khiếu nại, kiện tụng và các vụ dàn xếp gia tăng. Một giám đốc quan hệ lao động đang phụ trách cả bốn đơn vị, trong khi mỗi đơn vị chưa có HRBP riêng. Người này quá tải, chưa thể đào tạo phù hợp về chính sách, thủ tục hay điều tra đầy đủ các vụ việc trên toàn tổ chức.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>HR Organization The HR function is designed and structured to serve the strategy of the overall organization as well as the HR strategy. The structure of HR can take many different forms, depending on the requirements of the organization.</p>
 <p>Competency Connection The Consultation competency equips HR professionals to be their organization’s problem solvers—to be proactive in identifying opportunities to improve the organization’s performance, skilled at listening to leaders and business partners, and creative in designing solutions. The following example shows how an HR leader uses the principles of structure to mitigate an organization’s legal risks.</p>
 <p>Business leaders at a firm have typically made decisions about corrective action and discipline without consulting HR. This has resulted in increasing complaints, lawsuits, and settlements. The current HR structure doesn’t align HR business partners with the organization’s four divisions; rather, it has one employee relations director assigned to all divisions. Aside from being overwhelmed, the director hasn’t been able to provide applicable training on policies and procedures or properly investigate incidents across the</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -930,12 +918,12 @@ technology    system and implementing it        foster better communication,
 <h3>HR Team Members · Thành viên đội ngũ HR</h3>
 <p>Thành phần đội ngũ thay đổi tùy tổ chức. Các vai trò và trách nhiệm thường gặp được mô tả ở hai trang tiếp theo.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>organization. Thus, management is ill-prepared to make sound decisions.</p>
 <p>Senior leaders from each of the divisions have approached the vice president of HR and raised concerns over HR’s unresponsiveness, management making misaligned decisions, and the overall cost this has brought to their budgets.</p>
 <p>After reviewing the current HR structure, roles, and responsibilities— particularly those of the employee relations director—the vice president of HR immediately decides to align one HR practitioner with each division in order to learn the divisional structure and team, consult more quickly and more often on all HR issues, and handle routine employee relations matters. As a result, the employee relations director will be relieved of having to deal with every matter herself. Moreover, this will allow the director to be more responsive and consultative on critical items and also provide needed employee relations training to management, thereby ensuring better administration of employee relations and its impact to the organization.</p>
 <p>HR Team Members The composition of the HR team will vary by organization, but the following are the general roles and responsibilities:</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -949,11 +937,11 @@ technology    system and implementing it        foster better communication,
 <li><strong>Specialists (Chuyên gia HR).</strong> Có chuyên môn sâu như thiết kế lương thưởng và phúc lợi, quản trị nhân tài, chỉ số, IT, an toàn và sức khỏe nghề nghiệp, phát triển tổ chức hoặc quan hệ lực lượng lao động. Họ áp dụng thực hành tốt trong chuyên môn để thúc đẩy chiến lược HR.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Leaders have a strategic role. They are typically part of the organization’s senior leadership team, and, ideally, they report directly to the chief executive officer (CEO) or chief operating officer (COO). This structure creates the opportunity for HR to perform its strategic role. HR leaders bring information about strengths, weaknesses, opportunities, and threats to the organization’s strategy to other leaders and participate in the development of overall strategy. In addition, they develop and direct the strategy, priorities, and focus for their HR team. The leader of the HR function may have different titles, including chief HR officer (CHRO), HR director, or vice president of HR.</p>
 <p>Managers are responsible for units within the HR function, such as employee relations, talent acquisition, and organizational development. HR managers plan, direct, and coordinate the activities for their unit and provide input to the leader for HR strategy.</p>
 <p>Specialists (also known as functional experts) have expertise in specific areas such as compensation and benefits design, talent management, metrics, IT, occupational health and safety, organizational development, and workforce relations. Their role is to apply best practices in their discipline to advance the HR strategy.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -966,10 +954,10 @@ technology    system and implementing it        foster better communication,
 <li><strong>HR Business Partners (HRBP, đối tác nhân sự).</strong> Thường là HR tổng hợp giàu kinh nghiệm, trực tiếp đại diện HR tại các chức năng kinh doanh. Hiểu biết sâu hơn về cả tổ chức và đơn vị giúp họ tìm cách để HR hỗ trợ đơn vị đạt mục tiêu. Vai trò đòi hỏi Business Acumen (Nhạy bén kinh doanh), Consultation (Tư vấn), Relationship Management (Quản trị quan hệ) và Communication (Giao tiếp). HRBP có thể đóng vai trò quan trọng trong việc chứng minh giá trị HR trong toàn tổ chức.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Generalists (also known as HR practitioners) are familiar with all of HR’s varied services. Generalists may have expertise in one or more specialty areas of HR but are generally proficient enough in each area to provide sound advice and direction to employees and managers. HR generalists work closely with their specialist coworkers to ensure that the information and programs they are providing to their employees are accurate and complete. Generalists may also be embedded within countries or business units.</p>
 <p>HR business partners are more experienced generalists who are assigned to represent HR services directly to other business functions. HR business partners use a deeper understanding of the business—both the organization and the function—to find ways that HR can help functions achieve their goals. This requires many competencies, including Business Acumen, Consultation, Relationship Management, and Communication. These individuals can be key to demonstrating HR’s value throughout the organization.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -982,7 +970,7 @@ technology    system and implementing it        foster better communication,
 <p>Bảng 3-3 trình bày ưu và nhược điểm của các phương án cơ cấu.</p>
 <figure class="exhibit"><figcaption id="exhibit-3-3">Bảng 3-3. Advantages and Disadvantages of HR Structural Alternatives · Ưu và nhược điểm của các cơ cấu HR</figcaption><div class="table-wrap" tabindex="0" role="region" aria-labelledby="exhibit-3-3"><table><thead><tr><th scope="col">Cơ cấu</th><th scope="col">Cách tổ chức</th><th scope="col">Ưu điểm</th><th scope="col">Nhược điểm</th></tr></thead><tbody><tr><th scope="row">Centralized (Tập trung)</th><td>Nhân sự HR tập trung trong một bộ phận và cung cấp dịch vụ cho toàn tổ chức.</td><td>Kiểm soát và chuẩn hóa tốt hơn.</td><td>Có thể giảm tính linh hoạt, tốc độ phản hồi và hiệu quả giao tiếp.</td></tr><tr><th scope="row">Decentralized (Phân quyền)</th><td>Nhân sự HR đặt tại từng chức năng, đơn vị hoặc địa điểm để thực hiện công việc tại chỗ.</td><td>Tiếp xúc trực tiếp hơn, trao đổi và phản hồi thuận lợi hơn.</td><td>Chính sách và tiêu chuẩn HR có thể thiếu nhất quán.</td></tr><tr><th scope="row">Functional (Theo chức năng)</th><td>Chuyên gia trụ sở xây dựng chính sách. HR tổng hợp ở các địa điểm hoặc đơn vị triển khai, điều chỉnh khi cần và làm việc với nhân viên.</td><td>Tăng tính nhất quán giữa chính sách, thực hành ở trụ sở và việc áp dụng tại đơn vị.</td><td>HR trụ sở có thể xa rời thực tế kinh doanh của nhân viên và đơn vị.</td></tr><tr><th scope="row">Dedicated (Chuyên trách theo đơn vị)</th><td>Phân bổ chuyên môn HR theo nhu cầu chiến lược riêng của các đơn vị theo đuổi những chiến lược khác nhau.</td><td>Gắn chiến lược giữa trụ sở và đơn vị.</td><td>HR tại các đơn vị có thể hoạt động biệt lập, hạn chế chia sẻ tri thức và kinh nghiệm, gây trùng lặp và kém hiệu suất.</td></tr><tr><th scope="row">Shared Services (Dịch vụ dùng chung)</th><td>Đơn vị chọn dịch vụ từ danh mục HR dùng chung, thường là các nghiệp vụ thường lệ.</td><td>Cung cấp chuyên môn hiệu quả và giảm tải giao dịch để dành thời gian cho hoạt động tạo giá trị.</td><td>Trung tâm có thể ít được sử dụng nếu các đơn vị không biết đến.</td></tr><tr><th scope="row">Center of Excellence (COE, trung tâm chuyên môn)</th><td>Khai thác chuyên môn chiến lược để thúc đẩy tăng trưởng và cải tiến liên tục.</td><td>Dùng phương tiện số để tạo mạng lưới chuyên gia trong tổ chức.</td><td>Có nguy cơ ít được sử dụng nếu các đơn vị không biết đến.</td></tr><tr><th scope="row">Business Partners (Đối tác nhân sự)</th><td>HR tổng hợp thường báo cáo cho quản lý đơn vị, đồng thời báo cáo gián tiếp cho HR để tư vấn và kết nối đúng đầu mối HR.</td><td>Hiểu sâu hơn về đơn vị và hỗ trợ hiệu quả hơn các nỗ lực của tổ chức.</td><td>Khó phân định vai trò, trách nhiệm. HRBP có thể bị quy lỗi từ cả hai phía khi có vấn đề.</td></tr><tr><th scope="row">Matrix (Ma trận)</th><td>Nhân sự HR báo cáo trực tiếp cho lãnh đạo HR và có tuyến báo cáo với đơn vị khác thông qua cấp quản lý cấp cao.</td><td>Phù hợp khi có nhiều nhóm yêu cầu hoặc công việc phức tạp, ví dụ xây chính sách phúc lợi công bằng giữa nhiều địa điểm.</td><td>Tuyến báo cáo có thể mơ hồ, thời gian bị hạn chế và khối lượng công việc tăng. Lãnh đạo HR và đơn vị có thể xung đột.</td></tr><tr><th scope="row">Global Resources (Nguồn lực toàn cầu)</th><td>Huy động hỗ trợ và nguồn lực từ nhiều quốc gia, thường qua thuê ngoài.</td><td>Giúp HR xem xét nhu cầu của nhiều địa bàn khi quyết định.</td><td>Có thể tăng hiểu nhầm hoặc bỏ sót chuẩn mực văn hóa đặc thù nếu triển khai thiếu cẩn trọng.</td></tr></tbody></table></div></figure>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <pre tabindex="0">HR Function, Service, and Structural
 Models
 The manner in which HR is structured depends on its organization
@@ -1014,7 +1002,7 @@ structuring the HR function are summarized in Exhibit 3-3.
   Functional    Headquarters HR is         Advantages: Facilitates
                 staffed with specialists   consistency between headquarters
                 who craft policies. HR</pre>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1024,7 +1012,7 @@ structuring the HR function are summarized in Exhibit 3-3.
       <div class="translation" lang="vi">
 <p>Bảng 3-3 tiếp nối nội dung về cơ cấu theo chức năng, HR chuyên trách, dịch vụ dùng chung, trung tâm chuyên môn và đối tác nhân sự.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <pre tabindex="0"> Structure           Overview                Advantages/Disadvantages
 
              generalists, who may be      policy and practices and
@@ -1058,7 +1046,7 @@ excellence   expertise to foster growth   digital communications to create
 Business     Generalists who usually      Advantages: Allows business
 partners     report to managers           partners to acquire a deeper
              outside of the HR            understanding of the business and</pre>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1068,7 +1056,7 @@ partners     report to managers           partners to acquire a deeper
       <div class="translation" lang="vi">
 <p>Bảng 3-3 tiếp nối nội dung về đối tác nhân sự, cơ cấu ma trận và nguồn lực toàn cầu.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <pre tabindex="0"> Structure           Overview                 Advantages/Disadvantages
 
              structure but indirectly      enables HR to better support
@@ -1099,7 +1087,7 @@ resources    attain support and            areas when making decisions by
                                            opportunities for miscommunication
                                            or failure to recognize particular
                                            cultural norms if not done carefully.</pre>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1112,11 +1100,11 @@ resources    attain support and            areas when making decisions by
 <p>Trong HR phân quyền, từng đơn vị kiểm soát các vấn đề nhân sự của mình. Trụ sở vẫn có thể quyết định chiến lược và chính sách, còn HR ở từng bộ phận, đơn vị kinh doanh hoặc địa điểm thực hiện công việc cần thiết.</p>
 <p>Ví dụ, một ngân hàng địa phương có ít chi nhánh có thể tập trung mọi nghiệp vụ HR tại trụ sở. Một nhà sản xuất thiết bị hạng nặng có cơ sở tại nhiều quốc gia có thể bố trí HR ở trụ sở và nhân sự HR chuyên trách tại mỗi địa điểm. Phân quyền giúp HR gần các đối tác nội bộ hơn và xây dựng quan hệ vững hơn.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Centralized/Decentralized HR Centralized HR is characterized by having all HR personnel located within the HR department and from there delivering services to all parts of the organization. Headquarters (or corporate) makes all HR policy and strategy decisions and coordinates all HR activities and programs. The goal of the centralized structure is to ensure standardized HR policies and processes throughout the organization. Centralized HR also allows large organizations to create efficiencies in the delivery of HR services.</p>
 <p>In decentralized HR, each part of the organization controls its own HR issues. Strategy and policy may still be made at headquarters, with HR staff within each function, business unit, or location carrying out the required activities.</p>
 <p>For example, a local bank with a small number of branches may have a centralized HR structure, handling all HR issues for the bank departments and branches from one HR department at the bank’s headquarters. A large heavy equipment manufacturer with multiple locations in different countries may have a decentralized HR structure. In this case, there would be a headquarters HR staff but also dedicated HR functions at each location. Decentralizing HR can allow HR to position itself closer to its internal business partners and create stronger relationships.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1130,11 +1118,11 @@ resources    attain support and            areas when making decisions by
 <h3>Functional / Dedicated HR · HR theo chức năng và HR chuyên trách</h3>
 <p>Dave Ulrich và Wayne Brockbank mô tả hai mô hình này trong cuốn The HR Value Proposition.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Key Content Centralized HR provides more control and consistency across the organization, but it can also inhibit flexibility and responsiveness and can decrease effective communication. Decentralized HR allows for more direct contact between HR and other functions and facilitates communication and responsiveness. The downside can be a lack of consistency among HR policies and standards. This is especially a challenge for global organizations that would like the economies and clarity of global HR policies and processes but are aware of the need to adapt to local cultures, laws, and business practices.</p>
 <p>Some organizations have hybrid HR structures. For example, learning management may be determined by headquarters, with the content of the learning being determined at the functional, business unit, or location level.</p>
 <p>Functional/Dedicated HR Another alternative is between a functional or dedicated HR structure. In their book The HR Value Proposition, authors Dave</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1147,12 +1135,12 @@ resources    attain support and            areas when making decisions by
 <h3>Shared Services · Dịch vụ dùng chung</h3>
 <p>Ulrich và Brockbank cũng mô tả mô hình dịch vụ dùng chung, thường gặp ở tổ chức có nhiều đơn vị kinh doanh.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Ulrich and Wayne Brockbank describe the two alternatives.</p>
 <p>In a functional HR organization, headquarters HR is staffed with specialists who craft policies. HR generalists, who may be located within divisions or other locales, implement these policies, adapt them as needed, and interact with employees. This type of organization is often found in the least diversified, but not necessarily small, organizations.</p>
 <p>A dedicated HR structure allows organizations with different strategies in multiple units to apply HR expertise to each unit’s specific strategic needs. This is in some ways a “corporatized” HR, with an HR function at headquarters and separate HR functions located (or “embedded”) in separate business units. Corporate HR articulates basic HR values, develops tools to be used by the organizational-level HR functions, and creates programs aimed at enhancing global literacy and leadership skills. The business unit HR staff develops local policies and practices.</p>
 <p>Shared Services Ulrich and Brockbank identify another structural alternative known as the shared services HR model. This model is frequently used in organizations with multiple business units. Rather than having to develop its own expertise in every area, each unit can supplement its</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1170,7 +1158,7 @@ resources    attain support and            areas when making decisions by
 <li>Theo dõi dữ liệu nhân viên tốt hơn.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>resources by selecting what it needs from a menu of shared services (usually transactional) that the units agree to share.</p>
 <p>Centers with specific areas of expertise develop HR policies in those areas and then deliver this service to all units. In a globally integrated enterprise, the centers develop the services at an international or global level and can be located within the most appropriate unit or country. HR transactional work is thus shared by a network of centers, allowing HR professionals to spend more time working on strategic or transformational activities that help to generate value.</p>
 <p>Common processes folded into shared service centers include payroll, procurement, accounts payable/receivable, travel expenses, health benefits enrollment, and pension administration. The top four positive outcomes for organizations that have implemented the shared services concept are:</p>
@@ -1178,7 +1166,7 @@ resources    attain support and            areas when making decisions by
 <p>Reduced administrative costs.</p>
 <p>Consolidation of redundant functions.</p>
 <p>Better tracking of employee data.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1191,10 +1179,10 @@ resources    attain support and            areas when making decisions by
 <h3>Business Partners · Đối tác nhân sự</h3>
 <p>HRBP thường làm việc ngay trong từng khu vực kinh doanh, báo cáo trực tiếp cho quản lý khu vực và duy trì tuyến báo cáo gián tiếp (dotted-line reporting) với HR. Họ có thể tập trung, hiểu và hỗ trợ đơn vị sâu hơn. Mô hình cũng giúp quản lý đơn vị hiểu rõ hơn vai trò và năng lực HR, đồng thời tăng sự hiện diện của HR trong toàn tổ chức.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Center of Excellence (COE) Related—but not identical—to the shared service center is the center of excellence (COE). Shared service centers deliver savings and increased productivity by locating similar, more transactional processes in one location. COEs aim at leveraging strategic expertise in the organization to foster growth and continuous improvement. COEs can be located in a certain facility but can also be “virtual.” They can take advantage of digital communications to create networks of experts who can reside anywhere in the organization. COEs in HR might focus on talent acquisition, talent management, organization development, learning and development, compensation and benefits, and other areas of HR expertise.</p>
 <p>Business Partners Business partners are typically embedded in different areas of the business, reporting directly to managers within those areas and with “dotted line” reporting retained with HR. This allows business partners to better focus on specific business areas and tasks and to better understand and support those areas; it provides managers in the areas with a better understanding of the role and capabilities of the HR function. It also increases the visibility of HR throughout the organization.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1208,11 +1196,11 @@ resources    attain support and            areas when making decisions by
 <h3>Outsourcing · Thuê ngoài</h3>
 <p>Sử dụng nhà thầu bên thứ ba vừa là một phương án cơ cấu vừa giúp HR tập trung nguồn lực nội bộ vào công việc chiến lược.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Matrix Structures Matrix structures allow for flexibility within the HR department and may result in specialized working relationships designed to meet the specific needs of the organization and its business areas. This is distinct from the business partners concept because it involves reporting to other business areas through the HR senior management positions instead of reporting directly to managers in the other business areas.</p>
 <p>If department heads from the other business areas ask HR to do more than it is capable of or experienced in, conflict may result. HR employees may struggle to understand who they are responsible to due to blurred functional reporting lines and may experience an increased workload as a result of the arrangement. Clearly setting expectations with the HR employees with regard to expectations, responsibilities, priorities, and who to approach with questions may help avoid some of these issues.</p>
 <p>Outsourcing The use of third-party contractors is both a structural alternative and a tool HR can use to deploy its own assets with a more strategic focus. Third-party relationships take the following forms:</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1233,7 +1221,7 @@ resources    attain support and            areas when making decisions by
 <li>Dịch vụ pháp lý.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Outsourcing, in which a third-party vendor provides selected activities</p>
 <p>Cosourcing, in which a third party provides dedicated services to HR, often locating contractors within HR’s organization</p>
 <p>HR activities that are not strategic but are resource-intensive or that require specialized expertise are candidates for outsourcing or cosourcing. A survey of human resource outsourcing (HRO) companies shows a wide range of outsourcing options, covering administrative activities, implementation of services, and consultation on specific issues and projects.</p>
@@ -1245,7 +1233,7 @@ resources    attain support and            areas when making decisions by
 <p>Investigations.</p>
 <p>Learning and development systems, including training and knowledge management.</p>
 <p>Legal services.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1262,13 +1250,13 @@ resources    attain support and            areas when making decisions by
 <p>HR cần quyết định theo mục tiêu chiến lược. Ví dụ, để nhanh chóng phát triển nguồn nhân tài lãnh đạo tại mọi địa điểm, HR có thể thuê chuyên gia săn tìm nhân tài có khả năng tiếp cận tốt hơn các mạng lưới ứng viên phi chính thức.</p>
 <p>Mục tiêu hiệu suất của nhà thầu phải phù hợp mục tiêu chiến lược của HR và tổ chức. HR cần xác minh độ tin cậy, năng lực thực hiện, chuyên môn và chuẩn mực đạo đức của nhà thầu, vì HR vẫn chịu trách nhiệm đối với thực hành và hành vi đạo đức của bên thứ ba.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Employee data retention and analytics.</p>
 <p>Recruitment programs.</p>
 <p>Key Content Outsourcing can provide cost savings for an organization, but there is a loss of managerial control. Cosourcing can be more expensive than outsourcing, but there is more managerial control over the contractor.</p>
 <p>HR must approach the decision to outsource or cosource strategically. For example, an organization may commit to increasing the depth of leadership talent at all locations. To ensure that the task is accomplished as quickly and as effectively as possible, the organization’s HR function may choose to outsource a talent search to one or more consultants who specialize in this field and who have better access to informal networks of talent sources.</p>
 <p>The third-party contractor’s performance objectives must be aligned with the strategic goals of HR and the organization. The reliability, capacity, and expertise of potential contractors must be confirmed, as well as their ethical character, since HR retains responsibility for a third-party contractor’s practices and ethical behavior. The</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1280,10 +1268,10 @@ resources    attain support and            areas when making decisions by
 <h3>The Outsourcing Process · Quy trình thuê ngoài</h3>
 <p>Để thuê ngoài phù hợp và hiệu quả, quản lý HR cần áp dụng quy trình đã được xem xét và kiểm chứng kỹ. Ngay cả khi hài lòng với nhà cung cấp hiện tại, nên định kỳ xem xét các phương án khác để tăng minh bạch, xác nhận nhu cầu đang được đáp ứng, đồng thời tìm hiểu công cụ và cách làm mới. Nhà cung cấp hiện tại nên được tham gia, trừ khi có vấn đề nghiêm trọng về hiệu suất chưa giải quyết.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>agreement should define specific deliverables and criteria such as conformance with organization policies and service levels.</p>
 <p>The Outsourcing Process To ensure the most appropriate and productive use of outsourcing, HR managers should rely on a thoughtful, well-tested process. Even when an existing supplier relationship is satisfactory, it is beneficial for the HR organization to consider other options periodically. This not only improves transparency in the relationship but it also helps HR to confirm that the organization’s needs are being met and to gain perspectives on new approaches and tools. Current suppliers should be included in the process (unless there have been serious, unresolved performance problems).</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1307,12 +1295,12 @@ resources    attain support and            areas when making decisions by
 <p>Đây là bước quan trọng nhất. Phân tích dự án có nhà thầu cần một nhóm liên phòng ban đại diện cho mọi nhóm người dùng tiềm năng để xác định mục tiêu và kỳ vọng.</p>
 <p><strong>Ví dụ HRIS.</strong> Nhóm được lập để mua HRIS mới có đại diện HR, kế toán, marketing và IT.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Key Content The outsourcing process includes nine steps:</p>
 <p>1. Analyze needs and define goals. 2. Define the budget. 3. Create a request for proposal (RFP). 4. Send RFPs to the chosen contractors. 5. Evaluate contractor proposals. 6. Choose a contractor. 7. Negotiate a contract. 8. Implement the project and monitor the schedule. 9. Evaluate the project.</p>
 <p>Analyze Needs and Define Goals. A thoughtful needs analysis is the most critical stage. Analyzing a project that uses a contractor is not a one-person job. It requires a multidepartmental team consisting of representatives of all potential users. At this stage, project goals and expectations are defined.</p>
 <p>Example: A project team has been formed to purchase a new human resource information system (HRIS) for an organization. The team, consisting of members of the HR, accounting, marketing, and information technology</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1323,7 +1311,7 @@ resources    attain support and            areas when making decisions by
 <p>Nhóm xây dựng bảng hỏi cho mọi nhóm có thể sử dụng hệ thống để xác định tính năng cần thiết. Nhóm ghi nhận đầu ra hiện có như báo cáo theo yêu cầu cơ quan nhà nước, hồ sơ nhân viên và theo dõi ứng viên. Họ cũng ghi lại phản ánh và nhu cầu của người dùng, cùng các vấn đề và giới hạn làm giảm tính hữu ích của hệ thống hiện tại.</p>
 <p>Bảng hỏi có thể đề cập nơi đặt hệ thống, mức độ tương thích với hệ thống đang dùng, phần cứng, phần mềm và cấu phần cần có, cũng như các phép tính hệ thống phải thực hiện được.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>departments, develops a questionnaire to distribute to all potential users of the new system to define the necessary functions.</p>
 <p>The team documents information regarding the current system, for example:</p>
 <p>Outputs currently received from the system (required government agency reports, employee records, applicant tracking, etc.).</p>
@@ -1334,7 +1322,7 @@ resources    attain support and            areas when making decisions by
 <p>How should the system fit with systems already on site?</p>
 <p>What kind of hardware, software, and other components are needed?</p>
 <p>What calculations must it be able to perform?</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1348,14 +1336,14 @@ resources    attain support and            areas when making decisions by
 <h4>3. Soạn yêu cầu đề xuất</h4>
 <p>Sau khi nhóm xác định thuê bên thứ ba có thể mang lại lợi ích, hãy soạn Request for Proposal (RFP). Đây là văn bản yêu cầu nhà thầu đề xuất giải pháp và mức giá phù hợp nhu cầu. RFP định hướng để hồ sơ đáp ứng yêu cầu dự án và được trình bày đủ nhất quán để so sánh.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Define the Budget. If possible, plan for the use of outsourcing resources in your annual budget. Know what can be spent for the outsourced service and what it costs to provide that service in-house. This information provides a look at the expected financial return on investment.</p>
 <p>Example: The director of HR is analyzing the available resources in the budget for a new HRIS. In doing so, questions like the following are considered:</p>
 <p>What is the budget for planning?</p>
 <p>What is the budget for the system?</p>
 <p>What is the budget to support the new system when it is operating?</p>
 <p>Create a Request for Proposal. Once the team has reached a decision that outsourcing with a third- party contractor could be beneficial, the next stage is to prepare a request for proposal (RFP). An RFP is a written request asking contractors to propose solutions and prices that fit the customer’s requirements. The purpose of an RFP is not only to ensure that responses actually meet the project’s needs but also to ensure some consistency among responses so that they may be more easily compared.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1374,7 +1362,7 @@ resources    attain support and            areas when making decisions by
 <li><strong>Chi phí.</strong> Các khoản phí và giá dự kiến của mọi sản phẩm, dịch vụ trong dự án.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>While RFPs may differ in structure depending on the organization and industry, contractors are usually asked to provide the following:</p>
 <p>Executive summary. Contains a synopsis of the vendor’s product or service and usually includes an understanding of the client’s needs.</p>
 <p>Company information. Provides information on the vendor company’s size, financial stability, business viability, and experience in the field.</p>
@@ -1383,7 +1371,7 @@ resources    attain support and            areas when making decisions by
 <p>References. Lists previous clients for whom the vendor has performed similar work.</p>
 <p>Outlined development process. Includes a detailed description of the project plan, with the objectives, the scope of the effort, and a time line.</p>
 <p>Cost. Lists potential charges and prices for all products and services involved in the project.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1398,7 +1386,7 @@ resources    attain support and            areas when making decisions by
 <p>Tiêu chí đánh giá phụ thuộc quy mô, ưu tiên và ngành của tổ chức. Bảng 3-4 trình bày các yếu tố khi đánh giá nhà thầu.</p>
 <figure class="exhibit"><figcaption id="exhibit-3-4">Bảng 3-4. Factors to Consider When Evaluating Third-Party Contractors · Các yếu tố đánh giá nhà thầu</figcaption><div class="table-wrap" tabindex="0" role="region" aria-labelledby="exhibit-3-4"><table><thead><tr><th scope="col">Tiêu chí</th><th scope="col">Tiêu chí</th></tr></thead><tbody><tr><th scope="row">Phạm vi nguồn lực</th><td>Uy tín công ty và khách hàng tham chiếu</td></tr><tr><th scope="row">Khả năng đáp ứng thông số yêu cầu</th><td>Lựa chọn tùy chỉnh</td></tr><tr><th scope="row">Kết quả khảo sát tại chỗ</th><td>Khả năng tạo thêm giá trị</td></tr><tr><th scope="row">Giá</th><td>Quan hệ trước đây hoặc hiện tại</td></tr><tr><th scope="row">Cam kết chất lượng sản phẩm và dịch vụ</th><td>Điều khoản hợp đồng linh hoạt</td></tr><tr><th scope="row">Tiến độ</th><td>Địa điểm</td></tr><tr><th scope="row">Mức độ phù hợp văn hóa</th><td></td></tr></tbody></table></div></figure>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <pre tabindex="0">     Example: The HRIS project team determines the type and
      depth of information to be provided by each contractor.
 
@@ -1429,7 +1417,7 @@ to consider when selecting a contractor.
        Results of site visit                    Additional value-added
        Price                                    capability
                                                 Previous/existing relationship</pre>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1443,7 +1431,7 @@ to consider when selecting a contractor.
 <h4>7. Đàm phán hợp đồng</h4>
 <p>Trước khi bắt đầu dự án, hai bên cần thống nhất hợp đồng bằng văn bản, nêu rõ những dịch vụ nhà thầu sẽ cung cấp.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <pre tabindex="0">                    Evaluating a Third-Party Contractor
 
       Commitment to quality of product      Flexible contract terms
@@ -1472,7 +1460,7 @@ contractor that will meet the organization’s needs.
 Negotiate a Contract.
 Before the project commences, a written contract that outlines the
 contractor’s services should be agreed upon. This contract will</pre>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1486,13 +1474,13 @@ contractor’s services should be agreed upon. This contract will</pre>
 <h4>9. Đánh giá dự án</h4>
 <p>Khi dự án hoàn thành, các khoản thanh toán thường được quyết toán và nhà thầu có thể đề nghị đánh giá dịch vụ. Đây cũng là lúc đánh giá nội bộ.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>describe not only the key deliverables of the project but will include additional information such as implementation time frames, payment terms, performance standards (including response times), training expectations, and upgrade costs and responsibilities.</p>
 <p>Example: The director of HR and an advisor from the legal department review and negotiate the final contract with the chosen contractor.</p>
 <p>Implement the Project and Monitor the Schedule. Once the contractor is selected and the contract is approved, the next step is to get the project up and running. First, conduct an initial project planning meeting to review and refine implementation targets in the project schedule.</p>
 <p>Example: The HRIS project team meets with team members from the contractor to finalize the project plan and implement system development. The system is implemented on schedule and within budget.</p>
 <p>Evaluate the Project. Upon completion of the project, all payment terms are usually settled and the contractor could ask for an evaluation of its services. This is also the time to conduct an internal evaluation to gather information</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1503,10 +1491,10 @@ contractor’s services should be agreed upon. This contract will</pre>
 <p>Đánh giá nội bộ nhằm kiểm tra hệ thống mới hoạt động thế nào và thiết lập kế hoạch đánh giá định kỳ.</p>
 <p><strong>Ví dụ HRIS.</strong> Từ khâu lập kế hoạch, nhóm đã đặt chuẩn đánh giá như tỷ lệ lỗi và số lần cần hỗ trợ. Sau triển khai, nhóm dùng các chuẩn này để đánh giá và làm việc với nhà thầu khắc phục thiếu sót. Nhóm quyết định đánh giá hằng năm để lên kế hoạch cập nhật hệ thống khi luật hoặc chính sách lương thưởng, phúc lợi thay đổi.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>on how the new system is working and to develop an ongoing evaluation plan.</p>
 <p>Example: During the project planning process, the HRIS project team defined benchmarks that could be used to evaluate the system once it was implemented, for example, percentage of errors or number of times support is required. The team now evaluates the system’s performance and works with the contractor to correct deficiencies. The team determines that an annual evaluation will be sufficient to plan changes to the system required by legal changes or changes in compensation and benefits.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 </section>
@@ -1530,14 +1518,14 @@ contractor’s services should be agreed upon. This contract will</pre>
 <h3>Các khái niệm chính</h3>
 <p>Chỉ số HR, ví dụ tỷ lệ nhân viên HR trên nhân viên toàn thời gian, mức độ hài lòng của khách hàng, KPI và thẻ điểm cân bằng.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Demonstrating the Value of HR</p>
 <p>Proficiency indicators related to this section include:</p>
 <p>Analyzes and interprets key performance indicators (KPIs) to understand the effectiveness of the HR function.</p>
 <p>Designs and oversees programs to collect, analyze and interpret HR-function metrics to evaluate the effectiveness of HR activities in supporting organizational success.</p>
 <p>Key concepts related to this section include:</p>
 <p>HR-function metrics (examples include HR staff per full-time employee; customer satisfaction; key performance indicators [KPIs]; balanced scorecard).</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1550,11 +1538,11 @@ contractor’s services should be agreed upon. This contract will</pre>
 <p>Trưởng bộ phận HR tại một công ty logistics ở Ghana có kinh nghiệm hoạch định chiến lược HR và làm HR tổng hợp. Cô vận dụng chuyên môn và các năng lực hành vi để xử lý một vấn đề nhân sự nghiêm trọng.</p>
 <p>Trong những tuần đầu, cô thực hiện kiểm toán HR và phát hiện khoảng 75% nhân viên có vấn đề với thái độ của giám đốc điều hành (MD). Nhân viên phản ánh việc bị xúc phạm bằng lời nói, thường là công khai tại các buổi gặp mặt của công ty. Giám đốc cũng có xu hướng vội kết luận nguyên nhân gốc rễ rồi quy lỗi. Sau vài tháng, trưởng HR gặp tình trạng tương tự. Phản ánh vẫn tiếp tục từ nhân viên và đội ngũ quản lý cấp cao.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Demonstrating the Value of HR Just as the organization must measure and demonstrate the value it is delivering to stakeholders, HR must measure and demonstrate its value to the entire organization.</p>
 <p>Competency Connection The HR professional in this scenario is the head of human resources for a company in the logistics industry in Ghana. She has a strong background in HR strategic planning and is also an effective generalist. She was able to apply her experience, expertise, and Behavioral Competencies to a critical personnel problem.</p>
 <p>During her first weeks at the company, the HR head completed an HR audit and identified that about 75% of the employees had a problem with the attitude of the managing director (MD). Employees complained of verbal abuse, often in public at company social gatherings. The MD also tended to jump to conclusions about the root causes of problems and then would assign blame. After some few months on the job, the head of HR started experiencing the same issues with the MD. Complaints continued to come from other employees and the senior management team.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1566,11 +1554,11 @@ contractor’s services should be agreed upon. This contract will</pre>
 <p>Trưởng HR sắp xếp một buổi phản hồi với giám đốc. Cô bắt đầu bằng cách hỏi tại sao ông tuyển cô vào vai trò này. Ông nhắc lại rằng ông cần một chuyên gia dẫn dắt công tác HR để thúc đẩy tăng trưởng. Khi được hỏi về văn hóa mong muốn, ông nói muốn xây dựng môi trường tích cực, coi con người là tài sản quý nhất và xem sai sót là cơ hội trưởng thành.</p>
 <p>Khi cô trình bày kết quả kiểm toán, giám đốc có phản ứng phòng thủ. Cô xoa dịu tình hình và nhắc ông về mục tiêu ban đầu khi lập bộ phận HR và tuyển chuyên gia HR để tạo môi trường giúp nhân viên làm việc tốt. Cô báo cáo kết quả phân tích nghỉ việc và chỉ ra rằng nếu văn hóa và cơ cấu giữ nguyên, công ty sẽ tiếp tục mất nhân sự chủ chốt và khó đạt hiệu suất cần thiết.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>According to exit interviews, the MD’s attitude was causing key employees to resign. On investigation, the HR head discovered that the average period for which key talent were staying on the job was 14 months. She also looked at the organizational design and saw that the current structure did not empower employees to execute their responsibilities. The MD was approving almost every decision in the company.</p>
 <p>The HR head scheduled a feedback exercise with the MD. She started by asking the MD why she had been recruited for the role. The MD reiterated that he needed a professional to drive the human resource agenda to achieve growth. The HR head asked how the MD perceived the culture of the organization. He responded that he wanted a positive working culture where people are seen as the company’s greatest asset and also where mistakes are seen as opportunities for growth.</p>
 <p>Then the head of HR began to review the findings from the HR audit with the MD. The MD became defensive. The head of HR calmed him down and urged him to remember his reason for establishing an HR department and engaging an HR professional to create an enabling working environment. She then reported her research on turnover and noted that, without some changes in culture and structure, the company would continue to lose key talent and would not achieve the efficiency it needed.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1583,12 +1571,12 @@ contractor’s services should be agreed upon. This contract will</pre>
 <h3>Importance of HR Performance Measurement and Balanced Scorecards · Vai trò của đo lường và thẻ điểm cân bằng</h3>
 <p>Đo lường và báo cáo kết quả giúp HR củng cố vai trò trong phát triển chiến lược thông qua việc đánh giá hiệu quả chiến lược HR và cách quản lý cấp cao triển khai chiến lược.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>The HR head engaged the MD every week to review events and complaints from employees and the MD’s experience in changing his management style. She secured his buy-in to redesign the organizational chart and fully empower line managers to make specified decisions. The MD could then focus on strategic issues and making his company what he had envisioned.</p>
 <p>This solution required many Behavioral Competencies. The HR head used Analytical Aptitude in gathering and analyzing data, Leadership &amp; Navigation and Relationship Management to have a frank discussion with the MD, and Consultation and Communication to introduce continuous improvement for the MD and the entire company.</p>
 <p>Importance of HR Performance Measurement and Balanced Scorecards Measuring and reporting results has several important benefits for HR:</p>
 <p>Reinforcing HR’s role in strategic development by measuring the effectiveness of HR strategies and senior management’s implementation of those strategies</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1606,13 +1594,13 @@ contractor’s services should be agreed upon. This contract will</pre>
 <h3>Creating an HR Balanced Scorecard · Xây dựng thẻ điểm cân bằng cho HR</h3>
 <p>Thẻ điểm cân bằng cung cấp bức tranh tổng quan, cô đọng về hiệu suất. Công cụ giúp các bộ phận tập trung vào hoạt động chiến lược, xây dựng cách đáp ứng mục tiêu và xác định chỉ số đánh giá hiệu quả của các biện pháp.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Identifying opportunities for redirection and improvement through periodic measurement of progress on strategic objectives</p>
 <p>Strengthening HR’s relationship with internal business partners</p>
 <p>Supporting future investment in HR programs</p>
 <p>The process begins with establishing key performance indicators (KPIs). HR KPIs are sometimes established by applying a balanced scorecard approach to the function’s mission. The function then collects data to compare performance with these KPIs and other metrics. Assessment can include variance analysis of outcomes or results—such as variances of recruiting costs from budget. It can also include assessment of processes—how HR performs its work; whether that performance meets the function’s mission, values, and goals; and, if needed, how those processes can be improved or changed.</p>
 <p>Creating an HR Balanced Scorecard Balanced scorecards provide a concise yet overall picture of an organization’s performance. They can be used to focus organizations and functions on key strategic activities, to craft responses to goals, and to create metrics to assess the</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1629,13 +1617,13 @@ contractor’s services should be agreed upon. This contract will</pre>
 <li><strong>Customers (Khách hàng, gồm các bộ phận khác và nhân viên).</strong> Giúp khách hàng tiếp cận dịch vụ HR dễ hơn, bao gồm tư vấn cho lãnh đạo các bộ phận.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>effectiveness of these responses. Balanced scorecards help support a clear line of sight from strategic goals to strategic performance.</p>
 <p>Key Content By linking clearly defined department objectives and performance to the company’s strategic business goals, a balanced scorecard for HR can serve as a way of focusing human resource staff on activities that will support the company’s goals. An HR balanced scorecard also demonstrates HR’s strategic value by defining and measuring HR’s contribution in concrete, clearly understood terms.</p>
 <p>For example, consider an HR function that has analyzed the organization’s strategy and has identified the following ways in which it can contribute, based on the four perspectives of the balanced scorecard:</p>
 <p>Financial: Develop alternative staffing strategies to provide more flexibility to meet shifts in production demands.</p>
 <p>Customers (other functions and employees): Provide easier access to HR services, including consultation with functional leaders.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1655,7 +1643,7 @@ contractor’s services should be agreed upon. This contract will</pre>
 <li>Chỉ giữ những chỉ số quan trọng đối với mục tiêu và chiến lược, có khả năng dẫn tới hành động.</li>
 </ul>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Internal business processes: Apply technology to increase efficiency and capture data.</p>
 <p>Learning and growth: Make sure that future leaders will be available across functions, throughout the organization.</p>
 <p>These goals lead to actions or programs. For example, the focus on leader development leads HR management to contract with an outside consultant to assess and work with identified high-value employees. To measure the effectiveness of this action, HR must identify the right metrics. What will indicate that the program is, in fact, resulting in a growth in leadership capabilities? Results from simulation exercises? Retention of key employees? Fill rate of leadership positions from internal candidates?</p>
@@ -1663,7 +1651,7 @@ contractor’s services should be agreed upon. This contract will</pre>
 <p>Contain accountability and measurable results.</p>
 <p>Be valid. The measurement system must contain understandable measures, metrics, and targets that are aligned to the objective and can be supported with solid data.</p>
 <p>Contain only those measures that are most important to the objective and the organization’s strategic plan; that is, the measures must result in actionable items.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1680,7 +1668,7 @@ contractor’s services should be agreed upon. This contract will</pre>
 <p>Bảng 3-5 liệt kê các chỉ số HR phổ biến.</p>
 <figure class="exhibit"><figcaption id="exhibit-3-5">Bảng 3-5. Sample HR Metrics · Các chỉ số HR minh họa</figcaption><div class="table-wrap" tabindex="0" role="region" aria-labelledby="exhibit-3-5"><table><thead><tr><th scope="col">Chỉ số</th><th scope="col">Cách xác định theo bảng gốc</th><th scope="col">Mục đích sử dụng</th></tr></thead><tbody><tr><th scope="row">Absence Rate (Tỷ lệ vắng mặt)</th><td>Tỷ số giữa số ngày làm việc bị mất và số nhân viên.</td><td>Phản ánh lợi ích từ thay đổi điều kiện làm việc.</td></tr><tr><th scope="row">Accruals (Chi phí dồn tích)</th><td>So sánh chi phí thực tế của nhân sự được cử đi làm nhiệm vụ với ngân sách.</td><td>Theo dõi chi phí dồn tích và bảo đảm đạt mục tiêu ngân sách, tài chính của nhiệm vụ.</td></tr><tr><th scope="row">Applicant Yield Ratio (Tỷ lệ ứng viên qua vòng)</th><td>Tỷ lệ ứng viên chuyển sang bước tuyển chọn kế tiếp.</td><td>Chứng minh hiệu quả của phương pháp tuyển dụng.</td></tr><tr><th scope="row">Cost per Hire (Chi phí trên một người tuyển)</th><td>Tổng chi phí tuyển dụng chia số người đã tuyển.</td><td>Thể hiện mức cải thiện hiệu suất quy trình tuyển và tiếp nhận.</td></tr><tr><th scope="row">Customer Satisfaction (Mức độ hài lòng của khách hàng)</th><td>Tổng hợp đánh giá của khách hàng đối với nhiều dịch vụ HR.</td><td>Xác định mức cải thiện hài lòng sau thay đổi chương trình hoặc triển khai dịch vụ mới.</td></tr><tr><th scope="row">HR Staff per Full-Time Employee (Tỷ lệ nhân sự HR trên nhân viên toàn thời gian)</th><td>Số nhân sự HR chia tổng số nhân viên toàn thời gian.</td><td>Xem quy mô đội HR có đáp ứng nhu cầu của lực lượng lao động hay không.</td></tr><tr><th scope="row">Human Capital Return on Investment (Lợi tức đầu tư vốn nhân lực)</th><td>Tỷ số giữa chi phí liên quan đến lao động và phần doanh thu sau khi trừ chi phí không liên quan đến lao động.</td><td>Chứng minh giá trị các chương trình HR.</td></tr><tr><th scope="row">Human Capital Value Added (Giá trị gia tăng của vốn nhân lực)</th><td>Doanh thu trừ chi phí không liên quan đến lao động, rồi chia cho số nhân viên toàn thời gian.</td><td>So sánh mức tăng năng suất nhân viên gắn với hoạt động HR.</td></tr><tr><th scope="row">Key Talent Retention (Tỷ lệ giữ chân nhân tài chủ chốt)</th><td>Tỷ lệ nhân tài chủ chốt được giữ lại.</td><td>Đánh giá hiệu quả chiến lược phát triển và đãi ngộ nhân viên.</td></tr><tr><th scope="row">Promotion Pattern (Mô hình thăng tiến)</th><td>Tỷ lệ thăng tiến từ nội bộ.</td><td>Đánh giá hiệu quả chương trình phát triển và phản ánh văn hóa mạnh.</td></tr><tr><th scope="row">Success Ratio (Tỷ lệ tuyển thành công)</th><td>Tỷ lệ người được tuyển sau đó được đánh giá là làm việc thành công.</td><td>Đánh giá hiệu quả tuyển dụng, tuyển chọn và định hướng hội nhập.</td></tr><tr><th scope="row">Training Return on Investment (Lợi ích đầu tư đào tạo)</th><td>Lợi ích kinh tế từ hiệu suất được cải thiện trừ chi phí xây dựng, sản xuất và triển khai đào tạo.</td><td>Chứng minh giá trị của quyết định đầu tư vào đào tạo.</td></tr><tr><th scope="row">Transfer (Luân chuyển nội bộ)</th><td>Số lượng hoặc tỷ lệ nhân viên chuyển sang vị trí mới ở đơn vị khác.</td><td>Theo dõi phát triển năng lực nội bộ và quản trị nhân tài toàn cầu.</td></tr><tr><th scope="row">Turnover Costs (Chi phí nghỉ việc)</th><td>Chi phí chấm dứt, vị trí bỏ trống, tuyển người thay thế và đào tạo.</td><td>Kết hợp với tỷ lệ nghỉ việc để đánh giá lợi ích kinh tế của thay đổi lương hoặc phúc lợi.</td></tr><tr><th scope="row">Turnover Rate (Tỷ lệ nghỉ việc)</th><td>Số nhân viên rời đi chia tổng số nhân viên.</td><td>Kết hợp với chi phí nghỉ việc để đánh giá lợi ích kinh tế của thay đổi lương hoặc phúc lợi.</td></tr><tr><th scope="row">Vacancy Costs (Chi phí vị trí trống)</th><td>Chi phí nhân lực thay thế như lao động tạm thời, nhà thầu, dịch vụ thuê ngoài, trừ tiền lương và phúc lợi tiết kiệm do vị trí còn trống.</td><td>Hỗ trợ quyết định thuê ngoài một chức năng hoặc lĩnh vực và giảm số lượng nhân sự nội bộ.</td></tr></tbody></table></div></figure>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <pre tabindex="0">    Focus on results. Simply measuring turnover or time to fill is
     ineffective if no action is taken as a result. More meaningful
     measures that are aligned clearly with the organization’s
@@ -1710,7 +1698,7 @@ Exhibit 3-5 lists common HR metrics.
                   actual assignee costs        and make sure that
                                                assignment budget and
                                                financial goals are met</pre>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1720,7 +1708,7 @@ Exhibit 3-5 lists common HR metrics.
       <div class="translation" lang="vi">
 <p>Bảng 3-5 tiếp nối từ tỷ lệ ứng viên qua vòng đến tỷ lệ tuyển thành công.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <pre tabindex="0">        Metric                 Description                    Possible Use
 
 Applicant yield      Percentage of applicants        To demonstrate effectiveness
@@ -1755,7 +1743,7 @@ Success ratio        Proportion of selected          To indicate effectiveness o
                      applicants who are later        recruiting, selection, and
                      judged to be successful on      orientation methods
                      the job</pre>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1766,7 +1754,7 @@ Success ratio        Proportion of selected          To indicate effectiveness o
 <p>Bảng 3-5 tiếp nối từ lợi ích đầu tư đào tạo đến chi phí vị trí trống.</p>
 <p>Tổ chức cần chọn chỉ số phù hợp với hoạt động và trọng tâm chiến lược. Công thức cho cùng một chỉ số có thể khác nhau. Điều quan trọng là áp dụng công thức nhất quán trong tổ chức và khi đối sánh.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <pre tabindex="0">       Metric                  Description                  Possible Use
 
   Training return   Economic benefit of          To demonstrate value of
@@ -1798,7 +1786,7 @@ Each organization must choose the metrics that are meaningful for
 its activities and strategic focus. Note that formulas for the same
 metric can vary; it is important to use a consistent formula
 throughout your organization and when benchmarking.</pre>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1812,11 +1800,11 @@ throughout your organization and when benchmarking.</pre>
 <h4>Types of HR Audits · Các loại kiểm toán HR</h4>
 <p>Mỗi loại kiểm toán xem xét một nhóm mục tiêu HR, ví dụ sử dụng nguồn lực hiệu quả hoặc tuân thủ quy định lao động địa phương.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>HR Audits In an HR audit, an organization’s HR policies, practices, procedures, and strategies undergo a systematic and comprehensive evaluation to establish whether specific HR practices are adequate to achieve the function’s goals. For example, policies must be aligned with current organizational goals. Audit results help to identify gaps, which can then be prioritized for corrective action.</p>
 <p>Decisions about what to audit can result from a variety of internal and external factors. Poor KPI results may require closer analysis of processes to identify possible causes. Changes in organizational strategy may require realignment of HR policies and practices. New laws and technology can change the way work is done and introduce vulnerabilities that must be managed. The audit targets are prioritized depending on the constraints of time, available resources, and/or budget. Keeping a log of issues that have arisen may help identify areas of weakness that can be examined and addressed during the audit process.</p>
 <p>Types of HR Audits There are different types of HR audits, and each is designed to examine different types of HR goals—for example, to use resources</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1831,7 +1819,7 @@ throughout your organization and when benchmarking.</pre>
 <li><strong>Xây dựng bảng hỏi kiểm toán.</strong> Dùng công cụ này để thu thập đầy đủ dữ liệu cần thiết theo cách nhất quán.</li>
 </ol>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <pre tabindex="0">efficiently or to maintain compliance with local laws and regulations.
 Exhibit 3-6 lists the more common types.
 
@@ -1863,7 +1851,7 @@ steps:
 
     Develop the audit questionnaire. This tool helps ensure that
     all necessary data is collected in a consistent manner.</pre>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1880,14 +1868,14 @@ steps:
 </ol>
 <p>Bảng 3-7 tóm tắt các bước thực hiện.</p>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <p>Collect the data. The process should be designed for efficiency. It should be thorough but should aim at creating minimal disruption.</p>
 <p>Benchmark the findings. The findings are compared with agreed benchmarks, which may be policy or legal requirements or best practices.</p>
 <p>Provide feedback about results. It is an ethical obligation to describe audit findings to management. Areas of poor performance are prioritized in terms of their strategic or risk impact.</p>
 <p>Develop action plans. The audit generally includes recommendations for addressing the issues identified. Ownership is assigned for the plans, and a time frame for action is set. The actions taken are reviewed. If the plans have not been fulfilled, management may be involved.</p>
 <p>Foster a climate of continuous improvement. Audits are a key part of a quality improvement process—a cyclical process of planning, acting, and checking.</p>
 <p>Exhibit 3-7 summarizes the audit process steps.</p>
-      </div>
+      </div></details>
     </div>
   </article>
 
@@ -1897,7 +1885,7 @@ steps:
       <div class="translation" lang="vi">
 <figure class="exhibit"><figcaption id="exhibit-3-7">Bảng 3-7. The HR Audit Process · Quy trình kiểm toán HR</figcaption><div class="table-wrap" tabindex="0" role="region" aria-labelledby="exhibit-3-7"><table><thead><tr><th scope="col">Bước</th><th scope="col">Mô tả</th></tr></thead><tbody><tr><th scope="row">Xác định phạm vi và loại kiểm toán</th><td>Chỉ rõ lĩnh vực được kiểm tra, ví dụ rà soát toàn diện hoặc giới hạn ở mức độ phù hợp của một quy trình hay chính sách.</td></tr><tr><th scope="row">Xây dựng bảng hỏi kiểm toán</th><td>Soạn tài liệu đầy đủ giúp thu thập thông tin, ví dụ danh sách câu hỏi cụ thể.</td></tr><tr><th scope="row">Thu thập dữ liệu</th><td>Dùng bảng hỏi làm hướng dẫn thu thập thông tin.</td></tr><tr><th scope="row">Đối sánh phát hiện</th><td>Đối chiếu kết quả với chuẩn HR, ví dụ dữ liệu doanh nghiệp cùng quy mô, chuẩn quốc gia hoặc dữ liệu nội bộ.</td></tr><tr><th scope="row">Phản hồi kết quả</th><td>Rà soát dữ liệu, tổng hợp phát hiện và khuyến nghị cho HR và quản lý cấp cao qua báo cáo hoặc trao đổi. Ưu tiên khuyến nghị theo mức rủi ro cao, trung bình, thấp. Xây dựng tiến độ hành động.</td></tr><tr><th scope="row">Lập kế hoạch hành động</th><td>Xây dựng kế hoạch triển khai các thay đổi, ưu tiên phát hiện theo mức quan trọng cao, trung bình và thấp.</td></tr><tr><th scope="row">Tạo môi trường cải tiến liên tục</th><td>Theo dõi và cải tiến thường xuyên chính sách, thủ tục và thực hành. Ví dụ, giám sát hệ thống HR để bảo đảm hệ thống được cập nhật và có cơ chế theo dõi sau kiểm toán.</td></tr></tbody></table></div><p class="table-source">Nguồn trong PDF: “Conducting Human Resource Audits,” SHRM.</p></figure>
       </div>
-      <div class="original original-text" lang="en">
+      <details class="original-panel"><summary>Tiếng Anh gốc</summary><div class="original original-text" lang="en">
 <pre tabindex="0">                      Exhibit 3-7: The HR Audit Process
 
       Audit Step                                 Description
@@ -1932,7 +1920,7 @@ improvement.              (such as continuous monitoring of HR systems to
                           mechanisms)
 
              Source: “Conducting Human Resource Audits,” SHRM</pre>
-      </div>
+      </div></details>
     </div>
   </article>
 </section>
@@ -1941,30 +1929,12 @@ improvement.              (such as continuous monitoring of HR systems to
 <script>
 const root = document.documentElement;
 const progress = document.querySelector('.progress');
-const buttons = [...document.querySelectorAll('#mode button')];
 
 function updateProgress() {
   const range = Math.max(1, root.scrollHeight - innerHeight);
   progress.style.width = Math.min(100, Math.max(0, scrollY / range * 100)) + '%';
 }
 
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    const page = [...document.querySelectorAll('article.page')].find(
-      item => item.getBoundingClientRect().bottom > 118
-    );
-    const offset = page?.getBoundingClientRect().top;
-    root.dataset.mode = button.dataset.mode;
-    for (const choice of buttons) {
-      choice.setAttribute('aria-pressed', String(choice === button));
-    }
-    if (page) {
-      const target = page.getBoundingClientRect();
-      scrollBy(0, target.top - Math.max(offset, 118 - target.height));
-    }
-    updateProgress();
-  });
-}
 
 addEventListener('scroll', updateProgress, { passive:true });
 addEventListener('resize', updateProgress);
