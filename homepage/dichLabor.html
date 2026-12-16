@@ -1,0 +1,1435 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHRM-CP · Employee &amp; Labor Relations</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#F5F6F7;--surface:#FFFFFF;--surface2:#ECEEF0;--text:#41474D;--ink:#2B2F33;--muted:#69717A;--line:#E1E4E8;--red:#C4343A;--red-bg:#FBEFEF;--fh:Manrope,system-ui,sans-serif;--grad:linear-gradient(110deg,#CF3F44,#C4343A 55%,#B02E34)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191C;--surface:#212428;--surface2:#2A2D31;--text:#D3D5D7;--ink:#F0F0EE;--muted:#A0A6AC;--line:#363A3F;--red:#EE7076;--red-bg:#382325}}
+:root[data-theme="dark"]{--bg:#17191C;--surface:#212428;--surface2:#2A2D31;--text:#D3D5D7;--ink:#F0F0EE;--muted:#A0A6AC;--line:#363A3F;--red:#EE7076;--red-bg:#382325}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:60}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3,h4{font-family:var(--fh);color:var(--ink);letter-spacing:-.01em}b{color:var(--ink);font-weight:600}
+.vi{display:block;color:var(--muted);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:.88em;line-height:1.5;margin-top:2px;font-weight:400;letter-spacing:0}
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+#top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;padding-bottom:0}
+.brand{font-family:var(--fh);font-weight:800;font-size:15px;color:var(--ink);white-space:nowrap;text-decoration:none}
+.nav{margin-left:auto;min-width:0}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;position:relative}
+.nav ul::-webkit-scrollbar{display:none}.nav li{margin:0}
+.nav a{display:block;font-family:var(--fh);font-weight:700;font-size:13px;color:var(--ink);padding:6px 11px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.nav a.on{background:var(--red);color:#fff}
+.tgl{font-family:var(--fh);font-weight:700;font-size:12.5px;flex:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+#bar{height:4px;background:var(--grad);width:0}
+@media (max-width:640px){.brand{display:none}.nav{margin-left:0;flex:1}}
+.hero{padding-top:40px}.crumb{font-family:var(--fh);font-weight:800;color:var(--red);letter-spacing:.04em;font-size:14px;margin:0 0 6px}
+.hero h1{font-size:clamp(32px,6vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:0 0 8px}.hero h1 .vi{font-size:.45em}
+.rule{width:56px;height:5px;background:var(--grad);border-radius:99px;margin:14px 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.legend span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+section{margin-top:56px;padding-top:8px}
+.sbig{display:inline-block;font-family:var(--fh);font-weight:800;font-size:12.5px;letter-spacing:.1em;color:var(--red);background:var(--red-bg);padding:3px 11px;border-radius:999px;margin-bottom:12px}
+h2{margin:0 0 14px;font-weight:800;font-size:clamp(26px,4.4vw,36px);line-height:1.25}
+h2::after{content:"";display:block;width:56px;height:5px;background:var(--grad);border-radius:99px;margin-top:12px}
+h3{border-left:5px solid var(--red);padding-left:10px;font-weight:800;font-size:19px;margin:34px 0 10px}h4{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px}ul,ol{margin:0 0 10px;padding-left:22px}li{margin:5px 0}
+.box{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--surface)}
+.box>.tag{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}.box>:last-child{margin-bottom:0}
+.key{border-left-color:var(--red);background:var(--red-bg)}.key>.tag{color:var(--red)}
+.case{border-left-color:var(--ink)}
+.mine{border:1.5px dashed var(--muted)}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--surface2)}
+body, h1, h2, h3, h4, .vi, .brand, .nav a, .tgl, .crumb, .sbig {
+  font-family:system-ui,"Segoe UI",Arial,sans-serif;
+}
+section { margin-top:34px; }
+.toc { background:var(--surface);border-radius:12px;padding:14px 18px;margin-top:20px; }
+.toc a { display:block;padding:4px 0;color:var(--ink); }
+.toc summary { cursor:pointer;font-weight:700; }
+.toc small { color:var(--muted); }
+.page { margin:15px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 16px 6px; }
+.page-number { display:inline-block;font-size:.8rem;color:var(--red);font-weight:750;margin-bottom:8px;text-decoration:none; }
+.original { border-top:1px solid var(--line); margin:10px 0 4px; }
+.original summary { cursor:pointer; color:var(--ink); font-weight:650; font-size:.9rem; padding:7px 0; }
+.original[open] .en-text { padding:4px 0; }
+.en-text { color:var(--muted);font-size:.94rem; }
+.vi-text { font-size:1rem;color:var(--text);line-height:1.67;padding-top:0; }
+.vi-text h3 { margin:16px 0 7px; }
+.vi-text h4 { margin:12px 0 6px; }
+figure { margin:12px 0 18px; }
+figure img { display:block;width:auto;max-width:100%;height:auto;background:white;border-radius:5px; }
+figcaption { font-weight:700;margin:7px 0; }
+pre { overflow-x:auto;font-size:.82rem; }
+@media (max-width:740px) {
+  #top .wrap { flex-wrap:wrap;padding-top:6px;padding-bottom:6px;gap:4px; }
+  #top .nav { flex-basis:100%;order:2;margin-left:0; }
+  html { scroll-padding-top:105px; }
+}
+
+.table-wrap { overflow-x:auto; }
+figure { margin-inline:0; }
+thead th:first-child, tbody th { min-width:135px; }
+.original pre { white-space:pre; overflow-x:auto; }
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<a class="brand" href="#start">SHRM-CP · ER</a>
+<nav class="nav" aria-label="Mục chính"><ul><li><a href="#overview">Tổng quan</a></li><li><a href="#employment">Quan hệ việc làm</a></li><li><a href="#labor">Quan hệ lao động</a></li><li><a href="#actions">Hành động tập thể và ULP</a></li><li><a href="#disputes">Tranh chấp và kỷ luật</a></li></ul></nav>
+</div><div id="bar" aria-hidden="true"></div></header>
+<main class="wrap" id="start">
+<header class="hero"><p class="crumb">SHRM 2025 · ORGANIZATION · PDF 215–286</p>
+<h1 lang="en">Employee &amp; Labor Relations<span class="vi" lang="vi">Quan hệ nhân viên và quan hệ lao động</span></h1></header>
+<details class="toc"><summary>Mục lục</summary><a href="#overview">Overview · Tổng quan <small>PDF 215–216</small></a><a href="#employment">The Employment Relationship · Quan hệ việc làm <small>PDF 217–234</small></a><a href="#labor">Labor Relations · Quan hệ lao động <small>PDF 235–244</small></a><a href="#actions">Organized Labor Actions and Unfair Labor Practices · Hành động tập thể và ULP <small>PDF 245–255</small></a><a href="#disputes">Dispute Resolution and Employee Discipline · Tranh chấp và kỷ luật <small>PDF 256–286</small></a></details>
+<section id="overview"><span class="sbig">PDF 215–216</span><h2>Tổng quan<span class="vi" lang="en">Overview</span></h2>
+<article class="page" id="pdf-215">
+<a class="page-number" href="#pdf-215">PDF 215</a>
+<div class="vi vi-text" lang="vi"><p>Employee &amp; Labor Relations (Quan hệ nhân viên và quan hệ lao động) bao gồm mọi tương tác giữa tổ chức và người lao động về điều khoản và điều kiện làm việc.</p>
+<p>Hiệu quả đầu tư vào nhân lực phụ thuộc vào khả năng quản lý quan hệ việc làm. Quan hệ này có thể ở cấp cá nhân, giữa người sử dụng lao động và từng nhân viên, hoặc ở cấp tập thể, giữa một hay nhiều người sử dụng lao động, các nhóm lao động và bên thứ ba. Bên thứ ba có thể là công đoàn, hội đồng lao động hoặc cơ quan nhà nước phụ trách lao động.</p>
+<p>Lịch sử, văn hóa, pháp luật, hệ thống đạo đức, điều kiện kinh tế và thông lệ ngành đều tác động đến quan hệ việc làm. Trong bối cảnh đó, HR giúp xây dựng và truyền thông về quan hệ nhân viên tích cực, bao gồm giải quyết tranh chấp và xử lý kỷ luật theo hướng xây dựng.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Employee &amp; Labor Relations</p>
+<p>Employee &amp; Labor Relations refers to any interactions between the organization and its employees regarding the terms and conditions of employment.</p>
+<p>An organization’s success in benefiting from its extensive investment in its human resources depends on its ability to manage the employment relationship. This relationship may be individual— between the employer and individual employees—or it may be collective—between one or more employers, groups of employees, and third parties. These third parties can include labor organizations (for example, labor/trade unions, works councils) and government agencies (for example, departments/ministries of labor).</p>
+<p>The employment relationship is affected by history, culture, laws, ethical systems, economic conditions, and industry practices. Within these constraints, HR plays a critical role:</p>
+<p>Helping to create and communicate a positive employee relationship, including ensuring productive resolution of workplace disputes and employee discipline</p></div>
+</details>
+</article>
+<article class="page" id="pdf-216">
+<a class="page-number" href="#pdf-216">PDF 216</a>
+<div class="vi vi-text" lang="vi"><p>HR còn xây dựng và triển khai chiến lược quan hệ nhân viên và quan hệ lao động, hỗ trợ tổ chức làm việc với bên thứ ba, chẳng hạn đàm phán, quản lý thực hiện thỏa thuận và tuân thủ pháp luật lao động.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Developing and implementing the organization’s employee and labor relations strategy</p>
+<p>Supporting the organization’s relationship with third parties (for example, contract negotiation and administration, compliance with labor laws)</p></div>
+</details>
+</article>
+</section>
+<section id="employment"><span class="sbig">PDF 217–234</span><h2>Quan hệ việc làm<span class="vi" lang="en">The Employment Relationship</span></h2>
+<article class="page" id="pdf-217">
+<a class="page-number" href="#pdf-217">PDF 217</a>
+<div class="vi vi-text" lang="vi"><h3>Chỉ báo năng lực</h3>
+<ul>
+<li>Tư vấn quản lý cách giám sát nhân viên khó quản lý, xử lý hành vi gây gián đoạn và chọn mức chấn chỉnh phù hợp.</li>
+<li>Xây dựng và triển khai chính sách nơi làm việc, sổ tay và bộ quy tắc ứng xử.</li>
+<li>Hướng dẫn nhân viên về nội dung và hệ quả của thỏa thuận việc làm, chính sách và thủ tục.</li>
+<li>Hướng dẫn quản lý thực hiện công việc trong phạm vi chính sách, thỏa thuận lao động và thỏa thuận việc làm.</li>
+<li>Tư vấn và xây dựng chiến lược làm việc với tổ chức đại diện lao động để đạt tác động mong muốn lên tổ chức và lực lượng lao động.</li>
+<li>Giúp nhân viên các cấp nắm được thay đổi chính sách.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>The Employment Relationship</p>
+<p>Proficiency indicators related to this section include:</p>
+<p>Advises managers on how to supervise difficult employees, handle disruptive behaviors and respond with the appropriate level of corrective action.</p>
+<p>Develops and implements workplace policies, handbooks and codes of conduct.</p>
+<p>Provides guidance to employees on the terms and implications of their employment agreement and the organization’s policies and procedures (examples include employee handbook, code of conduct).</p>
+<p>Coaches and counsels managers on how to operate within the parameters of organizational policy, labor agreements and employment agreements.</p>
+<p>Consults on and develops an effective organized labor strategy to achieve the organization’s desired impact on itself and its workforce.</p>
+<p>Educates employees at all levels about changes in the organization’s policies.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-218">
+<a class="page-number" href="#pdf-218">PDF 218</a>
+<div class="vi vi-text" lang="vi"><ul>
+<li>Giúp nhân viên, quản lý và lãnh đạo mọi cấp hiểu chiến lược lao động và tác động của chiến lược lên việc đạt mục tiêu.</li>
+</ul>
+<p>Các khái niệm chính gồm quyền và tiêu chuẩn việc làm theo ILO, quyền lao động, lương đủ sống và lương công bằng, ngày làm việc tiêu chuẩn, hành vi lao động không công bằng, cùng việc thiết kế, triển khai, niêm yết thông tin và đo hiệu quả chương trình tuân thủ và đạo đức.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Educates employees, managers and leaders at all levels about the organization’s labor strategy and its impact on the achievement of goals and objectives.</p>
+<p>Key concepts related to this section include:</p>
+<p>Employment rights, standards and concepts according to the International Labour Organization (examples include labor rights; living wage and fair wage concepts; standard workday; unfair labor practices).</p>
+<p>Types and development of compliance and ethics programs (examples include design; implementation; required postings; performance measures).</p></div>
+</details>
+</article>
+<article class="page" id="pdf-219">
+<a class="page-number" href="#pdf-219">PDF 219</a>
+<div class="vi vi-text" lang="vi"><p>Đặc điểm quan hệ việc làm chịu ảnh hưởng của lịch sử và điều kiện kinh tế, văn hóa, thể chế, thông lệ ngành và giá trị của từng đơn vị sử dụng lao động. HR cần định hình quan hệ hỗ trợ thành công của tổ chức, đồng thời đáp ứng chuẩn mực đạo đức, pháp luật và văn hóa địa phương.</p>
+<h3>Competency Connection · Vận dụng năng lực</h3>
+<p>Quản lý quan hệ việc làm đòi hỏi HR Expertise, nhất là hiểu pháp luật áp dụng, cùng Leadership &amp; Navigation, Ethical Practice, Communication và Relationship Management.</p>
+<p>Một sinh viên làm việc tại bộ phận dịch vụ học thuật của đơn vị thể thao đi ngang qua một trợ lý huấn luyện viên bóng bầu dục. Người này chỉ quen cô sơ nhưng chạm vào tóc cô và nói đó là để lấy may. Cô không đáp lại tại chỗ và sau đó nêu sự việc với một cố vấn học tập.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>The Employment Relationship The characteristics of the employment relationship are influenced by a country’s economic history and conditions, culture and institutions, industrial practices, and individual employer values. HR’s task is to navigate through those influences and help shape a relationship with employees that contributes to the organization’s success and complies with ethical standards, local laws, and cultural norms.</p>
+<p>Competency Connection Managing the employment relationship calls on many HR behavioral competencies in addition to the knowledge competency HR Expertise (especially familiarity with applicable laws). As the following example shows, HR professionals must apply Leadership &amp; Navigation, Ethical Practice, Communication, and Relationship Management competencies to many situations involving the employment relationship.</p>
+<p>A student employee who worked in the academic services area of the athletics department reported an incident to an academic counselor. While she was working in the football area, she passed an assistant coach. The assistant coach knew her only casually but touched her hair and said, “Hey, that’s for good luck.” The student employee did not respond but later raised the issue as a problem</p></div>
+</details>
+</article>
+<article class="page" id="pdf-220">
+<a class="page-number" href="#pdf-220">PDF 220</a>
+<div class="vi vi-text" lang="vi"><p>Cố vấn đề nghị cô báo HR. Giám đốc HR là nam và biết rất ít về sự việc nên mời một nữ chuyên viên HR tham gia để bổ sung góc nhìn và chứng kiến buổi trao đổi. Ông hỏi kết quả cô mong muốn và liệu cô có muốn khiếu nại chính thức. Cô không muốn nộp đơn, nhưng cảm thấy bị xâm phạm và muốn có biện pháp xử lý.</p>
+<p>Do hành vi có thể là quấy rối, giám đốc phỏng vấn trợ lý huấn luyện viên. Người này bất ngờ, đề nghị xin lỗi và thừa nhận đã cho rằng hành vi được chấp nhận vì cả hai cùng chủng tộc. Sau trao đổi, ông hiểu cách hành vi có thể bị cảm nhận và đồng ý rằng nó không phù hợp.</p>
+<p>Giám đốc HR kết luận sự việc chưa đến mức quấy rối tình dục và không áp dụng biện pháp chính thức. Ông gặp lại sinh viên để giải thích phát hiện và lý do.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>with one of the academic counselors. The counselor told her she should report it to human resources.</p>
+<p>The male HR director met with the student but had very little knowledge of the incident. He brought in a female HR professional staff member to add perspective and to witness the interview. After listening to the student employee’s description of the incident, the HR director asked her what she felt would be the best outcome and specifically asked her if she wanted to lodge a formal complaint. She responded that she did not wish to make a complaint but she felt that her person had been violated and that something should be done.</p>
+<p>In case the action might constitute harassment, the HR director interviewed the assistant coach. The assistant coach was surprised and offered to apologize to the student. The HR director and the coach discussed why the student might have been offended by being touched by someone she didn’t know. The coach agreed that he had assumed his action was acceptable based on his and the student’s shared race, but he understood now how it could have been perceived and agreed that it was not appropriate.</p>
+<p>The HR director decided that the incident did not rise to the level of sexual harassment and took no formal action against the coach. The director talked to the student again about what he had learned in his conversation with the coach. He explained his reasoning for not</p></div>
+</details>
+</article>
+<article class="page" id="pdf-221">
+<a class="page-number" href="#pdf-221">PDF 221</a>
+<div class="vi vi-text" lang="vi"><p>Ông cho biết sự việc và các cuộc phỏng vấn đã được ghi nhận, rồi chuyển đề nghị xin lỗi trực tiếp. Sinh viên bức xúc vì HR đã phỏng vấn huấn luyện viên. Ông giải thích rằng khi biết sự việc, trường có nghĩa vụ đạo đức và có thể có nghĩa vụ pháp lý phải xác minh, nên cần thu thập dữ kiện từ các bên. Cô vẫn không hài lòng.</p>
+<p>Ông lập bản ghi nhớ đầy đủ. Vài tuần sau, cha mẹ sinh viên khiếu nại với văn phòng hiệu trưởng. HR cung cấp toàn bộ hồ sơ. Vụ việc khép lại, nhưng giám đốc vẫn suy nghĩ xem mình có thể xử lý khác đi thế nào. Tranh chấp có thể không làm mọi bên hài lòng, dù HR đã cố gắng bảo vệ cả hai bên và nhà trường.</p>
+<h3>International Labor Standards · Tiêu chuẩn lao động quốc tế</h3>
+<p>Các tiêu chuẩn và thỏa thuận quốc tế ghi nhận những quyền cơ bản của người lao động và người sử dụng lao động.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>reprimanding the coach for sexual harassment but did note that the incident and the interviews had been documented. He forwarded the coach’s offer to apologize in person. The student was upset that HR had interviewed the coach. The HR director explained the institution’s ethical and possibly legal obligation to investigate the incident once it had been brought to HR’s attention. This required gathering facts and talking to everyone involved. The student remained upset, however.</p>
+<p>The HR director documented the matter fully in a memo. A few weeks later the student employee’s parents contacted the university president’s office to complain about the handling of the incident. All documentation was provided to the president’s office. The matter eventually was dropped, but it remained a difficult situation that the HR director would look back on often and try to learn from. Sometimes employee disputes cannot be resolved to everyone’s satisfaction, but the HR director had made an honest effort to protect both sides and the institution in the conflict. Still, could he have approached the situation differently?</p>
+<p>International Labor Standards Fundamental to the employee relationship of the 21st century are basic employee and employer rights that have been described in a</p></div>
+</details>
+</article>
+<article class="page" id="pdf-222">
+<a class="page-number" href="#pdf-222">PDF 222</a>
+<div class="vi vi-text" lang="vi"><p>Các tiêu chuẩn thể hiện đồng thuận về quyền của người lao động và trách nhiệm của bên sử dụng lao động. Nguyên tắc đạo đức trong đó phản ánh và đôi khi định hình quy định địa phương. Quyền và nghĩa vụ việc làm có thể được quy định trong hiến pháp, luật và văn bản thi hành, bao gồm quyền cá nhân và tập thể.</p>
+<p>HR cần hiểu pháp luật ở nơi tổ chức hoạt động vì cả quy định chi tiết lẫn quan điểm lập pháp có thể khác nhau. Các vấn đề bao gồm lương đủ sống, thời lượng ngày làm tiêu chuẩn, làm thêm giờ, phúc lợi, chống phân biệt đối xử và an toàn, sức khỏe nghề nghiệp.</p>
+<p>Tiêu chuẩn quốc tế còn là mốc để doanh nghiệp có trách nhiệm hướng tới. Ví dụ, trả mức lương đủ sống phù hợp tại mỗi địa bàn vừa công bằng vừa hỗ trợ thu hút nhân tài và nâng uy tín.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>large body of international standards and agreements. The international standards reflect a consensus about the rights of the employee and the responsibilities of the employer.</p>
+<p>The ethical principles embodied in the standards reflect and, in some cases, have influenced local employment laws and regulations. Rights and responsibilities related to employment are defined at the constitutional level, in statutes, and in regulations implementing statutes. Workforce laws and regulations address many facets of the workplace relationship, including individual and collective rights.</p>
+<p>Since employment laws may vary significantly in detail as well as philosophy, HR professionals should be familiar with the employment-related laws in the geographical areas in which their organizations operate. These laws may regulate such issues as living wages, the length of a standard workday, overtime regulations, benefits, and working conditions (for example, antidiscrimination, health and safety) that are described in other Functional Areas in this Learning System.</p>
+<p>Even if these standards are not reflected in a nation’s employment laws, they set a recognized bar that ethical employers strive to reach. For example, providing workers in each country or region with an appropriate living wage is not only the just thing to do but can also pay dividends in attracting top talent and improving the</p></div>
+</details>
+</article>
+<article class="page" id="pdf-223">
+<a class="page-number" href="#pdf-223">PDF 223</a>
+<div class="vi vi-text" lang="vi"><p>Điều này có ý nghĩa đặc biệt với tổ chức toàn cầu muốn xây dựng và áp dụng chuẩn chung.</p>
+<h3>International Labour Organization · Tổ chức Lao động Quốc tế</h3>
+<p>Tiêu chuẩn ILO đề cập các quyền lao động chủ yếu, được những tổ chức quốc tế khác như WTO công nhận và dùng làm mẫu cho luật quốc gia. ILO là cơ quan chuyên môn của Liên Hợp Quốc đặt tại Geneva, phát triển từ ủy ban thành lập năm 1919 theo Hòa ước Versailles. Sách ghi 187 quốc gia thành viên. Chính phủ, giới sử dụng lao động và đại diện người lao động cùng định hình chính sách theo bốn mục tiêu:</p>
+<ul>
+<li>Thúc đẩy quyền tại nơi làm việc.</li>
+<li>Khuyến khích cơ hội việc làm thỏa đáng.</li>
+<li>Tăng cường bảo trợ xã hội.</li>
+<li>Tăng cường đối thoại về vấn đề lao động.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>organization’s reputation (at home and abroad). International standards are especially significant to global organizations developing or trying to apply standards across their organizations.</p>
+<p>International Labour Organization The standards issued by the International Labour Organization (ILO) capture key issues related to employee rights. They are accepted as standards by other international groups such as the World Trade Organization and have provided models for national labor statutes. The ILO is a specialized agency of the United Nations headquartered in Geneva. It evolved from the Commission on International Labor Legislation, which was formed in 1919 as a result of the Treaty of Versailles following World War I. The ILO membership includes governments (currently 187 member states), employers, and worker groups. Together, these constituents shape policies and programs related to four strategic objectives:</p>
+<p>Promote rights at work.</p>
+<p>Encourage decent employment opportunities.</p>
+<p>Enhance social protection.</p>
+<p>Strengthen dialogue on work-related issues.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-224">
+<a class="page-number" href="#pdf-224">PDF 224</a>
+<div class="vi vi-text" lang="vi"><p>Quá trình xây dựng công ước gồm nghiên cứu, phân tích, báo cáo, thảo luận, dự thảo, sửa đổi và thông qua với ít nhất hai phần ba quốc gia thành viên. Thành viên trình công ước lên cơ quan lập pháp để ban hành luật liên quan hoặc phê chuẩn. Một số nước có thể ban hành luật phản ánh mục tiêu công ước dù chưa phê chuẩn.</p>
+<p>Tám tiêu chuẩn cốt lõi được liệt kê trong sách gồm:</p>
+<ul>
+<li><strong>Tự do hiệp hội và bảo vệ quyền tổ chức.</strong> Ngăn cơ quan công quyền can thiệp hoặc yêu cầu bên sử dụng lao động cho phép.</li>
+<li><strong>Quyền tổ chức và thương lượng tập thể.</strong> Bảo vệ người lao động trước trả đũa và yêu cầu bên sử dụng lao động thương lượng với công đoàn.</li>
+<li><strong>Lao động cưỡng bức.</strong> Cấm lao động bắt buộc, với các ngoại lệ sách nêu như nghĩa vụ quân sự, nhà tù và tình trạng khẩn cấp.</li>
+<li><strong>Xóa bỏ lao động cưỡng bức.</strong> Cấm dùng lao động cưỡng bức để cưỡng ép hoặc trừng phạt chính trị, trả đũa đình công, huy động lao động, kỷ luật hoặc phân biệt đối xử.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Labor standards are developed through a complex process involving research and analysis, reports, comment or discussion sessions, drafts, revisions, and finally adoption as conventions by at least two- thirds of member nations. Member nations are obligated to submit a convention to their own law-making bodies to enact related legislation and/or to ratify the convention. (In some cases, members may not ratify the convention but still enact legislation reflecting the standard’s objectives.)</p>
+<p>The ILO has identified eight core labor standards:</p>
+<p>“Freedom of Association and Protection of the Right to Organize,” prohibiting interference from public authorities and the requirement of authorization by employers</p>
+<p>“Right to Organize and Collective Bargaining,” protecting workers from retaliation and obligating employers to negotiate with unions</p>
+<p>“Forced Labor,” prohibiting forced and compulsory labor, except for military service, prison, and emergencies (for example, war, natural disaster)</p>
+<p>“Abolition of Forced Labor,” prohibiting forced labor as a means of political coercion or punishment, retaliation for strikes, workforce mobilization, labor discipline, and discrimination</p></div>
+</details>
+</article>
+<article class="page" id="pdf-225">
+<a class="page-number" href="#pdf-225">PDF 225</a>
+<div class="vi vi-text" lang="vi"><ul>
+<li><strong>Tuổi tối thiểu.</strong> Không tuyển trẻ chưa đủ tuổi hoàn thành giáo dục bắt buộc và giới hạn công việc nguy hiểm cho người từ 18 tuổi.</li>
+<li><strong>Các hình thức lao động trẻ em tồi tệ nhất.</strong> Cấm công việc có thể làm hại sức khỏe, an toàn và đạo đức của trẻ.</li>
+<li><strong>Trả công bình đẳng.</strong> Yêu cầu bình đẳng về tiền lương và phúc lợi giữa nam và nữ.</li>
+<li><strong>Phân biệt đối xử.</strong> Cấm phân biệt trong tuyển dụng, đào tạo và điều kiện làm việc, đồng thời thúc đẩy bình đẳng về cơ hội và đối xử.</li>
+</ul>
+<p>ILO còn có tiêu chuẩn về tiền lương và thời giờ làm việc nhằm hỗ trợ lương đủ sống và tránh giờ làm quá dài, gây hại sức khỏe.</p>
+<h3>Employee Relationship Strategy · Chiến lược quan hệ nhân viên</h3>
+<p>Chiến lược ER phải cho thấy cách hỗ trợ chiến lược và mục tiêu dài hạn của tổ chức.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>“Minimum Age,” prohibiting the hiring of children too young to have completed compulsory schooling and limiting employment in hazardous work to those 18 and over</p>
+<p>“Worst Forms of Child Labor,” prohibiting any work likely to be harmful to the health, safety, and morals of children</p>
+<p>“Equal Remuneration,” requiring equal pay and benefits for men and women</p>
+<p>“Discrimination,” prohibiting discrimination in hiring, training, and working conditions and requiring employers to promote equality of opportunity and treatment</p>
+<p>Additional standards have been issued by the ILO in relation to wages and working time, specifically to ensure that member nations commit to enacting legislation that provides workers with living wages and that employees are not expected to work over-long hours, which might be detrimental to their health.</p>
+<p>Employee Relationship Strategy An organization’s employee relations (ER) strategy should include:</p>
+<p>Alignment with the organizational strategy, showing how the ER strategy will help the organization achieve its long-term goals.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-226">
+<a class="page-number" href="#pdf-226">PDF 226</a>
+<div class="vi vi-text" lang="vi"><ul>
+<li><strong>Phù hợp luật lao động và thông lệ kinh doanh.</strong> Tham vấn hội đồng lao động hoặc công đoàn có thể là yêu cầu pháp luật hoặc thông lệ ngành hay quốc gia. Một số nơi yêu cầu niêm yết quyền lao động như lương và quyền tổ chức.</li>
+<li><strong>Tầm nhìn.</strong> Mô tả văn hóa nơi làm việc lãnh đạo muốn tạo dựng.</li>
+<li><strong>Giá trị.</strong> Có thể gồm tôn trọng, hợp tác, hướng tới khách hàng, chất lượng hoặc an toàn. Chiến lược ER phải phù hợp với giá trị và niềm tin. Nếu lệch nhau, tổ chức cần cam kết thay đổi văn hóa.</li>
+<li><strong>Chương trình tuân thủ và đạo đức.</strong> Hội đồng quản trị và lãnh đạo cấp cao nêu gương, trao quyền và cấp nguồn lực cho người trực tiếp phụ trách.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Alignment with employment laws and business practices. In some areas and industries, organizations cannot choose to avoid working with works councils and labor unions. Consulting with these third-party representatives may be required by law or be a traditional feature of an industry’s or nation’s employee relations. Laws in some areas may also mandate that materials are posted for employees to see that describe employees’ legal rights with regard to employment laws, including things such as wages and the right to organize.</p>
+<p>A vision describing the type of workplace culture the leaders hope to create.</p>
+<p>The values upon which the strategy is built—for example, respect, teamwork, mindfulness of strategically defined issues such as customer focus, quality improvement, or safety. In the same way that organizational business strategies must be in alignment with the organization’s culture, the ER strategy must fit the organization’s values and beliefs. If not, the organization must commit to the process of changing its culture to one that is consistent with the ER strategy.</p>
+<p>A compliance and ethics program that includes:</p>
+<p>Participation by the board and senior management in order to establish a “tone at the top” and to empower and provide</p></div>
+</details>
+</article>
+<article class="page" id="pdf-227">
+<a class="page-number" href="#pdf-227">PDF 227</a>
+<div class="vi vi-text" lang="vi"><p>Chương trình cũng cần người đứng đầu phụ trách tuân thủ, đánh giá rủi ro, chia sẻ thông tin và đào tạo cập nhật pháp luật. Thiết lập thủ tục đáp ứng yêu cầu niêm yết, cùng cơ chế giám sát và kiểm tra để điều chỉnh khi cần.</p>
+<p>Mục tiêu có thể là xây dựng quan hệ mang tính xây dựng và tuân thủ với tổ chức lao động, hoặc triển khai kế hoạch truyền thông để thông tin quan trọng được chia sẻ kịp thời và vấn đề ER được giải quyết sớm. Thống nhất thước đo hiệu suất và cơ chế phản hồi đầy đủ.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>resources to those individuals who are tasked with managing relevant day-to-day tasks and responsibilities. A chief compliance officer should also be appointed to take the lead in upholding the organization’s integrity. Compliance risk assessments, including appropriate information sharing and training to ensure that compliance officers are kept up-to-date on regulations and relevant laws.</p>
+<p>Procedures for meeting workplace posting requirements.</p>
+<p>Monitoring and testing mechanisms to maintain the effectiveness of the program overall and implement adjustments when called for. Goals, for example:</p>
+<p>Develop a constructive and compliant relationship with labor organizations in the workplace.</p>
+<p>Implement communication plans that enable timely sharing of critical information or facilitate early resolution of ER issues.</p>
+<p>Details of identified and agreed-upon performance measures, complete with a robust feedback mechanism.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-228">
+<a class="page-number" href="#pdf-228">PDF 228</a>
+<div class="vi vi-text" lang="vi"><p>Kế hoạch hành động có thể gồm kiểm toán để tăng minh bạch và trách nhiệm giải trình, lập nhóm công tác chung giữa quản lý và nhân viên để cải thiện trao đổi, hoặc ghi nhận người đạt kết quả vượt trội theo mục tiêu đã tham vấn với họ.</p>
+<p>Truyền thông chiến lược ER qua tài liệu hội nhập, sổ tay, cuộc họp năm hoặc cuộc họp bộ phận. Quản lý và giám sát cần hiểu chiến lược và vai trò thực thi hằng ngày.</p>
+<h3>Workplace Policies · Chính sách nơi làm việc</h3>
+<p>Quan hệ việc làm cần truyền thông chính sách rõ ràng, thường qua sổ tay. Khi quản lý hiệu suất, xử lý kỷ luật hoặc chấm dứt việc làm, nhân viên cần hiểu cam kết của bên sử dụng lao động và kỳ vọng đối với mình.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Initiatives for implementation (a set of action plans to achieve the organization’s goals), for example:</p>
+<p>Implementing an audit program to make management’s actions more transparent and to increase responsibility for decisions.</p>
+<p>Assembling a joint management-employee task force to define vehicles and events to improve communication between leadership and employees.</p>
+<p>Implementing a reward system for employees who deliver exceptional results based on employee goals (devised in consultation with the employees).</p>
+<p>The organization must communicate the ER strategy to employees— through, for example, new-hire materials, employee handbooks, or annual and functional meetings. Managers and supervisors must understand the ER strategy and their role in implementing it on a daily basis.</p>
+<p>Workplace Policies Key to the employment relationship is the employer’s clear communication of policies, often through an employee handbook or manual. Employee performance management, discipline, and</p></div>
+</details>
+</article>
+<article class="page" id="pdf-229">
+<a class="page-number" href="#pdf-229">PDF 229</a>
+<div class="vi vi-text" lang="vi"><p>Cam kết có thể gồm điều khoản làm việc và quy trình khiếu nại. Kỳ vọng có thể gồm đạo đức, chống quấy rối hoặc quy định về sử dụng chất kích thích. Trong môi trường do thỏa thuận công đoàn điều chỉnh, thỏa thuận có giá trị ưu tiên, còn sổ tay giúp làm rõ kỳ vọng.</p>
+<p>Chính sách là tuyên bố chung phản ánh triết lý, mục tiêu hoặc chuẩn mực về một nhóm hoạt động. Nó thể hiện chiến lược ER và được cụ thể hóa bằng thủ tục, nội quy. Chính sách tốt giúp quản lý và nhân viên ra quyết định nhất quán. Chính sách có thể thành văn hoặc được truyền đạt bằng lời nói và hành động. Cần rà soát định kỳ để sửa nội dung lỗi thời.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>termination should involve the employee’s understanding of the employer’s promises (for example, work terms, complaint procedures) and expectations of employee conduct (for example, ethics, compliance with policies such as antiharassment or substance use). In a workplace regulated by union contracts, the contract supersedes the employee handbook, but handbooks are still often used to clarify expectations.</p>
+<p>A policy is a broad statement that reflects an organization’s philosophy, objectives, or standards concerning a particular set of management or employee activities. Policies reflect the employer’s employee relationship strategy. They are general in nature and are expressed through more specific procedures and work rules.</p>
+<p>Properly conceived and implemented, policies are intended to help management and employees make intelligent decisions—decisions consistent with those policies. In that respect, policies provide a basis for HR management practices and a framework within which these practices are established.</p>
+<p>While policies may be written down in a physical or online handbook, they may also be unwritten—communicated by word or action.</p>
+<p>Policies, written or unwritten, are not permanent. The organization needs to periodically review policies and revise those that are</p></div>
+</details>
+</article>
+<article class="page" id="pdf-230">
+<a class="page-number" href="#pdf-230">PDF 230</a>
+<div class="vi vi-text" lang="vi"><p>Thay đổi quá nhiều và quá thường xuyên có thể là dấu hiệu của vấn đề quản lý.</p>
+<h3>Vai trò của HR với chính sách và thủ tục</h3>
+<ul>
+<li>Hỗ trợ lãnh đạo xây dựng chính sách. Với kỷ luật, sa thải và vấn đề chịu ảnh hưởng văn hóa, HR giúp lãnh đạo áp dụng giá trị tổ chức và xác định lập trường.</li>
+<li>Hỗ trợ các bộ phận xây dựng thủ tục nhất quán và đầy đủ khi cần. Một số bộ phận tự quản lý nhiều chính sách cấp phòng.</li>
+<li>Hỗ trợ truyền thông. Bảo đảm quản lý hiểu mục đích và điều khoản, biết cách truyền đạt và thực thi. Đào tạo nếu cần.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>obsolete. However, numerous and frequent changes in policies may indicate management problems.</p>
+<p>HR’s Role in Policies and Procedures HR’s role is not necessarily to develop workplace policies or procedures. In some instances, HR:</p>
+<p>Supports the development of policies by the organization’s leaders. Some policies, such as discipline and discharge, are driven by the organization’s culture, and the role of HR may be to help leaders apply the organization’s values to employment issues and determine policy positions.</p>
+<p>Facilitates development of procedures by other departments. Some departments assume the responsibility for many of their own department-level policies and procedures, while others will request HR support to develop consistent and thorough policies and procedures.</p>
+<p>Supports communication of policies throughout the organization. HR needs to ensure that managers are clear about the intent and/or specific terms of the policies and how to communicate and enforce them. As warranted, HR should provide related training for managers.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-231">
+<a class="page-number" href="#pdf-231">PDF 231</a>
+<div class="vi vi-text" lang="vi"><h3>Chính sách trong tổ chức toàn cầu</h3>
+<p>Global HRM hướng đến tính nhất quán, công bằng và minh bạch. Nhân sự di chuyển giữa các nước và địa điểm khác nhau khiến chuẩn hóa hoàn toàn có thể vướng yêu cầu pháp lý và thích nghi văn hóa. Chính sách giống nhau cũng có thể tạo ra kết quả thiếu công bằng.</p>
+<p>Ngược lại, khác biệt trong kỳ vọng và cách đối xử giữa các nhiệm sở có thể gây xung đột và ảnh hưởng khả năng giữ chân. Trải nghiệm cá nhân có thể lan nhanh qua môi trường số và làm suy giảm hình ảnh nội bộ.</p>
+<h3>Employee Handbooks · Sổ tay nhân viên</h3>
+<p>HR thường trực tiếp tham gia xây dựng vì sổ tay được dùng trong hội nhập và quản lý hiệu suất.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Developing Policies and Procedures in Global Organizations Global HRM emphasizes the need for policies that are consistent, fair, and transparent throughout the organization. However, the realities of a global organization—with its global workforce, globally mobile employees, and different locations around the world— challenge the notions of consistency and fairness. Fully standardized policies and procedures are not always possible because of the need for legal compliance and cultural adaptation. If standardization is achieved, the policies may not be fair for all.</p>
+<p>At the same time, lack of consistency and fairness in a global organization can be problematic. If global assignees find different expectations and treatment in their assignments, the discrepancies can lead to conflicts that harm retention of valuable employees. In a global electronic environment, stories of personal experiences can spread quickly and undermine the organization’s image with its employees.</p>
+<p>Employee Handbooks Since employee handbooks are often used during employee onboarding and performance management activities, HR is often directly involved in creating them.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-232">
+<a class="page-number" href="#pdf-232">PDF 232</a>
+<div class="vi vi-text" lang="vi"><p>Viết chính sách bằng ngôn ngữ nhân viên hiểu và cung cấp ở định dạng mọi người tiếp cận được. Tránh chỉ đăng bản điện tử nếu có người không truy cập được. Sắp xếp chủ đề rõ, viết đơn giản và trực tiếp. Khi có người không đọc được, dùng cách khác để truyền đạt và xác nhận mức độ hiểu.</p>
+<p>Tại nơi có công đoàn, sổ tay chung có thể nêu chính sách áp dụng cho mọi người, ví dụ quyền nghỉ gia đình và hành vi bất hợp pháp bị cấm. Thỏa ước tập thể nêu điều kiện việc làm cho nhóm thuộc phạm vi áp dụng. Sổ tay riêng có thể dành cho nhóm còn lại và cần nêu rõ phạm vi.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Policies should be developed with a goal of communicating effectively with employees. They should be available in the language of the employee and in a form of media universally available. For example, employers should not rely solely on an electronic document posted to the organization’s website if some employees don’t have electronic access. Organization of topics should be clear, and wording should be simple and direct. If employees cannot read, other means must be used to convey the information and confirm understanding.</p>
+<p>Employers in a union environment address the issue of handbooks differently. A policy handbook may be used to outline policies that apply to all employees without exception. They may describe, for example, access to federally mandated rights (such as family leave) and restrictions on illegal behavior (such as sexual harassment, violence, or illegal drug use). The collective bargaining agreement or labor contract serves as a description of the terms and conditions of employment for employees covered by the agreement. A separate handbook may be created if the workplace includes nonunion employees. It sets out terms and conditions of employment but makes clear that it applies only to employees not covered under a collective bargaining agreement.</p>
+<p>Exhibit 3-29 summarizes key points in developing effective employee handbooks.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-233">
+<a class="page-number" href="#pdf-233">PDF 233</a>
+<div class="vi vi-text" lang="vi"><h3>Bảng 3-29 · Soạn sổ tay nhân viên hiệu quả</h3>
+<ul>
+<li>Dùng mẫu để tham khảo và phản ánh đầy đủ, chính xác chính sách của chính tổ chức.</li>
+<li>Bảo đảm phù hợp luật địa phương. Sách lấy ví dụ tuyên bố sổ tay không tạo hợp đồng để duy trì quan hệ at-will ở Hoa Kỳ.</li>
+<li>Tập trung vào chính sách và thủ tục liên quan, tránh đưa hướng dẫn nghiệp vụ riêng theo vị trí.</li>
+<li>Nêu cách báo cáo và xử lý vi phạm chính sách hoặc nội quy.</li>
+<li>Đặt kỳ vọng thực tế để có thể áp dụng nhất quán. Quy định quá chặt hoặc lệch văn hóa sẽ khó thực thi.</li>
+<li>Viết ngắn, dễ hiểu và rõ nghĩa.</li>
+</ul>
+<h3>Vai trò của quản lý và giám sát</h3>
+<p>Họ phải hiểu chiến lược ER và cách chuyển thành thực hành quản lý, ví dụ xây niềm tin bằng sự cởi mở, công bằng và nhất quán. Tại nơi có tổ chức lao động, họ cần giải thích được chiến lược, lập trường, điều khoản thỏa thuận và quy trình.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><pre tabindex="0">    Exhibit 3-29: Tips for Creating Effective Employee Handbooks
+
+              Tips for Creating Effective Employee Handbooks
+
+      Make sure the handbook             Focus on policy and policy-related
+      reflects your organization. Look   procedures. Avoid job-related
+      at templates and, if available,    procedures or rules.
+      handbooks for other                Include procedures for reporting
+      organizations as a guide, but      and/or resolving policy and work
+      aim for a complete and             rule violations.
+      accurate reflection of your        Be realistic in expectations. Policy
+      organization’s policies.           should be consistently enforced,
+      Align your handbook with local     and consistent enforcement is
+      laws and regulations. For          difficult when policies are overly
+      example, a statement that the      restrictive and/or culturally
+      handbook does not create a         misaligned.
+      contract is necessary in the       Keep it short, comprehensible to
+      U.S. to maintain an at-will        the average reader, and
+      employment relationship.           unambiguous.
+
+
+
+Involving Managers and Supervisors
+Managers and supervisors must understand the organizational ER
+strategy and how that strategy is aligned with specific management
+practices—for example, how creating trust requires that managers
+and supervisors behave in an open, fair, and consistent manner. In a
+workplace with organized labor groups, managers and supervisors
+should be able to explain the organization’s labor strategy and
+posture. They should understand contract terms and procedures
+completely.</pre></div>
+</details>
+</article>
+<article class="page" id="pdf-234">
+<a class="page-number" href="#pdf-234">PDF 234</a>
+<div class="vi vi-text" lang="vi"><p>Tiêu chí tuyển chọn và thăng tiến quản lý nên gồm kỹ năng giao tiếp, trí tuệ cảm xúc và hành vi đạo đức, ví dụ tránh phân biệt đối xử và quấy rối.</p>
+<p>Đào tạo quản lý về chính sách, xử lý xung đột, kỷ luật và cơ hội phát triển. Có thể dùng cố vấn có kinh nghiệm. Đánh giá hiệu suất cần có thước đo thể hiện khả năng thực hiện chiến lược ER trong công việc hằng ngày.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Selection and promotion criteria for supervisory and managerial positions should include competent communication skills, emotional intelligence, and ethical behavior (for example, avoiding discriminatory and harassing behaviors).</p>
+<p>Managers and supervisors should receive training on the organization’s policies and procedures, especially regarding the handling of conflict and discipline and development opportunities— perhaps by being mentored by experienced managers and supervisors. Most importantly, their performance evaluations should include metrics that demonstrate an ability to fulfill the ER strategy in daily work with employees.</p></div>
+</details>
+</article>
+</section>
+<section id="labor"><span class="sbig">PDF 235–244</span><h2>Quan hệ lao động<span class="vi" lang="en">Labor Relations</span></h2>
+<article class="page" id="pdf-235">
+<a class="page-number" href="#pdf-235">PDF 235</a>
+<div class="vi vi-text" lang="vi"><h3>Chỉ báo năng lực</h3>
+<ul>
+<li>Hỗ trợ và quản lý tương tác, đàm phán với đại diện người lao động như công đoàn, đại diện cơ quan nhà nước hoặc đại diện pháp lý.</li>
+<li>Hướng dẫn quản lý thực hiện công việc trong phạm vi chính sách tổ chức, thỏa thuận lao động và thỏa thuận việc làm.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Labor Relations</p>
+<p>Proficiency indicators related to this section include:</p>
+<p>Supports interactions and negotiations with employee representatives (examples include organized labor, governmental, legal).</p>
+<p>Coaches and counsels managers on how to operate within the parameters of organizational policy, labor agreements and employment agreements.</p>
+<p>Manages interactions and negotiations with employee representatives (examples include organized labor, governmental, legal).</p></div>
+</details>
+</article>
+<article class="page" id="pdf-236">
+<a class="page-number" href="#pdf-236">PDF 236</a>
+<div class="vi vi-text" lang="vi"><p>Labor Relations (Quan hệ lao động) là cách tổ chức quản lý quan hệ với người lao động ở cấp tập thể. Quan hệ này thường có bên thứ ba, như công đoàn, hội đồng lao động, hiệp hội nghề nghiệp, cơ quan giám sát tuân thủ hoặc tổ chức quốc tế đặt tiêu chuẩn. HR cần hiểu các bên đó, chiến lược lao động của tổ chức và vai trò của mình khi xây dựng, thực hiện thỏa thuận lao động.</p>
+<h3>Competency Connection · Vận dụng năng lực</h3>
+<p>CEO một chuỗi cửa hàng thực phẩm nhận tin một cửa hàng đang vận động thành lập công đoàn. Bà yêu cầu HR làm rõ diễn biến và tác động tiềm tàng về tài chính cũng như các mặt khác. CHRO lập nhóm để nghiên cứu những trường hợp tương tự trong ngành.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Labor Relations Labor relations refers to the way organizations manage their relationships with employees as a collective group rather than individually. Frequently this relationship involves third parties— employee representatives (for example, labor/trade unions, works councils, and professional associations) and institutions that interject themselves into the employer-employee relationship (for example, government ministries that monitor compliance with labor laws or international organizations that define labor standards). HR professionals must be familiar with these third parties, with their organization’s chosen labor strategy, and with the role of HR in developing and implementing labor contracts.</p>
+<p>Competency Connection The CEO of a grocery store chain has been informed that there is a unionization effort underway at a store location. The CEO is concerned about the potential impacts to the business from a financial standpoint as well as any other areas that may be impacted. She asks HR to look into the details of the unionization effort and identify potential outcomes associated with it.</p>
+<p>The chief human resources officer (CHRO) creates a team to examine comparable unionization efforts in other companies in the</p></div>
+</details>
+</article>
+<article class="page" id="pdf-237">
+<a class="page-number" href="#pdf-237">PDF 237</a>
+<div class="vi vi-text" lang="vi"><p>Nhóm dùng Business Acumen, Relationship Management và Analytical Aptitude để phân tích cả hai kịch bản thành công và thất bại. Nếu công đoàn được thành lập, nhóm ước tính chi phí lao động tăng và xem xét hệ quả đối với năng suất, doanh số. Nếu không thành công, nhóm xem xét tác động lên tinh thần và tỷ lệ nghỉ việc của một số nhóm nhân sự. CEO dùng dữ liệu để định hướng phản ứng của tổ chức.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>industry. The team applies the Business Acumen, Relationship Management, and Analytical Aptitude competencies to analyze the potential outcomes associated with both success and failure of the unionization effort.</p>
+<p>As a result, the HR team is able to show expected labor cost increases associated with a successful unionization effort along with potential ancillary effects on productivity and sales. It is also able to share potential effects associated with a failed union effort, such as those on morale and turnover of portions of the workforce. With this information, the CEO is able to direct a data-based organizational response to the unionization effort.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-238">
+<a class="page-number" href="#pdf-238">PDF 238</a>
+<div class="vi vi-text" lang="vi"><h3>Labor or Trade Unions · Công đoàn</h3>
+<p>Công đoàn là nhóm người lao động phối hợp để đạt mục tiêu chung trong quan hệ với một hoặc nhiều người sử dụng lao động, như cải thiện lương, giờ làm, điều kiện làm việc, bảo đảm việc làm và đào tạo. Thành viên bầu đại diện làm việc với quản lý. Ở một số nước, công đoàn có thể gồm cả quản lý, chuyên gia, lao động có tay nghề và lao động phổ thông.</p>
+<p>Nơi công đoàn đã ổn định, HR chủ yếu hỗ trợ chiến lược quan hệ công đoàn và quản lý thực hiện thỏa thuận. Nơi công đoàn đang xin quyền đại diện lần đầu hoặc thay công đoàn khác, HR phải hiểu quy trình địa phương, gồm khả năng chứng nhận của cơ quan có thẩm quyền, xác định đơn vị và người được đại diện hoặc tổ chức bầu cử.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Labor or Trade Unions</p>
+<p>Key Content A labor union or trade union is a group of workers who coordinate their activities to achieve common goals (for example, better wages, hours, or working conditions; job security; training) in their relationship with an employer or group of employers. Members elect representatives to interact with management. In some countries, trade unions may include managers and professionals as well as skilled and unskilled workers.</p>
+<p>Unions may be a well-established feature of an organization’s workplace and industry, and the task of HR is primarily to support the organization’s union relations strategy and administer contracts.</p>
+<p>In other workplaces, unions may be seeking the right to represent employees, either for the first time in the workplace or in place of another union. In these cases, HR professionals should become familiar with the local process of unionization, which can vary significantly in different countries. The process may include certification of the union by a government ministry, definition of work</p></div>
+</details>
+</article>
+<article class="page" id="pdf-239">
+<a class="page-number" href="#pdf-239">PDF 239</a>
+<div class="vi vi-text" lang="vi"><p>Trước bầu cử có thể có vận động rộng với sự tham gia của các tổ chức lao động, hiệp hội giới sử dụng lao động hoặc nhóm xã hội và tôn giáo.</p>
+<p>HR cần hiểu điều kiện để công đoàn được đại diện và giúp cấp quản lý hiểu các giới hạn về phát ngôn, hành vi. Sách nêu các nguyên tắc như tránh can thiệp quyền tổ chức, đe dọa, mua chuộc hoặc trả đũa người tham gia. Quy định thay đổi theo nước. Sách cũng đề cập quyền của bên sử dụng lao động trong thời gian vận động, ví dụ việc giải thích lý do muốn duy trì môi trường chưa có công đoàn, trong phạm vi được phép.</p>
+<h3>Hiểu từng tổ chức công đoàn</h3>
+<p>Briscoe, Schuler và Claus đề xuất xem xét sáu đặc điểm.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>units and employees covered, and/or elections. Elections may be preceded by extensive campaigns with the involvement of third parties, such as national labor and employer groups and social/religious groups.</p>
+<p>HR professionals should be familiar with the requirements unions must fulfill before they are allowed to represent employees. They should also ensure that managers and supervisors are aware of any regulations limiting management’s speech and behavior during this period. Again, regulations will vary by country, but essentially they reflect international labor standards in prohibiting employers from interfering with employees’ rights to organize, from intimidating or bribing employees to deter them from joining/forming a union, and from retaliating against employees for their involvement in organizing.</p>
+<p>At the same time, managers and supervisors should be aware of employers’ rights during organizing campaigns. HR can assist in one of management’s primary rights: the right to communicate to employees its reasons for preferring to remain union-free.</p>
+<p>Understanding Individual Labor/Trade Unions Organized labor environments and individual unions can vary significantly. Briscoe, Schuler, and Claus (in the 2008 edition of</p></div>
+</details>
+</article>
+<article class="page" id="pdf-240">
+<a class="page-number" href="#pdf-240">PDF 240</a>
+<div class="vi vi-text" lang="vi"><ol start="1">
+<li><strong>Cấp thương lượng.</strong> Bên sử dụng lao động thương lượng riêng hay qua hiệp hội ngành? Công đoàn đại diện một doanh nghiệp hay toàn ngành?</li>
+<li><strong>Chủ đề.</strong> Có nơi giới hạn ở lương và phúc lợi, nơi khác bàn cả vấn đề xã hội, như chống phân biệt đối xử, môi trường, điều trị và phòng ngừa HIV/AIDS.</li>
+<li><strong>Mật độ công đoàn.</strong> Tỷ lệ lao động là đoàn viên. Chỉ số khác nhau giữa các nước và có thể chịu ảnh hưởng nếu đoàn viên giữ tư cách sau nghỉ hưu. Số đoàn viên không phản ánh đầy đủ sức ảnh hưởng vì người ngoài công đoàn cũng có thể thuộc phạm vi thỏa ước.</li>
+</ol></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>International Human Resource Management) identify six characteristics that HR professionals should try to identify in labor groups with whom their organizations interact:</p>
+<p>Level at which bargaining occurs. Is the employer bargaining individually or as part of an industry association? Is the union representing an enterprise or an entire industry?</p>
+<p>Focus of bargaining topics. What is considered a fair topic for labor negotiations? In some countries bargaining will be restricted to wages and benefits, while bargaining in other countries will focus on broader social issues. Some unions in developing economies have focused on social topics, such as antidiscrimination, environmental actions, and HIV/AIDS treatment and prevention.</p>
+<p>Union penetration or density. These terms refer to the percentage of workers that belong to a union. The rates differ widely among countries, especially in countries where union members retain membership after retiring. One must be careful here when considering union density. There is not always a direct relationship between the number of members a union has and its ability to shape agreements, since employees who are not members of a union may still be covered by a collective bargaining agreement.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-241">
+<a class="page-number" href="#pdf-241">PDF 241</a>
+<div class="vi vi-text" lang="vi"><ol start="4">
+<li><strong>Tư cách thành viên.</strong> Việc gia nhập có bắt buộc không, gắn với nghề hay nơi làm việc, quản lý có được tham gia không? Thành phần từ lao động ít kỹ năng tới chuyên gia ảnh hưởng chủ đề và cách thương lượng.</li>
+<li><strong>Quan hệ với quản lý.</strong> Lịch sử quan hệ thiên về xung đột hay hợp tác?</li>
+<li><strong>Vai trò nhà nước.</strong> Khả năng, điều kiện can thiệp và những vấn đề nhà nước quan tâm là gì?</li>
+</ol>
+<p>HR cũng theo dõi các tác động bên ngoài như kinh tế, chính trị, pháp luật và công nghệ.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Membership. Is membership in a union compulsory? Do employees join a union as individual members, as in a trade union for skilled workers? Or is membership aligned with employment by a specific organization? (In other words, if you work for organization A, do you have to join union Y?) Are managers allowed to be members? In terms of membership, unions can represent low-skilled workers and highly skilled professionals. This can affect negotiating topics and style.</p>
+<p>Relationship with management. Is the relationship historically stormy or more cooperative?</p>
+<p>Role government will play. How likely is the government to become involved in the labor relationship? What may trigger its intervention? What concerns will it bring to the table?</p>
+<p>In addition to understanding the individual labor relationship, HR professionals should also understand and monitor the external forces that can influence that relationship—such as economic performance and trends, politics, laws, and technology.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-242">
+<a class="page-number" href="#pdf-242">PDF 242</a>
+<div class="vi vi-text" lang="vi"><h3>Chính phủ và các bên thứ ba khác</h3>
+<ul>
+<li><strong>Hiệp hội người sử dụng lao động hoặc hiệp hội ngành.</strong> Thương lượng có thể diễn ra giữa nhiều doanh nghiệp ở cấp ngành hoặc quốc gia. Ví dụ trong sách là vận tải đường bộ và khách sạn ở Hoa Kỳ thương lượng theo ngành hoặc khu vực. Trong xây dựng, tổng thầu có thể đàm phán Project Labor Agreement (PLA, thỏa thuận lao động theo dự án) với nhiều nhóm nghề. Nhà thầu thuộc phạm vi có thể phải tuân thủ điều kiện về trả lương công bằng và đóng góp cho bảo hiểm y tế, hưu trí, đào tạo.</li>
+<li><strong>Chính phủ và cơ quan quốc gia.</strong> Ban hành và điều chỉnh pháp luật về quan hệ việc làm, công đoàn và hội đồng lao động. Tripartism là cơ chế hợp tác ba bên giữa chính phủ, giới sử dụng lao động và công đoàn.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Governments and Other Third-Party Labor Groups Complicating the employment relationship further is the potential presence of groups beyond the employer and the employees’ elected representatives. For example, there may be:</p>
+<p>Employer or industry associations. In some countries, contracts may be negotiated at a multi-employer level. The contracts may be at an industry level (examples include steel manufacturers) or at a national level. For example, in the trucking and hospitality industries in the U.S., employers and unions may engage in industry-wide or regional negotiations on a single contract. In the construction industry, a general contractor may negotiate a project labor agreement (PLA) with multiple trade groups. A PLA requires specific contractors to accept certain conditions in project contracts, such as paying a fair wage and contributing to health insurance, pension, and training funds.</p>
+<p>National governments and agencies. To a certain extent, national governments are always a part of the labor relationship in that they legislate and regulate aspects of the employee relationship and the employers’ relationship with unions and works councils. Tripartism—a collaboration of governments,</p></div>
+</details>
+</article>
+<article class="page" id="pdf-243">
+<a class="page-number" href="#pdf-243">PDF 243</a>
+<div class="vi vi-text" lang="vi"><p>Trong chiến tranh, chính phủ có thể can thiệp để duy trì sản xuất trọng yếu, ví dụ khắc phục nguy cơ đình công ngành than ở Hoa Kỳ thời Thế chiến II. Khi khủng hoảng kinh tế, chính phủ có thể tăng tuyển dụng, khuyến khích giữ một mức việc làm khi thu hẹp hoạt động hoặc đầu tư kỹ năng.</p>
+<ul>
+<li><strong>Tổ chức quốc tế.</strong> Trong suy thoái 2008–2009, ILO cùng chính phủ, giới sử dụng lao động và nhóm người lao động xây Global Jobs Pact. Khuyến nghị gồm đầu tư việc làm và bảo trợ xã hội, tái cam kết tiêu chuẩn ILO và bố trí việc làm linh hoạt như luân phiên.</li>
+<li><strong>Chính quyền địa phương, tổ chức phi chính phủ, tổ chức tôn giáo và nhóm cộng đồng.</strong> Thường vận động công bằng xã hội và hỗ trợ chương trình xã hội ở địa phương. Philippines được nêu như ví dụ coi các nhóm này là đối tác xã hội trong giải quyết việc làm.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>employers, and unions—is the norm in many countries. During wars, governments have stepped in to prevent disruption of critical production (for example, to prevent coal mining strikes in the U.S. during World War II). During economic crises, governments may intervene to protect employees’ social welfare, taking steps to increase hiring, encourage employers to provide some levels of employment during retrenchments, or invest in skills development. International groups. In response to the global recession starting in 2008 to 2009, the ILO—with governments, employers, and employee groups—created a Global Jobs Pact, which issued recommendations for steps that all parties could take to meet the economic crisis. Governments could invest in jobs and provide social protections, while employers could recommit to ILO labor standards and apply flexible work arrangements, such as rotating workers into jobs.</p>
+<p>Local governments, nongovernmental organizations, religious institutions, and community groups. These groups are usually more active at a local level, applying pressure on social justice issues and helping to support social programs during economic crises. In the Philippines, the national government includes such groups as social partners in its efforts to address employment levels. These organizations may also</p></div>
+</details>
+</article>
+<article class="page" id="pdf-244">
+<a class="page-number" href="#pdf-244">PDF 244</a>
+<div class="vi vi-text" lang="vi"><p>Các nhóm trên cũng có thể cử đại diện tham gia nhóm công tác cấp quốc gia và hội đồng trọng tài về quan hệ nhân viên.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>provide representatives to national-level task forces and arbitration groups on employee relations issues.</p></div>
+</details>
+</article>
+</section>
+<section id="actions"><span class="sbig">PDF 245–255</span><h2>Hành động tập thể và ULP<span class="vi" lang="en">Organized Labor Actions and Unfair Labor Practices</span></h2>
+<article class="page" id="pdf-245">
+<a class="page-number" href="#pdf-245">PDF 245</a>
+<div class="vi vi-text" lang="vi"><h3>Chỉ báo năng lực</h3>
+<ul>
+<li>Giải quyết tranh chấp lao động nội bộ.</li>
+<li>Hỗ trợ và quản lý tương tác, đàm phán với đại diện người lao động.</li>
+<li>Hướng dẫn quản lý áp dụng chính sách và thỏa thuận.</li>
+<li>Xây dựng chiến lược làm việc với tổ chức đại diện lao động để đạt tác động mong muốn.</li>
+<li>Giúp nhân viên, quản lý và lãnh đạo hiểu chiến lược lao động và ảnh hưởng đối với mục tiêu.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Organized Labor Actions and Unfair Labor Practices</p>
+<p>Proficiency indicators related to this section include:</p>
+<p>Resolves workplace labor disputes internally.</p>
+<p>Supports interactions and negotiations with employee representatives (examples include organized labor, governmental, legal).</p>
+<p>Coaches and counsels managers on how to operate within the parameters of organizational policy, labor agreements and employment agreements.</p>
+<p>Consults on and develops an effective organized labor strategy to achieve the organization’s desired impact on itself and its workforce.</p>
+<p>Educates employees, managers and leaders at all levels about the organization’s labor strategy and its impact on the achievement of goals and objectives.</p>
+<p>Manages interactions and negotiations with employee representatives (examples include organized labor, governmental, legal).</p></div>
+</details>
+</article>
+<article class="page" id="pdf-246">
+<a class="page-number" href="#pdf-246">PDF 246</a>
+<div class="vi vi-text" lang="vi"><ul>
+<li>Là đầu mối đại diện lợi ích của tổ chức trong đàm phán và giải quyết tranh chấp với tổ chức lao động.</li>
+</ul>
+<p>Khái niệm chính gồm nguyên nhân và cách phòng ngừa, ứng phó với đình công, đóng cửa nơi làm việc và tẩy chay. Ví dụ: khiếu nại kinh tế, hành vi lao động không công bằng, phương án ứng phó đình công, lao động tạm thời, bảo vệ người không đình công và dự phòng chuỗi cung ứng. Các kỹ thuật xử lý khiếu nại gồm thủ tục, điều tra và kháng nghị.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Serves as the primary representative of the organization’s interests in activities related to organized labor management (examples include negotiations, dispute resolution).</p>
+<p>Key concepts related to this section include:</p>
+<p>Causes of (examples include unfair labor practices; economic grievances) and methods for preventing and addressing (examples include strike response plan; hiring temporary workers; protection of nonstriking employees; supply chain contingency plans) strikes, lockouts and boycotts.</p>
+<p>Techniques for grievance and complaint resolution (examples include grievance procedure; investigation; appeal).</p></div>
+</details>
+</article>
+<article class="page" id="pdf-247">
+<a class="page-number" href="#pdf-247">PDF 247</a>
+<div class="vi vi-text" lang="vi"><p>Công đoàn có thể hành động để tác động đến thỏa thuận hoặc phản đối điều kiện làm việc. Cả bên sử dụng lao động và công đoàn phải tuân thủ quy định cấm hành vi lao động không công bằng.</p>
+<h3>Competency Connection · Vận dụng năng lực</h3>
+<p>Leadership &amp; Navigation đòi hỏi HR thực hiện mục tiêu chiến lược và lên tiếng khi quyết định có thể tạo rủi ro xung đột giữa công đoàn và quản lý.</p>
+<p>Một hãng truyền thông vệ tinh sắp tái đàm phán thỏa thuận với công nhân lắp ráp và kiểm thử kỹ thuật cao. Lãnh đạo chủ yếu xuất thân từ kỹ sư và đánh giá thấp kỹ năng cũng như vai trò tạo giá trị của công nhân công đoàn.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Organized Labor Actions and Unfair Labor Practices The labor relationship is subject to adverse events. Unions may undertake actions to influence contracts or protest conditions. Both employers and unions must comply with labor laws that prohibit certain actions that are called unfair labor practices.</p>
+<p>Competency Connection The Leadership &amp; Navigation competency means that an HR professional must be ready to steer the HR function toward the strategic goals that senior management has set. But the “leadership” part of this competency obligates HR professionals to speak up to make sure that the organization has chosen the best strategic goals and has avoided the risks that come with management-union conflict. Consider this example.</p>
+<p>A satellite communications firm is approaching renegotiation of the labor contract with workers who perform highly technical assembly and testing work.</p>
+<p>Senior management is primarily composed of engineers who have risen through the managerial ranks. They tend to see the union workers as less-skilled and less-critical participants in producing the</p></div>
+</details>
+</article>
+<article class="page" id="pdf-248">
+<a class="page-number" href="#pdf-248">PDF 248</a>
+<div class="vi vi-text" lang="vi"><p>Ban lãnh đạo sẵn sàng theo chiến lược cứng rắn có thể dẫn đến ngừng việc. Trong cuộc họp, CHRO lắng nghe rồi cam kết hỗ trợ chiến lược được chọn, đồng thời chỉ rõ khó thay thế công nhân và công đoàn khó nhượng bộ như lãnh đạo giả định. CHRO đề xuất chuẩn bị và phân tích các phương án hợp đồng để đàm phán theo hướng hai bên cùng có lợi. Đây là ví dụ về việc dám thách thức một hướng đi có thể gây hại cho tổ chức.</p>
+<h3>Organized Labor Actions · Hành động lao động tập thể</h3>
+<p>Industrial actions theo cách gọi Anh bao gồm hành động tập thể của người lao động nhằm phản đối điều kiện làm việc hoặc hành động của bên sử dụng lao động. Sách đối chiếu với cách gọi concerted activities của Hoa Kỳ. Thuật ngữ cũng bao hàm hành động đáp lại của bên sử dụng lao động.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>firm’s value. Management appears willing to implement a harsh labor strategy that the CHRO knows may lead to work stoppages.</p>
+<p>The CHRO is attending a strategy session and listens carefully to the positions of those in the room. Asked what HR will do to implement the strategy, the CHRO says that HR will, of course, do what it can to support whatever strategy is decided. However, the CHRO points out that management’s perception of the value of the union workers is not accurate. Although they are not engineers, it would not be easy to replace them. The union will not be as ready to concede as management assumes. The CHRO recommends developing and analyzing potential contracts in preparation for contract negotiations and adopting a more win-win approach.</p>
+<p>The CHRO has demonstrated the Leadership &amp; Navigation competency by showing the courage to challenge management when intended actions may harm the organization.</p>
+<p>Organized Labor Actions The term industrial actions, from British usage, includes various forms of collective employee actions (or “concerted activities,” in U.S. parlance) taken to protest work conditions or employer actions. The term also includes employer actions taken in response to employee actions.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-249">
+<a class="page-number" href="#pdf-249">PDF 249</a>
+<div class="vi vi-text" lang="vi"><p>Hành động tập thể có thể ảnh hưởng khả năng theo đuổi lợi ích kinh doanh. Công đoàn hoặc nhóm lao động có thể hành động để:</p>
+<ul>
+<li>Yêu cầu tăng lương và phúc lợi. Khó khăn kinh tế, nợ, kỳ vọng phi thực tế hoặc chênh lệch đãi ngộ với lãnh đạo có thể làm yêu cầu mạnh hơn.</li>
+<li>Nêu vi phạm thỏa thuận, đối xử hoặc hành vi lao động không công bằng, hoặc điều kiện làm việc kém.</li>
+<li>Phản đối thay đổi nội quy về thăng tiến, xử lý khiếu nại hoặc xếp lịch.</li>
+<li>Phản đối cách chọn người giữ lại hoặc cho thôi việc khi thu hẹp quy mô.</li>
+<li>Gây sức ép để đàm phán hoặc phản đối đề xuất bất công, chẳng hạn điều khoản lấy lại quyền lợi.</li>
+<li>Cạnh tranh quyền đại diện với công đoàn khác.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Collective employee actions intend to interfere with an employer’s ability to fulfill its commercial interests. Actions can be undertaken by unions (or labor groups in the absence of a recognized union) for a number of reasons:</p>
+<p>To call for increased wages and benefits. Tough economic conditions that increase employee indebtedness, unrealistic expectations, or anger over discrepancies between compensation for high-level managers and employees can intensify union demands in this area.</p>
+<p>To call attention to violations of contract terms, unfair treatment, unfair labor practices, or poor working conditions.</p>
+<p>To protest proposed changes in work rules, such as how promotions or grievances are handled or work schedules are made.</p>
+<p>To protest the way in which workers are identified for retention or termination during a downsizing.</p>
+<p>To pressure an employer to negotiate a contract.</p>
+<p>To resist a proposed contract perceived as unfair (perhaps because it contains “clawback” provisions that will result in economic loss to employees).</p>
+<p>To compete with other unions for the right to represent workers.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-250">
+<a class="page-number" href="#pdf-250">PDF 250</a>
+<div class="vi vi-text" lang="vi"><figure id="exhibit-3-30"><figcaption>Bảng 3-30. Employee Collective Industrial Actions · Hành động lao động tập thể</figcaption><div class="tw table-wrap" tabindex="0" role="region" aria-label="Bảng 3-30"><table><thead><tr><th scope="col">Hình thức</th><th scope="col">Mô tả</th></tr></thead><tbody><tr><td>General strike (Đình công)</td><td>Ngừng làm việc.</td></tr><tr><td>Sit-down strike (Đình công tại chỗ)</td><td>Ngừng làm và không rời vị trí, khiến bên sử dụng lao động không thể bố trí người thay.</td></tr><tr><td>Sympathy strike (Đình công hưởng ứng)</td><td>Hành động ủng hộ công đoàn khác đang đình công với cùng bên sử dụng lao động. Thỏa thuận có thể cấm hình thức này.</td></tr><tr><td>Wildcat strike (Đình công tự phát)</td><td>Ngừng việc tại cơ sở có thỏa thuận công đoàn nhưng chưa được công đoàn chấp thuận.</td></tr><tr><td>Secondary action or boycott (Hành động thứ cấp hoặc tẩy chay)</td><td>Tác động đến bên sử dụng lao động bằng cách gây sức ép lên bên khác, ví dụ nhà cung cấp.</td></tr><tr><td>Work-to-rule (Làm đúng từng quy định)</td><td>Làm đúng theo đặc tả hoặc mô tả nhiệm vụ, khiến quy trình chậm lại.</td></tr><tr><td>Overtime ban (Từ chối làm thêm)</td><td>Chỉ làm đúng số giờ theo thỏa thuận.</td></tr><tr><td>Picketing (Biểu tình tại nơi làm việc)</td><td>Tập trung tại địa điểm mục tiêu để phản đối. Có thể cùng mục đích với đình công nhưng không dừng việc. Một số hành vi cản trở giao dịch có thể trái luật.</td></tr></tbody></table></div></figure></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><pre tabindex="0">Various forms of employee collective industrial actions are listed in
+Exhibit 3-30.
+
+   Exhibit 3-30: Examples of Employee Collective Industrial Actions
+
+            Action                           Description
+
+  General strike        Work stoppage.
+  Sit-down strike       Refusal by workers to work; also refusal by workers
+                        to leave their workstations, making it impossible for
+                        the employer to use replacement workers.
+  Sympathy strike       Action taken in support of another union that is
+                        striking the employer. Contracts may include
+                        provisions prohibiting sympathy strikes.
+  Wildcat strike        Work stoppages at union contract operations that
+                        have not been sanctioned by the union.
+  Secondary action or   Attempt by a union to influence an employer by
+  boycott               putting pressure on another employer—for example,
+                        a supplier.
+  Work-to-rule          Situation in which workers slow processes by
+                        performing tasks exactly to specifications or
+                        according to job or task descriptions.
+  Overtime ban          Similar to work-to-rule. Employees refuse to work any
+                        overtime, adhering to the hours stipulated in the
+                        contract.
+  Picketing             Positioning of employees at the place of work
+                        targeted for the action for the purpose of protest.
+                        Picketing can be used for similar purposes as strikes,
+                        but there is no work stoppage. In some cases,
+                        picketers may illegally interfere with commerce at the
+                        employer’s site.</pre></div>
+</details>
+</article>
+<article class="page" id="pdf-251">
+<a class="page-number" href="#pdf-251">PDF 251</a>
+<div class="vi vi-text" lang="vi"><p>Hành động chính của bên sử dụng lao động là lockout (đóng cửa nơi làm việc), tức dừng hoạt động để người lao động không thể làm việc. Tính hợp pháp và điều kiện thực hiện khác nhau theo nước. Có nơi không cho đình công khi thỏa thuận còn hiệu lực, cấm một số hành động hoặc giới hạn sử dụng lao động thay thế.</p>
+<h3>Phòng ngừa và giảm tác động</h3>
+<p>HR có thể tư vấn quản lý, truyền đạt góc nhìn người lao động, nhấn mạnh tuân thủ thỏa thuận và cải thiện giám sát. Vì chất lượng quan hệ ảnh hưởng khả năng xảy ra hành động tập thể, HR đào tạo quản lý về tránh bắt nạt, trả đũa, cải thiện giao tiếp và giải quyết xung đột xây dựng.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>The primary form of industrial action taken by employers is the lockout, during which the employer shuts down operations to prevent employees from working.</p>
+<p>The legality of these actions can vary globally, and the conditions under which an action may be taken may be precisely regulated. In some countries strikes may not be allowed as long as a contract is in force. Certain types of actions may not be allowed at all. Employers may or may not be able to hire replacement workers.</p>
+<p>Preventing or Mitigating the Effects of Work Actions Ideally, HR can help avert work actions through its counsel to management, communicating the perspective of employees and the importance of compliance with contracts, and improving the quality of supervision. Because the tenor of the management-employee relationship contributes to industrial actions, HR trains managers and supervisors to avoid bullying and retaliation, to communicate, and to engage in constructive conflict resolution.</p>
+<p>Strikes may arise for many reasons, including economic grievances and unfair labor practices.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-252">
+<a class="page-number" href="#pdf-252">PDF 252</a>
+<div class="vi vi-text" lang="vi"><h3>Economic Grievances · Khiếu nại về lợi ích kinh tế</h3>
+<p>Phát sinh từ nhu cầu tăng lương, cải thiện phúc lợi và điều kiện làm việc. Thường liên quan bế tắc khi thương lượng thỏa thuận mới hoặc gia hạn.</p>
+<h3>Unfair Labor Practices · Hành vi lao động không công bằng</h3>
+<p>ULP là hành vi xâm phạm quyền người lao động theo luật quốc gia, thường liên quan quyền tổ chức và thương lượng tập thể. Luật địa phương có thể quy định công nhận công đoàn, bầu cử và ứng xử trong chiến dịch vận động hoặc hành động tập thể.</p>
+<p>Bên sử dụng lao động hoặc công đoàn đều có thể thực hiện ULP. Ví dụ, can thiệp vào việc nhân viên bày tỏ ý kiến về tổ chức công đoàn có thể xảy ra cả khi chưa có công đoàn. Cơ quan lao động, ủy ban hoặc tòa chuyên trách thường xem xét cáo buộc. Bên sử dụng lao động có thể bị phạt hoặc bị yêu cầu thương lượng, dừng hành vi hay công khai thừa nhận vi phạm.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Economic Grievances Economic grievances arise from employees’ desire for increased wages and better benefits and working conditions. These often stem from impasses during negotiations between organized labor and employers over new contracts and extensions.</p>
+<p>Unfair Labor Practices An unfair labor practice (ULP) is a violation of employee rights as defined in a country’s labor statutes. In general, these rights relate to the core principles of the ILO on the right to organize and bargain collectively. However, local labor laws can define procedures for recognizing a union, conducting a union election, and the behavior of both management and labor during organizing campaigns and work actions.</p>
+<p>ULPs can be committed by employers and unions, and they can occur without the presence of a union. For example, interfering with an employee’s speech about organizing is an employer ULP that occurs without the presence of a union.</p>
+<p>Charges of unfair labor practices are commonly heard by labor boards, commissions, or tribunals. Employers can be fined or ordered to negotiate, to refrain from the practices in question, or to</p></div>
+</details>
+</article>
+<article class="page" id="pdf-253">
+<a class="page-number" href="#pdf-253">PDF 253</a>
+<div class="vi vi-text" lang="vi"><p>Công đoàn cũng có thể bị yêu cầu chấm dứt hành vi.</p>
+<figure id="exhibit-3-31"><figcaption>Bảng 3-31. Employer and Employee/Union ULPs · Ví dụ về ULP</figcaption><div class="tw table-wrap" tabindex="0" role="region" aria-label="Bảng 3-31"><table><thead><tr><th scope="col">Bên sử dụng lao động</th><th scope="col">Người lao động hoặc công đoàn</th></tr></thead><tbody><tr><td>Cản trở quyền gia nhập công đoàn, ví dụ mua chuộc để không bỏ phiếu hoặc không gia nhập, hoặc đe dọa xóa việc làm.</td><td>Cấu kết với bên sử dụng lao động để phân biệt theo tư cách đoàn viên.</td></tr><tr><td>Phân biệt để ngăn cản hoặc ép gia nhập công đoàn, hoặc vì khiếu nại của nhân viên.</td><td>Cản trở quyền phát biểu, cưỡng ép hoặc phạt tiền nhân viên.</td></tr><tr><td>Từ chối thương lượng với công đoàn được công nhận hoặc từ chối cung cấp thông tin trọng yếu.</td><td>Không xử lý khiếu nại của đoàn viên hoặc từ chối thương lượng thiện chí.</td></tr><tr><td>Từ chối thực hiện điều khoản thỏa thuận.</td><td>Áp phí thành viên bất hợp lý hoặc mang tính phân biệt.</td></tr><tr><td>Kiểm soát hoặc can thiệp vào hoạt động công đoàn.</td><td>Chỉ đạo hành động lao động bị cấm.</td></tr></tbody></table></div></figure>
+<p>HR cần bảo đảm quản lý hiểu quyền của các bên và các điều khoản thỏa thuận công đoàn.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><pre tabindex="0">make public admission of wrongful actions. Unions may be ordered
+to desist from committing the action.
+
+Exhibit 3-31 provides examples of commonly recognized types of
+ULPs by employers and employees/unions.
+
+          Exhibit 3-31: Employer and Employee/Union ULPs
+
+            Employer ULPs                    Employee/Union ULPs
+
+      Interfering with an employee’s        Conspiring with employers to
+      right to join a union. This could     discriminate against employees
+      include bribing employees not to      on the basis of union
+      vote for or join a union or           membership.
+      eliminating or threatening to         Interfering with freedom of
+      eliminate jobs in some manner.        speech or coercing or fining
+      Discriminating among workers          employees.
+      based on union membership,            Failing to respond to member
+      either to discourage or require       complaints.
+      membership or based on                Refusing to bargain in good
+      employee complaints.                  faith.
+      Refusing to bargain with a            Requiring unreasonable or
+      recognized union or provide           discriminatory membership
+      information material to               fees.
+      negotiations.
+                                            Directing prohibited work
+      Refusing to enforce contract          actions.
+      provisions.
+      Controlling or intervening in union
+      operations.
+
+
+HR should make sure that all managers and supervisors understand
+guaranteed employee and employer rights, the terms of union</pre></div>
+</details>
+</article>
+<article class="page" id="pdf-254">
+<a class="page-number" href="#pdf-254">PDF 254</a>
+<div class="vi vi-text" lang="vi"><p>Đào tạo có thể minh họa lời nói và hành vi được phép hoặc bị cấm theo luật địa phương, ví dụ câu hỏi có thể bị hiểu là theo dõi hoạt động công đoàn hoặc đối xử được xem là ưu đãi người không phải đoàn viên.</p>
+<h3>Chuẩn bị ứng phó với hành động tập thể</h3>
+<ul>
+<li>Lập kế hoạch ứng phó đình công.</li>
+<li>Dự phòng chuỗi cung ứng để xử lý gián đoạn nguồn cung hoặc vận chuyển ở đầu vào và đầu ra, ví dụ đình công tại cảng.</li>
+<li>Đào tạo quản lý nhận diện và báo cáo dấu hiệu chiến dịch đình công và hành vi ULP.</li>
+<li>Tổ chức và đào tạo quản lý đảm nhiệm công việc thay thế theo phương án.</li>
+<li>Xây chính sách bảo vệ người không tham gia hành động tập thể.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>contracts, and the concept of an unfair labor practice. Training can be provided to illustrate specific speech and behaviors that are allowed or prohibited by local laws—for example, asking questions that could be interpreted as spying on union activities or treating employees in a way that could suggest preferential treatment for employees who are not members of the union.</p>
+<p>Responding to Work Actions Organizations must be prepared for work actions. HR works with management and other functions to prepare strategies to mitigate the effects of a strike. Preparations can involve:</p>
+<p>Developing a strike response plan.</p>
+<p>Creating a supply chain contingency plan to prevent and react to supply and transportation issues caused by labor actions upstream or downstream, such as strikes occurring at major ports.</p>
+<p>Training managers to identify and report signs of union strike campaigns and employee/union unfair labor practices.</p>
+<p>Organizing and training managers to take the place of workers.</p>
+<p>Setting policies to protect workers who do not take part in a strike or labor action.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-255">
+<a class="page-number" href="#pdf-255">PDF 255</a>
+<div class="vi vi-text" lang="vi"><ul>
+<li>Bố trí lao động tạm thời nếu sử dụng người thay thế được phép.</li>
+<li>Giúp quản lý và giám sát hiểu giới hạn hành động để tránh ULP.</li>
+</ul>
+<p>Khi xảy ra đình công, HR triển khai kế hoạch dự phòng, đào tạo và bố trí trả công cho người thay thế. Khi nhân viên trở lại, HR theo dõi bầu không khí và can thiệp để giải quyết xung đột còn tồn đọng.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Identifying and arranging for contingent workers if using replacement workers is legal.</p>
+<p>Educating managers and supervisors about what they can and cannot do, thus helping avoid unfair labor practices.</p>
+<p>When a strike occurs, HR must implement contingency plans, deliver training, and arrange payment to replacement workers. If and when employees return to work, HR monitors the atmosphere in the workplace and intervenes to help resolve lingering conflicts associated with the strike.</p></div>
+</details>
+</article>
+</section>
+<section id="disputes"><span class="sbig">PDF 256–286</span><h2>Tranh chấp và kỷ luật<span class="vi" lang="en">Dispute Resolution and Employee Discipline</span></h2>
+<article class="page" id="pdf-256">
+<a class="page-number" href="#pdf-256">PDF 256</a>
+<div class="vi vi-text" lang="vi"><h3>Chỉ báo năng lực</h3>
+<ul>
+<li>Tư vấn cách quản lý nhân viên khó quản lý, xử lý hành vi gây gián đoạn và chọn mức chấn chỉnh.</li>
+<li>Điều tra sai phạm và đề xuất kỷ luật khi cần. Quản lý quy trình khiếu nại và kỷ luật nhân viên.</li>
+<li>Hướng dẫn nhân viên hiểu điều khoản, hệ quả của thỏa thuận việc làm và chính sách, thủ tục.</li>
+<li>Giải quyết tranh chấp trong nội bộ, giám sát điều tra và kỷ luật lũy tiến.</li>
+<li>Đại diện chính cho lợi ích tổ chức khi làm việc với tổ chức lao động, ví dụ đàm phán hoặc giải quyết tranh chấp.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Dispute Resolution and Employee Discipline</p>
+<p>Proficiency indicators related to this section include:</p>
+<p>Advises managers on how to supervise difficult employees, handle disruptive behaviors and respond with the appropriate level of corrective action.</p>
+<p>Conducts investigations into employee misconduct and suggests disciplinary action when necessary.</p>
+<p>Manages employee grievance and discipline processes.</p>
+<p>Provides guidance to employees on the terms and implications of their employment agreement and the organization’s policies and procedures (examples include employee handbook, code of conduct).</p>
+<p>Resolves workplace labor disputes internally.</p>
+<p>Oversees employee investigations and progressive disciplinary actions.</p>
+<p>Serves as the primary representative of the organization’s interests in activities related to organized labor management (examples include negotiations, dispute resolution).</p>
+<p>Key concepts related to this section include:</p></div>
+</details>
+</article>
+<article class="page" id="pdf-257">
+<a class="page-number" href="#pdf-257">PDF 257</a>
+<div class="vi vi-text" lang="vi"><h3>Khái niệm chính</h3>
+<ul>
+<li>Phòng trả đũa qua chính sách mở cửa, giao tiếp cởi mở, chính sách chống trả đũa, bảo vệ người tố giác và lưu hồ sơ.</li>
+<li>Nguyên nhân, phòng ngừa và ứng phó với đình công, lockout và tẩy chay.</li>
+<li>Kỷ luật lũy tiến qua trao đổi, kế hoạch cải thiện hiệu suất, chấn chỉnh, cảnh báo miệng, hạ chức hoặc chấm dứt việc làm.</li>
+<li>Xử lý khiếu nại qua thủ tục, điều tra và kháng nghị.</li>
+<li>Điều tra nhất quán, lên kế hoạch phỏng vấn và viết báo cáo tóm tắt.</li>
+<li>Các phương thức giải quyết tranh chấp thay thế (ADR), ví dụ hòa giải và trọng tài, cùng ưu nhược điểm.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Approaches to retaliation prevention (examples include open- door policy; open communication; nonretaliation policy; whistleblower protection; documentation).</p>
+<p>Causes of (examples include unfair labor practices; economic grievances) and methods for preventing and addressing (examples include strike response plan; hiring temporary workers; protection of nonstriking employees; supply chain contingency plans) strikes, lockouts and boycotts</p>
+<p>Progressive disciplinary procedures and approaches (examples include counseling; performance improvement plan; corrective action; verbal warning; demotion; termination).</p>
+<p>Techniques for grievance and complaint resolution (examples include grievance procedure; investigation; appeal).</p>
+<p>Techniques for workplace investigations (examples include consistency; interview plan; summary report).</p>
+<p>Types of alternative dispute resolution (ADR) and their advantages and disadvantages (examples include mediation; arbitration).</p></div>
+</details>
+</article>
+<article class="page" id="pdf-258">
+<a class="page-number" href="#pdf-258">PDF 258</a>
+<div class="vi vi-text" lang="vi"><p>Khiếu nại tại nơi làm việc thường xuyên phát sinh. Khi nhân viên và quản lý không giải quyết được, có thể nộp khiếu nại chính thức và nhờ HR hỗ trợ. HR cần kỹ năng giao tiếp, giải quyết xung đột và hiểu điều tra, kỷ luật. Vụ việc đưa ra bên ngoài có thể cần làm việc với luật sư hoặc cơ quan nhà nước.</p>
+<h3>Competency Connection · Vận dụng năng lực</h3>
+<p>Vì nhóm HR nhỏ và thường quá tải, giám đốc phân quyền một số nhiệm vụ. Quản lý chương trình điều tra vụ việc có vẻ nhẹ. Giám đốc HR trực tiếp chỉ đạo vụ có khả năng tạo trách nhiệm đáng kể cho tổ chức.</p>
+<p>Do khối lượng công việc, ông cho quản lý chương trình điều tra cáo buộc kỳ thị chủng tộc vì tưởng dữ kiện dễ xác định. Ông không biết người được giao có động cơ riêng.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Dispute Resolution and Employee Discipline Complaints arise frequently in the workplace. When they cannot be resolved by employees and supervisors or managers, complaints may be formally lodged, and HR professionals are often called upon to assist with dispute resolution. This requires skills in communication and conflict resolution and knowledge of investigation practices and disciplinary systems. If complaints are filed outside the organization, it may also require interacting with third parties, such as lawyers or government agencies.</p>
+<p>Competency Connection Because an organization’s HR department is small and often overburdened, the HR director has supported decentralization of several tasks. One such task is investigations. If the issue seems minor, the investigation is handled by a program manager. If the investigation carries significant possible liability for the organization, however, the HR director leads it.</p>
+<p>In a recent incident, due to workload, the HR director allowed program management to investigate a claim of racial hostility/discrimination. The issue seemed clear-cut enough; the actions either happened or did not. However, what the HR director</p></div>
+</details>
+</article>
+<article class="page" id="pdf-259">
+<a class="page-number" href="#pdf-259">PDF 259</a>
+<div class="vi vi-text" lang="vi"><p>Quản lý chương trình nộp báo cáo sai. Dựa vào báo cáo, HR ủng hộ chấm dứt việc làm với nhân viên bị xem là hành xử không phù hợp và có thể kỳ thị. Khi yêu cầu hưởng bảo hiểm thất nghiệp bị từ chối, nhân viên liên hệ giám đốc HR và đưa bằng chứng báo cáo sai, việc chấm dứt thiếu công bằng.</p>
+<p>Giám đốc HR điều tra lại và xác nhận sự việc không như báo cáo. Nhân viên được đề nghị trở lại làm việc, người báo cáo gian dối bị chấm dứt việc làm, và HR rà soát chính sách với khả năng đưa điều tra về HR. Ethical Practice và Analytical Aptitude giúp HR giữ công bằng, khách quan khi quyết định có hệ quả nghiêm trọng.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>did not know is that the program manager had ulterior motives and the subsequent report to the HR director was not true.</p>
+<p>As a result of the program manager’s investigation report, the HR director supported the termination of what seemed to be an inappropriate, perhaps racist, employee. However, because the terminated employee’s unemployment insurance claim was denied, the employee contacted the HR director. The employee was able to provide proof that the program manager’s report was false and that the termination was unfair.</p>
+<p>The HR director then launched an investigation and concluded that the story, as presented by the program manager, was indeed not true. The terminated employee was offered an opportunity to reinstate. The program manager who lied was terminated. And HR is reviewing its investigation policies with the likely outcome of moving investigations back into the HR office.</p>
+<p>Termination is obviously a serious issue for an organization. HR professionals must demonstrate Ethical Practice and Analytical Aptitude to be fair and objective to all parties.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-260">
+<a class="page-number" href="#pdf-260">PDF 260</a>
+<div class="vi vi-text" lang="vi"><h3>Workplace Conflict · Xung đột nơi làm việc</h3>
+<p>HR có thể tham gia gián tiếp, đại diện tổ chức, hoặc trực tiếp giải quyết tranh chấp trong chính bộ phận. Xung đột giữa đồng nghiệp có thể do bất đồng công việc, khác biệt cá nhân hoặc hành vi xúc phạm. Quản lý giải quyết tại chỗ hoặc chuyển HR điều tra và xử lý.</p>
+<p>Nhân viên có thể khiếu nại về đối xử thiếu công bằng hoặc điều kiện không chấp nhận được. Người sử dụng lao động có thể phản ánh nhân viên không thực hiện nghĩa vụ, gây gián đoạn hoặc gây hại. Tại nơi có công đoàn, xử lý theo thủ tục trong thỏa ước. Ở nơi khác, HR thường tham gia sớm. Vụ tồn đọng có thể được đưa ra tòa hoặc cơ quan nhà nước.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Workplace Conflict Workplace conflicts can arise in a variety of forms and for a variety of reasons. HR may be an indirect participant, acting on behalf of the organization, or a direct participant, working to resolve disputes within the function itself.</p>
+<p>Employees may bring disputes with other employees to supervisors or managers for resolution—disputes that may be driven by different opinions about the work itself or personal differences or offensive behaviors. Some of these disputes may be successfully resolved by the supervisor or manager. Some, however, may be escalated to HR for investigation and action.</p>
+<p>Employees may make complaints about employers. Employees may charge that they are not being treated fairly or that work conditions are unacceptable. Employers may complain that employees are not fulfilling the terms of employment or have become disruptive and potentially harmful to other employees. In a unionized environment, these disputes are handled according to grievance procedures in the collective bargaining agreement. In nonunionized environments, HR is often involved in early responses to the dispute. Unresolved disputes may become complaints to third parties as employees seek resolution through litigation or complaints to government agencies.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-261">
+<a class="page-number" href="#pdf-261">PDF 261</a>
+<div class="vi vi-text" lang="vi"><p>HR vận dụng Communication, Relationship Management, trí tuệ cảm xúc và kỹ thuật giải quyết tranh chấp để điều tra và xử lý.</p>
+<h3>Disciplining Employees · Kỷ luật nhân viên</h3>
+<p>Kỷ luật có thể xử lý vi phạm giá trị tổ chức như quấy rối tình dục, phân biệt đối xử, đe dọa, hoặc vi phạm chuẩn mực địa phương ảnh hưởng môi trường làm việc. Disciplina trong tiếng Latin mang nghĩa chỉ dẫn hoặc kiến thức. Trọng tâm kỷ luật có thể là điều chỉnh hành vi. Nhân viên cần hiểu mình vi phạm gì, vì sao quy định có ý nghĩa, hành vi được mong đợi và hệ quả nếu tái diễn.</p>
+<p>Tổ chức toàn cầu cần kỷ luật kịp thời, đúng trọng tâm, nhất quán, tuân thủ luật và phù hợp văn hóa. Một số quản lý có thể muốn tránh đối đầu.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>HR professionals attempt to investigate and resolve these conflicts by using their Communication and Relationship Management competencies, their emotional intelligence, and their understanding of dispute resolution techniques.</p>
+<p>Disciplining Employees Disciplinary action may target violations of the organization’s values (examples include sexual harassment, discrimination, or threatening behavior) as well as violations of local norms and practices that threaten the harmony of the workplace. The word “discipline” comes from the Latin word “disciplina,” which originally meant “instruction” or “knowledge” rather than “punishment.” The emphasis in discipline may be seen then as corrective rather than punitive—focused on changing behavior rather than simply punishing it. However, employees must be clear about how they have failed to conform to the rules, why the rules are meaningful, what behavior will be expected in the future, and what consequences will occur if they repeat the behavior.</p>
+<p>Disciplinary systems in global organizations must produce prompt, focused, and consistent discipline that is delivered in a manner that is legally compliant and culturally sensitive. Few employers enjoy potentially confrontational situations, and, in certain cultures,</p></div>
+</details>
+</article>
+<article class="page" id="pdf-262">
+<a class="page-number" href="#pdf-262">PDF 262</a>
+<div class="vi vi-text" lang="vi"><p>Đi muộn, vắng mặt hoặc thiếu tôn trọng ảnh hưởng môi trường, năng suất và thương hiệu tuyển dụng. Áp dụng quy tắc thiếu nhất quán có thể làm mất niềm tin, gây tranh chấp về sa thải hoặc kéo theo hậu quả tài chính. Sự thiếu nhất quán dễ lộ ở tổ chức đa quốc gia.</p>
+<p>Tổ chức nên đối xử công bằng với mọi nhân viên và cho họ cơ hội giải trình. Bên sử dụng lao động cần có bằng chứng thuyết phục về lỗi hoặc sự sơ suất.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>managers may prefer to avoid these conflicts entirely. However, managers and supervisors must remember that:</p>
+<p>Infractions such as tardiness and absenteeism or disrespectful behavior to superiors and coworkers damage the work environment for all employees and harm the employer brand and workplace productivity.</p>
+<p>Failure to apply rules consistently to all employees may be grounds for a legal finding of unjust dismissal and trigger financial penalties. It will also undermine perceptions of the employer’s fairness and employees’ trust.</p>
+<p>Lack of consistency in discipline will become quickly apparent in a multinational organization with its global teams and assignees.</p>
+<p>Whether or not employees have defined legal rights guaranteed by a union contract, organizations should treat all their employees equitably and fairly. Disciplinary procedures should ensure that employees have the opportunity to explain and defend their actions against charges of violation or misconduct. It is a good business practice for an employer to do the following:</p>
+<p>Produce persuasive evidence of the employee’s culpability or negligence.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-263">
+<a class="page-number" href="#pdf-263">PDF 263</a>
+<div class="vi vi-text" lang="vi"><ul>
+<li>Cho nhân viên cơ hội công bằng để trình bày.</li>
+<li>Chọn mức xử lý tương xứng hành vi.</li>
+<li>Áp dụng nhất quán với vụ việc tương tự.</li>
+<li>Đưa các biện pháp kỷ luật nghiêm trọng qua HR để đối chiếu tiền lệ, thỏa thuận công đoàn, luật và chuẩn mực văn hóa.</li>
+</ul>
+<h3>Phòng ngừa tình huống kỷ luật</h3>
+<p>Định hướng hành vi ngay từ đầu để giảm nhu cầu kỷ luật. HR nên rà soát bộ quy tắc ứng xử trước khi triển khai để phát hiện rào cản và điều chỉnh môi trường, quy tắc hoặc kỳ vọng, nhất là khi áp dụng quy tắc trụ sở toàn cầu.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Give the employee a fair opportunity to present his or her side of the story.</p>
+<p>Determine a penalty appropriate for the given offense.</p>
+<p>Impose discipline that is consistent with the treatment that others have received for similar infractions.</p>
+<p>Incorporate HR review of all material/serious disciplinary actions to make sure that discipline is consistent with similar historical cases and that it does not violate union contracts, employment or other laws, or cultural norms.</p>
+<p>Preventing Disciplinary Situations The goal in disciplining employees is to avoid having to discipline employees in the first place. It makes more sense to shape behavior in the desired manner from the beginning and thus minimize the need for disciplinary action. The organization can take preventive measures such as the following:</p>
+<p>Review codes of conduct before implementing them. HR may be able to identify obstacles to compliance and adjust the work environment or the code/expectations in a proactive manner. This is especially important when applying a headquarters code to global operations.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-264">
+<a class="page-number" href="#pdf-264">PDF 264</a>
+<div class="vi vi-text" lang="vi"><ul>
+<li><strong>Nêu rõ kỳ vọng.</strong> Quản lý và nhân viên cần thống nhất việc phải làm và mức kết quả. Mô tả công việc phải đủ chi tiết.</li>
+<li><strong>Hành xử nhất quán.</strong> Dựa trên chính sách, thủ tục và nội quy, kể cả chuẩn được truyền qua làm gương hoặc đào tạo. Xem hồ sơ vụ tương tự.</li>
+<li><strong>Duy trì trao đổi hai chiều.</strong> Trao đổi có thể giúp tìm nguyên nhân và giải pháp, ví dụ khó khăn gia đình khiến nhân viên thường đi muộn.</li>
+<li><strong>Áp dụng chính sách mở cửa.</strong> Tạo điều kiện để nhân viên trao đổi lên cấp trên. Khác biệt văn hóa ảnh hưởng mức độ chủ động của nhân viên.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Set clear expectations. Employees and managers need to have the same expectations. Job descriptions need to contain enough detail so that the employee knows what he or she is supposed to do and the level at which he or she needs to perform.</p>
+<p>Behave consistently. Actions and decisions should be based on policies, procedures, and work rules. These may be written or expressed in other ways—for example, through management example or training. Managers and supervisors can review records of similar situations in the past.</p>
+<p>Establish a climate of communication. Establishing and supporting an ongoing climate of two-way communication between employee and supervisor is critical. Sometimes communication can lead to solutions. For example, a manager may learn that a repeatedly tardy employee has unusually heavy family obligations.</p>
+<p>Maintain an open-door policy. Bottom-to-top communication can be further enhanced through an open-door policy.</p>
+<p>Again, managers should be aware that cultural differences will affect the degree to which employees seek communication with superiors.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-265">
+<a class="page-number" href="#pdf-265">PDF 265</a>
+<div class="vi vi-text" lang="vi"><p>Sách dùng nguyên tắc employment at-will của Hoa Kỳ để minh họa ảnh hưởng của luật lên thực hành. Theo ví dụ, quản lý có thể được khuyến khích dùng quyền cân nhắc và xử lý nhất quán. Chính sách quá cứng có thể bị xem là có hàm ý hợp đồng và tạo ngoại lệ cho at-will. Ở nước khác, thông lệ trước đây có thể ảnh hưởng thỏa thuận sau này.</p>
+<h3>Providing Due Process · Bảo đảm thủ tục công bằng</h3>
+<p>Kỷ luật nhằm bảo vệ nguồn lực trước rủi ro như giảm năng suất hoặc chất lượng, tăng chi phí thiết bị và ảnh hưởng đồng nghiệp, đồng thời bảo đảm nhân viên được xử lý theo thủ tục công bằng. Đây là vấn đề công bằng, nhất quán, văn hóa và có thể có ý nghĩa pháp lý. Thiếu thủ tục phù hợp trong vụ không thuộc loại vi phạm nghiêm trọng có thể là căn cứ để nhân viên phản đối việc chấm dứt việc làm.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>In addition, employment law may influence practices. In the U.S., for example, because of the employment at-will principle (which states that employers can hire, fire, demote, or promote employees for any reason and that employees can quit a job at any time), managers and supervisors may be encouraged to use discretion (and consistent treatment) rather than rely on a highly specific and written policy. Policies dictating that all infractions will be dealt with in an identical manner could create the appearance of an implied contract and constitute an exception to employment at-will. In other countries, past practices may affect future agreements.</p>
+<p>Providing Due Process A disciplinary action is intended to protect the organization’s resources from risks posed by an employee’s actions—which can be lost productivity, low quality of products or services, higher equipment costs, and negative impacts on other employees—but to do so in a way that provides due process to the employee being disciplined.</p>
+<p>Providing due process is an issue of justice and consistency (and is therefore affected by the organization’s culture), but it may also be a legal issue. Failure to provide due process in any termination that does not involve a summary offense can be used in legal complaints by employees who charge that they have been unjustly terminated.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-266">
+<a class="page-number" href="#pdf-266">PDF 266</a>
+<div class="vi vi-text" lang="vi"><p>Summary offense là trường hợp không qua các bước cảnh báo thông thường. Khi điều tra và phiên xem xét xác nhận vi phạm, sách mô tả khả năng áp dụng chế tài hoặc chấm dứt ngay.</p>
+<figure id="exhibit-3-32"><figcaption>Bảng 3-32. Providing Due Process in Employee Discipline · Bảy tiêu chí về thủ tục công bằng</figcaption><div class="tw table-wrap" tabindex="0" role="region" aria-label="Bảng 3-32"><table><thead><tr><th scope="col">Tiêu chí</th><th scope="col">Nội dung</th></tr></thead><tbody><tr><td>1</td><td>Nhân viên biết kỳ vọng, quy trình và hệ quả nếu không đáp ứng.</td></tr><tr><td>2</td><td>Biện pháp kỷ luật nhất quán và có thể dự đoán.</td></tr><tr><td>3</td><td>Quyết định dựa trên bằng chứng thực tế.</td></tr><tr><td>4</td><td>Nhân viên được chất vấn bằng chứng và tự bảo vệ.</td></tr><tr><td>5</td><td>Nhân viên được kháng nghị quyết định kỷ luật.</td></tr><tr><td>6</td><td>Áp dụng quy trình kỷ luật mang tính xây dựng.</td></tr><tr><td>7</td><td>Xem xét hoàn cảnh của từng cá nhân.</td></tr></tbody></table></div></figure>
+<h3>Constructive Discipline · Kỷ luật mang tính xây dựng</h3>
+<p>Loại và mức xử lý tùy tính chất, tần suất. Một số hành vi nghiêm trọng có thể dẫn đến đình chỉ ngay trong khi điều tra và có thể chấm dứt việc làm, ví dụ đe dọa bạo lực trực tiếp đối với quản lý.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><pre tabindex="0">(A summary offense is not preceded by any of the usual warning
+steps in the discipline process. If the employee is found, after
+investigation and hearing, to have committed the offense, the
+employee is subject to immediate termination or sanction.)
+
+Exhibit 3-32 lists seven basic tests often used in judicial hearings to
+determine if an employee has been wrongfully disciplined or
+terminated.
+
+     Exhibit 3-32: Providing Due Process in Employee Discipline
+
+               Tests of Due Process in Disciplining Employees
+
+       An employee is informed of the     The employee has a right to
+       employer’s expectations and        question the evidence and defend
+       the process and consequences       himself or herself.
+       attached to failure to meet        The employee has a right to
+       those expectations.                appeal the disciplinary decision.
+       The disciplinary actions are       A constructive discipline process is
+       consistent and predictable.        used.
+       The employer’s decision is         The employee is considered as an
+       based on factual evidence.         individual.
+
+
+
+Constructive Discipline
+The type and severity of disciplinary action depend on the type and
+frequency of the offense. Some actions merit immediate dismissal.
+For example, if an employee were to threaten a supervisor physically
+or intimidate the supervisor with a weapon, the employee would</pre></div>
+</details>
+</article>
+<article class="page" id="pdf-267">
+<a class="page-number" href="#pdf-267">PDF 267</a>
+<div class="vi vi-text" lang="vi"><p>Constructive Discipline, còn gọi là Progressive Discipline (kỷ luật lũy tiến), là biện pháp chấn chỉnh tăng dần mức độ để định hướng hành vi. Sách liên hệ với lý thuyết củng cố của B. F. Skinner.</p>
+<ul>
+<li><strong>Positive punishment (thêm yêu cầu).</strong> Ví dụ yêu cầu hoàn thành kế hoạch cải thiện hiệu suất hoặc tham gia tư vấn quản lý cơn giận.</li>
+<li><strong>Negative punishment (bỏ đi một điều có giá trị).</strong> Ví dụ hoãn thăng tiến, rút cơ hội đào tạo hoặc đình chỉ không lương.</li>
+</ul>
+<p>Chọn biện pháp theo sự việc và tác động tới tổ chức, đồng nghiệp. Extinction là làm hành vi mất dần bằng cách không củng cố. Trong bối cảnh kỷ luật, sách cảnh báo bỏ qua hành vi có vấn đề có thể tạo rủi ro đạo đức và pháp lý.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>most likely be immediately suspended and possibly terminated, pending investigation. Other actions call for constructive discipline.</p>
+<p>Constructive discipline (also called progressive discipline) is a form of corrective action that implements increasingly severe penalties. It may involve punishment, but the punishment is intended to shape behavior rather than to inflict economic, psychological, or social pain. Constructive discipline applies B. F. Skinner’s reinforcement theory of human behavior. An employer can provide:</p>
+<p>Positive punishment or an added requirement—for example, an employee may be required to complete a performance improvement plan or attend counseling for anger management.</p>
+<p>Negative punishment or the removal of a valued stimulus—for example, withholding a promotion or training opportunity, imposing a suspension without pay.</p>
+<p>The choice of punishment must be based on the incident and its impact on the organization and other employees.</p>
+<p>There is another Skinnerian technique called extinction—eliminating a behavior by never rewarding it. In a workplace, ignoring a behavior is not a recommended solution to changing problematic conduct. It exposes an organization to significant ethical and legal risks.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-268">
+<a class="page-number" href="#pdf-268">PDF 268</a>
+<div class="vi vi-text" lang="vi"><p>Một số nơi có thể yêu cầu kỷ luật mang tính xây dựng. Nhân viên có thể được bồi thường hoặc đảo ngược biện pháp nếu việc xử lý không phù hợp chính sách, thỏa thuận hoặc quy định áp dụng. Cách tiếp cận này cũng giúp bảo vệ doanh nghiệp trước tranh chấp về xử lý tùy tiện và cho nhân viên cơ hội sửa hành vi.</p>
+<h3>Quy trình kỷ luật mang tính xây dựng</h3>
+<p>Bắt đầu bằng biện pháp nhẹ rồi tăng mức độ. Hệ thống có thể khác về số bước, cảnh báo miệng hoặc văn bản và thời gian tính tái phạm. Nhiều nơi đặt thời hạn, hết hạn không tái phạm thì quy trình kết thúc.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>In some countries, employers may be legally obligated to use constructive discipline, and employees who can show that their treatment did not conform to the employer’s policy, union agreements, and/or legal requirements for termination may be entitled to some form of redress (for example, compensation, reversal of punishments imposed by the employer).</p>
+<p>However, constructive discipline offers benefits beyond legal compliance. It can help defend the employer against costly civil suits charging unfair and capricious behavior. It can also give employees who offer value to the organization a second chance to align their behavior with the organization’s expectations. In this case, both the employer and the employee win.</p>
+<p>Constructive Discipline Process The constructive disciplinary action generally begins with the least severe response and moves to a more severe response. Systems may vary, however, in the number of steps or chances the employee receives, the use of written or verbal warnings (written documentation is valued in litigious cultures), and the time frame used to calculate the number of repeated infractions. For example, some organizations will set a time limit for a repeated infraction. If the employee does not commit an infraction again within this time period, the process is considered ended. Some systems count only a</p></div>
+</details>
+</article>
+<article class="page" id="pdf-269">
+<a class="page-number" href="#pdf-269">PDF 269</a>
+<div class="vi vi-text" lang="vi"><p>Một số hệ thống chỉ tính tái phạm cùng lỗi, số khác tính cả vi phạm nội quy khác. Có thể có cơ chế kháng nghị, ví dụ qua hội đồng đồng nghiệp. Khi quy định địa phương không ấn định quy trình, sách nêu trình tự điển hình:</p>
+<ol start="1">
+<li><strong>Trao đổi miệng, cùng xử lý vấn đề.</strong> Nói sớm để hiểu nhau, giảm căng thẳng và giải quyết trước khi trầm trọng.</li>
+<li><strong>Cảnh báo chính thức lần đầu.</strong> Bằng miệng hoặc văn bản theo quy định và thông lệ. Trao đổi riêng, nêu cụ thể vấn đề và cách sửa. Khiển trách công khai có thể làm người liên quan mất thể diện và giảm niềm tin vào quản lý.</li>
+</ol></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>repetition of the same infraction, while others may add any infraction against work rules to the disciplinary situation. Systems may also include some mechanism for employee appeal—for example, through a panel of peers.</p>
+<p>In an environment that does not legally stipulate a set procedure for discipline, the typical sequence of constructive disciplinary actions is as follows:</p>
+<p>1. Verbal counseling, problem-solving, and open dialogue. The mildest type of disciplinary action can increase understanding among everyone involved, reduce workplace tension, and open up communication. It is advisable to have the discussion as soon as possible after becoming aware of the problem. The goal is to resolve the problem before it worsens.</p>
+<p>2. First formal warning. An official, formal warning should first be made—orally or in writing, according to local business practices and legal requirements. Managers should set clear expectations for the employee’s behavior. Discussions should be held in private. A public reprimand, especially in certain cultures, embarrasses the employee and his or her coworkers. The manager often loses the trust and respect of all who observe the public reprimand. Managers need to be specific about the performance issue and what needs to be done to correct it.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-270">
+<a class="page-number" href="#pdf-270">PDF 270</a>
+<div class="vi vi-text" lang="vi"><ol start="3">
+<li><strong>Cảnh báo lần hai.</strong> Có thể áp dụng nếu hành vi chưa được sửa hoặc phát sinh vi phạm khác. Một số hệ thống bỏ bước này. Nếu lần đầu bằng miệng, lần hai có thể bằng văn bản. Nêu vấn đề và cách sửa khách quan, giữ giọng chuyên nghiệp, cân nhắc thời gian theo dõi đặc biệt. Lưu cảnh báo có chữ ký vào hồ sơ.</li>
+<li><strong>Cảnh báo cuối.</strong> Ghi thời hạn cải thiện và thời gian nghỉ hoặc đình chỉ nếu phù hợp quy định và thỏa ước, có hoặc không hưởng lương. Nêu rõ tiếp diễn có thể dẫn đến chấm dứt việc làm. Nhân viên ký xác nhận đã đọc và hiểu, kể cả khi không đồng ý.</li>
+<li><strong>Sa thải, hạ chức hoặc chấm dứt việc làm.</strong> Sa thải là biện pháp sau cùng cho tái phạm hoặc vi phạm nghiêm trọng.</li>
+</ol></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>3. Second warning. If the employee fails to correct the problematic behavior or commits another infraction, another warning may be issued. This is optional; some systems do not include a second warning. If the first warning was oral, the second warning may be in writing to document the disciplinary process. Both the problem and the needed correction should be described in specific, objective terms. The tone should be professional. If warranted, an employee may be put on probation. A copy of this written warning with the employee’s signature should be kept in the personnel files.</p>
+<p>4. Final warning. The final written warning should include a deadline for improvement and time off, if warranted. Disciplinary time off or suspension may be with or without pay. (Note that local law and collective bargaining agreements may restrict employers’ disciplinary options.) This final written warning should clearly state that continuation of the documented issue(s) will lead to termination. The employee should sign a form acknowledging that she or he has read and understands the terms of the written warning (even if she or he does not agree with them).</p>
+<p>5. Discharge, demotion, or termination. Discharge is the last resort, used for repeated occurrences or severe violations.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-271">
+<a class="page-number" href="#pdf-271">PDF 271</a>
+<div class="vi vi-text" lang="vi"><p>Khi hành vi đã cải thiện, quản lý kiểm tra sau vài tháng và thêm một lần sau đó để xác nhận cải thiện được duy trì, quản lý không trả đũa nhân viên và nhân viên không trả đũa đồng nghiệp.</p>
+<h3>Chấm dứt việc làm vì lý do kỷ luật</h3>
+<p>Chấm dứt ảnh hưởng nghiêm trọng tới nhân viên và tổ chức. Có thể làm giảm hòa khí, gắn kết, năng suất và dẫn đến kiện tụng dù xử lý cẩn trọng. Trì hoãn một quyết định cần thiết cũng mang rủi ro. Cần cân nhắc kỹ.</p>
+<figure id="exhibit-3-33"><figcaption>Bảng 3-33. Terminating Employment for Discipline Reasons · Chấm dứt việc làm vì lý do kỷ luật</figcaption><div class="tw table-wrap" tabindex="0" role="region" aria-label="Bảng 3-33"><table><thead><tr><th scope="col">Việc cần làm</th><th scope="col">Diễn giải</th></tr></thead><tbody><tr><td>Điều tra trước khi quyết định</td><td>Không chấm dứt ngay tại chỗ dù sự việc có vẻ đủ nghiêm trọng. Điều tra đầy đủ và khách quan. Có thể đình chỉ để tiếp tục xác minh, tùy mức nghiêm trọng.</td></tr><tr><td>Lập hồ sơ đầy đủ</td><td>Quản lý trực tiếp, trưởng bộ phận hoặc HR thường tham gia. Thu thập bằng chứng của cả hai phía.</td></tr><tr><td>Phỏng vấn nhân viên</td><td>Đặt câu hỏi để xác minh, tránh đối đầu hoặc buộc tội.</td></tr><tr><td>Xử lý kịp thời</td><td>Bắt đầu sớm, làm cẩn trọng và nhanh gọn, thông báo kết quả sớm.</td></tr><tr><td>Rà soát lần cuối</td><td>Kiểm tra phát hiện và khuyến nghị về tính đầy đủ, chính xác và nhất quán với tình huống tương tự.</td></tr><tr><td>Nêu rõ căn cứ</td><td>Xác định và diễn đạt lý do cụ thể, thường trao đổi miệng rồi ghi thành văn bản.</td></tr><tr><td>Thông báo trực tiếp khi có thể</td><td>Nêu quyết định và lý do. Chính sách cần làm rõ ai quyết định và cách thông báo.</td></tr><tr><td>Tham vấn và phê duyệt</td><td>Giám sát viên tham vấn HR về khả năng chấm dứt việc làm. Sách đề nghị cấp quản lý của giám sát viên phê duyệt.</td></tr><tr><td>Chuẩn bị cho phản ứng</td><td>Xem trước các phản ứng có thể xảy ra, ví dụ bạo lực, phá hoại hoặc trộm cắp.</td></tr></tbody></table></div></figure></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><pre tabindex="0">If the discipline process has been effective and the employee has
+changed the problematic behavior, managers should review the
+situation several months later and check that the improvement has
+continued and that there has been no retaliation of management
+against the employee or of the employee against other employees.
+The matter should be checked again after another few months. Only
+at that point can the matter be considered truly resolved.
+
+
+Terminating Employment for Disciplinary
+Reasons
+Termination has serious consequences for the employee but also for
+the organization. It can disrupt workplace harmony and damage
+engagement and productivity. It can also—even when handled well
+—lead to costly litigation. However, avoiding termination can
+introduce the same risks. This is a situation then that requires careful
+thought and judgment.
+
+Using the advice in Exhibit 3-33 can help HR professionals
+implement termination decisions more effectively.
+
+    Exhibit 3-33: Terminating Employment for Discipline Reasons
+
+               Terminating Employment for Discipline Reasons
+
+       Never summarily discharge. It is    Always conduct a “final filter”
+       prudent for an employer to never    review. Review the investigator’s
+       terminate on the spot even if the   findings and recommendations to
+       employee has seemingly made a       determine if they are complete,</pre></div>
+</details>
+</article>
+<article class="page" id="pdf-272">
+<a class="page-number" href="#pdf-272">PDF 272</a>
+<div class="vi vi-text" lang="vi"><p>Bảng 3-33 ở trang trước ghép toàn bộ hướng dẫn, gồm điều tra, rà soát cuối, thông báo và chuẩn bị cho phản ứng có thể xảy ra.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><pre tabindex="0">         Terminating Employment for Discipline Reasons
+
+dischargeable offense. First        accurate, etc., before making a
+complete a thorough and             final decision. Make sure that
+objective investigation.            recommendations are consistent
+Depending upon the seriousness      with previous similar situations.
+of the investigation, the           Pinpoint the basis of the
+employee may be “suspended          discharge. The discharge
+subject to discharge pending        reason(s) must be carefully
+further investigation.”             identified and articulated. Most
+Make sure your investigation is     employers orally communicate
+thorough, complete, and well        this information and then
+documented. The employee’s          document it in writing.
+supervisor and department           Whenever possible, inform the
+manager and/or human                employee in person of the
+resources staff are normally        decision to terminate and the
+involved. Collect evidence on       reason. An organization should
+both sides.                         have a clear policy on who
+Conduct employee interviews.        makes the decision to terminate
+During interviews with the          and how an employee is
+employee, the approach should       informed of the decision.
+be investigative, not adversarial   Supervisors should consult with
+or accusatory.                      HR about any potential
+Do not delay. Investigations        termination. It is advisable that
+should begin as soon as             the supervisor’s manager
+possible, be conducted              approve the termination.
+deliberately but with dispatch,     Be alert to possible reactions.
+and the results communicated to     Plan for possible employee
+the employee as soon as             reactions, such as violence,
+possible.                           vandalism, or theft.</pre></div>
+</details>
+</article>
+<article class="page" id="pdf-273">
+<a class="page-number" href="#pdf-273">PDF 273</a>
+<div class="vi vi-text" lang="vi"><h3>Vai trò HR trong kỷ luật</h3>
+<p>HR giúp chính sách có cơ sở, tuân thủ và phù hợp văn hóa. Nhân viên cần hiểu nội quy và kỳ vọng. Quản lý cần được đào tạo để xử lý kỷ luật công bằng, nhất quán và có hiệu quả.</p>
+<ul>
+<li>Bảo đảm quy tắc ứng xử phản ánh giá trị, phù hợp luật áp dụng và được phổ biến đầy đủ.</li>
+<li>Cùng HR địa phương nhận diện các điểm cần điều chỉnh vì luật hoặc tập quán.</li>
+<li>Đào tạo quản lý, giám sát về biện pháp phù hợp và áp dụng công bằng.</li>
+<li>Theo dõi việc tuân thủ chính sách và thực hành tại địa phương.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>HR’s Role in the Disciplinary Process HR must ensure that policies on discipline are legally compliant, defensible, and culturally sensitive. In addition, HR professionals can take steps to ensure that employees understand work rules and expectations and that managers and supervisors are properly trained to deliver discipline in a manner that is organizationally and individually effective.</p>
+<p>To fulfill this responsibility, HR can:</p>
+<p>Ensure that the organization’s code of conduct reflects the organization’s values and complies with applicable laws and that the code is publicized adequately throughout the organization.</p>
+<p>Involve local HR in identifying local issues to be addressed in the code because of local laws or customs.</p>
+<p>Ensure training of all managers and supervisors—the key players in ensuring effective, appropriate, fair, and consistent discipline.</p>
+<p>Monitor compliance with policy and local practices.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-274">
+<a class="page-number" href="#pdf-274">PDF 274</a>
+<div class="vi vi-text" lang="vi"><h3>Dispute Resolution · Giải quyết tranh chấp</h3>
+<p>Giải quyết xung đột là hoạt động có rủi ro. Sách khuyến khích chuyên viên học sâu kỹ thuật quản lý xung đột và thực hành trong bối cảnh ít rủi ro.</p>
+<p>Bước đầu thường là trao đổi không chính thức giữa nhân viên và quản lý trực tiếp. Quản lý lắng nghe, đặt câu hỏi để hiểu đầy đủ và cho thấy phản ánh được coi trọng. Nếu tìm được giải pháp, làm rõ điểm chính và xác nhận sự đồng ý. Nếu chưa thể giải quyết, nêu bước tiếp theo như điều tra thêm và cam kết hẹn lại.</p>
+<p>Nếu cấp đầu tiên không giải quyết được, chuyển sang cuộc họp chính thức hơn với quản lý cấp cao hoặc cơ chế nội bộ như hội đồng đồng nghiệp. Họp riêng và bảo mật, tập trung trình bày, xác minh dữ kiện, có thể qua nhân chứng.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Dispute Resolution Conflict resolution is a high-risk activity, and the following information is not intended to make HR professionals expert in this skill. Practitioners are advised to seek opportunities to deepen their understanding of conflict management techniques and to practice them in low-risk settings.</p>
+<p>The first stage of dispute resolution is usually an informal meeting of the employee or employees with their immediate manager. It is important that the manager listen carefully and ask questions so that the manager fully understands the issue. This is necessary to resolve the dispute, but it also signals to the employee that the complaint is being taken seriously. If a resolution can be reached, the manager clarifies key points and gains the employee’s agreement. If the matter cannot be resolved immediately, the manager explains the next steps—for example, plans to investigate the complaint further—and commits to meeting again.</p>
+<p>If the dispute cannot be resolved at this first level, it is escalated to a more formal meeting, perhaps with a higher level of management or an internal dispute resolution body such as a panel of peers. The meeting should be private and confidential. It focuses on presenting and confirming facts (perhaps through witnesses). The meeting may</p></div>
+</details>
+</article>
+<article class="page" id="pdf-275">
+<a class="page-number" href="#pdf-275">PDF 275</a>
+<div class="vi vi-text" lang="vi"><p>Cuộc họp có thể kết thúc bằng giải pháp, cam kết điều tra thêm hoặc chuyển sang cơ chế khác. Các bên cam kết lắng nghe, quản lý cảm xúc, thống nhất mục tiêu, tập trung vào vấn đề và dữ kiện, xem các góc nhìn, cùng tìm phương án và thống nhất bước tiếp theo.</p>
+<p>Cuối quy trình, thông báo kết quả điều tra và quyết định cho nhân viên. Nếu họ chưa hài lòng, vụ việc có thể chuyển cấp cao hơn hoặc bên thứ ba trung lập.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>conclude with a resolution or with a commitment to further investigation or additional dispute resolution processes.</p>
+<p>All those involved commit to:</p>
+<p>Listening.</p>
+<p>Managing their own emotions.</p>
+<p>Agreeing on goals.</p>
+<p>Focusing on issues and facts rather than personalities.</p>
+<p>Considering all perspectives.</p>
+<p>Engaging in problem solving and exploring alternative solutions together.</p>
+<p>Reaching agreement on next steps.</p>
+<p>The final step in this process is to communicate to the employee the results of any investigation and management’s decision. If the employee is not satisfied with the outcome, the dispute may be escalated to the next level of management or to dispute resolution by a neutral third party.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-276">
+<a class="page-number" href="#pdf-276">PDF 276</a>
+<div class="vi vi-text" lang="vi"><h3>Workplace Retaliation · Trả đũa tại nơi làm việc</h3>
+<p>Trả đũa xảy ra khi người sử dụng lao động, cơ quan việc làm hoặc tổ chức lao động có hành động bất lợi đối với nhân viên, thường sau xung đột hoặc khiếu nại. Trong một số trường hợp, đó có thể là phân biệt đối xử trái luật. Xử lý tốt cần theo dõi để giảm khả năng trả đũa và tranh chấp tiếp theo.</p>
+<ul>
+<li><strong>Ban hành và phổ biến chính sách chống trả đũa.</strong> Có thể dẫn chiếu từ chính sách chống phân biệt đối xử và chống quấy rối. Một chính sách riêng có thể rõ hơn. Nêu việc không dung thứ trả đũa người phản đối phân biệt, quấy rối hoặc tham gia thủ tục khiếu nại.</li>
+<li><strong>Chỉ rõ cách báo cáo.</strong> Nêu đầu mối, ví dụ cấp quản lý trong tuyến báo cáo hoặc HR.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Workplace Retaliation Retaliation in the workplace occurs when an employer, employment agency, or labor organization takes an adverse action against an employee—often as a result of a conflict or complaint. In some cases, retaliation may be a form of unlawful discrimination. Good follow-through in managing conflicts and complaints involves taking steps to prevent or reduce the likelihood of a retaliation charge or lawsuit.</p>
+<p>To prevent retaliation, employers should take the following steps:</p>
+<p>Adopt and disseminate a strong antiretaliation policy. While this policy can be referenced in the organization’s antidiscrimination and antiharassment policies, a separate antiretaliation policy may be more effective. It should make clear that the organization will not tolerate retaliatory conduct, including such conduct based on an employee’s opposition to job discrimination or harassment or participation in discrimination complaint proceedings.</p>
+<p>Inform employees about the process for reporting alleged retaliation. The organization’s antiretaliation policy should state to whom employees report retaliation. For example, employees could be instructed to go to anyone in their chain of command or the organization’s HR office.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-277">
+<a class="page-number" href="#pdf-277">PDF 277</a>
+<div class="vi vi-text" lang="vi"><ul>
+<li><strong>Đào tạo quản lý.</strong> Người bị cáo buộc có thể phản ứng tiêu cực với người khiếu nại hoặc nhân chứng. Giúp quản lý hiểu cách phản ứng phù hợp với hoạt động được bảo vệ.</li>
+<li><strong>Nhắc giám sát viên về chính sách.</strong> Họ phải hiểu rằng trả đũa người khiếu nại hoặc người cung cấp thông tin có thể dẫn tới kỷ luật.</li>
+<li><strong>Theo dõi cách đối xử.</strong> Giám sát tình hình người khiếu nại và nhân chứng. Rà soát kỹ đề xuất bất lợi để xác định có lý do chính đáng.</li>
+<li><strong>Điều tra và chấn chỉnh kịp thời.</strong> Xử lý hành vi ngay cả khi chưa đến mức vi phạm pháp luật để tránh leo thang.</li>
+</ul></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Train managers on retaliation. Individuals accused of discrimination or other unlawful behavior may lash out at the accuser or witnesses. Managers should be trained on acceptable and unacceptable responses to protected activity under the antidiscrimination laws.</p>
+<p>Remind supervisors of the organization’s policy. Make sure that supervisors understand the organization’s policy prohibiting retaliation against complainants or witnesses. Inform supervisors that they will be subject to disciplinary action if they retaliate against individuals who make a complaint against them or who provide information related to a complaint.</p>
+<p>Monitor the treatment of employees. Monitor the treatment of employees who have made complaints or who have provided information related to complaints to ensure that they are not subjected to retaliation. Carefully scrutinize any proposed adverse action against a complainant or witness to ensure that it is based on a legitimate and not retaliatory reason.</p>
+<p>Investigate allegations and take corrective action if necessary. Investigate allegations of retaliation and take prompt corrective action when retaliation occurs. Retaliation should be stopped even if it is not significant enough to violate federal or local law to prevent it from escalating to those levels.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-278">
+<a class="page-number" href="#pdf-278">PDF 278</a>
+<div class="vi vi-text" lang="vi"><p>HR cần hiểu hành vi được pháp luật địa phương bảo vệ trước kỷ luật và giúp quản lý nhận biết. Sách nêu ví dụ luật an toàn lao động có thể bảo vệ quyền từ chối làm việc trong điều kiện không an toàn hoặc báo cáo tình trạng đó. Whistleblowing (tố giác) có thể bị nhìn nhận là thiếu trung thành trong một số nền văn hóa, trong khi một số nơi bảo vệ người báo cáo khỏi việc bị chấm dứt vì chính hoạt động đó. Chính sách chống trả đũa cần phản ánh các trường hợp này.</p>
+<h3>Conducting Investigations · Tiến hành điều tra</h3>
+<p>HR có thể trực tiếp điều tra khiếu nại dẫn đến kỷ luật hoặc sa thải, hoặc bảo đảm điều tra nhất quán, công bằng, đầy đủ và phù hợp văn hóa.</p>
+<figure id="exhibit-3-34"><figcaption>Bảng 3-34. Conducting an Investigation · Chín bước điều tra</figcaption><div class="tw table-wrap" tabindex="0" role="region" aria-label="Bảng 3-34"><table><thead><tr><th scope="col">Bước</th><th scope="col">Hành động</th></tr></thead><tbody><tr><td>1. Bảo mật</td><td>Giải thích rằng thông tin được giữ kín trong phạm vi có thể khi điều tra.</td></tr><tr><td>2. Bảo vệ tạm thời</td><td>Ngăn tiếp diễn quấy rối hoặc trả đũa. Có thể cần đổi lịch tự nguyện, nghỉ hoặc chuyển vị trí.</td></tr><tr><td>3. Chọn người điều tra</td><td>Cần khách quan, có kinh nghiệm và hiểu quy định, giao tiếp tốt, kín đáo, quan sát và chú ý chi tiết. Có thể dùng người trong hoặc ngoài tổ chức, hoặc nhóm phối hợp tốt với kỹ năng đa dạng.</td></tr><tr><td>4. Lập kế hoạch</td><td>Lên phương án thu thập chứng cứ và phỏng vấn.</td></tr><tr><td>5. Soạn câu hỏi</td><td>Khuyến khích trao đổi và tập trung điểm trọng yếu.</td></tr><tr><td>6. Phỏng vấn</td><td>Giữ khách quan, tránh nêu ý kiến cá nhân, ghi lại quan sát và hỏi tiếp để thu bằng chứng.</td></tr><tr><td>7. Đề xuất quyết định</td><td>Sau khi thu thập đầy đủ, kiến nghị hành động dựa trên bằng chứng và chính sách, quy trình.</td></tr><tr><td>8. Kết thúc điều tra</td><td>Thông báo quyết định cho hai bên. Bảo đảm người báo cáo có thể trở lại làm việc thoải mái. Chấn chỉnh hành vi, phòng tái diễn, xem xét bồi thường, sửa chính sách và đào tạo khi phù hợp.</td></tr><tr><td>9. Lập bản tóm tắt</td><td>Ghi lại việc đã làm và thông tin thu được, viện dẫn chính sách, nêu kết luận và hành động của bên sử dụng lao động.</td></tr></tbody></table></div></figure></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><pre tabindex="0">HR must be aware of certain workplace behaviors that are protected
+from disciplinary action by local law and make sure that managers
+and supervisors are aware of these exceptions. For example, many
+occupational health and safety laws specify that employees may not
+be disciplined for refusing to work under unsafe conditions or for
+reporting these conditions—referred to as whistleblowing.
+Whistleblowing may be seen as disloyalty meriting discharge in
+some cultures, but in some countries whistleblowers are protected
+against dismissal that is directly related to the whistleblowing activity.
+This should be recognized in any antiretaliation policy.
+
+
+
+Conducting Investigations
+HR may be responsible for conducting investigations of employee
+complaints that may result in discipline or discharge, or HR may be
+responsible for making sure that investigations are consistent, fair,
+thorough, and culturally appropriate. To conduct effective
+investigations, HR professionals should consider the steps described
+in Exhibit 3-34.
+
+               Exhibit 3-34: Conducting an Investigation
+
+   Step                                    Action
+
+     1    Ensure confidentiality. The employer should explain to those
+          involved in the complaint that all information will be kept confidential
+          to the extent possible in an investigation.</pre></div>
+</details>
+</article>
+<article class="page" id="pdf-279">
+<a class="page-number" href="#pdf-279">PDF 279</a>
+<div class="vi vi-text" lang="vi"><p>Bảng 3-34 ở trang trước trình bày liền mạch chín bước, từ giữ bí mật, bảo vệ tạm thời tới kết luận và lưu báo cáo.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><pre tabindex="0">Step                                       Action
+
+ 2     Provide protection. Provide interim protection against continued
+       harassment or retaliation. This may require voluntary changes of
+       schedule, leaves, or transfers.
+ 3     Select the investigator. This individual should be able to work
+       objectively and should have experience in investigation and
+       knowledge of the law in this area. The investigator should
+       communicate well, be observant and discreet, and pay attention to
+       details. Investigators may be internal or external to the organization. A
+       team with diverse skills and background may be used if their activities
+       are well coordinated.
+ 4     Create a plan. Develop a plan for gathering evidence and conducting
+       interviews.
+ 5     Develop interview questions. Questions should be designed to
+       encourage communication and focus on critical points.
+ 6     Conduct interviews. The investigator should never offer opinions
+       and should maintain objectivity. Observations should be recorded.
+       Follow-up questions will be important in gathering evidence.
+ 7     Make a decision. After a thorough gathering of evidence, the
+       investigator recommends action based on the evidence and the
+       organization’s policies and processes.
+ 8     Close the investigation. Communicate the decision to the
+       complainant and the accused. Make sure that the complainant feels
+       comfortable about returning to work. Take necessary steps, which
+       may include correcting the behavior and making sure that it does not
+       recur, providing damages to the complainant if appropriate, and
+       changing policies and training as needed to prevent recurrence.
+ 9     Develop written summary of investigation results. The report
+       should document both what investigatory actions were taken and
+       what information was collected. Relevant policies should be cited.
+       Conclusions should be described as well as employer actions taken
+       as a result of the investigation.</pre></div>
+</details>
+</article>
+<article class="page" id="pdf-280">
+<a class="page-number" href="#pdf-280">PDF 280</a>
+<div class="vi vi-text" lang="vi"><p>Điều tra nhất quán và hiệu quả có thể giảm tranh chấp tốn kém và tạo môi trường tích cực, củng cố thương hiệu tuyển dụng.</p>
+<h3>Alternative Dispute Resolution · Giải quyết tranh chấp thay thế</h3>
+<p>ADR sử dụng người trung gian để hỗ trợ giải quyết. Mức độ trung lập, chính thức và phức tạp có thể thay đổi. Trong một số nền văn hóa châu Á, người trung gian có thể quen biết cả hai bên để lắng nghe và tạo đồng thuận. Bối cảnh khác có thể chọn người không quen bên nào.</p>
+<p>Cách đơn giản gồm chính sách mở cửa, hội đồng cấp trên được tin cậy hoặc hội đồng đồng nghiệp. Ombudsperson (đầu mối trung lập) có thể thu thập bằng chứng và trình quản lý. Các hình thức phức tạp hơn gồm hòa giải chính thức để tìm điểm chung và trọng tài để đưa ra quyết định theo cơ chế các bên đã chấp nhận.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>The consistency and effectiveness of investigations may help protect the organization from costly employee litigation or actions by local governments but also contributes to a more positive workplace and a stronger employee brand.</p>
+<p>Third-Party or Alternative Dispute Resolution Third-party resolution, also referred to as alternative dispute resolution (ADR) in some countries, uses an intermediary to create solutions and dispel conflict. This method can have varying degrees of neutrality and formality as well as complexity. In some Asian cultures, an intermediary may be chosen who knows both parties well, can hear both sides, and can gain agreement on a solution, while in other cultures the intermediary is not familiar with either party.</p>
+<p>The simplest forms of ADR could include an open-door policy (in which a superior helps resolve a conflict without potential repercussions for the employee), a panel of trusted and respected superiors, or a panel of peers. An ombudsperson system can help start the process: A designated person gathers evidence and brings the complaint to management for action. More complex processes are formal mediation, which uses an outside expert in negotiation to help sides find common ground, and arbitration, in which both sides agree to abide by the decision of an arbitrator.</p></div>
+</details>
+</article>
+<article class="page" id="pdf-281">
+<a class="page-number" href="#pdf-281">PDF 281</a>
+<div class="vi vi-text" lang="vi"><figure id="exhibit-3-35"><figcaption>Bảng 3-35. Forms of ADR · Các hình thức ADR</figcaption><div class="tw table-wrap" tabindex="0" role="region" aria-label="Bảng 3-35"><table><thead><tr><th scope="col">Hình thức</th><th scope="col">Cách thực hiện</th></tr></thead><tbody><tr><td>Open-door policy (Chính sách mở cửa)</td><td>Khuyến khích nhân viên gặp quản lý trực tiếp hoặc cấp khác trong tuyến báo cáo để xử lý sớm vấn đề.</td></tr><tr><td>Ombudsperson (Đầu mối trung lập)</td><td>Người trong hoặc ngoài doanh nghiệp xác minh bảo mật, hỗ trợ hòa giải, có thể nêu ý kiến và chuyển quản lý. Thường không có quyền chốt khiếu nại, nhưng có thể chuyển tiếp sang cơ chế ADR khác.</td></tr><tr><td>Single designated officer (Đầu mối được chỉ định)</td><td>Lãnh đạo chọn người tiến hành điều tra và giải quyết. Uy tín người này có thể phụ thuộc vào uy tín lãnh đạo.</td></tr><tr><td>Chosen officer (Người do nhân viên lựa chọn)</td><td>Cho nhân viên chọn người phân xử từ một nhóm để tăng cảm giác chủ động.</td></tr><tr><td>Peer review (Hội đồng đồng nghiệp)</td><td>Đồng nghiệp hoặc đồng nghiệp và quản lý được đào tạo để xem xét khiếu nại, có thể do HR chủ trì. Hội đồng có thể đề xuất thay đổi chính sách và đôi khi chỉ xử lý đình chỉ hoặc sa thải.</td></tr><tr><td>Mediation (Hòa giải)</td><td>Người trung lập giúp hai bên đánh giá điểm mạnh, yếu và thương lượng thỏa thuận tự nguyện. Hòa giải viên điều phối, hai bên tự quyết định có chấp nhận hay không.</td></tr><tr><td>Arbitration (Trọng tài)</td><td>Một hoặc nhiều trọng tài độc lập nghe hai bên và quyết định. Có thể mang tính ràng buộc theo thỏa thuận hoặc cho phép các bên tìm cơ chế khác, kể cả kiện tụng.</td></tr></tbody></table></div></figure></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><pre tabindex="0">Exhibit 3-35 lists the range of ADR options that are available to
+organizations.
+
+                       Exhibit 3-35: Forms of ADR
+
+    ADR Option                             Description
+
+  Open-door        Encourages employees to meet with an immediate
+  policy           supervisor or manager to discuss workplace problems; in
+                   some environments, it allows employees to approach
+                   anyone in the chain of command. An open-door policy
+                   might be seen as preemptive or preventive ADR.
+  Ombudsperson     Designates a neutral third party (from either inside or
+                   outside the organization) to investigate employee
+                   complaints confidentially and help mediate disputes. The
+                   ombudsperson may draw an opinion and may bring the
+                   dispute before management but is usually not empowered
+                   to settle grievances. The ombudsperson may advance
+                   unresolved disputes to other forms of ADR.
+  Single           Identifies a specific individual chosen by senior
+  designated       management to conduct investigations and dispute
+  officer          resolution. The credibility of this individual may depend on
+                   the credibility of management.
+  Chosen officer   Permits an employee to select an arbitrator from a group of
+                   individuals. This allows employees to feel some control over
+                   their futures.
+  Peer review      Establishes a panel of employees (or employees and
+                   managers) trained to work together to hear and resolve
+                   employee complaints. The panel may be led by an HR
+                   professional. It may not change organization policy but
+                   sometimes may recommend changes to policy. Peer review
+                   is sometimes limited to suspensions and discharges.
+  Mediation*       Uses a neutral third person trained in mediation techniques
+                   to help both sides assess the strengths and weaknesses of</pre></div>
+</details>
+</article>
+<article class="page" id="pdf-282">
+<a class="page-number" href="#pdf-282">PDF 282</a>
+<div class="vi vi-text" lang="vi"><p>Một số bên sử dụng lao động yêu cầu đồng ý bằng văn bản sử dụng hòa giải hoặc trọng tài như điều kiện việc làm trước khi cần ADR. Mức độ hợp pháp hoặc phù hợp văn hóa thay đổi theo nước. Sách đề nghị phối hợp cố vấn pháp lý và chuyên gia địa phương khi xây dựng chính sách.</p>
+<p>Nếu thỏa ước lao động tập thể đã quy định phương thức giải quyết tranh chấp, HR, quản lý và giám sát cần áp dụng đúng quy trình được nêu trong thỏa ước.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><pre tabindex="0">    ADR Option                                Description
+
+                     their positions. The goal is to negotiate a mutually
+                     acceptable, voluntary settlement. The mediator acts more
+                     as a facilitator of agreement than as a judge making a
+                     decision. A settlement cannot be imposed on either side.
+  Arbitration*       Submits disputes to one or more impartial persons who
+                     listen to both sides and make a final determination.
+                     Arbitration may be binding (parties agree to be bound by
+                     the arbitrator’s decision) or nonbinding (parties may seek
+                     other means of resolution, including litigation).
+  *Some employers require that employees agree in writing to using mediation or
+  arbitration as a condition of employment, before the need for ADR arises.
+
+Not all of the ADR options listed are legal or culturally acceptable in
+every country. It may be helpful in some instances to work with legal
+counsel and local experts to develop dispute resolution policies.
+
+
+
+       Key Content
+       HR practitioners should remember that methods of
+       dispute resolution (such as formal grievance
+       procedures) may be defined in collective bargaining
+       agreements. In these cases, HR, managers, and
+       supervisors must apply the grievance process as it is
+       defined in the labor contract.</pre></div>
+</details>
+</article>
+<article class="page" id="pdf-283">
+<a class="page-number" href="#pdf-283">PDF 283</a>
+<div class="vi vi-text" lang="vi"><h3>Handling Grievances · Xử lý khiếu nại theo thỏa ước</h3>
+<p>Thỏa ước thường có thủ tục khiếu nại chính thức để xử lý bất đồng về cách hiểu và áp dụng trong thời gian hiệu lực.</p>
+<p>Nhiều vụ phát sinh vì thỏa ước chưa quy định cụ thể hoặc chính sách bị hiểu, truyền đạt sai. Quản lý và đại diện công đoàn nên nhận diện sớm vấn đề, nắm toàn bộ thỏa ước, thông lệ cũ và biên bản ghi nhớ địa phương, đồng thời hiểu nhân viên và khó khăn của họ.</p>
+<p>Khiếu nại có thể do nghi vi phạm điều khoản, hoặc do cảm nhận bị đối xử bất công về kỷ luật, quyền lợi theo thâm niên hoặc phân biệt đối xử, ví dụ bị quản lý bắt nạt.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>Handling Grievances A contract almost always includes a formal grievance procedure. This process provides an orderly way to resolve the inevitable differences of opinion in regard to the union contract that develop during the life of the agreement.</p>
+<p>Keep in mind that many union grievances arise when contracts have not addressed issues specifically or when one or both sides have misunderstood or miscommunicated policies. To avoid grievances of this sort, both management and union representatives should evaluate the workplace for potential problems and address these issues before they become problems, know the labor agreement in its entirety, including past practices and local memoranda of understanding, and know the employees and their problems.</p>
+<p>Some grievances address possible violations of the terms of the contract, but many result from perceived unfair treatment of an employee by management with regard to disciplinary actions, privileges associated with seniority, or unfair and discriminatory treatment (for example, bullying by a supervisor).</p>
+<p>The Grievance Process The employee grievance process involves several steps. Although the process may vary somewhat from contract to contract and from</p></div>
+</details>
+</article>
+<article class="page" id="pdf-284">
+<a class="page-number" href="#pdf-284">PDF 284</a>
+<div class="vi vi-text" lang="vi"><h3>Các cấp xử lý khiếu nại</h3>
+<ol start="1">
+<li><strong>Quản lý trực tiếp.</strong> Nhân viên thấy bị đối xử sai hoặc quyền theo thỏa ước bị vi phạm có thể khiếu nại miệng hoặc bằng văn bản, thường bằng văn bản. Quản lý xác minh lý do và phối hợp đại diện công đoàn. Nếu đại diện đồng ý không có căn cứ khiếu nại, quy trình kết thúc.</li>
+<li><strong>Cấp tiếp theo.</strong> Nếu không xử lý được, hồ sơ chính thức chuyển cho cấp quản lý kế tiếp và cán bộ công đoàn cao hơn. Nhân viên thường được công đoàn đại diện để trao đổi cởi mở. Hai bên cần ghi đầy đủ sự kiện và lập trường.</li>
+<li><strong>Quản lý cấp cao.</strong> Nếu hết thời hạn trong thỏa ước mà chưa giải quyết, chuyển lên cấp cao hơn, với thành viên ban khiếu nại hoặc đại diện cấp cao của công đoàn.</li>
+</ol></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><p>country to country, the following represents the general steps.</p>
+<p>Immediate supervisor. Employees who feel mistreated or think that their contract rights have been violated file a grievance with the immediate supervisor. At this point, the filing of the grievance may be written or oral; most grievances are written. The supervisor must attempt to accurately determine the reason for the grievance and try to solve the problem. Supervisors and union representatives or stewards can work together to solve the problem. If the union representative agrees that no valid grievance has occurred, the process ends.</p>
+<p>Next level. If the employee, supervisor, and union representative cannot solve the problem together, the formal written grievance proceeds to the next level in the hierarchy— the intermediate supervisor, department head, or unit manager and a higher-level union official. To promote free discussion, the employee with the grievance is usually not present and is represented by the union. It is, therefore, important for both sides to fully document their facts and their positions.</p>
+<p>Higher-level management. If the grievance is not resolved within the time period set under the union contract, it usually goes to the next level, where, on the union side, a member of the grievance committee or a representative from the union</p></div>
+</details>
+</article>
+<article class="page" id="pdf-285">
+<a class="page-number" href="#pdf-285">PDF 285</a>
+<div class="vi vi-text" lang="vi"><p>Tùy tổ chức, cấp cao nhất có thể là quản lý địa phương hoặc lãnh đạo toàn tổ chức. Nếu hết thời hạn mà vụ việc vẫn tồn đọng, chuyển giai đoạn cuối.</p>
+<ol start="4">
+<li><strong>Bên thứ ba quyết định.</strong> Có thể mời trọng tài độc lập. Đại diện cấp cao của bên sử dụng lao động có thể là phó chủ tịch HR hoặc cố vấn pháp lý. Công đoàn có thể cử chủ tịch địa phương, đại diện quốc gia hoặc cố vấn pháp lý.</li>
+</ol>
+<figure id="exhibit-3-36"><figcaption>Bảng 3-36. Guidelines on Handling Grievances · Hướng dẫn xử lý khiếu nại</figcaption><div class="tw table-wrap" tabindex="0" role="region" aria-label="Bảng 3-36"><table><thead><tr><th scope="col">Nên làm</th><th scope="col">Cần tránh</th></tr></thead><tbody><tr><td>Điều tra mỗi vụ như thể có thể ra trọng tài. Yêu cầu công đoàn nêu điều khoản bị cho là vi phạm. Tuân thủ thời hạn theo thỏa ước.</td><td>Không thỏa thuận riêng trái thỏa ước hoặc loại đại diện công đoàn. Không trì hoãn biện pháp khắc phục khi lỗi thuộc bên sử dụng lao động.</td></tr><tr><td>Đến nơi xảy ra vụ việc, xác định nhân chứng, kiểm tra hồ sơ nhân sự và hồ sơ khiếu nại trước đây.</td><td>Không mặc nhiên thừa nhận thông lệ cũ có giá trị ràng buộc hoặc từ bỏ quyền của quản lý. Sách hướng dẫn dùng thỏa ước làm chuẩn giải quyết.</td></tr><tr><td>Tuân thủ quy định về sự tham gia của đại diện công đoàn và đối xử với họ ngang hàng. Trao đổi riêng.</td><td>Không thương lượng ngoài phạm vi thỏa ước. Tránh trả lời bằng văn bản quá dài hoặc đổi việc giải quyết một vụ lấy việc rút khiếu nại.</td></tr><tr><td>Báo đầy đủ cho cấp trên, bố trí ít nhất hai đại diện phía quản lý và ghi biên bản chi tiết mọi cuộc họp.</td><td>Không viện lý do bị cấp trên trói tay để bác đơn, không sửa thỏa ước theo cách không chính thức và tránh tạo tiền lệ làm phát sinh quyền ngoài thỏa ước.</td></tr></tbody></table></div></figure></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><pre tabindex="0">    structure is involved. In some organizations, the complaint can
+    go only as high as the local manager; in others, it can go all the
+    way to top organizational officials. If the grievance is not
+    resolved within the time period set under the union contract, it
+    usually moves to the final stage.
+    Third-party determination. If the grievance is still not settled, a
+    neutral outside arbitrator may be called in to settle the issue. At
+    this stage, the highest levels of each side are usually
+    represented. For the employer, this may include the vice
+    president for HR (or equivalent) and/or legal counsel. For the
+    union, this may include the local union president, a national
+    union representative, or legal counsel.
+
+Exhibit 3-36 provides some helpful guidelines for employers in
+handling grievances.
+
+           Exhibit 3-36: Guidelines on Handling Grievances
+
+      Handling Grievances Do’s            Handling Grievances Don’ts
+
+      Do investigate and handle each      Don’t make arrangements with
+      case as though it may eventually    individual employees that are
+      result in an arbitration hearing.   inconsistent with the labor
+      Do require the union to identify    agreement or that exclude the
+      specific contract provisions        participation of a union
+      allegedly violated.                 representative.
+      Do comply with the contractual      Don’t hold back the remedy if
+      time limits for handling the        the employer is wrong.
+      grievance.</pre></div>
+</details>
+</article>
+<article class="page" id="pdf-286">
+<a class="page-number" href="#pdf-286">PDF 286</a>
+<div class="vi vi-text" lang="vi"><p>Bảng 3-36 ở trang trước tập hợp đầy đủ những việc nên làm và cần tránh khi xử lý khiếu nại theo thỏa ước.</p></div>
+<details class="original"><summary>Tiếng Anh gốc</summary>
+<div class="en-text" lang="en"><pre tabindex="0">Handling Grievances Do’s            Handling Grievances Don’ts
+
+Do visit the work area related to   Don’t admit to the binding effect
+the grievance.                      of a past practice.
+Do determine whether there          Don’t relinquish to the union
+were any witnesses.                 your rights as a manager.
+Do examine the employee’s           Don’t settle grievances on the
+personnel record.                   basis of what is “fair.” (Use the
+Do fully examine prior grievance    labor agreement as your only
+records.                            standard.)
+Do comply with regulations          Don’t bargain over items not
+regarding the presence and          covered by the contract.
+involvement of union                Don’t give long, written
+representatives in meetings with    grievance answers.
+employees.                          Don’t trade a grievance
+Do treat the union representative   settlement for a grievance
+as your equal.                      withdrawal (or try to make up for
+Do hold your grievance              a bad decision in one grievance
+discussions privately.              by bending over backward in
+Do fully inform your own            another).
+supervisor of grievance matters.    Don’t deny grievances on the
+Do have at least two                premise that your “hands have
+management representatives          been tied by management.”
+present.                            Don’t agree to informal
+Do document all grievance           amendments in the contract.
+meetings; take copious notes.       Don’t establish a pattern of
+                                    practices that have the effect of
+                                    creating a right not specifically
+                                    included in the contract.</pre></div>
+</details>
+</article>
+</section>
+<a href="#start" style="color:var(--red)">Về đầu trang</a>
+</main>
+<script>
+const sections = [...document.querySelectorAll('section')];
+const links = [...document.querySelectorAll('.nav a')];
+const progress = document.querySelector('#bar');
+
+function update() {
+  const headerEnd = document.querySelector('#top').getBoundingClientRect().bottom;
+  const index = sections.filter(section => section.getBoundingClientRect().top <= headerEnd + 35).length - 1;
+  links.forEach((link, i) => link.classList.toggle('on', i === Math.max(index, 0)));
+  progress.style.width = 100 * scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) + '%';
+}
+
+addEventListener('scroll', update, { passive:true });
+addEventListener('resize', update);
+update();
+</script>
+</body></html>
