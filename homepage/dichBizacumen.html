@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHRM-CP: Business Acumen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --bg:#f6f5f4; --surface:#ffffff; --ink:#1f1d1d; --muted:#665f5f; --line:#e2dedd; --soft:#efedec;
+  --s1:#b3261e; --s1-soft:#fbeceb;
+  --s2:#2f4d6b; --s2-soft:#e8eef4;
+  --s3:#7a5a10; --s3-soft:#f6efdc;
+  --ext:#6a4a8a; --ext-soft:#f1ebf7;
+  --ok:#1f7a3d; --bad:#b3261e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#141313; --surface:#1e1c1c; --ink:#ece9e8; --muted:#a9a2a1; --line:#352f2f; --soft:#292626;
+    --s1:#ef7b73; --s1-soft:#3a1f1d;
+    --s2:#8fb4d9; --s2-soft:#1b2733;
+    --s3:#e0bd63; --s3-soft:#352c14;
+    --ext:#c3a3e3; --ext-soft:#2b2136;
+    --ok:#6fcf8d; --bad:#ef7b73;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#141313; --surface:#1e1c1c; --ink:#ece9e8; --muted:#a9a2a1; --line:#352f2f; --soft:#292626;
+  --s1:#ef7b73; --s1-soft:#3a1f1d;
+  --s2:#8fb4d9; --s2-soft:#1b2733;
+  --s3:#e0bd63; --s3-soft:#352c14;
+  --ext:#c3a3e3; --ext-soft:#2b2136;
+  --ok:#6fcf8d; --bad:#ef7b73;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.65}
+h1,h2,h3,h4{font-family:Manrope,"Be Vietnam Pro",system-ui,sans-serif;line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.35rem,3vw,1.75rem);font-weight:800}
+h3{font-size:1.12rem;font-weight:700;margin-top:1.6em}
+h4{font-size:1rem;font-weight:700;margin-top:1.2em}
+p{margin:.5em 0}
+a{color:inherit}
+ul,ol{margin:.4em 0;padding-left:1.25em}
+li{margin:.25em 0}
+b,strong{font-weight:600}
+.en{font-weight:600}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+
+/* header + nav */
+header.top{background:var(--surface);border-bottom:1px solid var(--line);padding:32px 0 26px}
+header.top p{color:var(--muted);max-width:68ch}
+.badge{display:inline-block;font-size:.82rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--s1-soft);color:var(--s1);margin-bottom:12px}
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.bar .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+nav.bar a{flex:0 0 auto;text-decoration:none;font-size:.88rem;font-weight:600;padding:6px 12px;border-radius:8px;color:var(--muted);white-space:nowrap}
+nav.bar a:hover{background:var(--soft);color:var(--ink)}
+nav.bar a.on{background:var(--ink);color:var(--surface)}
+nav.bar a:focus-visible,summary:focus-visible,.opt:focus-visible{outline:2px solid var(--s2);outline-offset:2px}
+
+/* sections */
+section.blk{padding:44px 0 8px}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.sec-num{flex:0 0 auto;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:800;color:#fff}
+.s1 .sec-num{background:var(--s1)} .s2 .sec-num{background:var(--s2)} .s3 .sec-num{background:var(--s3)}
+.s1 .sec-num,.s2 .sec-num,.s3 .sec-num{color:var(--surface)}
+.sec-head p{margin:0;color:var(--muted)}
+.s1 h3{border-left:4px solid var(--s1);padding-left:10px}
+.s2 h3{border-left:4px solid var(--s2);padding-left:10px}
+.s3 h3{border-left:4px solid var(--s3);padding-left:10px}
+
+/* components */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile h4{margin:0 0 4px;font-size:.98rem}
+.tile p{margin:0;font-size:.93rem;color:var(--muted)}
+.s1 .tile{border-top:3px solid var(--s1)} .s2 .tile{border-top:3px solid var(--s2)} .s3 .tile{border-top:3px solid var(--s3)}
+.def{border-left:4px solid var(--ink);background:var(--soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.key{border:1px solid var(--line);border-left:4px solid var(--s1);background:var(--surface);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+.s2 .key{border-left-color:var(--s2)} .s3 .key{border-left-color:var(--s3)}
+.key .lbl,.ext .lbl{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:2px}
+.ext{border:1px dashed var(--ext);background:var(--ext-soft);padding:10px 14px;border-radius:10px;margin:14px 0}
+.ext .lbl{color:var(--ext)}
+.tbl-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:700}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:.85rem;padding:3px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.s1 .chip{background:var(--s1-soft);border-color:transparent;color:var(--s1)}
+.s2 .chip{background:var(--s2-soft);border-color:transparent;color:var(--s2)}
+.s3 .chip{background:var(--s3-soft);border-color:transparent;color:var(--s3)}
+details.case{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:14px 0}
+details.case>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none}
+details.case>summary::-webkit-details-marker{display:none}
+details.case>summary::before{content:"+";display:inline-block;width:1.2em;font-weight:800}
+details.case[open]>summary::before{content:"\2212"}
+details.case>div{padding:0 16px 14px;border-top:1px solid var(--line)}
+svg{display:block;max-width:100%;height:auto}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;overflow-x:auto}
+.fig svg{min-width:560px;margin:0 auto}
+.fig figcaption{font-size:.85rem;color:var(--muted);margin-top:6px;text-align:center}
+figure{margin:0}
+.t{font-family:"Be Vietnam Pro",system-ui,sans-serif;fill:var(--ink);font-size:13px}
+.t.b{font-weight:700} .t.m{fill:var(--muted);font-size:12px} .t.w{fill:var(--surface);font-weight:700}
+.box{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.box1{fill:var(--s1-soft);stroke:var(--s1);stroke-width:1.5}
+.box2{fill:var(--s2-soft);stroke:var(--s2);stroke-width:1.5}
+.box3{fill:var(--s3-soft);stroke:var(--s3);stroke-width:1.5}
+.solid1{fill:var(--s1)} .solid2{fill:var(--s2)} .solid3{fill:var(--s3)} .solidk{fill:var(--ink)}
+.ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+.curve{stroke:var(--ink);stroke-width:3;fill:none}
+.curve.r{stroke:var(--ok);stroke-width:2.5;stroke-dasharray:6 4}
+.curve.n{stroke:var(--s3);stroke-width:2.5;stroke-dasharray:6 4}
+.curve.d{stroke:var(--bad);stroke-width:2.5;stroke-dasharray:6 4}
+.band{fill:var(--soft)}
+
+/* flows */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0}
+.step{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:relative}
+.step b{display:block;font-size:.95rem}
+.step span{font-size:.88rem;color:var(--muted)}
+.s1 .step{border-top:3px solid var(--s1)} .s2 .step{border-top:3px solid var(--s2)} .s3 .step{border-top:3px solid var(--s3)}
+.eq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-family:Manrope,sans-serif;font-weight:800;font-size:1.1rem;margin:12px 0}
+.eq .n{background:var(--s3-soft);color:var(--s3);padding:8px 16px;border-radius:10px}
+.eq .o{color:var(--muted)}
+.eq-sm{font-size:.98rem}
+
+/* quiz */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:600;margin-bottom:8px}
+.opts{display:grid;gap:6px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.q.done .opt{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
+.exp{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--soft);font-size:.93rem}
+.q.done .exp{display:block}
+.score{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);margin:16px 0;background:var(--ink);color:var(--surface);padding:8px 14px;border-radius:10px;font-weight:600;width:max-content;max-width:100%}
+.btn{font:inherit;font-weight:600;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:560px){.wrap{padding:0 14px}.sec-num{width:36px;height:36px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="badge">SHRM-CP · Behavioral Competencies · Tuần 1–2</span>
+    <h1>Business Acumen</h1>
+    <p>Trang ôn tập phần Business Acumen trong file SHRM_2025_Competencies. Ba mục chính: Business &amp; Competitive Awareness, Business Analysis, Strategic Alignment &amp; Assessment of Resources.</p>
+    <div class="chips" aria-label="Quy ước màu">
+      <span class="chip">Khung viền liền: nội dung từ tài liệu</span>
+      <span class="chip" style="border-style:dashed;border-color:var(--ext);color:var(--ext)">Khung nét đứt tím: ví dụ hoặc gợi nhớ ngoài tài liệu</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Mục lục">
+  <div class="wrap">
+    <a href="#tong-quan">Tổng quan</a>
+    <a href="#m1">1. Business &amp; Competitive Awareness</a>
+    <a href="#m2">2. Business Analysis</a>
+    <a href="#m3">3. Strategic Alignment &amp; Resources</a>
+    <a href="#on-nhanh">4. Ôn nhanh</a>
+    <a href="#quiz">5. Tự kiểm tra</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===================== TỔNG QUAN ===================== -->
+<section class="blk" id="tong-quan">
+  <h2>Tổng quan Business Acumen</h2>
+  <div class="def">
+    <b>Định nghĩa (SHRM BASK):</b> các <span class="en">KSAOs</span> cần có để hiểu hoạt động, chức năng và môi trường bên ngoài của tổ chức, và dùng công cụ, phân tích kinh doanh để định hướng các sáng kiến HR cho phù hợp <span class="en">strategic direction</span> của tổ chức.
+  </div>
+  <p>Business Acumen đưa HR ra khỏi vùng quen thuộc là kiến thức giao dịch (luật, hệ thống, thực hành HR). Ba ý cần nhớ:</p>
+  <ul>
+    <li>Hiểu lực lượng bên trong và bên ngoài định hình chiến lược để tạo giá trị cho các bên liên quan (<span class="en">stakeholders</span>).</li>
+    <li>Quen với công cụ phân tích và chỉ số mà người ra quyết định dùng để xây dựng và đánh giá chiến lược.</li>
+    <li>Nhìn ngân sách HR như một công cụ chiến lược: phân bổ nguồn lực vào hoạt động gắn với mục tiêu.</li>
+  </ul>
+  <p>Business Acumen thường đi cùng <span class="en">Analytical Aptitude</span>, <span class="en">Consultation</span> và <span class="en">Communication</span> để HR hỗ trợ chiến lược.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 760 270" role="img" aria-label="Sơ đồ ba mục của Business Acumen">
+      <rect class="solidk" x="250" y="14" width="260" height="46" rx="10"/>
+      <text class="t w" x="380" y="43" text-anchor="middle" style="font-size:16px">Business Acumen</text>
+      <path class="ln" d="M380 60 V84 M130 84 H630 M130 84 V104 M380 84 V104 M630 84 V104"/>
+
+      <rect class="box1" x="14" y="104" width="232" height="150" rx="12"/>
+      <text class="t b" x="130" y="128" text-anchor="middle" style="fill:var(--s1)">1. Business &amp; Competitive</text>
+      <text class="t b" x="130" y="145" text-anchor="middle" style="fill:var(--s1)">Awareness</text>
+      <text class="t m" x="130" y="170" text-anchor="middle">Hiểu cách tổ chức tạo giá trị</text>
+      <text class="t m" x="130" y="188" text-anchor="middle">Value chain, life cycle</text>
+      <text class="t m" x="130" y="206" text-anchor="middle">PESTLE, thuật ngữ kinh doanh</text>
+      <text class="t m" x="130" y="224" text-anchor="middle">HR advocacy</text>
+
+      <rect class="box2" x="264" y="104" width="232" height="150" rx="12"/>
+      <text class="t b" x="380" y="128" text-anchor="middle" style="fill:var(--s2)">2. Business Analysis</text>
+      <text class="t m" x="380" y="170" text-anchor="middle">Dùng dữ liệu để hiểu và quyết định</text>
+      <text class="t m" x="380" y="188" text-anchor="middle">Business intelligence, ERP, HRIS</text>
+      <text class="t m" x="380" y="206" text-anchor="middle">Balanced scorecard, OLAP</text>
+      <text class="t m" x="380" y="224" text-anchor="middle">Predictive analytics, scenario</text>
+
+      <rect class="box3" x="514" y="104" width="232" height="150" rx="12"/>
+      <text class="t b" x="630" y="128" text-anchor="middle" style="fill:var(--s3)">3. Strategic Alignment &amp;</text>
+      <text class="t b" x="630" y="145" text-anchor="middle" style="fill:var(--s3)">Assessment of Resources</text>
+      <text class="t m" x="630" y="170" text-anchor="middle">Xin và dùng nguồn lực đúng chiến lược</text>
+      <text class="t m" x="630" y="188" text-anchor="middle">Budget, business case, ROI</text>
+      <text class="t m" x="630" y="206" text-anchor="middle">Financial statements, ratios</text>
+      <text class="t m" x="630" y="224" text-anchor="middle">Business documents, sales pipeline</text>
+    </svg>
+    <figcaption>Hiểu bối cảnh (1), phân tích dữ liệu (2), rồi biến thành quyết định về nguồn lực (3).</figcaption>
+  </figure>
+
+  <div class="ext">
+    <span class="lbl">Gợi nhớ (ngoài tài liệu)</span>
+    Ba mục theo thứ tự câu hỏi: <b>Biết</b> doanh nghiệp đang ở đâu (1), <b>Đo</b> bằng dữ liệu (2), <b>Xin</b> và dùng tiền, người đúng chỗ (3).
+  </div>
+</section>
+
+<!-- ===================== MỤC 1 ===================== -->
+<section class="blk s1" id="m1">
+  <div class="sec-head">
+    <div class="sec-num">1</div>
+    <div>
+      <h2>Business &amp; Competitive Awareness</h2>
+      <p>HR cần hiểu tổ chức tạo ra giá trị như thế nào và hiệu quả bị tác động bởi các yếu tố bên trong, bên ngoài ra sao.</p>
+    </div>
+  </div>
+
+  <h3>1.1 Proficiency indicators: nhóm theo ý</h3>
+  <div class="grid g2">
+    <div class="tile"><h4>Hiểu doanh nghiệp</h4><p>Dùng kiến thức về hoạt động, chức năng, sản phẩm, dịch vụ để đưa ra giải pháp HR và góp ý cho quyết định kinh doanh. Dùng nguồn trong và ngoài tổ chức để học thêm.</p></div>
+    <div class="tile"><h4>Hiểu môi trường bên ngoài</h4><p>Nắm ngành và xu hướng <span class="en">PESTLE</span> (ví dụ: tự động hóa, xu hướng thất nghiệp, kinh tế tăng trưởng hay suy thoái, thiếu hụt nhân tài). Hiểu thị trường lao động khi xây chiến lược cạnh tranh nhân tài.</p></div>
+    <div class="tile"><h4>Áp dụng nguyên lý kinh doanh</h4><p>Dùng nguyên lý tài chính, marketing, kinh tế, bán hàng, công nghệ, luật, hệ thống kinh doanh vào chương trình, chính sách HR. Hiểu quan hệ giữa HR hiệu quả và các chức năng kinh doanh cốt lõi.</p></div>
+    <div class="tile"><h4>Gắn chiến lược HR với chiến lược tổ chức</h4><p>Căn chỉnh quyết định và mục tiêu dài hạn của HR với chiến lược chung. Tính đến ý kiến lãnh đạo cấp cao, dùng <span class="en">systems thinking</span>, dùng <span class="en">risk assessment</span>, và góp phần quyết định về tài chính, dòng sản phẩm, vận hành, nhân lực, công nghệ.</p></div>
+  </div>
+  <div class="tile" style="margin-top:12px"><h4>Đo bằng ngôn ngữ kinh doanh</h4><p>Thiết kế, triển khai, đánh giá sáng kiến HR có tính đến <span class="en">value-added, ROI, utility, revenue, P&amp;L</span> và các chỉ số kinh doanh khác. Tham gia <span class="en">advocacy</span> về chính sách và quy định của chính phủ liên quan đến chiến lược HR.</p></div>
+
+  <h3>1.2 Value creation</h3>
+  <ul>
+    <li><b>Value</b> (giá trị) là mức độ tổ chức đạt mục tiêu chiến lược. Không nhầm với <b>values</b> (giá trị cốt lõi, niềm tin dẫn đường).</li>
+    <li>Mục tiêu chung của mọi tổ chức, đơn vị, chức năng: bảo vệ, nâng cao giá trị tài sản (tài chính, con người, công nghệ, vật chất) và tạo thêm giá trị mới.</li>
+    <li>Trước khi lập kế hoạch chiến lược, phải trả lời: tổ chức tạo giá trị bằng cách nào, hoạt động nào then chốt để tạo, giữ, tăng giá trị.</li>
+  </ul>
+  <div class="grid g3">
+    <div class="tile"><h4>Do mission</h4><p>Doanh nghiệp vì lợi nhuận đo giá trị bằng tài sản và giá trị gia tăng (<span class="en">added value</span>). Tổ chức quân sự đo bằng hiệu quả hoàn thành sứ mệnh bảo vệ.</p></div>
+    <div class="tile"><h4>Do văn hóa</h4><p>Văn hóa tổ chức, toàn cầu, nơi làm việc đều ảnh hưởng. Sau sáp nhập thường xung đột: bên coi trọng lợi nhuận cổ đông, bên coi trọng an toàn việc làm của nhân viên.</p></div>
+    <div class="tile"><h4>Do chức năng</h4><p>Vận hành coi giá trị là sản lượng. Bán hàng coi giá trị là khách hàng hài lòng.</p></div>
+  </div>
+  <div class="key"><span class="lbl">Vai trò của HR</span>Hiểu các cách nhìn khác nhau về giá trị vì chúng quyết định mục tiêu chiến lược. Khi xung đột (đổi chiến lược, đa quốc gia, M&amp;A, tái cấu trúc), HR hướng dẫn nhìn nhận và giải quyết xung đột văn hóa.</div>
+
+  <h3>1.3 Value chains</h3>
+  <ul>
+    <li><b>Value chain</b> là quy trình tạo ra sản phẩm hoặc dịch vụ cho khách hàng, còn gọi là <span class="en">business model</span>: mọi hoạt động từ làm ra đến bán, giao. Gọi là “chuỗi” vì có nhiều bên trong và ngoài tổ chức đóng góp tuần tự lẫn đồng thời. Mỗi bên thêm giá trị, tổng giá trị lớn hơn tổng các phần.</li>
+    <li><b>Global value chain:</b> nhiều tổ chức ở nhiều vùng cùng làm ra một sản phẩm. Tích hợp hơn mô hình chỉ thuê ngoài; các bên chia sẻ chuyên môn.</li>
+    <li>Lợi thế cạnh tranh đến từ vượt trội ở một chức năng (nghiên cứu thiết kế, marketing, sản xuất) hoặc từ phối hợp tốt giữa các chức năng.</li>
+  </ul>
+  <div class="grid g3">
+    <div class="tile"><h4>HR bảo vệ giá trị</h4><p>Quản lý nguồn cung lao động để năng suất tối ưu.</p></div>
+    <div class="tile"><h4>HR nâng cao giá trị</h4><p>Thông qua quy trình phát triển lãnh đạo và hiệu suất.</p></div>
+    <div class="tile"><h4>HR thêm giá trị</h4><p>Tuyển nhóm tài năng mới có ý nghĩa chiến lược.</p></div>
+  </div>
+  <div class="key"><span class="lbl">Key content</span>Giá trị chính HR đóng góp vào value chain là chất lượng và mức sẵn có của <b>pivotal talent pools</b>: nhóm nhân viên có kỹ năng then chốt với chiến lược (Boudreau và Ramstad).</div>
+  <p><b>Service-level agreement (SLA):</b> HR họp định kỳ với khách hàng nội bộ để hiểu nhu cầu, rồi thống nhất SLA: dịch vụ HR cung cấp (cổng self-service, giải quyết tranh chấp), thời hạn tiêu chuẩn (ví dụ thời gian lấp vị trí trống), mức phản hồi (sửa nhanh lỗi lương, phúc lợi).</p>
+
+  <h3>1.4 Organizational and product life cycle</h3>
+  <p>Ngành, tổ chức, thương hiệu, sản phẩm đều có vòng đời: doanh thu tăng dần, đạt đỉnh, rồi giảm và có thể biến mất. Ưu tiên của HR đổi theo từng giai đoạn nên HR phải sẵn sàng đổi kế hoạch chiến lược HR.</p>
+  <div class="key"><span class="lbl">Dễ nhầm</span>Life cycle của tổ chức hoặc sản phẩm khác <b>employee life cycle</b> (các giai đoạn trải nghiệm của nhân viên từ tuyển đến nghỉ việc).</div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 760 330" role="img" aria-label="Đường cong vòng đời tổ chức và sản phẩm">
+      <rect class="band" x="60" y="20" width="110" height="250"/>
+      <rect class="band" x="230" y="20" width="130" height="250" opacity=".0"/>
+      <rect class="band" x="300" y="20" width="150" height="250"/>
+      <line class="ln" x1="60" y1="270" x2="720" y2="270"/>
+      <line class="ln" x1="60" y1="270" x2="60" y2="16"/>
+      <text class="t m" x="16" y="150" transform="rotate(-90 16 150)" text-anchor="middle">Revenue</text>
+      <text class="t m" x="390" y="318" text-anchor="middle">Time</text>
+      <path class="curve" d="M60 262 C100 260 130 250 170 215 C215 175 260 112 330 96 C390 84 430 100 470 130"/>
+      <path class="curve r" d="M470 130 C520 120 570 90 700 52"/>
+      <path class="curve n" d="M470 130 C540 140 620 148 700 152"/>
+      <path class="curve d" d="M470 130 C530 170 600 230 700 262"/>
+      <text class="t b" x="115" y="290" text-anchor="middle">Introduction</text>
+      <text class="t b" x="240" y="290" text-anchor="middle">Growth</text>
+      <text class="t b" x="375" y="290" text-anchor="middle">Maturity</text>
+      <text class="t b" x="580" y="290" text-anchor="middle">Renewal / no growth / decline</text>
+      <text class="t" x="702" y="48" style="fill:var(--ok)">Renewal</text>
+      <text class="t" x="702" y="150" style="fill:var(--s3)">No growth</text>
+      <text class="t" x="702" y="262" style="fill:var(--bad)">Decline</text>
+    </svg>
+    <figcaption>Exhibit 1-29: ba kết cục sau giai đoạn trưởng thành: đổi mới, đi ngang, suy giảm.</figcaption>
+  </figure>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Giai đoạn</th><th>Đặc điểm</th><th>Tác động lên chiến lược HR (Exhibit 1-30)</th></tr></thead>
+    <tbody>
+      <tr><td>Introduction</td><td>Tầm nhìn, đổi mới, năng lượng là then chốt. Ít cấu trúc, chưa có chính sách chính thức. Có thể chưa có bộ phận HR (thuê tư vấn hoặc quản lý cấp cao kiêm).</td><td>Tuyển dụng để xây nền tảng. Giúp định hình văn hóa theo giá trị người sáng lập. Kiểm soát rủi ro nhân sự (tuân thủ luật, quản lý căng thẳng).</td></tr>
+      <tr><td>Growth</td><td>Hiểu thị trường và khách hàng tạo khác biệt. Vừa cần đổi mới vừa cần hiệu quả, nên bắt đầu chính thức hóa mà không phá văn hóa.</td><td>Xây dựng đội ngũ có chiến thuật (tuyển hoặc đào tạo trong nhà). Tăng độ phức tạp của cấu trúc, chính sách. Chính thức hóa mô tả công việc. Giúp lãnh đạo định nghĩa lại vai trò, chia sẻ quyền lãnh đạo. Quản lý thay đổi do tăng trưởng.</td></tr>
+      <tr><td>Maturity</td><td>Cần kiểm soát nhiều hơn, thêm chính thức hóa, báo cáo và ra quyết định phức tạp. Cấp trên hoạch định, cấp dưới thực thi. Có thể mất kết nối với chiến lược.</td><td>Xây và giữ lực lượng lao động năng suất. Lên kế hoạch kế nhiệm (<span class="en">succession planning</span>). Triển khai chính sách. Truyền thông, củng cố văn hóa. Cải thiện kênh truyền thông để chiến lược được hiểu ở mọi cấp. Tránh để chính thức hóa làm mất sự linh hoạt. Tư vấn giải quyết vấn đề năng suất. Làm “người ủng hộ” cho <span class="en">environmental scanning</span>.</td></tr>
+      <tr><td>Renewal</td><td>Tổ chức tìm lại khách hàng, sứ mệnh mới. Nếu quá cồng kềnh phải tái cấu trúc. Cần tầm nhìn, đổi mới, lãnh đạo mạnh, động lực, truyền thông.</td><td>Cắt giảm nhân sự để “right-size”. Đổi lãnh đạo và yêu cầu lực lượng lao động. Tinh giản cấu trúc, chính sách. Thêm trách nhiệm vào mô tả công việc và nhân viên còn lại.</td></tr>
+      <tr><td>No growth</td><td>Doanh thu và nhân lực đứng yên hoặc giảm. Ít cơ hội thăng tiến, lương tĩnh.</td><td>Giữ nhân viên gắn kết với ít nguồn lực. Xử lý turnover tăng. Cung cấp dịch vụ HR với ngân sách thu hẹp.</td></tr>
+      <tr><td>Decline</td><td>Tổ chức co lại về quy mô và tài sản. Nội chiến tăng, có thể quay lại kiểm soát độc đoán.</td><td>Giảm quy mô nhân sự. Giúp thành viên chịu căng thẳng và thay đổi liên tục. Thu hút nhân tài cần thiết, cần sáng tạo hơn vì tài sản và triển vọng giảm.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>1.5 Macroenvironmental forces: PESTLE</h3>
+  <p><span class="en">Macroenvironment</span> là mọi yếu tố ngoài tổ chức có thể ảnh hưởng quyết định chiến lược. HR phân tích môi trường này để cung cấp đúng số lượng, đúng kỹ năng lao động.</p>
+  <div class="grid g3">
+    <div class="tile"><h4>P: Political</h4><p>Lực lượng chính phủ, chính trị tác động nền kinh tế hoặc ngành. Ví dụ: thuế mới, luật lao động, thuế quan, rào cản thương mại.</p></div>
+    <div class="tile"><h4>E: Economic</h4><p>Điều kiện thị trường, kinh tế. Ví dụ: lãi suất, tỷ giá, mức lương, chi phí sinh hoạt, giờ làm việc.</p></div>
+    <div class="tile"><h4>S: Social</h4><p>Sự kiện, xu hướng xã hội ảnh hưởng nguồn nhân tài, yêu cầu tuân thủ, nhu cầu nhân viên. Ví dụ: ý thức an toàn sức khỏe, nhân khẩu học, tốc độ tăng dân số.</p></div>
+    <div class="tile"><h4>T: Technological</h4><p>Thay đổi năng lực và mức sẵn có của công nghệ; gồm trình độ công nghệ của lao động và nghiên cứu.</p></div>
+    <div class="tile"><h4>L: Legal</h4><p>Luật và quy định ảnh hưởng vận hành. Tổ chức toàn cầu phải xử lý nhiều hệ thống luật ngoài nước nhà.</p></div>
+    <div class="tile"><h4>E: Environmental</h4><p>Địa lý, khí hậu. Ví dụ: thời tiết cực đoan làm gián đoạn vận hành hoặc vận chuyển.</p></div>
+  </div>
+
+  <h4>Cách nâng cao nhận thức về môi trường (Improving environmental awareness)</h4>
+  <div class="grid g2">
+    <div class="tile"><p>Đọc báo kinh doanh (kể cả quốc tế như <i>The Economist</i>), theo dõi mạng xã hội để nắm xu hướng.</p></div>
+    <div class="tile"><p>Theo dõi nghiên cứu học thuật HR, giữ quan hệ với giới học giả địa phương.</p></div>
+    <div class="tile"><p>Phân tích hiệu quả của chính tổ chức: báo cáo tài chính, mục tiêu chiến lược, xu hướng nợ, lượng tiền mặt.</p></div>
+    <div class="tile"><p>Theo dõi tổ chức khác, kể cả đối thủ và nhà tuyển dụng lớn tại địa phương (ảnh hưởng employer branding, lương, gắn kết, đa dạng).</p></div>
+    <div class="tile"><p>Dùng nguồn bên thứ ba: cơ quan chính phủ (lao động, thương mại), World Bank, Liên Hợp Quốc, tổ chức phi lợi nhuận, hiệp hội nghề như SHRM.</p></div>
+    <div class="tile"><p>Đọc báo cáo thường niên của tổ chức có thị trường và lực lượng lao động tương đồng.</p></div>
+  </div>
+  <div class="key"><span class="lbl">Key content: networking</span>Mở rộng và đào sâu kênh thông tin trong và ngoài tổ chức. Kết nối với bộ phận tài chính để hiểu ý nghĩa chỉ số tài chính. Kết nối với các cộng đồng bên liên quan để phát hiện vấn đề mới nổi (ví dụ: thách thức giáo dục của trường địa phương ảnh hưởng nguồn lao động tương lai). Networking còn giúp tạo đồng minh cho hành động sau này.</div>
+  <p><b>HR advocacy:</b> hiệp hội nghề (như SHRM) vận động trước chính phủ và cơ quan quản lý về các vấn đề nơi làm việc, ví dụ tác động của cần sa giải trí đến nơi làm việc, gánh nặng nợ giáo dục của nhân viên.</p>
+
+  <h3>1.6 Business terminology (Exhibit 1-31)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Term</th><th>Ý chính</th></tr></thead>
+    <tbody>
+      <tr><td>Supply and demand</td><td>Demand: mong muốn mua và sẵn sàng chấp nhận giá; thường giảm khi giá tăng. Supply: mức sẵn có của hàng hóa, dịch vụ; thường tăng khi giá cao, giảm khi giá giảm.</td></tr>
+      <tr><td>Strategic plan</td><td>Xác định mục đích và hướng đi, hướng dẫn HR về giá trị cốt lõi và mục tiêu. Thường gồm: vision và mission; core values; goals và objectives (dài và ngắn hạn); SWOT; action plans.</td></tr>
+      <tr><td>Competitive advantage</td><td>Yếu tố giúp vượt đối thủ (làm tốt hơn, rẻ hơn): thương hiệu, chất lượng, dịch vụ khách hàng, mạng lưới phân phối, vị trí địa lý, nguồn lực người và thiên nhiên vượt trội, sở hữu trí tuệ.</td></tr>
+      <tr><td>Financial projections</td><td>Ước tính hiệu quả tài chính tương lai, thường 12 tháng, chia theo tháng và phòng ban. Biến mục tiêu thành chỉ tiêu, là công cụ phản hồi và kiểm soát. Lệch so với dự báo dùng để xem xét điều chỉnh chiến lược.</td></tr>
+      <tr><td>Quality</td><td>Thước đo so sánh sản phẩm, dịch vụ với đối thủ, dựa trên đặc tính và mức đạt chức năng dự kiến.</td></tr>
+      <tr><td>KPIs</td><td>Thước đo cụ thể (định lượng hoặc định tính) của các mảng kinh doanh then chốt; khác nhau theo phòng ban, dự án. Dùng để phân tích mục tiêu dài hạn hoặc critical success factors.</td></tr>
+      <tr><td>Fixed and variable costs</td><td>Fixed: lặp lại bất kể sản lượng (lãi vay, thuê, điện nước, bảo hiểm). Variable: đổi theo sản lượng (nhân công, vật liệu). Semi-variable: pha trộn (chiết khấu theo khối lượng; lương gồm cố định và hoa hồng).</td></tr>
+      <tr><td>Revenue</td><td>Tiền thu từ bán hàng, dịch vụ = giá bán trung bình × số đơn vị bán. Còn gọi <span class="en">gross income</span>.</td></tr>
+      <tr><td>Net income</td><td>Revenues trừ costs (chi phí hoạt động, quản lý, thuế, lãi, khấu hao). Còn gọi <span class="en">net earnings</span>.</td></tr>
+      <tr><td>Profit and loss</td><td>Tổng thu nhập trừ tổng chi phí. Dương là lợi nhuận (profit), âm là lỗ (loss).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ext">
+    <span class="lbl">Ví dụ ngoài tài liệu: công ty tư vấn thiết kế xây dựng</span>
+    <b>Fixed cost:</b> thuê văn phòng, phí bản quyền phần mềm thiết kế theo năm. <b>Variable cost:</b> chi phí thuê tư vấn ngoài, in ấn hồ sơ theo số dự án. <b>Semi-variable:</b> lương kiến trúc sư gồm lương cứng và thưởng theo dự án.
+  </div>
+
+  <details class="case">
+    <summary>Case study: một bộ phận có turnover cao 12 tháng</summary>
+    <div>
+      <p>HR muốn hiểu nguyên nhân gốc trước khi phản ứng. Phân công:</p>
+      <ol>
+        <li>Nhân viên A nghiên cứu sản phẩm, dịch vụ, đối thủ, thuật ngữ, xu hướng thị trường lao động (thất nghiệp, benchmark HR).</li>
+        <li>Nhân viên B rà ghi chép exit interview, tìm chủ đề chính.</li>
+        <li>HR manager phỏng vấn trực tiếp một số nhân viên đang làm.</li>
+        <li>Nhóm phân tích, đồng ý nguyên nhân, đề xuất giải pháp; mỗi giải pháp được đánh giá theo mức phù hợp chiến lược và ROI kỳ vọng.</li>
+        <li>HR director bổ sung ý (đổi thông điệp employer brand, onboarding hiệu quả hơn) và thuyết phục lãnh đạo cấp cao ủng hộ.</li>
+      </ol>
+      <p><b>Điểm thi:</b> Business Acumen giúp hỏi đúng câu hỏi và hiểu câu trả lời; kết hợp Analytical Aptitude, Consultation, Communication.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ===================== MỤC 2 ===================== -->
+<section class="blk s2" id="m2">
+  <div class="sec-head">
+    <div class="sec-num">2</div>
+    <div>
+      <h2>Business Analysis</h2>
+      <p>HR cần hiểu tổ chức thu thập, truy cập, phân tích dữ liệu thế nào để quyết định tốt hơn.</p>
+    </div>
+  </div>
+
+  <h3>2.1 Proficiency indicators và key concepts</h3>
+  <ul>
+    <li>Dùng <span class="en">HRIS</span> và công nghệ kinh doanh để giải quyết vấn đề, đáp ứng nhu cầu.</li>
+    <li>Xem xét vấn đề và cơ hội của tổ chức theo hướng tích hợp giải pháp HR để tối đa <span class="en">ROI</span> và hiệu quả chiến lược.</li>
+    <li>Dùng <span class="en">risk assessment</span> để định hướng chiến lược của HR và tổ chức.</li>
+  </ul>
+  <div class="chips"><span class="chip">analytical processing</span><span class="chip">business intelligence portals</span><span class="chip">predictive analytics</span><span class="chip">advanced analytics</span><span class="chip">trend analysis</span><span class="chip">scenario planning</span><span class="chip">balanced scorecard</span></div>
+
+  <h3>2.2 Business intelligence (BI)</h3>
+  <div class="def"><b>Business intelligence:</b> khả năng dùng thông tin để hiểu sâu tổ chức và các bộ phận, thấy hiệu quả qua chỉ số, và ra quyết định dựa trên sự kiện chính xác thay vì giả định hay “cảm tính”. Quản trị tốt đòi hỏi quyết định có thông tin, minh bạch, chịu trách nhiệm.</div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 760 250" role="img" aria-label="Ba thành phần của hệ thống business intelligence">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+      <rect class="box2" x="14" y="20" width="210" height="110" rx="12"/>
+      <text class="t b" x="119" y="46" text-anchor="middle" style="fill:var(--s2)">Data gathering</text>
+      <text class="t m" x="119" y="70" text-anchor="middle">Thu dữ liệu thường xuyên từ</text>
+      <text class="t m" x="119" y="87" text-anchor="middle">nhiều hệ thống: giao dịch,</text>
+      <text class="t m" x="119" y="104" text-anchor="middle">hồ sơ nhân viên, khách hàng</text>
+      <rect class="box2" x="274" y="20" width="210" height="110" rx="12"/>
+      <text class="t b" x="379" y="46" text-anchor="middle" style="fill:var(--s2)">Data warehousing</text>
+      <text class="t m" x="379" y="70" text-anchor="middle">Chuẩn hóa định dạng, làm sạch</text>
+      <text class="t m" x="379" y="87" text-anchor="middle">lỗi và trùng lặp, lưu theo mục</text>
+      <text class="t m" x="379" y="104" text-anchor="middle">đích (vận hành, tài chính, HR)</text>
+      <rect class="box2" x="534" y="20" width="212" height="110" rx="12"/>
+      <text class="t b" x="640" y="46" text-anchor="middle" style="fill:var(--s2)">Query and reporting</text>
+      <text class="t m" x="640" y="70" text-anchor="middle">Người dùng sắp xếp, mô tả,</text>
+      <text class="t m" x="640" y="87" text-anchor="middle">phân tích dữ liệu, tạo biểu đồ</text>
+      <text class="t m" x="640" y="104" text-anchor="middle">cột, tròn bằng phần mềm</text>
+      <path class="ln" d="M224 75 H270" marker-end="url(#ar)"/>
+      <path class="ln" d="M484 75 H530" marker-end="url(#ar)"/>
+      <rect class="box" x="214" y="156" width="330" height="80" rx="12"/>
+      <text class="t b" x="379" y="180" text-anchor="middle">ERP: bộ ứng dụng tích hợp</text>
+      <text class="t m" x="379" y="200" text-anchor="middle">Ai cũng dùng cùng dữ liệu mới nhất; cải thiện phối hợp.</text>
+      <text class="t m" x="379" y="218" text-anchor="middle">Kho chia thành data marts (ví dụ HRIS).</text>
+      <path class="ln" d="M379 130 V154"/>
+    </svg>
+    <figcaption>Hệ thống BI có ba thành phần cơ bản. ERP tích hợp các cơ sở dữ liệu riêng lẻ.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Data marts:</b> các phần trong kho dữ liệu cùng nhu cầu báo cáo, phân tích. Ví dụ <b>HRIS</b> chứa dữ liệu lương, hoạch định lực lượng lao động, đánh giá hiệu suất, đào tạo và phát triển, kế nhiệm.</li>
+    <li>Một số ERP mở rộng ra ngoài tổ chức nhờ <b>EDI</b> (electronic data interchange), thường dùng để tự động hóa thuê ngoài và thanh toán nhà cung cấp.</li>
+  </ul>
+
+  <h3>2.3 Business intelligence portals</h3>
+  <p>Portal là điểm truy cập của người dùng vào dữ liệu và ứng dụng. Một portal hiệu quả:</p>
+  <div class="grid g3">
+    <div class="tile"><p>Tùy chỉnh theo người dùng, chỉ hiện dữ liệu và ứng dụng họ hay dùng. Quan trọng khi HR chọn hoặc thiết kế cổng self-service cho quản lý và nhân viên.</p></div>
+    <div class="tile"><p>Trình bày thông tin logic, dùng tín hiệu thị giác (màu, kích cỡ, vị trí, độ gần) để chỉ quan hệ.</p></div>
+    <div class="tile"><p>Điều hướng dễ từ trang chủ đến tệp cần tìm.</p></div>
+    <div class="tile"><p>Có công cụ tự động như “click to open”, “drag and drop”.</p></div>
+    <div class="tile"><p>Co giãn theo thiết bị: màn hình, thiết bị cầm tay, điện thoại.</p></div>
+    <div class="tile"><p>Bảo mật: giới hạn người dùng được phép và hành động theo quyền hạn.</p></div>
+  </div>
+
+  <h3>2.4 Balanced scorecard</h3>
+  <p>Công cụ thu thập business intelligence, cho cái nhìn ngắn gọn về hiệu quả tổng thể. Tạo ra “clear line of sight” từ mục tiêu chiến lược đến hiệu quả chiến lược. Một tổ chức có thể có nhiều scorecard: scorecard cấp tổ chức có thể tách xuống cấp phòng ban với chỉ số riêng. Người tạo: Robert S. Kaplan và David P. Norton.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 760 290" role="img" aria-label="Bốn cách dùng balanced scorecard">
+      <rect class="solidk" x="290" y="112" width="180" height="66" rx="33"/>
+      <text class="t w" x="380" y="141" text-anchor="middle">Strategy</text>
+      <text class="t w" x="380" y="160" text-anchor="middle" style="font-weight:500;font-size:12px">mục tiêu dài hạn</text>
+
+      <rect class="box2" x="30" y="16" width="300" height="84" rx="12"/>
+      <text class="t b" x="180" y="40" text-anchor="middle" style="fill:var(--s2)">Translating the vision</text>
+      <text class="t m" x="180" y="60" text-anchor="middle">Có trách nhiệm và kết quả đo được,</text>
+      <text class="t m" x="180" y="77" text-anchor="middle">đã thống nhất với quản lý</text>
+
+      <rect class="box2" x="430" y="16" width="300" height="84" rx="12"/>
+      <text class="t b" x="580" y="40" text-anchor="middle" style="fill:var(--s2)">Communicating and linking</text>
+      <text class="t m" x="580" y="60" text-anchor="middle">Mọi phòng ban hiểu mục tiêu chung,</text>
+      <text class="t m" x="580" y="77" text-anchor="middle">căn chỉnh mục tiêu riêng</text>
+
+      <rect class="box2" x="30" y="190" width="300" height="84" rx="12"/>
+      <text class="t b" x="180" y="214" text-anchor="middle" style="fill:var(--s2)">Business planning</text>
+      <text class="t m" x="180" y="234" text-anchor="middle">Rõ mục tiêu đã đặt, phòng ban tích</text>
+      <text class="t m" x="180" y="251" text-anchor="middle">hợp kế hoạch, phân bổ nguồn lực đúng</text>
+
+      <rect class="box2" x="430" y="190" width="300" height="84" rx="12"/>
+      <text class="t b" x="580" y="214" text-anchor="middle" style="fill:var(--s2)">Feedback and learning</text>
+      <text class="t m" x="580" y="234" text-anchor="middle">Học từ hiệu quả đang diễn ra,</text>
+      <text class="t m" x="580" y="251" text-anchor="middle">điều chỉnh theo phản hồi thời gian thực</text>
+
+      <path class="ln" d="M330 70 L300 112"/><path class="ln" d="M430 70 L460 112"/>
+      <path class="ln" d="M330 220 L300 178"/><path class="ln" d="M430 220 L460 178"/>
+    </svg>
+    <figcaption>Bốn cách dùng balanced scorecard trong quản trị chiến lược, nối hoạt động ngắn hạn với mục tiêu dài hạn.</figcaption>
+  </figure>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Cách dùng</th><th>Ý nghĩa với HR</th></tr></thead>
+    <tbody>
+      <tr><td>Translating the vision</td><td>Dùng kết quả đã thống nhất với quản lý để điều chỉnh nỗ lực của HR.</td></tr>
+      <tr><td>Communicating and linking</td><td>HR kiểm tra chiến lược tuyển dụng có phục vụ chiến lược chung.</td></tr>
+      <tr><td>Business planning</td><td>HR bảo đảm nguồn lực cho quản trị lực lượng lao động được phân bổ đúng cách, đúng nơi (tuyển thêm, phát triển kỹ năng, điều chỉnh ngân sách đi lại).</td></tr>
+      <tr><td>Feedback and learning</td><td>HR điều chỉnh chiến lược và hoạt động theo phản hồi thời gian thực.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ext">
+    <span class="lbl">Lưu ý ngoài tài liệu</span>
+    Trong file này “bốn cách dùng” (vision, linking, planning, feedback) khác với “bốn góc nhìn” (financial, customer, internal process, learning and growth) mà nhiều tài liệu khác dạy cho balanced scorecard. Đề thi bám sách SHRM, nên ưu tiên bốn cách dùng ở trên. Bốn góc nhìn không xuất hiện trong phần này của file.
+  </div>
+
+  <h3>2.5 Analytical processing (OLAP)</h3>
+  <div class="grid g2">
+    <div class="tile"><h4>Relational database</h4><p>Lưu dữ liệu ở các bảng riêng (ví dụ hồ sơ đào tạo nhân viên, sản phẩm đào tạo). Mỗi hàng là một bản ghi, mỗi cột là một thuộc tính. Truy vấn để tìm quan hệ, ví dụ ai đã hoàn thành chương trình X.</p></div>
+    <div class="tile"><h4>Analytical processing (OLAP)</h4><p>Máy chủ OLAP nằm giữa người dùng và cơ sở dữ liệu, lưu dữ liệu thành “cube” nhiều chiều. Mỗi chiều (ví dụ nhân viên) chứa mọi thuộc tính (giới tính, tuổi, chức năng, bậc lương, thăng chức, học vấn, nguồn tuyển). Phân tích nhanh hơn, nhiều cách hơn.</p></div>
+  </div>
+  <ul>
+    <li>Cùng một dữ liệu tạo nhiều loại phân tích: <span class="en">time series</span> (xu hướng tuyển nhóm nhân khẩu nào đó) hoặc <span class="en">regression</span> (so sánh giữ chân với thời điểm thăng chức gần nhất).</li>
+    <li><b>Drill down / drill up:</b> xem chi tiết hơn hoặc nhìn tổng thể. Ví dụ drill down từ toàn bộ nhân viên đến quản lý, đến quản lý nữ, đến quản lý nữ có trình độ đại học.</li>
+  </ul>
+
+  <h3>2.6 Advanced business analytics: ba mốc thời gian</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 760 220" role="img" aria-label="Ba loại phân tích theo mốc thời gian">
+      <line class="ln" x1="30" y1="40" x2="730" y2="40" marker-end="url(#ar2)"/>
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+      <text class="t m" x="30" y="28">Quá khứ</text><text class="t m" x="380" y="28" text-anchor="middle">Hiện tại</text><text class="t m" x="730" y="28" text-anchor="end">Tương lai</text>
+      <rect class="box2" x="30" y="60" width="210" height="140" rx="12"/>
+      <text class="t b" x="135" y="86" text-anchor="middle" style="fill:var(--s2)">Backward: trend analysis</text>
+      <text class="t m" x="135" y="112" text-anchor="middle">Phân tích dữ liệu lịch sử</text>
+      <text class="t m" x="135" y="130" text-anchor="middle">Ví dụ: so kênh tuyển dụng</text>
+      <text class="t m" x="135" y="148" text-anchor="middle">theo chi phí, số phản hồi,</text>
+      <text class="t m" x="135" y="166" text-anchor="middle">time to fill, giữ chân</text>
+      <rect class="box2" x="275" y="60" width="210" height="140" rx="12"/>
+      <text class="t b" x="380" y="86" text-anchor="middle" style="fill:var(--s2)">Current: dashboard analytics</text>
+      <text class="t m" x="380" y="112" text-anchor="middle">Dữ liệu hiện tại ở các mảng</text>
+      <text class="t m" x="380" y="130" text-anchor="middle">hiệu quả chính</text>
+      <text class="t m" x="380" y="148" text-anchor="middle">Ví dụ: tỷ lệ giữ chân so mục</text>
+      <text class="t m" x="380" y="166" text-anchor="middle">tiêu, theo vùng, chức năng</text>
+      <rect class="box2" x="520" y="60" width="210" height="140" rx="12"/>
+      <text class="t b" x="625" y="86" text-anchor="middle" style="fill:var(--s2)">Forward: predictive analytics</text>
+      <text class="t m" x="625" y="112" text-anchor="middle">Dùng dữ liệu quá khứ và hiện</text>
+      <text class="t m" x="625" y="130" text-anchor="middle">tại để dự báo, thậm chí định</text>
+      <text class="t m" x="625" y="148" text-anchor="middle">hình tương lai; chạy mô phỏng</text>
+      <text class="t m" x="625" y="166" text-anchor="middle">theo các kịch bản lương</text>
+    </svg>
+    <figcaption>Trend analysis cũng có thể dùng để ngoại suy nhu cầu lao động tương lai.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Machine learning:</b> hệ thống tự ra quyết định dựa trên dữ liệu nhận vào. Với HR, giúp cải thiện trải nghiệm self-service; ví dụ rà ngân hàng hồ sơ, chọn ứng viên có khả năng quan tâm vị trí mới, rồi gửi email, tin nhắn quảng bá.</li>
+  </ul>
+  <h4>Ứng dụng cho HR của predictive analytics và trend analysis</h4>
+  <ol>
+    <li>Xác định chỉ số khách quan về hiệu suất và gắn kết; nhận diện nhân viên xuất sắc và mức phù hợp văn hóa.</li>
+    <li>Hỗ trợ giữ chân và kế nhiệm: theo dõi chỉ báo thành công và yếu tố báo hiệu nguy cơ nghỉ việc (<b>cần thận trọng</b> với phần này).</li>
+    <li>Cải thiện tuyển dụng: tìm nguồn tốt nhất, dự đoán người có thể xuất sắc, đánh giá hiệu quả nỗ lực đa dạng hóa.</li>
+    <li>Tăng khả năng phát hiện gian lận bằng nhận dạng mẫu.</li>
+  </ol>
+  <div class="key"><span class="lbl">Giới hạn cần nhớ</span>Dự báo không hoàn hảo. Khủng hoảng thường không đoán trước được; công nghệ mới (ví dụ tự động hóa khiến người nghỉ hưu không cần thay) có thể đảo chiều xu hướng tăng lực lượng lao động.</div>
+
+  <h3>2.7 Scenario planning</h3>
+  <p>Tổ chức chịu sự kiện ngoài tầm kiểm soát (bất ổn chính trị, thiên tai, đại dịch). Không thể dự đoán mọi kịch bản, nhưng lập kế hoạch “what if” giúp giảm mức nghiêm trọng của rủi ro. HR dùng kinh nghiệm quá khứ để lập kế hoạch cho thách thức tương lai.</p>
+  <div class="card">
+    <b>Câu hỏi nhóm đặt ra (ví dụ đại dịch):</b>
+    <ul>
+      <li>Tổ chức có sẵn hỗ trợ cho nhân viên (công nghệ, sức khỏe) chưa?</li>
+      <li>Đã có chuẩn bị để điều chỉnh sang làm việc từ xa hoặc kết hợp chưa?</li>
+      <li>Có xác định được và đưa nhân viên ở nước ngoài về nước không?</li>
+      <li>Sau khủng hoảng, tổ chức có đáp ứng được nhu cầu nhân sự mới không?</li>
+    </ul>
+  </div>
+  <p>Kế hoạch từ bài tập này phải được xem lại định kỳ để bảo đảm dựa trên thông tin mới nhất.</p>
+
+  <details class="case">
+    <summary>Case study: vụ kiện của lao động thời vụ</summary>
+    <div>
+      <ol>
+        <li>Nhân viên HR đọc trên website SHRM về vụ kiện của lao động thời vụ tại một hãng phần mềm lớn (đòi được xem là nhân viên chính thức, truy lĩnh lương và phúc lợi). Tổ chức của họ dùng lao động thời vụ tương tự.</li>
+        <li>HR director yêu cầu khai thác dữ liệu: bao nhiêu người, khu vực nào, thời điểm nào trong năm, cấp bậc, mức lương, thời hạn.</li>
+        <li>Hỏi ý kiến cố vấn pháp lý, được khuyên chuẩn bị chiến lược nhân sự thay thế.</li>
+        <li>Dùng <span class="en">advanced analytics</span> để trình bày hệ quả kinh tế của nhiều phương án.</li>
+      </ol>
+      <p><b>Điểm thi:</b> HR chủ động tìm thông tin; Business Acumen kết hợp Analytical Aptitude, Consultation, Communication để đề xuất có cơ sở.</p>
+    </div>
+  </details>
+
+  <details class="case">
+    <summary>Case study: phân tích HRIS cho thấy turnover trước 3 năm cao</summary>
+    <div>
+      <p>Dữ liệu HRIS cho thấy nhân viên nghỉ việc trước 3 năm cao hơn hẳn các bộ phận khác. HR họp lãnh đạo bộ phận, rồi nghiên cứu sâu: phỏng vấn, rà exit interview 12 tháng, so sánh tổ chức tương đương, focus group theo thâm niên, khảo sát nhân viên.</p>
+      <p>Giải pháp trong báo cáo: onboarding sâu hơn; coaching cho quản lý về cố vấn nghề nghiệp và phát triển nhân viên; tìm nguồn tuyển dụng có ROI cao hơn; quản lý hiệu suất một lãnh đạo bộ phận có phong cách quản lý là nguồn chính gây turnover và rủi ro pháp lý. Báo cáo kèm business case được VP HR và giám đốc bộ phận trình lên lãnh đạo cấp cao.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ===================== MỤC 3 ===================== -->
+<section class="blk s3" id="m3">
+  <div class="sec-head">
+    <div class="sec-num">3</div>
+    <div>
+      <h2>Strategic Alignment &amp; Assessment of Resources</h2>
+      <p>Nguồn lực được phân bổ qua ngân sách hằng năm và theo dự án để hỗ trợ mục tiêu chiến lược. Hiệu quả chiến lược thể hiện trong báo cáo tài chính và các thước đo tài chính, phi tài chính.</p>
+    </div>
+  </div>
+
+  <h3>3.1 Proficiency indicators và key concepts</h3>
+  <ul>
+    <li>Tạo và truyền đạt <span class="en">business case</span> (hoặc cung cấp dữ liệu để xây) cho sáng kiến HR, ví dụ ROI.</li>
+    <li>Dùng <span class="en">cost-benefit analysis</span>, chỉ số tổ chức, KPIs, insight dữ liệu để quyết định.</li>
+    <li>Diễn đạt chiến lược, mục tiêu, thách thức của HR và tổ chức bằng kết quả kinh doanh.</li>
+    <li>Xác định ngân sách và nguồn lực cho sáng kiến HR; đánh giá mọi business case đề xuất.</li>
+    <li>Xem xét vấn đề, cơ hội theo hướng tích hợp giải pháp HR để tối đa ROI và hiệu quả chiến lược.</li>
+  </ul>
+  <div class="grid g3">
+    <div class="tile"><h4>Business documents</h4><p>Strategic plans, contracts, grants, SOPs, business plans, organizational charts, business continuity plans.</p></div>
+    <div class="tile"><h4>Elements of a business case</h4><p>Executive summary, benefits, alignment với mục tiêu chiến lược.</p></div>
+    <div class="tile"><h4>Financial analysis</h4><p>Balance sheets, budgets, cash flow statements, P&amp;L, overhead, cash reserves, ROI, SWOT, sales pipeline, market position.</p></div>
+  </div>
+
+  <h3>3.2 Budgets as strategy tools</h3>
+  <ul>
+    <li>Ngân sách phân bổ nguồn lực hữu hạn cho chương trình, hoạt động giúp đạt mục tiêu chiến lược; căn chỉnh xảy ra ở cấp tổ chức và cấp chức năng.</li>
+    <li>Ngân sách là công cụ lập kế hoạch và đo lường: dự kiến số tiền và thời điểm thu, chi; xác định khối lượng, loại công việc hoặc kết quả sẽ tạo ra.</li>
+    <li>Cho quyền kiểm soát tài sản và minh bạch việc sử dụng. Chức năng, dự án nhận báo cáo ngân sách định kỳ; hiệu quả một phần được đánh giá theo khả năng đáp ứng dự toán.</li>
+    <li>HR cạnh tranh với các chức năng khác về nguồn lực. Dù xin chi phí vận hành hay dự án một lần, HR phải chứng minh nguồn lực thúc đẩy chiến lược HR và chiến lược tổ chức.</li>
+    <li>Quy trình lập ngân sách khác nhau giữa tổ chức. Một số dùng quy trình <b>top-down/bottom-up</b> cộng tác: lãnh đạo nêu mục tiêu và hướng dẫn, phòng ban đề xuất ngân sách, kết quả cuối thường qua thương lượng.</li>
+  </ul>
+
+  <h4>Budgeting methods (Exhibit 1-33)</h4>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Method</th><th>Đặc điểm</th><th>Ví dụ trong tài liệu</th></tr></thead>
+    <tbody>
+      <tr><td>Incremental</td><td>Dạng truyền thống, còn gọi <span class="en">line-item</span>. Ngân sách kỳ trước là cơ sở, tăng hoặc giảm theo một tỷ lệ. Quỹ thêm xin theo nhu cầu và mục tiêu. Ít tốn thời gian nhưng không phản ánh thay đổi về hoàn cảnh hay cách làm.</td><td>Mua thiết bị máy tính mới hoặc đào tạo phải xin ngân sách riêng, ngoài ngân sách thông thường.</td></tr>
+      <tr><td>Zero-based</td><td>Mọi mục tiêu, hoạt động được xếp hạng ưu tiên, rồi cấp quỹ theo thứ tự. Mỗi kỳ phải biện minh mọi khoản chi, bắt đầu từ 0, không mặc định cam kết năm sau. Ban đầu tốn thời gian, về sau hiệu quả hơn; giảm chi phí lãng phí.</td><td>Một phòng ban phải biện minh toàn bộ ngân sách và cho thấy quỹ giúp tổ chức đạt mục tiêu thế nào.</td></tr>
+      <tr><td>Activity-based</td><td>Nhìn mối liên hệ giữa các hoạt động tạo giá trị. Cơ sở là chi phí để thực hiện từng hoạt động, không phải chia một khoản tiền cố định. Có thể cấp quỹ theo mức quan trọng chiến lược. Khi có dữ liệu lịch sử về yếu tố chi phí, ước tính chính xác hơn.</td><td>Tổ chức hỏi các chức năng cần nguồn lực nào để làm ra đầu ra cụ thể; chuyển thêm nguồn lực từ vùng ưu tiên thấp hoặc thừa công suất.</td></tr>
+      <tr><td>Formula-based</td><td>Các đơn vị nhận tỷ lệ phần trăm ngân sách khác nhau. Quỹ chung đổi một mức cụ thể, ngân sách đơn vị điều chỉnh theo.</td><td>Cơ quan nhà nước giảm 5% toàn hệ thống, chia cho các đơn vị theo tỷ lệ khác nhau.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ext">
+    <span class="lbl">Gợi nhớ (ngoài tài liệu)</span>
+    <b>Incremental</b> = “kỳ trước + x%”. <b>Zero-based</b> = “bắt đầu từ 0, phải biện minh hết”. <b>Activity-based</b> = “tính theo chi phí hoạt động”. <b>Formula-based</b> = “chia theo tỷ lệ”.
+  </div>
+  <div class="key"><span class="lbl">Capital costs</span>Chi phí một lần cho tài sản vật chất (tòa nhà, đất, thiết bị). Ít gặp ở HR nhưng có thể có (ví dụ thay hệ thống thông tin cũ). Lập ngân sách <b>riêng</b> với chi phí vận hành. Một số hoạt động HR có thể nằm trong ngân sách của chức năng khác (ví dụ dự án tư vấn hoặc đào tạo đặc biệt).</div>
+  <p><b>Khi lập ngân sách cần hiểu:</b></p>
+  <ul>
+    <li>Tổ chức phân bổ chi phí thế nào; chi phí HR nào tính cho từng chức năng hay tính hết cho HR.</li>
+    <li>Chi phí nào biến đổi (theo số nhân viên, mức dùng dịch vụ) và nào cố định trong năm.</li>
+    <li>Chi phí phát sinh khi nào (ví dụ thuê thời vụ theo mùa).</li>
+    <li>Kế hoạch chiến lược của tổ chức, chức năng nào ảnh hưởng HR (ví dụ tái cấu trúc).</li>
+    <li>Yếu tố rủi ro nào ảnh hưởng ngân sách; có cần quỹ dự phòng (<span class="en">contingency funds</span>) không.</li>
+  </ul>
+
+  <h3>3.3 HR budget</h3>
+  <div class="grid g3">
+    <div class="tile"><h4>Ongoing operational costs</h4><p>Dịch vụ HR thiết yếu: tuyển chọn, quan hệ lao động, quản lý nhân tài.</p></div>
+    <div class="tile"><h4>Overhead costs</h4><p>Không trực tiếp đóng góp cho chức năng và dịch vụ HR: điện nước, bảo trì, chi phí chỗ làm việc.</p></div>
+    <div class="tile"><h4>One-time project costs</h4><p>Dự án một lần hỗ trợ chiến lược HR (ví dụ rà soát lương lãnh đạo).</p></div>
+  </div>
+  <p>Phần vận hành thường gồm nguồn lực cho: <span class="en">talent acquisition; training and development; compensation and benefits; employee and labor relations; health, safety, and security; information technology; planning; philanthropy</span>. Nhiều khoản biến đổi theo chiến lược (tăng trưởng hoặc thu hẹp ảnh hưởng headcount, chi phí tuyển dụng hoặc outplacement; đổi cấu trúc, văn hóa cần quỹ cho tư vấn và hoạt động phát triển).</p>
+  <div class="key"><span class="lbl">Việc đầu tiên</span>Khi phân bổ nguồn lực cho hoạt động chiến lược, lãnh đạo HR phải so sánh hoạt động và phân bổ ngân sách trước, hiện tại với những gì cần để hỗ trợ chiến lược mới. Có nhiều năm dữ liệu HR giúp xác lập quy tắc kinh nghiệm và xu hướng chi phí.</div>
+
+  <h3>3.4 Business case</h3>
+  <div class="def"><b>Business case:</b> bài trình bày với quản lý, chứng minh một vấn đề cụ thể có tồn tại và lập luận giải pháp đề xuất là cách tốt nhất xét theo thời gian, hiệu quả chi phí, xác suất thành công. Có thể là đề xuất bằng văn bản kèm phân tích tài chính hoặc thuyết trình bằng slide.</div>
+  <div class="flow">
+    <div class="step"><b>1. Executive summary</b><span>Tóm tắt mục đích dự án; nêu điều kiện hoặc thay đổi thúc đẩy hành động.</span></div>
+    <div class="step"><b>2. Recommended solution</b><span>Mục tiêu của giải pháp lý tưởng và hành động đề xuất đủ chi tiết; có thể nêu phương án khác và lý do không chọn.</span></div>
+    <div class="step"><b>3. Risks and opportunities</b><span>Rủi ro làm giảm khả năng thành công, cơ hội cần hành động, và rủi ro của việc không làm gì.</span></div>
+    <div class="step"><b>4. Estimated costs and time frame</b><span>Mọi khoản dự kiến cộng quỹ dự phòng theo rủi ro. Dự án dài có thể chia pha với “gates” để quản lý quyết định tiếp tục hay không.</span></div>
+  </div>
+  <div class="key"><span class="lbl">Sau khi duyệt</span>Xem lại định kỳ để bảo đảm business case còn đúng: không có rủi ro mới làm đổi cost-benefit, không có thay đổi bên ngoài làm mất nhu cầu hoặc đổi đặc điểm giải pháp hiệu quả.</div>
+  <div class="grid g2">
+    <div class="tile"><h4>Tips (Exhibit 1-34): nghiên cứu kỹ</h4><p>Thu thập dữ kiện, tìm phương án khác, cân nhắc rủi ro, căn chỉnh với chiến lược tổ chức, lấy sự ủng hộ sớm của người ra quyết định và người có ảnh hưởng.</p></div>
+    <div class="tile"><h4>Tips: viết ra giấy</h4><p>Giải thích vấn đề và nhu cầu, mô tả giải pháp bằng dữ kiện chứ không bằng cảm xúc, nêu chỉ số cụ thể để đánh giá hiệu quả.</p></div>
+  </div>
+
+  <h3>3.5 Financial statements</h3>
+  <p>Ba báo cáo chính để đo sức khỏe tổ chức: <b>balance sheet</b>, <b>income statement</b>, <b>cash flow statement</b>. Chúng tích hợp: thông tin báo cáo này dùng để lập báo cáo kia.</p>
+  <div class="key"><span class="lbl">HR cần hiểu tài chính để</span>Hiểu góc nhìn bên trong và ngoài (ví dụ biên lợi nhuận thấp, dòng tiền không đủ trả lương; nhà đầu tư nhìn rủi ro nợ quá nhiều). Tìm cơ hội cải thiện kết quả tài chính (ví dụ xây năng lực gắn mục tiêu tài chính). Hiểu yếu tố ảnh hưởng chiến lược HR (doanh thu yếu ảnh hưởng lương lãnh đạo; dòng tiền kém hạn chế đầu tư HRIS mới). Nên gặp định kỳ một cán bộ tài chính.</div>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>Balance sheet</th><th>Income statement (P&amp;L)</th><th>Cash flow statement</th></tr></thead>
+    <tbody>
+      <tr><td>Cho thấy</td><td>Tài sản, nợ phải trả, vốn chủ sở hữu</td><td>Doanh thu, chi phí, lợi nhuận</td><td>Tiền vào và ra</td></tr>
+      <tr><td>Thời điểm</td><td>Một thời điểm cụ thể (“snapshot”)</td><td>Một kỳ: thường quý hoặc năm</td><td>Một kỳ xác định</td></tr>
+      <tr><td>Công thức</td><td>Assets = Liabilities + Equity</td><td>Revenues − Expenses = Net income</td><td>Operations + Investing + Financing</td></tr>
+      <tr><td>Nguồn dữ liệu</td><td>Giao dịch ghi theo hai phía</td><td>Doanh thu, chi phí theo kỳ</td><td>Lấy từ income statement và balance sheet</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>3.5.1 Balance sheet</h4>
+  <div class="eq"><span class="n">Assets</span><span class="o">=</span><span class="n">Liabilities</span><span class="o">+</span><span class="n">Equity</span></div>
+  <div class="grid g3">
+    <div class="tile"><h4>Assets: tổ chức sở hữu</h4><p>Hữu hình (tiền, hàng tồn, tài sản, thiết bị) hoặc vô hình (bản quyền, bằng sáng chế, kiến thức độc quyền). Gồm đầu tư và khoản được nợ (<span class="en">accounts receivable</span>). Vốn nhân lực quan trọng nhưng kế toán không liệt kê là tài sản vì không quy ra tiền được với sự đồng thuận tuyệt đối.</p></div>
+    <div class="tile"><h4>Liabilities: tổ chức nợ</h4><p>Tiền thuê, khoản vay, lương và phúc lợi đã phát sinh chưa trả, quỹ dự phòng, tiền phạt hoặc phán quyết chưa trả, nợ thuế, <span class="en">accounts payable</span> (nợ nhà cung cấp).</p></div>
+    <div class="tile"><h4>Equity</h4><p>Phần còn lại của tài sản sau khi trả hết nợ; thuộc chủ sở hữu hoặc cổ đông. Gồm lợi nhuận giữ lại để tái đầu tư.</p></div>
+  </div>
+  <ul>
+    <li><b>Current assets:</b> dễ chuyển thành tiền (tiền gửi, hàng tồn kho, accounts receivable). <b>Fixed assets:</b> có giá trị hữu hình nhưng là đầu tư dài hạn (nhà, đất, thiết bị nhà máy, văn phòng, nội thất).</li>
+    <li><b>Doubtful accounts:</b> khoản khó thu (quá hạn lâu), trừ khỏi accounts receivable. Nếu thường xuyên cao, cần xem xét sức mạnh tài chính của khách hàng khi bán.</li>
+  </ul>
+  <div class="key"><span class="lbl">Key content</span>Dạng cơ bản A = L + E. Là “ảnh chụp” vị thế tài chính tại một thời điểm; đổi khi ghi nhận giao dịch mới. Mọi giao dịch là một sự trao đổi nên cả hai phía đều được ghi. Chỉ ghi giao dịch đo được bằng tiền.</div>
+
+  <h4>3.5.2 Income statement</h4>
+  <div class="eq"><span class="n">Revenues</span><span class="o">−</span><span class="n">Expenses</span><span class="o">=</span><span class="n">Net income</span></div>
+  <p>Net income thường gọi là “bottom line”. Statement hợp nhất (<span class="en">consolidated</span>) gồm nhiều kỳ báo cáo nên so sánh được xu hướng tăng hoặc giảm.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 300" role="img" aria-label="Các bước từ gross sales đến net income">
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>
+      <rect class="box3" x="20" y="14" width="720" height="36" rx="8"/>
+      <text class="t b" x="380" y="37" text-anchor="middle">Sales, gross − discounts, returns, allowances = <tspan style="fill:var(--s3)">Revenue (net sales)</tspan></text>
+      <rect class="box" x="20" y="64" width="720" height="36" rx="8"/>
+      <text class="t b" x="380" y="87" text-anchor="middle">Revenue − Cost of goods sold (COGS) = <tspan style="fill:var(--s3)">Gross profit</tspan></text>
+      <rect class="box" x="20" y="114" width="720" height="36" rx="8"/>
+      <text class="t b" x="380" y="137" text-anchor="middle">Gross profit − operating expenses (selling, salaries, lease) − depreciation = <tspan style="fill:var(--s3)">EBIT</tspan></text>
+      <rect class="box" x="20" y="164" width="720" height="36" rx="8"/>
+      <text class="t b" x="380" y="187" text-anchor="middle">EBIT − interest expense = <tspan style="fill:var(--s3)">Pretax income</tspan></text>
+      <rect class="box3" x="20" y="214" width="720" height="36" rx="8"/>
+      <text class="t b" x="380" y="237" text-anchor="middle">Pretax income − taxes = <tspan style="fill:var(--s3)">Net income</tspan></text>
+      <text class="t m" x="380" y="280" text-anchor="middle">Theo ví dụ ABC Manufacturing trong Exhibit 1-36</text>
+    </svg>
+    <figcaption>Trình tự trừ dần từ doanh số gộp đến net income.</figcaption>
+  </figure>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Chỉ số</th><th>Cách tính (theo tài liệu)</th><th>Ví dụ ABC: FY1 → FY2</th></tr></thead>
+    <tbody>
+      <tr><td>Gross profit margin</td><td>Gross profit ÷ net sales</td><td>103.800 ÷ 271.200 = 38%; 114.200 ÷ 296.400 = 39%</td></tr>
+      <tr><td>Net profit margin</td><td>Net income ÷ net sales (revenue)</td><td>24.500 ÷ 271.200 = 9%; 19.500 ÷ 296.400 = 7%</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ở ví dụ ABC, net income giảm dù doanh thu tăng; tài liệu giải thích nhiều khả năng do thuế tăng mạnh ở FY2. Net profit margin giảm sẽ thành vấn đề nếu tiếp tục giảm hoặc chỉ ABC bị mà đối thủ thì không.</p>
+  <div class="key"><span class="lbl">Key content</span>Một số chi phí không bao giờ là dòng tiền ra (khấu hao, chỉ là khoản mục kế toán). Một số chi phí trả bằng tiền một phần kỳ này, một phần kỳ sau (COGS). Tiền chủ sở hữu rút không phải chi phí hoạt động mà là phân phối từ net income.</div>
+
+  <h4>3.5.3 Cash flow statement</h4>
+  <p>Cho thấy tác động của mọi hoạt động (vừa tiêu tốn giá trị như sản xuất, quản lý, vừa tạo giá trị như bán hàng, đầu tư) lên lượng tiền mặt và tương đương tiền. Số liệu lấy từ income statement và balance sheet.</p>
+  <div class="grid g3">
+    <div class="tile"><h4>Operations</h4><p>Tiền từ bán hàng, khấu hao cộng lại, tăng accounts payable (hóa đơn chưa trả nên tiền còn trong tài khoản). Dòng tiền âm khi hàng tồn kho và accounts receivable tăng.</p></div>
+    <div class="tile"><h4>Investing</h4><p>Chi đầu tư vốn (<span class="en">capital expenditures</span>), ví dụ dây chuyền sản xuất mới: dòng tiền âm.</p></div>
+    <div class="tile"><h4>Financing</h4><p>Trả cổ tức (ra), vay ngắn hạn (vào).</p></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Dấu hiệu</th><th>Có thể cho thấy (theo tài liệu)</th></tr></thead>
+    <tbody>
+      <tr><td>Operations âm</td><td>Doanh thu quá thấp và/hoặc chi phí sản xuất quá cao để tồn tại.</td></tr>
+      <tr><td>Dòng tiền dương</td><td>Khả năng trả nợ và đáp ứng chi phí.</td></tr>
+      <tr><td>Investing âm</td><td>Tổ chức có thể không tiếp tục đầu tư vào chính mình để phát triển kỹ năng, sản phẩm mới.</td></tr>
+      <tr><td>Financing so với operations và investing</td><td>Có thể cho thấy tổ chức phụ thuộc quá nhiều vào vay mượn.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Với HR:</b> dòng tiền kém nghĩa là ít nguồn lực cho chương trình HR, nhưng HR cũng có thể dùng chuyên môn để cải thiện: phối hợp vận hành để quy trình sản xuất tinh gọn hơn (giảm hàng tồn kho), hoặc với bán hàng và marketing tạo hệ thống khuyến khích (tăng net income).</p>
+
+  <h3>3.6 Financial and nonfinancial ratios (Exhibit 1-38)</h3>
+  <p>Ratio so sánh hai giá trị, cho thước đo để so với benchmark. Hạn chế: dễ nhấn quá mạnh kết quả ngắn hạn, nên nhìn theo xu hướng; và phải đặt trong ngành cụ thể (biên lợi nhuận dịch vụ tài chính khác sản xuất hàng tiêu dùng).</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Ratio</th><th>Loại và ý nghĩa (theo tài liệu)</th><th>Công thức chuẩn <i>(ngoài tài liệu)</i></th></tr></thead>
+    <tbody>
+      <tr><td>Current ratio</td><td>Liquidity. Cho biết mức vốn lưu động; chủ nợ thích cao.</td><td>Current assets ÷ current liabilities</td></tr>
+      <tr><td>Debt to asset</td><td>Leverage. Mức rủi ro từ nợ; lớn hơn 1 nghĩa là nợ nhiều hơn tài sản.</td><td>Total debt ÷ total assets</td></tr>
+      <tr><td>Debt to equity</td><td>Leverage. Cách tài trợ tăng trưởng; khác nhau theo ngành và chiến lược.</td><td>Total debt ÷ total equity</td></tr>
+      <tr><td>Accounts receivable turnover</td><td>Activity. Hiệu quả thu nợ; cao thì tốt nhưng quá cao có thể do chính sách tín dụng quá chặt, hại doanh số.</td><td>Net credit sales ÷ average accounts receivable</td></tr>
+      <tr><td>Gross margin</td><td>Profitability. Tỷ lệ doanh thu còn lại sau chi phí trực tiếp; càng cao càng giữ lại nhiều trên mỗi đồng doanh thu.</td><td>Gross profit ÷ net sales (khớp với phần income statement)</td></tr>
+      <tr><td>EBITDA margin</td><td>Profitability. Thường dùng đo hiệu quả quản lý.</td><td>EBITDA ÷ revenue</td></tr>
+      <tr><td>Profit margin</td><td>Profitability sau mọi chi phí, tính theo % doanh thu.</td><td>Net income ÷ revenue (khớp với phần income statement)</td></tr>
+      <tr><td>ROI</td><td>Profitability của một khoản đầu tư cụ thể; dùng so sánh chi phí và lợi ích kinh tế giữa các phương án. Đầu tư tốt thường có ROI trên 1. Nếu ROI âm, xem tiếp các yếu tố khó đo bằng tiền (ví dụ động lực nhân viên).</td><td>Không nêu rõ trong file (công thức là hình ảnh). Cần kiểm tra Exhibit 1-38 trong sách gốc.</td></tr>
+      <tr><td>Earnings per share (EPS)</td><td>Profitability. Cổ đông dùng làm thước đo chuẩn về thu nhập.</td><td>Net income ÷ số cổ phiếu</td></tr>
+      <tr><td>Price to earnings (P/E)</td><td>Market value. Cho thấy niềm tin của thị trường vào khả năng duy trì hoặc tăng thu nhập.</td><td>Giá cổ phiếu ÷ EPS</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ext">
+    <span class="lbl">Lưu ý nguồn</span>
+    File Competencies dạng văn bản không chứa công thức của Exhibit 1-38 (chúng là hình). Cột bên phải là công thức tiêu chuẩn mình điền để bạn tham khảo, không phải nội dung SHRM. Hãy đối chiếu với Exhibit 1-38 trong sách gốc nếu có.
+  </div>
+
+  <h4>Nonfinancial performance measures</h4>
+  <p>Đo thay đổi ở các mảng không tính bằng tiền nhưng tác động có thể quy ra tiền. Gồm: <b>share of market</b> (dấu hiệu sức cạnh tranh); thành tích trách nhiệm xã hội; hiệu quả (công nghệ và quy trình hiện đại nhất); <b>activity ratios</b> (số vòng quay hàng tồn kho, tuổi trung bình hàng tồn, thời gian thu và trả tiền, vòng quay tài sản); mức giữ chân và hài lòng; gắn kết nhân viên.</p>
+  <p><b>Market position:</b> uy tín trước nhà đầu tư, người tiêu dùng, chính phủ, nhóm chính trị; mức nhận biết thương hiệu; <span class="en">employer brand</span> dễ nhận diện (hữu ích khi tuyển dụng); danh tiếng về chất lượng, quan hệ khách hàng, đổi mới.</p>
+  <div class="key"><span class="lbl">SWOT</span>Giúp xác định thước đo nào phù hợp nhất với chiến lược hoặc mảng nào cần thêm nguồn lực. Hệ quả cho HR, ví dụ: nếu thương hiệu chưa đủ mạnh để mở rộng, có thể tuyển thêm brand ambassadors, kéo theo điều chỉnh thực hành tuyển dụng, chính sách và ngân sách đi lại. Mở rộng ra nước ngoài thì HR phải đưa quy định pháp lý mới vào kế hoạch lực lượng lao động.</div>
+
+  <h3>3.7 Sales pipeline</h3>
+  <p>Hình dung trực quan quy trình bán hàng thành các thành phần nhỏ để dễ quản lý, theo dõi. Giúp quản lý dự báo doanh thu, dự báo dòng tiền, nhận diện điểm nghẽn. Có thể đo hiệu quả đội bán hàng, từ đó thấy khoảng trống kỹ năng và gợi ý đào tạo.</p>
+  <div class="flow">
+    <div class="step"><b>1. Identify leads</b><span>Chiến dịch, PR, quảng bá để khách biết đến. Còn gọi prospecting.</span></div>
+    <div class="step"><b>2. Gather information</b><span>Tìm hiểu khách tiềm năng: có đáp ứng được nhu cầu, họ có khả năng chi trả, có hợp pháp không.</span></div>
+    <div class="step"><b>3. Create proposal</b><span>Đề xuất nêu vì sao và bằng cách nào sản phẩm đáp ứng yêu cầu (chi phí, lợi ích, quy trình, giá).</span></div>
+    <div class="step"><b>4. Negotiate</b><span>Khách có thể phản đề xuất hoặc yêu cầu demo. Xem kỹ phản đề xuất có hợp lý về tài chính không.</span></div>
+    <div class="step"><b>5. Close sale</b><span>Chốt chi tiết cuối, ký hợp đồng, nhận thanh toán.</span></div>
+    <div class="step"><b>6. Monitor</b><span>Theo dõi khách hàng để dịch vụ tốt, tìm cơ hội cross-sell hoặc up-sell.</span></div>
+  </div>
+  <div class="ext">
+    <span class="lbl">Ví dụ ngoài tài liệu: tư vấn thiết kế xây dựng</span>
+    Pipeline của một hợp đồng thiết kế: nhận thông tin dự án từ chủ đầu tư (1), kiểm tra quy mô và ngân sách chủ đầu tư (2), gửi hồ sơ năng lực kèm báo giá (3), thương lượng phạm vi và phí (4), ký hợp đồng (5), theo dõi giai đoạn tiếp theo hoặc dự án mới (6).
+  </div>
+
+  <h3>3.8 Business documents</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Document</th><th>Là gì</th><th>HR dùng thế nào</th></tr></thead>
+    <tbody>
+      <tr><td>Business plan</td><td>Tài liệu sáng lập: mục đích tồn tại. Gồm cấu trúc, kế hoạch marketing, dự báo tài chính. Tương đương business case ở cấp tổ chức.</td><td>Hiểu mục đích và cấu trúc ban đầu của tổ chức.</td></tr>
+      <tr><td>Strategic plan</td><td>Cách tổ chức thực hiện mục đích: mission, vision, mục tiêu chiến lược, sáng kiến, thông tin ngân sách, có thể gồm KPIs. Chi tiết hơn business plan.</td><td>Căn chỉnh chiến lược HR.</td></tr>
+      <tr><td>Organizational chart</td><td>Sơ đồ hệ thống cấp bậc, quan hệ báo cáo giữa cá nhân, chức năng, phòng ban.</td><td>Đánh giá đủ số lượng, kỹ năng, đúng vai trò hay chưa; theo dõi vị trí nhân viên ở tổ chức phân tán.</td></tr>
+      <tr><td>SOPs</td><td>Hướng dẫn chính thức từng bước cho quy trình. Phổ biến ở hoạt động lặp lại, ít biến thể; tăng hiệu quả.</td><td>HR có SOP cho tuyển dụng, onboarding, đào tạo, exit interview, đánh giá năm. Hiểu SOP của bộ phận khác giúp phối hợp liên phòng ban.</td></tr>
+      <tr><td>Grants</td><td>Hỗ trợ tài chính của chính phủ cho ý tưởng hoặc dự án mang lại dịch vụ công hoặc kích thích kinh tế (môi trường, giáo dục, văn hóa, nghệ thuật, tạo việc làm, phục hồi sau thiên tai).</td><td>Nguồn kinh phí tiềm năng.</td></tr>
+      <tr><td>Contracts</td><td>Thỏa thuận ràng buộc pháp lý giữa hai hay nhiều bên về hàng hóa, dịch vụ hoặc tiền; xác định quyền và trách nhiệm.</td><td>Hiểu điều khoản ràng buộc.</td></tr>
+      <tr><td>Business continuity plans</td><td>Cách duy trì hoạt động khi gián đoạn ngoài kế hoạch: nguồn cung, thiết bị, bố trí nhân viên, sao lưu dữ liệu, địa điểm dự phòng; có khi là checklist.</td><td>HR có kế hoạch gián đoạn riêng (thuộc risk management) nhưng BCP bao trùm toàn tổ chức. HR đóng vai trò then chốt khi xây dựng và khi khủng hoảng.</td></tr>
+    </tbody>
+  </table></div>
+
+  <details class="case">
+    <summary>Case study: tổ chức phi lợi nhuận xin đầu tư HRIS đầy đủ</summary>
+    <div>
+      <p>Hệ thống hiện tại chỉ xử lý lương và phúc lợi; tuyển dụng, quản lý nhân tài, quản lý hiệu suất làm thủ công; onboarding dùng giấy. Ngân sách quyết định mọi thứ ở tổ chức phi lợi nhuận.</p>
+      <ol>
+        <li>Trao đổi không chính thức với lãnh đạo, biết trước phản đối chính: chi phí và lo ngại tác động lên nhân viên.</li>
+        <li>Chọn HRIS qua quy trình chặt chẽ: nhóm liên chức năng, demo bốn nhà cung cấp, trao đổi với người dùng của nhà cung cấp, đàm phán giá.</li>
+        <li>Business case gồm: chi phí hiện tại (thời gian, lương cho giao dịch thủ công, % thông tin thất thoát do chuyển giấy), chi phí dự kiến của hệ thống mới, lợi ích gắn với chiến lược (hiệu quả, giá trị, dịch vụ tốt hơn).</li>
+        <li>Họp riêng với từng phó chủ tịch về tác động tới nhân viên và cách HR giảm gánh nặng (kiosk chấm công, tài nguyên Internet, job aids), cùng khoản tiết kiệm lương nhờ tính giờ làm chính xác.</li>
+      </ol>
+      <p><b>Năng lực dùng:</b> Business Acumen (thấy cơ hội, thuyết phục đầu tư), Analytical Aptitude (chọn HRIS phù hợp), Communication (trình bày đề xuất, kế hoạch triển khai, kế hoạch đào tạo), Leadership and Navigation (dẫn tổ chức theo hướng tiến bộ).</p>
+    </div>
+  </details>
+</section>
+
+<!-- ===================== ÔN NHANH ===================== -->
+<section class="blk" id="on-nhanh">
+  <h2>4. Ôn nhanh</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Mục</th><th>Câu hỏi cốt lõi</th><th>Từ khóa phải nhớ</th></tr></thead>
+    <tbody>
+      <tr><td>1. Business &amp; Competitive Awareness</td><td>Tổ chức tạo giá trị thế nào, và môi trường tác động ra sao?</td><td>value vs values; value chain; pivotal talent pools; SLA; life cycle (Introduction, Growth, Maturity, Renewal, No growth, Decline); PESTLE; KPIs; fixed, variable, semi-variable cost; revenue, net income, P&amp;L</td></tr>
+      <tr><td>2. Business Analysis</td><td>Dữ liệu được thu thập, lưu, phân tích và dùng để quyết định thế nào?</td><td>BI: data gathering, data warehousing, query and reporting; ERP, data mart, HRIS, EDI; balanced scorecard (4 cách dùng); OLAP, drill down; trend, dashboard, predictive; scenario planning</td></tr>
+      <tr><td>3. Strategic Alignment &amp; Assessment of Resources</td><td>Làm sao xin và dùng nguồn lực đúng chiến lược?</td><td>budget methods (incremental, zero-based, activity-based, formula-based); HR budget (3 phần); business case (4 phần); balance sheet, income statement, cash flow; ratios; sales pipeline (6 bước); business documents (7 loại)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ext">
+    <span class="lbl">Gợi nhớ (ngoài tài liệu)</span>
+    <b>Ba báo cáo:</b> Balance sheet là ảnh chụp, income statement là đoạn phim cả kỳ về lãi lỗ, cash flow là tiền thật đi vào đi ra. <b>Ba loại analytics:</b> quá khứ = trend, hiện tại = dashboard, tương lai = predictive.
+  </div>
+  <div class="ext">
+    <span class="lbl">Cập nhật mới (ngoài 4 file)</span>
+    Chưa tra cứu thay đổi nào của kỳ thi 2026/2027 cho phần này. Không nêu rõ. Cần đối chiếu nguồn chính thức của SHRM (Candidate Handbook, SHRM BASK) khi gần ngày thi.
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="blk" id="quiz">
+  <h2>5. Tự kiểm tra</h2>
+  <p>30 câu do mình soạn theo dạng thi SHRM-CP, không phải đề thật: câu 1–10 về khái niệm, câu 11–20 về chỉ số, câu 21–30 về công thức và cách tính (câu 29–30 dùng công thức ngoài tài liệu, có ghi chú trong câu). Bấm vào đáp án bạn chọn để xem đúng sai và giải thích.</p>
+  <div id="quizbox"></div>
+  <div class="score" id="score" aria-live="polite">Đã làm 0/30 · Đúng 0</div>
+  <button class="btn" id="reset" type="button">Làm lại</button>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Nguồn: SHRM_2025_Competencies, phần Business Acumen (Exhibit 1-29 đến 1-39). Khung nét đứt tím là nội dung ngoài tài liệu. Chưa có phần “Cập nhật mới” cho kỳ thi 2026/2027.</div>
+</footer>
+
+<script>
+(function(){
+  var Q=[
+    {q:"An HR professional wants a snapshot of the organization’s assets, liabilities, and equity at a specific point in time. Which financial statement should the HR professional review?",o:["Income statement","Balance sheet","Cash flow statement","Sales pipeline"],a:1,e:"Balance sheet là “snapshot” vị thế tài chính tại một thời điểm (Assets = Liabilities + Equity). Income statement đo một kỳ; cash flow đo tiền vào ra."},
+    {q:"A department must justify every expenditure for the new period, and its budget starts at zero. Which budgeting method is this?",o:["Incremental","Activity-based","Zero-based","Formula-based"],a:2,e:"Zero-based: mọi mục tiêu và hoạt động được xếp hạng, mọi khoản chi phải biện minh mỗi kỳ, không mặc định cam kết năm sau."},
+    {q:"An HR dashboard extrapolates from historical and current data to forecast a decline in hiring due to noncompetitive wages. This is an example of:",o:["Trend analysis","Predictive analytics","Analytical processing","Data warehousing"],a:1,e:"Predictive analytics dùng dữ liệu quá khứ và hiện tại để dự báo, kể cả chạy mô phỏng theo các kịch bản lương. Trend analysis chỉ nhìn dữ liệu lịch sử."},
+    {q:"An organization is in the maturity stage of its life cycle. Which HR priority is most characteristic of this stage?",o:["Defining culture in keeping with founders’ values","Reducing the workforce to right-size the organization","Establishing stable leadership through succession planning","Outsourcing HR to a consultant"],a:2,e:"Maturity: cần kiểm soát nhiều hơn, HR lo giữ lực lượng lao động năng suất và lên kế hoạch kế nhiệm. Lựa chọn A thuộc Introduction, B thuộc Renewal/Decline, D thường gặp ở Introduction."},
+    {q:"Which of the following is NOT one of the components of a business case described in the study material?",o:["Executive summary","Recommended solution","Risks and opportunities","Performance ratings of the project sponsor"],a:3,e:"Bốn thành phần: Executive summary, Recommended solution, Risks and opportunities, Estimated costs and time frame. Đánh giá hiệu suất người bảo trợ không phải thành phần."},
+    {q:"A government announces new trade tariffs that will raise the cost of imported equipment for the organization. In a PESTLE analysis, this factor is primarily:",o:["Political","Economic","Social","Environmental"],a:0,e:"Thuế mới, luật lao động, thuế quan, rào cản thương mại thuộc nhóm Political. Lãi suất, tỷ giá, lương thuộc Economic."},
+    {q:"According to the material, the key value HR contributes to the value chain is:",o:["Reducing all labor costs","The quality and availability of pivotal talent pools","Replacing the organization’s business model","Controlling accounts receivable"],a:1,e:"Giá trị chính HR đóng góp là chất lượng và mức sẵn có của pivotal talent pools: nhóm có kỹ năng then chốt với chiến lược."},
+    {q:"The HR director uses the balanced scorecard to make sure that departmental objectives are aligned with the overall long-term strategy. Which use of the scorecard is this?",o:["Translating the vision","Communicating and linking","Business planning","Feedback and learning"],a:1,e:"Communicating and linking: cả tổ chức biết mục tiêu chung, phòng ban căn chỉnh mục tiêu riêng. Translating the vision nói về trách nhiệm và kết quả đo được đã thống nhất."},
+    {q:"An organization’s cash flow from operations is negative. According to the material, this could indicate that:",o:["Sales are too low and/or the cost of production is too high","The organization is investing heavily in new skills","Customers are paying all invoices early","The organization has no debt"],a:0,e:"Dòng tiền hoạt động âm có thể do doanh thu quá thấp và/hoặc chi phí sản xuất quá cao. Investing âm mới gợi ý việc không đầu tư cho bản thân tổ chức."},
+    {q:"HR asks, “Did we have employee supports in place, can we shift to remote or hybrid work, and could we meet new staffing needs after a crisis?” HR is engaged in:",o:["Zero-based budgeting","Scenario planning","Trend analysis","Environmental scanning of competitors"],a:1,e:"Scenario planning là lập kế hoạch “what if” cho sự kiện ngoài tầm kiểm soát (ví dụ đại dịch), dựa trên kinh nghiệm quá khứ, và phải được xem lại định kỳ."},
+    {q:"A company sells 2,000 units at an average sales price of $50 per unit. What is its revenue?",o:["$40,000","$52,000","$100,000","$2,050"],a:2,e:"Revenue = giá bán trung bình × số đơn vị bán = 50 × 2.000 = 100.000 USD. Revenue còn gọi là gross income."},
+    {q:"An organization has revenue of $500,000 and total costs (operating expenses, taxes, interest, depreciation) of $540,000. What does its profit and loss calculation show?",o:["A profit of $40,000","A loss of $40,000","A profit of $540,000","Break-even"],a:1,e:"Profit and loss = tổng thu nhập trừ tổng chi phí. 500.000 − 540.000 = −40.000: chi phí vượt doanh thu nên là lỗ (loss)."},
+    {q:"Net sales are $200,000 and gross profit is $80,000. What is the gross profit margin?",o:["25%","40%","60%","80%"],a:1,e:"Gross profit margin = gross profit ÷ net sales = 80.000 ÷ 200.000 = 40%. Ví dụ trong tài liệu: ABC có 38% ở FY1 và 39% ở FY2."},
+    {q:"Net income is $18,000 and revenue (net sales) is $300,000. What is the net profit margin?",o:["0.6%","6%","16.7%","60%"],a:1,e:"Net profit margin = net income ÷ net sales = 18.000 ÷ 300.000 = 6%. Trong ví dụ ABC, margin giảm từ 9% xuống 7% và sẽ thành vấn đề nếu tiếp tục giảm hoặc chỉ riêng ABC bị."},
+    {q:"An organization’s debt to asset ratio is 1.2. According to the material, this means the organization:",o:["Has more debt than assets","Has more assets than debt","Collects its receivables too slowly","Is highly liquid"],a:0,e:"Debt to asset là leverage ratio phản ánh mức rủi ro từ nợ. Số lớn hơn 1 nghĩa là tổ chức có nhiều nợ hơn tài sản."},
+    {q:"An organization’s accounts receivable turnover is extremely high. What might this indicate?",o:["Customers are paying too slowly","The organization has excessive inventory","The organization’s debt level is too high","Credit policies may be too tight, which could hurt sales"],a:3,e:"Accounts receivable turnover đo hiệu quả thu nợ. Cao thì tốt, nhưng quá cao có thể do chính sách tín dụng quá chặt làm giảm doanh số."},
+    {q:"An analysis of a proposed HR initiative shows a negative ROI. According to the material, what is a reasonable next step?",o:["Reject the initiative immediately","Switch to zero-based budgeting","Consider factors whose economic impact is harder to measure, such as employee motivation","Wait for the next balance sheet"],a:2,e:"ROI âm chưa phải điểm dừng: tài liệu nói có thể xét thêm các yếu tố khó đo bằng tiền (ví dụ động lực nhân viên). Đầu tư tốt thường có ROI trên 1."},
+    {q:"Which of the following is a nonfinancial performance measure?",o:["Net income","Share of market","Earnings per share","Gross margin"],a:1,e:"Nonfinancial measures gồm share of market, trách nhiệm xã hội, hiệu quả công nghệ và quy trình, activity ratios, giữ chân và hài lòng, gắn kết nhân viên. Net income, EPS, gross margin là chỉ số tài chính."},
+    {q:"Which of the following is classified as a liquidity ratio?",o:["Current ratio","Debt to equity ratio","Gross margin","Price to earnings"],a:0,e:"Current ratio là liquidity ratio (mức vốn lưu động; chủ nợ thích cao). Debt to asset và debt to equity là leverage; gross margin là profitability; P/E là market value; AR turnover là activity."},
+    {q:"HR compares recruitment channels using historical data on cost, number of responses, time to fill, and long-term retention. This is best described as:",o:["Predictive analytics","Trend analysis","Dashboard analytics","Scenario planning"],a:1,e:"Trend analysis phân tích dữ liệu lịch sử (backward). HR có thể dùng nó để ngoại suy nhu cầu lao động tương lai. Dashboard nhìn dữ liệu hiện tại; predictive dự báo bằng thuật toán."},
+    {q:"An organization has total assets of $500,000 and total liabilities of $320,000. Using the balance sheet equation, what is its equity?",o:["$820,000","$320,000","$180,000","$160,000"],a:2,e:"Assets = Liabilities + Equity, nên Equity = Assets − Liabilities = 500.000 − 320.000 = 180.000 USD. Equity là phần còn lại của tài sản sau khi trả hết nợ."},
+    {q:"In ABC Manufacturing’s Year 2 balance sheet, current liabilities are $81,200, long-term debt is $80,000, and stockholders’ equity is $130,200 (in thousands). What is the total of liabilities and stockholders’ equity?",o:["$291,400","$161,200","$210,200","$231,800"],a:0,e:"81.200 + 80.000 + 130.200 = 291.400 (nghìn USD), bằng Total assets của Year 2. Đây chính là cân bằng Assets = Liabilities + Equity."},
+    {q:"ABC’s FY2 gross sales were $312,000 and sales discounts, returns, and allowances were $15,600 (in thousands). What is revenue (net sales)?",o:["$327,600","$296,400","$182,200","$114,200"],a:1,e:"Revenue (net sales) = gross sales − discounts, returns, allowances = 312.000 − 15.600 = 296.400 (nghìn USD)."},
+    {q:"ABC’s FY2 revenue (net sales) was $296,400 and cost of goods sold (COGS) was $182,200 (in thousands). What is gross profit?",o:["$478,600","$114,200","$65,200","$45,000"],a:1,e:"Gross profit = revenue − COGS = 296.400 − 182.200 = 114.200 (nghìn USD). COGS gồm nguyên liệu, thiết bị, vật tư mua, nhân công trực tiếp."},
+    {q:"ABC’s FY2 gross profit was $114,200, total operating expenses were $65,200, and depreciation was $4,000 (in thousands). What is EBIT (earnings before interest and taxes)?",o:["$49,000","$45,000","$40,600","$19,500"],a:1,e:"EBIT = gross profit − total operating expenses − depreciation = 114.200 − 65.200 − 4.000 = 45.000 (nghìn USD)."},
+    {q:"ABC’s FY2 EBIT was $45,000, interest expense was $4,400, and taxes were $21,100 (in thousands). What is net income?",o:["$40,600","$23,500","$19,500","$24,500"],a:2,e:"Pretax income = EBIT − interest = 45.000 − 4.400 = 40.600. Net income = pretax income − taxes = 40.600 − 21.100 = 19.500 (nghìn USD). 40.600 là pretax income, chưa trừ thuế."},
+    {q:"Using ABC’s FY2 figures (net income $19,500 and revenue $296,400, in thousands), what is the net profit margin, rounded to the nearest whole percent?",o:["7%","9%","39%","66%"],a:0,e:"Net profit margin = net income ÷ net sales = 19.500 ÷ 296.400 ≈ 6,6%, làm tròn 7%. FY1 là 9%, nên margin giảm. 39% là gross profit margin của FY2."},
+    {q:"For Year 2, ABC’s net cash flow from operating activities was $12,800, from investments was −$10,000, and from financing activities was −$8,000 (in thousands). What is the combined cash flow from operations, investments, and financing?",o:["$30,800","$2,800","−$5,200","−$18,000"],a:2,e:"12.800 − 10.000 − 8.000 = −5.200 (nghìn USD): dòng tiền tổng âm. Tài liệu lưu ý nếu xu hướng này tiếp diễn có thể là vấn đề."},
+    {q:"[Công thức chuẩn, ngoài tài liệu] Current ratio = current assets ÷ current liabilities. ABC’s Year 2 current assets were $231,800 and current liabilities were $81,200 (in thousands). What is the current ratio, to two decimals?",o:["0.35","1.43","2.85","3.59"],a:2,e:"231.800 ÷ 81.200 ≈ 2,85. Công thức này không có trong file text (Exhibit 1-38 là hình); hãy đối chiếu sách gốc. 3,59 là total assets ÷ current liabilities, sai tử số. Chủ nợ thích current ratio cao."},
+    {q:"[Công thức chuẩn, ngoài tài liệu] Earnings per share (EPS) = net income ÷ number of shares. Price to earnings (P/E) = share price ÷ EPS. A company has net income of $2,000,000, 500,000 shares, and a share price of $60. What are its EPS and P/E?",o:["EPS $4; P/E 15","EPS $4; P/E 0.07","EPS $0.25; P/E 240","EPS $30; P/E 2"],a:0,e:"EPS = 2.000.000 ÷ 500.000 = 4 USD. P/E = 60 ÷ 4 = 15. Công thức này không có trong file text; hãy đối chiếu Exhibit 1-38 trong sách gốc. Theo tài liệu, P/E là market value ratio phản ánh niềm tin của thị trường vào khả năng duy trì hoặc tăng thu nhập."}
+  ];
+  var box=document.getElementById("quizbox"),score=document.getElementById("score");
+  var done=0,right=0;
+  function build(){
+    box.innerHTML="";done=0;right=0;upd();
+    Q.forEach(function(item,i){
+      var d=document.createElement("div");d.className="q";
+      var t=document.createElement("div");t.className="qt";t.textContent=(i+1)+". "+item.q;d.appendChild(t);
+      var ops=document.createElement("div");ops.className="opts";
+      item.o.forEach(function(txt,j){
+        var b=document.createElement("button");b.type="button";b.className="opt";
+        b.textContent=String.fromCharCode(65+j)+". "+txt;
+        b.addEventListener("click",function(){
+          if(d.classList.contains("done"))return;
+          d.classList.add("done");done++;
+          var all=ops.children;
+          all[item.a].classList.add("right");
+          if(j===item.a){right++}else{b.classList.add("wrong")}
+          upd();
+        });
+        ops.appendChild(b);
+      });
+      d.appendChild(ops);
+      var ex=document.createElement("div");ex.className="exp";
+      ex.textContent="Giải thích: "+item.e;d.appendChild(ex);
+      box.appendChild(d);
+    });
+  }
+  function upd(){score.textContent="Đã làm "+done+"/"+Q.length+" · Đúng "+right}
+  document.getElementById("reset").addEventListener("click",build);
+  build();
+
+  /* active nav */
+  var links=[].slice.call(document.querySelectorAll("nav.bar a"));
+  var map={};links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){links.forEach(function(a){a.classList.remove("on")});var a=map[e.target.id];if(a)a.classList.add("on")}
+      });
+    },{rootMargin:"-30% 0px -60% 0px"});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  }
+})();
+</script>
+</body>
+</html>
