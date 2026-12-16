@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analytical Aptitude – bản dịch tiếng Việt</title>
+<style>
+:root{
+  --bg:#ffffff; --surface:#f5f5f6; --text:#1f2328; --muted:#5b6470; --line:#dcdfe3;
+  --accent:#b3222e; --accent-soft:#fbeaec;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181b; --surface:#202327; --text:#e8eaed; --muted:#a0a7b0; --line:#343a41;
+    --accent:#ef6a74; --accent-soft:#3a2023;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181b; --surface:#202327; --text:#e8eaed; --muted:#a0a7b0; --line:#343a41;
+  --accent:#ef6a74; --accent-soft:#3a2023;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Be Vietnam Pro","Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.65;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 6px}
+h2{font-size:1.3rem;margin:40px 0 10px;padding-top:14px;border-top:2px solid var(--accent)}
+h3{font-size:1.05rem;margin:26px 0 6px;color:var(--accent)}
+h4{font-size:1rem;margin:18px 0 4px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.sub{color:var(--muted);font-size:.92rem}
+.en{color:var(--muted);font-style:italic}
+.note{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:4px;margin:14px 0;font-size:.95rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:14px 0}
+.box p:first-child{margin-top:0}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface)}
+nav{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav a{color:var(--accent);text-decoration:none}
+nav ol{margin:4px 0;columns:2;column-gap:28px}
+@media (max-width:600px){nav ol{columns:1}}
+code{background:var(--surface);padding:1px 5px;border-radius:3px;font-size:.9em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Analytical Aptitude (năng lực phân tích)</h1>
+<p class="sub">Bản dịch tiếng Việt từ SHRM 2025 Competencies, mục Analytical Aptitude (HR Competency module). Dùng để tự ôn thi SHRM-CP.</p>
+<div class="note">Bản dịch bám sát cấu trúc và nội dung gốc. Các tình huống minh họa “Competency Connection” được rút gọn thành ý chính. Thuật ngữ giữ tiếng Anh trong ngoặc. Phần Bibliography không dịch.</div>
+
+<nav>
+<strong>Mục lục</strong>
+<ol>
+<li><a href="#s1">Tổng quan về năng lực</a></li>
+<li><a href="#s2">Analytical Aptitude và EBDM là gì</a></li>
+<li><a href="#s3">Sáu bước ra quyết định dựa trên bằng chứng</a></li>
+<li><a href="#s4">Cách trở thành HR data advocate</a></li>
+<li><a href="#s5">Nguồn dữ liệu (Data Sources)</a></li>
+<li><a href="#s6">Nguyên tắc thống kê</a></li>
+<li><a href="#s7">Công cụ đo lường dữ liệu</a></li>
+<li><a href="#s8">Công cụ phân tích dữ liệu</a></li>
+<li><a href="#s9">Dùng dữ liệu để hỗ trợ business case</a></li>
+<li><a href="#s10">Các tình huống minh họa (tóm tắt)</a></li>
+</ol>
+</nav>
+
+<h2 id="s1">1. Tổng quan về năng lực</h2>
+<p>Người làm HR thường nghĩ mình làm việc với con người chứ không phải dữ liệu. Thực tế, những gì ta biết về con người chính là dữ liệu. Hằng ngày HR gặp những “bí ẩn” mà dữ liệu có thể giúp giải: tỷ lệ giữ chân thấp, không tuyển được ứng viên đa dạng hoặc đủ chất lượng, hiệu quả của hệ thống quản lý hiệu suất chênh lệch giữa các bộ phận, tranh chấp hoặc tai nạn lao động. Analytical Aptitude giúp HR hình thành bản năng tò mò và cam kết đi tìm bằng chứng vững chắc.</p>
+<p>Cần nhớ: mục đích thu thập dữ liệu hiệu suất là để hỗ trợ hành động. Dữ liệu có ý nghĩa khi HR nhìn ra “câu chuyện” đằng sau nó (mô hình, xu hướng, quan hệ nhân quả) và trình bày thuyết phục trước lãnh đạo.</p>
+
+<h3>1.1 Hướng tới quyết định kinh doanh tốt hơn (Toward Better Business Decisions)</h3>
+<p>Các chỉ báo năng lực (proficiency indicators) liên quan:</p>
+<ul>
+<li>Áp dụng kiến thức và thực hành tốt dựa trên dữ liệu từ tình huống này sang tình huống khác.</li>
+<li>Phân tích để xác định thực hành tốt dựa trên bằng chứng, đánh giá các sáng kiến HR và rút ra phát hiện quan trọng.</li>
+<li>Bảo đảm chương trình, thực hành và chính sách HR phản ánh kết quả nghiên cứu và thực hành tốt.</li>
+<li>Xác định các điểm ra quyết định có thể được dữ liệu và bằng chứng soi sáng.</li>
+<li>Thúc đẩy tầm quan trọng của ra quyết định dựa trên bằng chứng.</li>
+<li>Dùng kết quả nghiên cứu để đánh giá các phương án hành động và tác động đến tổ chức.</li>
+<li>Bảo đảm chức năng HR dùng dữ liệu để ra quyết định, cũng như để xây dựng và đánh giá các sáng kiến HR.</li>
+<li>Thúc đẩy việc dùng HR metrics để hiểu hiệu suất tổ chức.</li>
+<li>Bảo trợ các sáng kiến cải tiến quy trình dựa trên bằng chứng.</li>
+<li>Hỗ trợ văn hóa tổ chức khuyến khích thu thập và đưa dữ liệu (ví dụ rủi ro, yếu tố kinh tế, môi trường) vào quyết định, cùng các quy trình, chính sách hỗ trợ việc đó.</li>
+<li>Dùng kết quả nghiên cứu để định hướng chiến lược và mục tiêu dài hạn của HR; đề cao vai trò của bằng chứng trong việc xác lập và kiểm chứng chúng.</li>
+</ul>
+<div class="box">
+<p>Thách thức cốt lõi của năng lực này là thay đổi cách cơ bản mà HR diễn giải và đánh giá sự việc. Thay vì dựa vào “phản ứng theo cảm tính” và kinh nghiệm, HR phải phát triển sự tò mò tự nhiên về điều có thể nằm sau vẻ bề ngoài và những lời giải thích dễ dãi. HR phải học cách tìm bằng chứng và các quan hệ logic, rồi dựa vào dữ liệu để đánh giá và hành động.</p>
+</div>
+
+<h2 id="s2">2. Analytical Aptitude và EBDM là gì</h2>
+<p><strong>Analytical Aptitude</strong> là việc xem xét một ý tưởng, một quy trình hay một sự kiện bằng tư duy cởi mở, khách quan và luôn đặt câu hỏi. Đây là kỹ năng then chốt của <strong>evidence-based decision making (EBDM)</strong>: dùng dữ liệu đáng tin để đặt giả thuyết, đánh giá và chọn giải pháp.</p>
+<p>SHRM Body of Applied Skills and Knowledge (BASK) đưa 4 nhóm sau vào năng lực này:</p>
+<table>
+<tr><th style="width:28%">Thành phần</th><th>Nội dung</th></tr>
+<tr><td>Data advocacy (ủng hộ dữ liệu)</td><td>Phát triển tư duy hay đặt câu hỏi; biết dữ liệu nào vận hành doanh nghiệp và tìm ở đâu; xây quan hệ hợp tác trong tổ chức để thúc đẩy EBDM; làm gương về EBDM qua các quyết định và kế hoạch hành động của HR.</td></tr>
+<tr><td>Data gathering (thu thập dữ liệu)</td><td>Biết thế nào là bằng chứng đủ, đáng tin và khách quan, và biết cách tìm.</td></tr>
+<tr><td>Data analysis (phân tích dữ liệu)</td><td>Tổ chức dữ liệu để lộ ra các mô hình; phân tích để phát hiện quan hệ logic.</td></tr>
+<tr><td>EBDM</td><td>Áp dụng kết quả thu thập và phân tích dữ liệu để ra quyết định kinh doanh tốt hơn.</td></tr>
+</table>
+<p>Mọi thành viên trong tổ chức hiện đại đều phải chịu trách nhiệm về việc dùng nguồn lực hạn chế, đồng thời nhận diện và quản lý mối đe dọa, cơ hội trong mảng việc của mình. Ví dụ, HR phải chứng minh các khoản đầu tư nhằm tăng gắn kết và giữ chân là hợp lý, bằng cách đo kết quả của các hoạt động đang chạy và dùng bằng chứng để ủng hộ các biện pháp hiệu quả.</p>
+<div class="box">
+<p><strong>Key Content.</strong> Data advocate hiệu quả cho thấy phân tích không phải để phân tích, mà để ra quyết định sáng suốt hơn, giảm thiểu rủi ro và tối đa hóa cơ hội. Họ cũng giúp xây dựng văn hóa dựa trên dữ liệu, khuyến khích EBDM trong toàn tổ chức, từ dưới lên.</p>
+</div>
+
+<h2 id="s3">3. Sáu bước ra quyết định dựa trên bằng chứng</h2>
+<p>Theo Ben Eubanks (chuyên gia quản trị nhân sự), dựa trên nghiên cứu. 6 bước, đều bắt đầu bằng chữ A:</p>
+<table>
+<tr><th style="width:16%">Bước</th><th>Nội dung</th></tr>
+<tr><td>1. Ask</td><td>Khi gặp vấn đề, chuyển tình huống thành một câu hỏi có thể trả lời bằng thu thập thông tin. Ví dụ: HR thấy hệ thống kỷ luật không ngăn được các vụ chấm dứt hợp đồng hoặc nghỉ việc về sau, nên hỏi “Hiện giờ ta đang làm gì? Cách kỷ luật của ta có phản ánh hiểu biết về hành vi người trưởng thành và động lực thay đổi không?”</td></tr>
+<tr><td>2. Acquire</td><td>Thu thập thông tin từ nhiều nguồn. Ví dụ: xem lại chính sách và quy trình kỷ luật, lấy dữ liệu các vụ kỷ luật và diễn biến sau đó của nhân viên từ hồ sơ HR, làm case study từ thông tin của các giám sát viên liên quan, tìm nghiên cứu hiện có và đánh giá thực hành hiện tại từ tạp chí, hiệp hội, mạng lưới nghề nghiệp.</td></tr>
+<tr><td>3. Appraise</td><td>Xác định bằng chứng thu được có liên quan, hợp lệ (valid), đáng tin (reliable), chính xác, đầy đủ và không thiên lệch hay không.</td></tr>
+<tr><td>4. Aggregate</td><td>Kết hợp và tổ chức dữ liệu để chuẩn bị phân tích. Xác định mức ưu tiên cho các loại thông tin.</td></tr>
+<tr><td>5. Apply</td><td>Nhìn ra các kết nối logic trong dữ liệu và với vấn đề. Dùng dữ liệu để rút kết luận, đề xuất giải pháp, giành sự ủng hộ của người bảo trợ và hành động.</td></tr>
+<tr><td>6. Assess</td><td>Theo dõi giải pháp đã triển khai và đo khách quan mức độ đạt mục tiêu.</td></tr>
+</table>
+
+<h2 id="s4">4. Cách trở thành HR data advocate</h2>
+<p>Theo Denise Rousseau và Eric Barends (học giả HR), có một số cách để làm HR dựa nhiều hơn vào dữ liệu và nâng năng lực EBDM của cả chức năng HR:</p>
+<ol>
+<li><strong>Phát triển tư duy hay đặt câu hỏi (questioning mind).</strong> Tập thói quen hỏi “Vì sao ta làm như vậy?”, “Vì sao X xảy ra?”, “Bằng chứng nào cho thấy điều đó?”. Người có tư duy này không dễ chấp nhận hiện trạng.</li>
+<li><strong>Quen với tài liệu khoa học về HR.</strong> Thường xuyên quét các nguồn để tìm nguồn dữ liệu mới, đáng tin và theo dõi chủ đề đang được bàn. Nên làm các dự án nghiên cứu tập trung để luyện kỹ năng phân tích, ví dụ nghiên cứu có hệ thống bằng chứng và ý kiến thực hành về các buổi review hiệu suất chính thức.</li>
+<li><strong>Thu thập dữ liệu liên tục</strong> về hiệu quả (efficacy) và hiệu suất (efficiency) của các hệ thống cũ (ví dụ tuyển dụng) và về lợi ích của các bên liên quan (ví dụ nhận thức của quản lý các bộ phận khác về nhu cầu hiện tại và các lực tác động đến hiệu suất của họ).</li>
+<li><strong>Dùng bằng chứng khi giao tiếp với các bên liên quan.</strong> Khi trả lời “khách hàng nội bộ”, HR đề xuất giải pháp kèm dữ liệu hỗ trợ phân tích và khuyến nghị.</li>
+<li><strong>Thể chế hóa năng lực trong chức năng HR.</strong> Ví dụ lập nhóm đọc tạp chí (journal study group): trong các buổi họp định kỳ, người được phân công nghiên cứu và báo cáo các bài mới hoặc bài kinh điển. Lãnh đạo HR cũng có thể lập nhóm chuyên trách thu thập bằng chứng mỗi khi chuẩn bị ra quyết định quan trọng.</li>
+</ol>
+
+<h2 id="s5">5. Nguồn dữ liệu (Data Sources)</h2>
+<h3>5.1 Chỉ báo năng lực và khái niệm chính</h3>
+<ul>
+<li>Benchmark các sáng kiến và kết quả HR với đối thủ cạnh tranh và các nhóm so sánh phù hợp.</li>
+<li>Thu thập dữ liệu bằng phương pháp phù hợp để định hướng và giám sát giải pháp.</li>
+<li>Xác định nguồn dữ liệu liên quan nhất để giải quyết vấn đề và trả lời câu hỏi của tổ chức.</li>
+<li>Nắm vững kiến thức làm việc về thu thập dữ liệu, phương pháp nghiên cứu, benchmark và HR metrics.</li>
+<li>Quét nguồn bên ngoài để tìm dữ liệu liên quan (ví dụ rủi ro, yếu tố kinh tế, môi trường).</li>
+<li>Xây dựng thực hành tốt dựa trên bằng chứng từ tài liệu ngành, nghiên cứu có bình duyệt, kinh nghiệm và các nguồn khác.</li>
+<li>Bảo đảm có nguồn lực và quy trình để thu thập dữ liệu có hệ thống, phục vụ định hướng chiến lược và mục tiêu dài hạn của HR.</li>
+<li>Tìm nguồn dữ liệu mới hoặc phương pháp thu thập mới để định hướng và đánh giá sáng kiến HR; làm việc với lãnh đạo bên ngoài tổ chức để thu thập dữ liệu liên quan đến HR.</li>
+</ul>
+<p>Khái niệm chính: các nguồn dữ liệu (phỏng vấn, focus group, khảo sát nhân viên, khảo sát khách hàng, dữ liệu marketing, báo cáo phân tích); quy trình khảo sát và đánh giá (xây dựng, triển khai, kiểm chứng).</p>
+<p>Nguồn dữ liệu gồm dữ liệu định lượng và định tính. HR dùng các kỹ thuật: phỏng vấn, focus group, khảo sát/bảng hỏi, quan sát; cũng có thể dùng dữ liệu sẵn có.</p>
+
+<h3>5.2 Dữ liệu định lượng, định tính và đánh giá độ tin cậy của nguồn</h3>
+<p><strong>Quantitative data (định lượng)</strong> là các số đo khách quan, có thể kiểm chứng và dùng cho phân tích thống kê. Ví dụ: số nhân viên, số nhân viên nữ, số lượt tuyển trung bình mỗi quý.</p>
+<p><strong>Qualitative data (định tính)</strong> là đánh giá chủ quan về hành động, cảm xúc hoặc hành vi. Có thể do bên thứ ba đo (ví dụ kiểm toán việc tuân thủ luật lương của HR, chấm mức xuất sắc, chấp nhận được hoặc kém), hoặc là tự đánh giá (ví dụ nhân viên chấm mức hài lòng với điều kiện làm việc trong khảo sát định kỳ). Có thể gán số cho dữ liệu này, nhưng các con số đó không mang ý nghĩa định lượng. Dữ liệu định tính có thể là quan sát các bước trong một quy trình, hoặc đặc điểm của những người được đánh giá thành công trong công việc.</p>
+<p>Cả hai loại đều quan trọng. Mục đích nghiên cứu thường quyết định loại dữ liệu cần thu. Ví dụ: dự án so sánh chi phí tuyển dụng giữa các cách làm sẽ thu dữ liệu định lượng về chi phí và số lượng người phản hồi, ứng viên, người được tuyển. Dự án tìm thêm bằng chứng về làm việc nhóm thành công có thể thu dữ liệu định tính về hành vi ở nhóm hiệu quả và đánh giá của thành viên.</p>
+
+<h4>Đánh giá độ tin cậy của nguồn dữ liệu</h4>
+<p>Bổ sung dữ liệu nội bộ bằng nguồn thứ cấp trên mạng rất dễ, nhưng phải đánh giá độ chính xác chung. Trước khi chấp nhận dữ liệu từ ấn phẩm in hoặc trực tuyến, cần hỏi:</p>
+<ul>
+<li>Nguồn có thẩm quyền không? Cơ quan nhà nước (như bộ lao động) hoặc tổ chức học thuật đáng tin hơn một blogger.</li>
+<li>Nguồn có thể có thiên lệch nào? Thiên lệch có thể dẫn tới “cherry picking” (chỉ chọn dữ kiện ủng hộ một lập trường).</li>
+<li>Nguồn của dữ liệu trong ấn phẩm có được trích dẫn rõ không, và các nguồn đó có đáng tin, chính xác không?</li>
+<li>Các dữ kiện có liên quan không? Ví dụ xu hướng của một ngành có thể không áp dụng cho mọi ngành.</li>
+<li>Dữ liệu có còn mới không? Một số khái niệm là kinh điển, nhưng dữ liệu chịu tác động của nhiều biến số làm giảm tính phù hợp theo thời gian. Ví dụ dữ liệu thời suy thoái có thể mô tả rất sai điều kiện thời kinh tế tăng trưởng.</li>
+<li>Nếu dữ liệu được dùng làm chứng cứ cho một lập luận, bản thân lập luận đó có vững không? Các suy luận từ dữ liệu có logic không?</li>
+</ul>
+
+<h3>5.3 Các nguồn và kỹ thuật thu thập</h3>
+
+<h4>Phỏng vấn (Interviews)</h4>
+<p>Phỏng vấn có thể dùng để: xác định chủ đề đưa vào focus group hoặc khảo sát; tập trung vào những nhân viên giá trị cao để lấy thông tin giữ chân có mục tiêu (với exit interview thì lộ ra các thất bại về gắn kết); hỏi các “người hùng” của tổ chức (được toàn tổ chức công nhận và kính trọng) để có góc nhìn văn hóa. Phỏng vấn cá nhân cho phép hỏi tiếp những điều khó làm trong khảo sát hoặc bị hạn chế bởi quy mô, thành phần, thời gian của focus group.</p>
+<p>Phỏng vấn hiếm khi là cách thu dữ liệu duy nhất vì tốn thời gian và công sức. Nếu dùng nhiều người phỏng vấn, họ phải được huấn luyện kỹ để các cuộc phỏng vấn thực hiện đồng nhất và không thiên lệch.</p>
+<div class="scroll"><table>
+<tr><th>Ưu điểm</th><th>Thách thức</th></tr>
+<tr><td>Môi trường an toàn, bảo mật có thể tạo ra nhiều thông tin quan trọng. Nhận xét gợi ý hướng cho nghiên cứu nhóm tiếp theo (focus group, khảo sát).</td><td>Tốn thời gian. Cần kỹ năng xây dựng quan hệ mạnh. Cần cảnh giác để thiên lệch không ảnh hưởng đến câu hỏi và cách diễn giải câu trả lời.</td></tr>
+</table></div>
+<p>Để phỏng vấn hiệu quả hơn:</p>
+<ul>
+<li>Lên kế hoạch các mảng thảo luận và câu hỏi cụ thể. Công cụ chính là bản hướng dẫn phỏng vấn (interview guide), do các thành viên nhóm (có thể cả khách hàng) soạn và rà soát. Có thể lệch khỏi câu hỏi đã định ở mức hạn chế, nhưng thông tin nhất quán giữa các đối tượng cho dữ liệu hợp lệ hơn và dễ tổng hợp, báo cáo hơn.</li>
+<li>Tạo quan hệ tích cực, tin cậy. Thời gian và địa điểm thuận tiện cho người được phỏng vấn; độ dài dự kiến hợp lý và độ dài thực tế không vượt quá điều đã báo; giữ bí mật; phản ứng trung lập, không phán xét.</li>
+<li>Ghi chú để khỏi phụ thuộc trí nhớ, nhưng ghi quá nhiều sẽ cản việc giao tiếp bằng mắt và tín hiệu phi ngôn ngữ hỗ trợ. Người phỏng vấn giỏi có kỹ thuật ghi nhanh để sau đó dựng lại các ý của đối tượng.</li>
+<li>Bắt đầu bằng câu hỏi “an toàn” để tạo thiện cảm; kết thúc bằng việc mời đối tượng bổ sung thông tin chưa có trong bản hướng dẫn. Nhẹ nhàng gợi ý họ đưa ví dụ minh họa sẽ cho dữ liệu phong phú hơn.</li>
+</ul>
+
+<h4>Focus group</h4>
+<p>Focus group là nhóm nhỏ (thường 6 đến 12 người) được mời tham gia thảo luận có cấu trúc với một facilitator, thường kéo dài 1 đến 3 giờ. Thường dùng để làm rõ sau khảo sát, đào sâu các vấn đề đã nổi lên; vì vậy focus group thu dữ liệu định tính bổ sung cho kết quả định lượng của khảo sát.</p>
+<div class="box">
+<p><strong>Key Content.</strong> Focus group nhằm tạo ra “bản thu nhỏ” của quần thể được nghiên cứu, nên người tham gia phải đại diện đủ cho quần thể đó. Lý tưởng là chọn ngẫu nhiên để mọi nhân viên có cơ hội ngang nhau và sự đa dạng của lực lượng lao động được phản ánh. Bên cạnh chọn ngẫu nhiên, tham gia tự nguyện cũng quan trọng: giúp buổi thảo luận hiệu quả vì người tham gia sẵn lòng chia sẻ quan điểm.</p>
+</div>
+<div class="scroll"><table>
+<tr><th>Ưu điểm</th><th>Thách thức</th></tr>
+<tr><td>Hình thức linh hoạt, tương đối thoải mái để thảo luận. Cho phép động não, ra quyết định và xếp thứ tự ưu tiên theo nhóm. Có thể tạo đồng thuận nhóm. HR nắm trực tiếp nhu cầu, thái độ, ý kiến của nhân viên. Nhân viên được đóng góp trực tiếp.</td><td>Dễ sinh “group think” (ai cũng theo số đông). Khó kiểm soát, có thể lan man. Thường không cho phép thảo luận sâu, tùy giới hạn thời gian và số người. Kết quả có thể lệch nếu người tham gia không đại diện.</td></tr>
+</table></div>
+<p>Tổ chức focus group hiệu quả:</p>
+<ul>
+<li>Phòng riêng, không bị xao nhãng hay gián đoạn (ví dụ phòng họp chứ không phải phòng giải lao). Có đồ uống nhẹ và giờ nghỉ nếu phù hợp.</li>
+<li><strong>Tầm quan trọng của lập kế hoạch.</strong> Mục tiêu phải được xác định rõ vì chúng chi phối mọi câu hỏi sau đó, cấu trúc và nhịp thảo luận. Tài liệu kích thích (stimulus materials) phải thiết kế và chạy thử trước.</li>
+<li><strong>Bối cảnh.</strong> Yếu tố văn hóa (của tổ chức lẫn quốc gia) có thể ảnh hưởng đến mức tham gia; môi trường pháp lý có thể ảnh hưởng đến thông tin thu được.</li>
+<li><strong>Vai trò facilitator (người điều phối).</strong> Nên: hiểu khá rõ chủ đề; biết lắng nghe; hiểu động lực nhóm và có kỹ năng giải quyết xung đột khi ý kiến khác nhau; để góc nhìn của nhóm tự xuất hiện, không áp đặt thiên kiến và không để một cá nhân lấn át; nhiệt tình (có tính lan tỏa); thạo kỹ năng điều phối các hoạt động; kiểm soát thời gian. Nếu tổ chức không có nhân sự đủ năng lực, có thể thuê facilitator bên ngoài có các đặc điểm trên.</li>
+<li><strong>Vai trò người ghi chép (recorder).</strong> Cần một người được giao ghi nhận ý kiến (trên flip chart, v.v.) để facilitator tập trung vào động lực nhóm.</li>
+</ul>
+<h4>Công cụ cho focus group</h4>
+<ul>
+<li><strong>Mind mapping và affinity diagramming.</strong> Mind mapping bắt đầu từ các ý cốt lõi; thành viên thêm ý liên quan, chỉ ra kết nối logic, rồi gom các ý tương tự. Làm trên giấy, bảng trắng hoặc giấy note. Affinity diagramming là cách phân loại lượng lớn dữ liệu đã thu thập: nhóm chia dữ liệu thành các nhóm và nhóm nhỏ cho đến khi quan hệ giữa chúng rõ ràng.</li>
+<li><strong>Nominal group technique (NGT).</strong> Qua nhiều vòng, mỗi người lần lượt đề xuất ý tưởng, đến khi không còn ý mới. Sau đó nhóm thảo luận các mục, loại bỏ trùng lặp và mục không liên quan, rồi thống nhất mức độ quan trọng của các mục còn lại. Có thể tạo ý tưởng theo cá nhân, nhóm nhỏ hoặc cả nhóm; việc sắp xếp ban đầu cũng có thể làm ở nhóm nhỏ rồi quay lại nhóm lớn để đồng thuận.</li>
+<li><strong>Delphi technique.</strong> Thu thập thông tin dần dần từ một nhóm về một vấn đề chọn trước. Người trả lời đầu tiên đưa thông tin, người kế tiếp thêm điều khác, cứ thế cho đến khi lập được danh sách. Người trả lời ẩn danh. Ở vòng hai, nhà nghiên cứu chuyển danh sách đi và lần lượt đề nghị mỗi người tinh chỉnh ý trước đó, nhận xét điểm mạnh yếu của từng ý trong việc giải quyết vấn đề và nêu ý mới. Kỹ thuật này thúc đẩy sự tham gia, giải quyết vấn đề và tư duy cá nhân, đồng thời tránh “group think” (bị ảnh hưởng bởi lời người khác).</li>
+</ul>
+
+<h4>Khảo sát và bảng hỏi (Surveys and Questionnaires)</h4>
+<p>Khảo sát và bảng hỏi là cách tương đối rẻ để thu lượng lớn dữ liệu từ nhóm đông và phân tán (nhân viên, khách hàng). “Phân tán” có thể là về địa điểm, thời gian hoặc ca làm việc. Công nghệ (internet, thiết bị di động, công cụ tạo khảo sát) giúp tạo và triển khai dễ hơn, nhưng vẫn còn thách thức nghiêm túc. Cũng như khảo sát nhân viên, yêu cầu quan trọng là phản hồi lại các hành động từ kết quả.</p>
+<ul>
+<li><strong>Lấy mẫu hợp lệ.</strong> Phải bảo đảm kết quả thật sự đại diện: số phiếu thu về đủ lớn và nhóm phản hồi phản ánh đúng thuộc tính của toàn nhóm. Giải thích mục đích, tầm quan trọng của khảo sát và làm cho khảo sát ngắn, dễ hiểu sẽ tăng tỷ lệ phản hồi. Chú ý các cách làm ảnh hưởng đến việc ai có thể trả lời, ví dụ khảo sát online ở nơi không phải ai cũng có quyền truy cập internet như nhau; điều này tác động đến cỡ mẫu và cả khía cạnh đạo đức của khảo sát.</li>
+<li><strong>Thiết kế khảo sát với việc phân tích trong đầu.</strong> Đặt câu hỏi sao cho dễ tổng hợp và so sánh, tức chủ yếu dùng câu trả lời định lượng được (ví dụ thang Likert, chọn mức thường từ 1 đến 5). Có thể thêm phản hồi tự do (nhận xét, ví dụ, đề xuất) để báo cáo phong phú hơn.</li>
+<li><strong>Hỏi đúng câu hỏi.</strong> Để hiểu cả tổ chức, chuyên gia thường dùng câu hỏi dựa trên các mô hình tổ chức mô tả các yếu tố môi trường bên trong và bên ngoài ảnh hưởng đến thái độ và công việc. Yếu tố bên trong gồm chiến lược và mục đích, lãnh đạo, phần thưởng, quan hệ; yếu tố bên ngoài gồm cơ hội và thách thức như trong phân tích SWOT và PESTLE. Với tổ chức toàn cầu hoặc đa dạng, cần để ý khác biệt ngôn ngữ và văn hóa.</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>Ưu điểm</th><th>Thách thức</th></tr>
+<tr><td>Hiệu quả để thu nhiều dữ liệu từ nhóm đông, phân tán. Dễ định lượng để phân tích và báo cáo.</td><td>Khó đạt tỷ lệ phản hồi chấp nhận được. Khó hỏi lại với dữ liệu ẩn danh. Dựa vào tự báo cáo nên có thể thiên lệch. Cần thời gian và chuyên môn thống kê để đánh giá mẫu, tổng hợp và phân tích.</td></tr>
+</table></div>
+<p>Mức độ các ưu, nhược này tùy thành phần nhóm được khảo sát. Ví dụ, theo dõi tiếp nhân viên dễ hơn vì dễ tìm họ; khách hàng có thể không muốn dành thêm thời gian trả lời về trải nghiệm hay ý kiến của mình.</p>
+
+<h4>Quan sát (Observation)</h4>
+<p>HR có thể thu dữ liệu bằng cách quan sát nơi làm việc và quy trình làm việc. Cách này loại bỏ “bộ lọc tự báo cáo” vốn có trong phỏng vấn, khảo sát và focus group. Người quan sát có thể ghi nhận các yếu tố mà đối tượng không nhận ra hoặc đã quen, hay không muốn nói vì lý do cá nhân. Quan sát cũng giúp HR hiểu sâu hơn về công việc và văn hóa nơi làm việc. Ví dụ, HR dự một cuộc họp của nhóm hoạt động kém và ghi nhận các trở ngại không ai nói trong phỏng vấn, như hành vi tiêu cực của vài thành viên hoặc năng lực lãnh đạo yếu.</p>
+<div class="scroll"><table>
+<tr><th>Ưu điểm</th><th>Thách thức</th></tr>
+<tr><td>Dữ liệu trực tiếp, tức thời, không phải tự báo cáo (vốn chịu ảnh hưởng của trí nhớ và sự chọn lọc). Tiết kiệm thời gian cho đối tượng.</td><td>Cần kỹ năng để “không bị thấy”. Khi nhóm ý thức rõ về người quan sát, dữ liệu kém tin cậy. Cần cảnh giác để loại thiên kiến cá nhân. Cần kinh nghiệm để ghi nhận các hành vi quan trọng. Quan sát có thể không đại diện cho toàn bộ dữ liệu (tổng thể mọi cuộc họp, quy trình, giao dịch).</td></tr>
+</table></div>
+
+<h4>Dữ liệu và tài liệu sẵn có (Existing Data and Documents)</h4>
+<p>Gồm thông tin từ chính tổ chức, từ nguồn thông tin công khai (ví dụ cơ quan nhà nước) hoặc từ hiệp hội ngành/nghề. Các phòng ban, chức năng, nhóm và chi nhánh tạo ra nhiều báo cáo với mục đích khác nhau, chứa thông tin có giá trị cho HR. Người có Analytical Aptitude biết phân tích các báo cáo này và rút ra, tổng hợp các hiểu biết có giá trị về tổ chức, công việc, nhân viên.</p>
+<p>Các nguồn gồm:</p>
+<ul>
+<li>Tài liệu chính thức như lịch sử tổ chức, tuyên bố tầm nhìn và chiến lược, giúp hiểu hoạt động kinh doanh và văn hóa.</li>
+<li>Dữ liệu hiệu suất nhiều kỳ từ hồ sơ tài chính và các cơ sở dữ liệu khác của tổ chức.</li>
+<li>Dữ liệu hiệu suất từ hệ thống thông tin nhân sự HRIS (ví dụ tỷ lệ nghỉ việc, khiếu nại của nhân viên, báo cáo sự cố).</li>
+<li>Thư từ và báo cáo phân tích.</li>
+<li>Dữ liệu ngành, cho biết môi trường bên ngoài và các benchmark hiệu suất.</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>Ưu điểm</th><th>Thách thức</th></tr>
+<tr><td>Không chịu ảnh hưởng của việc bị quan sát, của sự tham gia và thiên lệch có thể có của facilitator, người phỏng vấn, người quan sát. Nguồn dữ liệu phong phú, nhiều góc nhìn.</td><td>Có thể tốn thời gian. Cần kinh nghiệm để trích xuất dữ liệu then chốt. Có thể cần sự khéo léo để tìm dữ liệu.</td></tr>
+</table></div>
+
+<h4>Hiện vật văn hóa (Artifacts)</h4>
+<p>Artifacts là các vật thể do các thành viên của một nền văn hóa tạo ra, truyền tải giá trị và ưu tiên, niềm tin, thói quen và nghi thức, hoặc quan điểm của nền văn hóa đó. Chúng cho thấy các khía cạnh văn hóa tổ chức mà thành viên có thể không thể hoặc không muốn nói với người ngoài. Ví dụ:</p>
+<ul>
+<li>Không gian làm việc vật lý gợi ra đặc điểm văn hóa tổ chức (ví dụ có đồ vật cá nhân, nhấn mạnh bằng cấp và chứng chỉ, môi trường thể hiện giá trị như lãnh đạo cấp cao dễ tiếp cận với mọi nhân viên).</li>
+<li>Môi trường ảo, ví dụ mạng xã hội cho manh mối về cách người ngoài và nhân viên nhìn nhận tổ chức.</li>
+</ul>
+<div class="box">
+<p><strong>Key Content.</strong> Artifacts nên dùng tốt nhất khi chúng xác nhận hoặc mâu thuẫn với phát hiện từ cách thu thập khác. Thiếu bối cảnh (nhà nghiên cứu không quen tổ chức và văn hóa của nó), người nghiên cứu có thể hiểu sai ý nghĩa và tầm quan trọng của artifacts. Ví dụ: phỏng vấn cho thấy môi trường nhóm trở nên độc đoán, thiếu tham gia; nhà nghiên cứu thấy bàn làm việc của thành viên ít đồ trang trí cá nhân. Đó là dấu hiệu văn hóa coi nhẹ cá tính cá nhân, hay chỉ là các cá nhân không muốn chia sẻ đời sống và sở thích?</p>
+</div>
+<div class="scroll"><table>
+<tr><th>Ưu điểm</th><th>Nhược điểm</th></tr>
+<tr><td>Thêm hiểu biết về các vấn đề văn hóa. Có thể xem xét mà không cần sự giúp đỡ của người được quan sát.</td><td>Nhà nghiên cứu phải hiểu các nguyên tắc về văn hóa. Có thể gây hiểu lầm nếu nhà nghiên cứu không quen với văn hóa đó.</td></tr>
+</table></div>
+
+<h4>Dữ liệu marketing và dữ liệu thị trường</h4>
+<p>HR có thể cần dữ liệu marketing để hỗ trợ hoạch định lực lượng lao động hoặc xây dựng business case. Dữ liệu từ nhiều nguồn trong và ngoài tổ chức. Bước đầu tốt là hỏi chính phòng marketing của tổ chức. Công nghệ marketing (martech) đã phổ biến, giúp tìm nguồn, lưu trữ và tích hợp dữ liệu marketing. Một nguồn dữ liệu marketing nội bộ khác là web analytics. Người có Analytical Aptitude biết phân tích, bóc tách và xử lý dữ liệu nhận từ phòng marketing.</p>
+<p>Ngoài dữ liệu ngành và doanh nghiệp, có thể dùng dữ liệu thị trường tổng quát hơn. Ngành nghiên cứu thị trường rất năng động, có nhiều tổ chức công và tư chuyên thu thập, phổ biến nghiên cứu về người tiêu dùng, khách hàng, dân số, ngành, v.v. Một số cung cấp miễn phí (toàn bộ hoặc một phần), như Pew Research Center, Google Trends, Gallup. Chính phủ là nguồn dữ liệu thị trường miễn phí và có thể tìm kiếm khác, ví dụ:</p>
+<ul>
+<li>Hoa Kỳ: Data.gov, Bureau of Economic Analysis, Small Business Administration.</li>
+<li>Vương quốc Anh: data.gov.uk.</li>
+<li>Canada: Statistics Canada (“StatCan”).</li>
+<li>Toàn cầu: UNdata (Liên Hợp Quốc), World Bank Open Data, World Trade Organization.</li>
+</ul>
+<p>Ngoài các nguồn công khai, nhiều công ty nghiên cứu thị trường tư nhân uy tín thu thập dữ liệu để các tổ chức khác mua lại (syndicated), ví dụ Ipsos, Nielsen, Gartner.</p>
+
+<h2 id="s6">6. Nguyên tắc thống kê (Statistical Principles)</h2>
+<p>Chỉ báo năng lực: xác định dữ liệu có khả năng gây hiểu lầm hoặc sai sót; nắm kiến thức làm việc (và nâng cao) về thống kê và đo lường; đề cao việc kiểm chứng các chương trình, thực hành, chính sách HR để bảo đảm đạt kết quả mong muốn. Khái niệm chính: các khái niệm cơ bản về thống kê và đo lường (thống kê mô tả, tương quan, độ tin cậy, độ hợp lệ); kỹ thuật và phương pháp phân tích dữ liệu (làm sạch dữ liệu, khai phá dữ liệu, trực quan hóa, phân tích big data, phân tích thống kê, phân tích dự báo).</p>
+<p><strong>Thống kê</strong> là việc thu thập, tổ chức và phân tích lượng lớn dữ liệu số. Giá trị của phân tích và EBDM tỷ lệ trực tiếp với chất lượng thống kê được dùng. Dữ liệu sai hoặc thiếu thì phân tích nhiều khả năng sai hoặc yếu.</p>
+
+<h3>6.1 Độ tin cậy (Reliability) của dữ liệu</h3>
+<p>Reliability là khả năng của công cụ thu thập dữ liệu (khảo sát, quan sát của người đánh giá, phép đo vật lý) cho kết quả nhất quán.</p>
+<ul>
+<li>Ví dụ: ứng viên làm bài kiểm tra kỹ năng vận động ở hai ngày liên tiếp thì điểm phải gần nhau (có tính đến hiệu ứng luyện tập). Nếu mọi điều kiện như nhau mà điểm khác nhiều, bài test có thể không đáng tin.</li>
+<li>Ví dụ: người phỏng vấn dùng bảng hỏi khác nhau ở mỗi cuộc thì cách phỏng vấn cũng không đáng tin. Để có thông tin đáng tin từ nhiều cá nhân, mỗi cuộc phỏng vấn phải cho cùng các nhóm câu trả lời (dữ liệu). Nếu thông tin có ở vài báo cáo mà thiếu ở báo cáo khác thì cách làm này có lẽ không đáng tin.</li>
+</ul>
+<p>Hiếm khi đạt độ tin cậy hoàn hảo. Các lỗi có thể gây kết quả không nhất quán gồm:</p>
+<ul>
+<li>Không giữ được cùng điều kiện hoặc không hiệu chỉnh khác biệt. Ví dụ làm bài test nhận thức vào các thời điểm khác nhau trong ngày có thể cho kết quả khác. Có thể phát hiện tác động này bằng cách cho đối tượng làm lại (retest).</li>
+<li>Khác biệt văn hóa làm câu hỏi bị hiểu khác nhau. Ví dụ cùng một công cụ đo gắn kết ở các quốc gia khác nhau có thể cho kết quả khác. Công cụ cần được rà soát và thử nghiệm kỹ.</li>
+<li>Thiên lệch khi dùng công cụ. Có thể kiểm tra độ tin cậy giữa các người đánh giá (rater reliability) bằng cách thử công cụ với những người đánh giá khác nhau.</li>
+</ul>
+
+<h3>6.2 Độ hợp lệ (Validity) của dữ liệu</h3>
+<p>Validity là khả năng của công cụ đo đúng điều nó định đo. Kiểm chứng trả lời hai câu hỏi: công cụ đo cái gì, và đo tốt đến đâu. Validity phản ánh mức độ công cụ đo các thuộc tính liên quan đến mục đích của phép đo.</p>
+<ul>
+<li>Bài test kỹ năng cho ứng viên phải cho dữ liệu hiệu suất hợp lệ, nghĩa là đo các kỹ năng là yêu cầu cần thiết của công việc.</li>
+<li>Công cụ lọc dữ liệu từ HRIS để phân tích thương tích liên quan nơi làm việc chỉ nên chứa các ca liên quan loại thương tích đó, không gồm thương tích xảy ra ngoài nơi làm việc.</li>
+</ul>
+<p>Độ hợp lệ của công cụ có thể bị hỏng nếu dùng tiêu chí không liên quan để xây dựng các phép đo. Ví dụ, công cụ chọn nhân tài cho lộ trình phát triển nhanh có thể tập trung vào đặc điểm không tương quan với năng lực mà tổ chức cần ở lãnh đạo; khảo sát tiếp theo có thể cho thấy tỷ lệ thành công không tương quan với dự đoán của công cụ. Tương tự, phân tích hiệu suất một call center để đo sự hài lòng của khách hàng sẽ không hợp lệ nếu chỉ tập trung vào tần suất xử lý cuộc gọi.</p>
+
+<h3>6.3 Lấy mẫu thống kê (Statistical Sampling)</h3>
+<p>Lấy mẫu thường dùng khi quần thể cần phân tích rất lớn hoặc không thể thu dữ liệu từ toàn bộ quần thể. Mẫu phải đại diện, tức phản ánh chính xác các đặc điểm chính của toàn quần thể. Ví dụ, mẫu trong khảo sát lương cho một vị trí phải có cùng tỷ lệ giới tính và số năm kinh nghiệm như toàn bộ nhân viên ở vị trí đó. Mẫu cũng phải đủ lớn để bao gồm mọi biến thể có thể có trong quần thể. Mẫu càng nhỏ thì kết quả phân tích càng dễ bị ảnh hưởng bởi outlier (giá trị chênh lớn so với trung bình). Đây là vấn đề thường gặp ở khảo sát có tỷ lệ phản hồi thấp.</p>
+
+<h3>6.4 Sai sót và thiên lệch (Errors and Bias)</h3>
+<p>Sai sót có thể xuất hiện khi dùng dữ liệu sai (đo sai hoặc nhập sai số), hoặc khi thiết kế nghiên cứu chứa các loại thiên lệch (cố ý hay vô tình) ảnh hưởng kết quả:</p>
+<table>
+<tr><th style="width:22%">Loại thiên lệch</th><th>Mô tả và ví dụ</th></tr>
+<tr><td>Sampling (lấy mẫu)</td><td>Mẫu không đại diện cho quần thể chung. Ví dụ: HR nghiên cứu tác động của chiến lược gắn kết lên tỷ lệ giữ chân, nhưng mẫu có tỷ lệ lao động lớn tuổi cao hơn thực tế của tổ chức.</td></tr>
+<tr><td>Selection (chọn lọc)</td><td>Xảy ra trong nghiên cứu có đối chứng khi người tham gia không được phân ngẫu nhiên vào nhóm đối chứng và nhóm thử nghiệm. (Nhóm đối chứng không trải qua can thiệp đang thử; nhóm thử nghiệm thì có.) Cũng xảy ra khi nhà nghiên cứu chỉ chọn một số loại người tham gia. Ví dụ: thử chính sách làm việc từ xa nhưng chỉ chọn nhân viên được cấp trên đánh giá cao.</td></tr>
+<tr><td>Response (phản hồi)</td><td>Ngược với selection bias. Nhà nghiên cứu mời một mẫu đại diện, nhưng nhóm đồng ý hoặc trả lời lại không đại diện. Ví dụ: HR mời toàn bộ nhân viên khảo sát về phúc lợi mới, nhưng nhóm phản hồi chủ yếu là các bậc cha mẹ trẻ.</td></tr>
+<tr><td>Performance (hành vi)</td><td>Người tham gia nghiên cứu đối chứng cư xử khác vì biết mình đang được nghiên cứu. Ví dụ nổi tiếng: thí nghiệm Hawthorne Works, đo tác động của cải thiện điều kiện nhà máy lên năng suất công nhân. Năng suất chỉ tăng tạm thời và dường như chủ yếu do cách thiết kế thí nghiệm; công nhân trân trọng việc được quan tâm hơn đến phúc lợi.</td></tr>
+<tr><td>Measurement (đo lường)</td><td>Người đánh giá đo sai, vô tình (thiếu huấn luyện hoặc quy trình đo khó) hoặc cố ý (do thiên kiến cá nhân).</td></tr>
+</table>
+<div class="box">
+<p><strong>Key Content.</strong> Khi dùng kết quả nghiên cứu, HR cần lưu ý cách thu thập và phân tích thông tin được mô tả trong phần methodology của nghiên cứu, vì có thể lộ ra lỗi hoặc nguy cơ lỗi. Khi tự làm nghiên cứu, HR nên tham vấn chuyên gia thống kê và nhờ họ rà soát phương pháp.</p>
+</div>
+
+<h3>6.5 Làm sạch dữ liệu (Data Cleansing)</h3>
+<p>Với sự bùng nổ của công cụ công nghệ và phân tích, tổ chức tạo ra nhiều dữ liệu hơn bao giờ hết, cả về khối lượng và đa dạng. Các bộ phận thu các bộ dữ liệu khác nhau tùy trọng tâm và nhiệm vụ, nên cần tổng hợp và chia sẻ dữ liệu ở định dạng dùng được. Việc này thường đòi hỏi làm sạch dữ liệu (còn gọi là “data wrangling”): xác định và xử lý các bộ dữ liệu không đầy đủ, bất thường, lỗi và khoảng trống. Dữ liệu sai, không nhất quán dẫn tới kết luận sai, quyết định kém, và nỗ lực, nguồn lực đặt sai chỗ.</p>
+<p>Làm sạch dữ liệu liên quan đến kiểm chứng (validation) và nhận diện thiên lệch vì các quá trình này đánh giá dữ liệu hữu ích và đúng đến đâu. Dữ liệu được làm sạch giúp quyết định dựa trên dữ liệu chất lượng tốt hơn.</p>
+<p>Làm sạch dữ liệu không phải việc làm tùy hứng. HR nên đưa một số thực hành vào văn hóa tổ chức. Ví dụ, xây dựng thuật ngữ chung giúp việc phổ biến dữ liệu thuận lợi; thúc đẩy chuẩn hóa việc thu thập dữ liệu là bước đáng làm và nên làm sớm, dù có vẻ khó và gây xáo trộn, vì chi phí (thời gian, lỗi, v.v.) của việc không làm sẽ tăng dần theo thời gian.</p>
+<p>Ví dụ: khi phân tích lương, có nhiều khảo sát với khung lương tương tự, nhưng một khảo sát cho thấy mức cao nhất tăng 200%. Chuyên viên phân tích lương sẽ xác định đó có phải outlier không; nếu phải, điểm dữ liệu này bị loại khỏi dữ liệu sử dụng.</p>
+
+<h2 id="s7">7. Công cụ đo lường dữ liệu (Data Measurement Tools)</h2>
+<p>Chỉ báo năng lực: xác định nguồn dữ liệu liên quan nhất; nắm kiến thức nâng cao về thống kê và đo lường. Khái niệm chính: thống kê mô tả, tương quan, độ tin cậy, độ hợp lệ.</p>
+<p><strong>Descriptive statistics (thống kê mô tả)</strong> là quá trình sắp xếp dữ liệu theo nhiều cách để hiểu chính xác và sâu hơn dữ liệu đang cho thấy điều gì. Thống kê mô tả là nền cho <strong>analytical statistics (thống kê phân tích)</strong>, tức suy ra ý nghĩa đằng sau các mô tả dữ liệu, ví dụ vì sao một điều đang xảy ra hoặc điều gì có khả năng xảy ra. Các công cụ đo lường dữ liệu được dùng trong thống kê mô tả để hiểu mô hình phân bố và đặc điểm của bộ dữ liệu.</p>
+
+<h3>7.1 Các thước đo xu hướng trung tâm (Measures of Central Tendency)</h3>
+<p>Phổ biến là median, mode và mean (hay average).</p>
+<h4>Median và mode</h4>
+<ul>
+<li><strong>Median</strong> (trung vị, tức phân vị thứ 50) là giá trị ở giữa trong một dãy giá trị. Ưu tiên dùng median khi phân bố bị lệch (skewed), tức có vài giá trị quá cao hoặc quá thấp. Cũng dùng trong phân phối tần suất.</li>
+<li><strong>Mode</strong> (yếu vị) là giá trị xuất hiện thường xuyên nhất trong bộ dữ liệu.</li>
+</ul>
+<p>Ví dụ trong Exhibit 1-53: ở cột trái có số điểm dữ liệu lẻ, $70,000 là median vì có 5 giá trị thấp hơn và 5 giá trị cao hơn. Ở cột phải có số điểm dữ liệu chẵn nên có hai số ở giữa; lấy trung bình của hai số đó ra median $67,500 (($65,000 + $70,000) ÷ 2). Ở cả hai cột, mode là $70,000 vì mức lương này xuất hiện nhiều nhất (5 lần).</p>
+
+<h4>Mean (trung bình cộng)</h4>
+<p>Thường tính theo hai cách: không trọng số (unweighted/raw) và có trọng số (weighted).</p>
+<p><strong>Unweighted mean</strong> là tổng các giá trị trong mẫu chia cho số giá trị. Hữu ích khi các giá trị tương đối gần nhau và khi chúng thể hiện khối lượng chứ không phải thứ tự hay mức ưa thích. Ví dụ: khảo sát 10 nhân viên cùng vị trí về thời gian dành cho một nhiệm vụ; các câu trả lời chênh nhau ít (lớn nhất 60 phút/ngày, nhỏ nhất 50 phút). Trung bình không trọng số trả lời tốt câu hỏi của người tìm việc: “Mỗi ngày tôi sẽ làm việc X mấy giờ?”.</p>
+<p>Exhibit 1-54: lương trung bình không trọng số cho một mô tả công việc ở 5 bộ phận.</p>
+<div class="scroll"><table>
+<tr><th>Bộ phận</th><th>Số nhân viên</th><th>Lương</th></tr>
+<tr><td>A</td><td>2</td><td>$55,000</td></tr>
+<tr><td>B</td><td>1</td><td>$60,000</td></tr>
+<tr><td>C</td><td>2</td><td>$65,000</td></tr>
+<tr><td>D</td><td>5</td><td>$70,000</td></tr>
+<tr><td>E</td><td>1</td><td>$75,000</td></tr>
+<tr><td>Tổng</td><td>11</td><td>$325,000</td></tr>
+</table></div>
+<p>Lương trung bình không trọng số = $325,000 / 5 = $65,000.</p>
+
+<p><strong>Weighted mean</strong> dùng khi một số dữ liệu có ý nghĩa hoặc tác động lớn hơn dữ liệu khác. Trong ví dụ lương, dựa vào trung bình không trọng số có hai vấn đề: (1) chênh lệch lớn giữa giá trị cao nhất và thấp nhất ($20,000, gần 40% mức lương của bộ phận A); (2) khác biệt đáng kể giữa các bộ phận (bộ phận A chỉ có 2 người nhận $55,000, trong khi bộ phận D có 5 người nhận $70,000). Weighted mean hữu ích khi có outlier đáng kể trong độ trải của dữ liệu hoặc khi các giá trị không có tác động ngang nhau. Nó phản ánh việc median lương nghiêng về phía cao của khoảng.</p>
+<p>Cách tính: nhân từng giá trị với một hệ số điều chỉnh rồi cộng kết quả. Trong ví dụ, mỗi mức lương nhân với hệ số trọng số là tỷ lệ điểm dữ liệu ở mức đó (số nhân viên ở mức lương / tổng số nhân viên, ví dụ 2/11 = 0,18).</p>
+<div class="scroll"><table>
+<tr><th>Bộ phận (số NV)</th><th>Hệ số trọng số</th><th>Lương</th><th>Lương x hệ số</th></tr>
+<tr><td>A = 2</td><td>0,18 (2/11)</td><td>$55,000</td><td>$9,900</td></tr>
+<tr><td>B = 1</td><td>0,09 (1/11)</td><td>$60,000</td><td>$5,400</td></tr>
+<tr><td>C = 2</td><td>0,18 (2/11)</td><td>$65,000</td><td>$11,700</td></tr>
+<tr><td>D = 5</td><td>0,45 (5/11)</td><td>$70,000</td><td>$31,500</td></tr>
+<tr><td>E = 1</td><td>0,09 (1/11)</td><td>$75,000</td><td>$6,750</td></tr>
+</table></div>
+<p>Weighted mean = $9,900 + $5,400 + $11,700 + $31,500 + $6,750 = $65,250.</p>
+<p>Lưu ý: cách làm tròn hệ số trọng số làm thay đổi kết quả cuối. Ở ví dụ trên, các giá trị làm tròn đến 2 chữ số thập phân và tổng là 0,99 chứ không đúng 1 (tức 11/11), cho kết quả $65,250. Làm tròn đến 3 chữ số (0,182; 0,091; … tổng 1,001) cho kết quả chính xác hơn một chút, $65,975. Dùng phép tính gốc ((2/11) x 55,000) + ((1/11) x 60,000) + … cho kết quả $65,909.09.</p>
+<p>Nói chặt chẽ, cách cuối ($65,909.09) mới là giá trị “đúng”, nhưng tính phức tạp hơn nhiều, nhất là khi dùng máy tính đơn giản thay vì phần mềm. Cần hiểu mức chính xác cần thiết để quyết định có làm tròn không và làm tròn ở chữ số thập phân nào, đồng thời nhất quán theo thời gian để các so sánh giữa các chức năng hoặc giữa các năm vẫn hợp lệ.</p>
+<div class="box">
+<p><strong>Key Content.</strong> Trọng số thường dùng khi xây thang đánh giá. Ví dụ, HR có thể dùng trọng số khi đánh giá ứng viên nếu một số yêu cầu (như bằng cấp, chứng chỉ nhất định) được coi trọng hơn các yêu cầu khác. Tương tự, khi chọn nhà tuyển dụng, HR có thể coi kinh nghiệm thành công trước đó với công ty tuyển dụng quan trọng hơn chi phí dịch vụ.</p>
+</div>
+
+<h3>7.2 Phân phối tần suất (Frequency Distributions)</h3>
+<p>Dùng để chia dữ liệu thành các nhóm theo một yếu tố nào đó, như số năm làm việc. Giúp nhà phân tích hiểu dữ liệu tập trung theo mô hình chuẩn quanh một giá trị trung tâm hay phân tán rộng hoặc hẹp trong khoảng dữ liệu. Bảng tần suất giúp tìm các đỉnh trong khoảng dữ liệu. Ví dụ: bảng tần suất theo độ tuổi có thể cho thấy lực lượng lao động phân bố không đều, với tỷ lệ lớn đang gần tuổi nghỉ hưu, ảnh hưởng đến hoạt động hoạch định lực lượng lao động.</p>
+<p>Exhibit 1-56 chỉ là danh sách dữ liệu xếp từ thấp đến cao, cho biết số nhân viên cùng mô tả công việc ở từng mức lương: $55,000 (2 người), $60,000 (1), $65,000 (2), $70,000 (5), $75,000 (1).</p>
+
+<h3>7.3 Tứ phân vị và bách phân vị (Quartiles and Percentiles)</h3>
+<p>Mô tả độ phân tán của dữ liệu đã xếp hạng. <strong>Quartile</strong> chia bộ dữ liệu thành 4 phần. <strong>Percentile</strong> cho biết tỷ lệ dữ liệu ở một mức phần trăm nhất định; ví dụ giá trị ở phân vị thứ 90 lớn hơn 90% các giá trị trong bộ dữ liệu.</p>
+<ul>
+<li>Q1: chứa mọi dữ liệu ở hoặc dưới phân vị thứ 25.</li>
+<li>Q2: kết thúc ở giá trị giữa của phân bố (phân vị thứ 50), một nửa giá trị nằm trên và một nửa nằm dưới.</li>
+<li>Q4: kết thúc ở giá trị cuối cùng của bộ dữ liệu (phân vị thứ 100).</li>
+</ul>
+<p>Quartile và percentile thường dùng trong benchmarking. Ví dụ, tổ chức có thể đặt lương trung bình của một mô tả công việc vào khoảng giá trị của chính công việc đó trong khảo sát các tổ chức khác, rồi xác định mức lương của mình dẫn trước (Q3 hoặc Q4), tụt sau (Q1 và Q2) hay ngang (phân vị thứ 50) thị trường bên ngoài.</p>
+
+<h3>7.4 Độ lệch chuẩn (Standard Deviation)</h3>
+<p>Độ lệch chuẩn (SD, ký hiệu σ) biểu thị khoảng cách của một điểm dữ liệu so với trung tâm của phân bố, khi dữ liệu phân bố “chuẩn” (hình chuông). Trong phân phối chuẩn: 68% dữ liệu nằm trong 1 SD, 95% trong 2 SD và 99% trong 3 SD.</p>
+<p>Cách tính SD khó giải thích nhưng dễ tính bằng bảng tính hoặc phần mềm thống kê. Điều quan trọng là hiểu ý nghĩa:</p>
+<ul>
+<li><strong>SD thấp:</strong> đường cong cao và hẹp, các điểm dữ liệu tụ chặt quanh giá trị trung tâm. Ví dụ: khảo sát tần suất các mức lương thấy SD rất thấp trong toàn tổ chức, cho thấy sự nhất quán trong việc tuân theo hướng dẫn của trụ sở về mức lương.</li>
+<li><strong>SD cao:</strong> đường cong thấp và dài hơn, phân tán rộng hơn, có nhiều outlier (giá trị lớn hơn đáng kể so với giá trị trung tâm). Nếu khảo sát của HR cho SD cao thì việc áp dụng mức lương kém nhất quán, HR nên điều tra thêm. Có thể chỉ do mức kinh nghiệm chênh nhiều, hoặc với tổ chức nhiều địa điểm thì do chuẩn lương, chi phí sinh hoạt hay chi phí lao động khác nhau nhiều.</li>
+</ul>
+
+<h2 id="s8">8. Công cụ phân tích dữ liệu (Data Analysis Tools)</h2>
+<h3>8.1 Chỉ báo năng lực và khái niệm chính</h3>
+<ul>
+<li>Hiểu tầm quan trọng của việc dùng dữ liệu để định hướng quyết định và khuyến nghị kinh doanh.</li>
+<li>Nhận ra khoảng trống trong dữ liệu qua phân tích và tìm dữ liệu còn thiếu.</li>
+<li>Giữ tính khách quan khi diễn giải dữ liệu; xem xét khách quan các chương trình, thực hành, chính sách HR dưới ánh sáng dữ liệu.</li>
+<li>Báo cáo phát hiện chính cho lãnh đạo kinh doanh và HR; dùng dữ liệu để giải thích và ủng hộ quyết định kinh doanh với nhân viên và lãnh đạo; truyền đạt cho lãnh đạo cấp cao các phát hiện phân tích quan trọng và hàm ý của chúng đối với định hướng, mục tiêu chiến lược của HR.</li>
+<li>Rà soát và diễn giải có phản biện kết quả phân tích để xác định thực hành tốt dựa trên bằng chứng, đánh giá sáng kiến HR và xác định phát hiện quan trọng; giám sát việc đánh giá toàn diện, có hệ thống các chương trình, thực hành, chính sách HR của tổ chức.</li>
+<li>Dùng dữ liệu để hỗ trợ business case; dùng kết quả nghiên cứu để định hướng chiến lược và mục tiêu dài hạn của HR.</li>
+</ul>
+<p>Khái niệm chính: kỹ thuật phân tích dữ liệu (làm sạch, khai phá, trực quan hóa, big data, thống kê, dự báo); diễn giải biểu đồ (cột, đường, scatterplot, histogram); dùng dữ liệu hỗ trợ business case (diễn giải, trực quan hóa, biểu diễn đồ họa, kể chuyện).</p>
+<p>Dữ liệu được phân tích theo nhiều cách để chia nhóm, so sánh các nhóm, so sánh quan hệ giữa các biến, thấy các mô hình và xu hướng, và dự báo đáng tin hơn.</p>
+
+<h3>8.2 Metrics và analytics</h3>
+<p>Metrics đo từng điểm dữ liệu trong các so sánh tương đối và cho kết quả dạng bảng về số lượng và tỷ lệ. Nhờ vậy metrics cung cấp thông tin định hướng chiến thuật và vận hành qua phân tích định lượng. Điều metrics không cho là “vì sao” đằng sau dữ liệu. Đánh giá “vì sao” mới giúp HR và lãnh đạo đưa ra các quyết định kinh doanh quan trọng, tạo khác biệt cạnh tranh. Đây là chỗ HR thật sự có cơ hội dùng analytics để tác động đến chiến lược.</p>
+<p>Analytics làm lộ các kết nối và mô hình quan trọng trong dữ liệu, giúp quyết định nhân sự tốt hơn vì analytics:</p>
+<ul>
+<li>Xét quá khứ và hiện tại, và dự báo tương lai.</li>
+<li>Kết nối nhiều dữ liệu với nhau.</li>
+<li>Cung cấp phân tích tính toán dữ liệu hoặc thống kê.</li>
+<li>Cho đầu ra trực quan về mô hình và xu hướng.</li>
+<li>Cho hiểu biết có thể định hướng chiến lược.</li>
+</ul>
+
+<h3>8.3 Các phương pháp phân tích</h3>
+<table>
+<tr><th style="width:22%">Phương pháp</th><th>Nội dung</th></tr>
+<tr><td>Variance analysis (phân tích chênh lệch)</td><td>Xác định mức chênh giữa kế hoạch và thực tế. Thường áp dụng với các mốc cơ sở khách quan như tiến độ và ngân sách. Sau khi xác định chênh lệch, có thể dùng các công cụ phân tích khác để hiểu nó.</td></tr>
+<tr><td>Ratio analysis (phân tích tỷ lệ)</td><td>So sánh quy mô tương đối của hai biến và cho ra phần trăm. Ví dụ biên lợi nhuận ròng là tỷ lệ so sánh doanh thu ròng với chi phí. Nhiều HR metrics là tỷ lệ, như turnover rate (so sánh số lượt chấm dứt hoặc từ chức trong một kỳ với số nhân viên bình quân trong kỳ đó).</td></tr>
+<tr><td>Trend analysis (phân tích xu hướng)</td><td>Báo cáo chênh lệch cho bức tranh ở một thời điểm; trend analysis xem dữ liệu ở nhiều thời điểm để xác định chênh lệch là sự kiện đơn lẻ hay thuộc xu hướng dài hơn. Bằng cách xác định hướng và mức thay đổi theo thời gian, còn có thể dự báo điều kiện tương lai, ví dụ khả năng một sáng kiến đạt mục tiêu. Tìm ra các đỉnh, đáy lặp lại của một hoạt động. Ví dụ: HR theo dõi kết quả các ngày hội việc làm tại trường đại học tổ chức vào các thời điểm khác nhau qua nhiều năm để chọn thời điểm phù hợp nhất.</td></tr>
+<tr><td>Regression analysis (phân tích hồi quy)</td><td>Phương pháp thống kê xác định có tồn tại quan hệ giữa các biến không và quan hệ mạnh đến đâu. Các điểm dữ liệu được vẽ trên scattergram; hình dạng đường tạo bởi dữ liệu cho thấy có thể có tương quan không, tương quan dương hay âm, mạnh hay yếu. Có thể phân tích nhiều biến. Ví dụ: tìm chỉ báo quan trọng nhất của thành công trong một công việc, bằng cách thử các biến như nguồn tuyển dụng, học vấn, kinh nghiệm, kiểu tính cách với điểm đánh giá hiệu suất.</td></tr>
+<tr><td>Root-cause analysis (phân tích nguyên nhân gốc)</td><td>Bắt đầu từ kết quả rồi đi ngược lại. Mỗi nguyên nhân lại được hỏi để tìm nguyên nhân trước đó (điều kiện hoặc hành động có thể dẫn tới hậu quả). Có thể hỏi ngược qua nhiều vòng đến khi tìm ra nguyên nhân gốc, là điểm không thể tìm thêm nguyên nhân. Còn gọi là phương pháp “5 whys”, phát triển trong các sáng kiến chất lượng của Toyota Industries. Ví dụ: HR muốn biết vì sao nhân viên dùng cổng self-service thấp hơn kỳ vọng. Vòng 1: nhân viên không đủ quyền truy cập, không biết cổng tồn tại, hoặc không thích dùng. Hỏi tiếp: không thích vì cổng quá chậm, khó điều hướng, hoặc quy trình phức tạp, kém tin cậy. Hỏi tiếp đến vấn đề gốc, ví dụ quá trình phát triển không có đầu vào của người dùng và thử nghiệm thí điểm vì lịch ra mắt thiếu thực tế.</td></tr>
+<tr><td>Scenario analysis (phân tích kịch bản, what-if)</td><td>Dùng để đánh giá: thử xem thay đổi chi tiết của một tình huống thì kết quả biến đổi thế nào dưới các điều kiện khác nhau. Dự phóng kết quả bằng các đầu vào khác nhau để xem thay đổi nào tác động sâu nhất. Phần mềm và mô hình hỗ trợ rất nhiều. Ví dụ Monte Carlo dùng năng lực tính toán để thay đổi ngẫu nhiên các biến của kịch bản, tạo ra tới hàng nghìn kết quả khả dĩ. Hữu ích khi nhà phân tích lo các mô hình trong quá khứ có thể không còn đúng ở tương lai.</td></tr>
+</table>
+
+<h3>8.4 Ví dụ phân tích xu hướng và tỷ lệ: ABC Medical</h3>
+<p>HR manager của ABC Medical muốn dự báo nhu cầu nhân sự năm 7 và 8 từ dữ liệu 6 năm (Exhibit 1-60).</p>
+<div class="scroll"><table>
+<tr><th>Năm</th><th>Business factor (doanh số, triệu USD)</th><th>Labor productivity (doanh số/năm/nhân viên)</th><th>HR demand (số nhân viên)</th></tr>
+<tr><td>1</td><td>$3.613</td><td>$11,120</td><td>325</td></tr>
+<tr><td>2</td><td>$3.748</td><td>$11,120</td><td>337</td></tr>
+<tr><td>3</td><td>$3.880</td><td>$12,520</td><td>310</td></tr>
+<tr><td>4</td><td>$4.095</td><td>$12,520</td><td>327</td></tr>
+<tr><td>5</td><td>$4.283</td><td>$12,520</td><td>342</td></tr>
+<tr><td>6</td><td>$4.446</td><td>$12,520</td><td>355</td></tr>
+</table></div>
+<ul>
+<li><strong>Trend analysis đơn giản:</strong> vẽ số nhân viên mỗi năm trong 6 năm rồi kéo dài xu hướng thêm 2 năm để dự đoán số nhân viên cần. Có thể dùng công thức thống kê để tính độ dốc của đường xu hướng.</li>
+<li><strong>Ratio analysis:</strong> labor productivity (doanh số chia số nhân viên) giữ ở $12,520 trong 4 năm qua. Nếu ban lãnh đạo giả định năng suất giữ nguyên và doanh số năm 7 dự báo lên $5 triệu thì: $5,000,000 ÷ $12,520 = 399 nhân viên. HR cần tuyển thêm 44 người (399 – 355).</li>
+<li>Nếu ban lãnh đạo tin rằng hiệu quả mới nhờ đào tạo và thiết bị tốt hơn sẽ nâng năng suất lên $13,000 trong năm 7: $5,000,000 ÷ $13,000 = 384 nhân viên. HR cần tuyển thêm 29 người (384 – 355).</li>
+</ul>
+<p>Khả năng dự đoán các biến như mức doanh số, sản xuất hay dịch vụ trong những giới hạn hoặc khoảng khả thi thường là nền tảng của dự báo nhân sự. Vì vậy, với trend và ratio analysis khi dự phóng số liệu vào tương lai, yếu tố quyết định là các mối quan hệ có giữ nguyên hay không. Việc nêu rõ các giả định đứng sau dự báo là then chốt để thông tin được diễn giải và chấp nhận.</p>
+
+<h2 id="s9">9. Dùng dữ liệu để hỗ trợ business case</h2>
+<p>Một business case thành công, nêu rõ cách giải quyết một vấn đề, phải có dữ liệu. Dữ liệu cho phép ra quyết định dựa trên thực tế và bằng chứng, từ đó giúp trình bày và bảo vệ đề xuất trước nhân viên và lãnh đạo. Dựa vào các thành phần của Analytical Aptitude, HR có thể trình bày một case thuyết phục, có dữ kiện hỗ trợ cho các quyết định kinh doanh được đề xuất và cho thấy chúng phù hợp chiến lược tổ chức.</p>
+<p>Đóng góp lớn nhất của dữ liệu cho business case là khả năng kể một câu chuyện dựa trên sự thật. Hiểu các ưu tiên của tổ chức sẽ dẫn bạn đến việc tổng hợp dữ liệu liên quan để kể đúng câu chuyện cho đúng đối tượng.</p>
+<p>Cách các nhóm làm báo cáo trong tổ chức vận hành có thể là một thách thức: có báo cáo được tạo ra nhưng không sẵn có ngay hoặc không rõ ràng với các thành viên khác. HR nên có thói quen chủ động đề nghị các bộ phận chia sẻ thông tin và báo cáo liên quan đến công việc của mình, để phá vỡ các “silo thông tin” và đưa các bộ dữ liệu ra khỏi sự cô lập. Ví dụ: để làm case cho việc tạo cơ hội phát triển nghề nghiệp cá nhân cho nhân viên, HR có thể dùng dữ liệu cho thấy những nhân sự có một chứng chỉ chuyên môn nhất định có tỷ lệ thành công cao hơn và có xu hướng cho ra kết quả hiệu quả hơn.</p>
+<p>Chỉ có dữ liệu thì chưa đủ để có business case thành công. HR phải biết làm gì với dữ liệu và biến nó thành một câu chuyện; đó là chỗ diễn giải, trực quan hóa và biểu diễn đồ họa phát huy tác dụng. Đưa cho quản lý hay nhóm nhân viên cả bảng tính dữ liệu dày đặc có thể trông ấn tượng nhưng chưa chắc tạo được sự ủng hộ cho đề xuất. Biểu đồ giúp trình bày phát hiện rõ ràng, hiệu quả và dễ tiếp cận hơn, và cũng giúp HR phản bác những niềm tin sai nhưng đang bám chặt trong tổ chức hoặc ở lãnh đạo.</p>
+
+<h3>9.1 Công cụ phân tích đồ họa (Graphic Data Analysis Tools)</h3>
+<p>Thường dùng để hỗ trợ phân tích và trực quan hóa kết quả. Công cụ phổ biến nhất có lẽ là phần mềm bảng tính, cho phép sắp xếp và xem dữ liệu theo nhiều cách, thường có khả năng tạo biểu đồ và giúp truyền đạt kết quả dễ hơn cho người khác.</p>
+<div class="scroll"><table>
+<tr><th>Biểu đồ</th><th>Mô tả</th><th>Ứng dụng</th><th>Ví dụ</th></tr>
+<tr><td>Pie chart (biểu đồ tròn)</td><td>Thể hiện các thành phần cấu tạo nên 100% của một nhóm dữ liệu dưới dạng các phần của hình tròn. Thông tin chữ có thể thêm bằng chú thích hoặc bảng kèm theo để truyền đạt chính xác hơn.</td><td>Đưa ra ấn tượng tổng quát về phân bố dữ liệu theo phần trăm của một tổng thể, ví dụ lực lượng lao động. Có thể làm bối cảnh cho cuộc thảo luận sâu hơn.</td><td>HR dùng biểu đồ tròn mô tả cơ cấu độ tuổi của lực lượng lao động.</td></tr>
+<tr><td>Histogram</td><td>Sắp dữ liệu thành các nhóm theo hình dạng của một phân bố thống kê, cho thấy xu hướng trung tâm và độ phân tán quanh đó, dưới dạng các cột cao thấp (hoặc dài ngắn) khác nhau. Có thể kèm đối chiếu so sánh như mục tiêu hoặc khoảng giá trị, hoặc thể hiện so sánh theo thời gian (thường nhiều cột cho mỗi nhóm).</td><td>Phân loại dữ liệu và hỗ trợ so sánh nhanh giữa các nhóm dữ liệu.</td><td>HR dùng histogram phân tích các phương pháp tuyển dụng theo điểm đánh giá hiệu suất của nhân viên.</td></tr>
+<tr><td>Trend diagram (biểu đồ xu hướng)</td><td>Vẽ các điểm dữ liệu trên hai trục. Trục ngang thường là thời gian, trục dọc là khối lượng.</td><td>Kiểm tra sự hiện diện của chu kỳ hoặc xu hướng đang hình thành.</td><td>HR phân tích nhu cầu lao động để tìm xu hướng chung cũng như các điểm cao, thấp trong năm.</td></tr>
+<tr><td>Pareto chart</td><td>Áp dụng nguyên tắc Pareto (80% tác động đến từ 20% nguyên nhân) dưới dạng histogram. Các nhóm dữ liệu được xếp hạng, thường từ trái sang phải trên trục x, theo độ lớn. Trục y thể hiện khoảng tham chiếu (số lượng hoặc phần trăm lần xảy ra). Một đường phần trăm tích lũy thể hiện đóng góp của từng nhóm vào tổng thể, giúp dễ thấy ngưỡng 80/20, tức 20% yếu tố gây ra 80% vấn đề.</td><td>Phân biệt “vital few” (ít nhưng đóng góp nhiều vấn đề nhất) với “trivial many” (nhiều nhưng hiếm xảy ra), để tập trung hơn cho cải tiến chất lượng.</td><td>HR dùng Pareto chart để phân tích và minh họa các nguyên nhân nghỉ việc tự nguyện và không tự nguyện.</td></tr>
+<tr><td>Scatter diagram (biểu đồ phân tán)</td><td>Vẽ các điểm dữ liệu theo hai biến tạo thành trục x và y, mỗi trục có thang đo. Mẫu hình của các điểm mô tả tương quan giữa hai biến. Điểm tụ càng chặt thì tương quan có thể càng mạnh. Đường đi lên từ góc dưới trái lên góc trên phải là tương quan dương (x tăng thì y tăng). Đường đi xuống từ góc trên trái xuống góc dưới phải là tương quan âm (x tăng thì y giảm).</td><td>Kiểm tra các quan hệ nhân quả có thể có và thu hẹp trọng tâm cho các phép thử tiếp theo.</td><td>HR lập bản đồ tương quan giữa tai nạn lao động và một loạt yếu tố, như việc được tiếp cận đào tạo an toàn.</td></tr>
+</table></div>
+
+<h2 id="s10">10. Các tình huống minh họa (tóm tắt)</h2>
+<p>Gốc có các tình huống “Competency Connection” ở nhiều mục. Dưới đây là tóm tắt ý chính của từng tình huống trong phần Analytical Aptitude.</p>
+<div class="scroll"><table>
+<tr><th style="width:20%">Mục</th><th>Tình huống</th><th style="width:30%">Năng lực kết hợp</th></tr>
+<tr><td>1.1</td><td>Một bộ phận làm kéo hiệu suất chung của tổ chức xuống. VP HR được CEO giao dự án tìm nguyên nhân. Dữ liệu HRIS cho thấy nghỉ việc trước 3 năm ở bộ phận này cao hơn hẳn. Nhóm nghiên cứu thêm (phỏng vấn, exit interview 12 tháng, so sánh tổ chức tương tự, focus group theo thâm niên, khảo sát), rồi đề xuất: onboarding sâu hơn, coaching quản lý về mentoring và phát triển nhân viên, tìm nguồn tuyển mới có lợi tức tốt hơn, quản lý hiệu suất một lãnh đạo chủ chốt có phong cách quản lý là nguồn nghỉ việc chính và rủi ro pháp lý.</td><td>Leadership and Navigation, Business Acumen, Communication</td></tr>
+<tr><td>5.1</td><td>HR manager cập nhật kế hoạch nhân sự năm tới, lo ngại tỷ lệ nghỉ việc cao hai năm qua. Quản lý cho rằng nhân viên trẻ thiếu kinh nghiệm nên đi. Dữ liệu exit interview lại cho thấy bức xúc về phong cách lãnh đạo của quản lý và cân bằng công việc – cuộc sống. HR coi khoảng trống giữ chân là vấn đề lớn nhất của kế hoạch.</td><td>Analytical Aptitude (lập kế hoạch lực lượng lao động)</td></tr>
+<tr><td>6</td><td>Công ty kỹ thuật điện và IT do gia đình sở hữu, giá trị “Safety Before Profit”. Thưởng gắn với KPI an toàn tổng hợp (rủi ro tiềm ẩn, mối nguy, suýt xảy ra tai nạn, tai nạn thực tế) vô tình khuyến khích giấu báo cáo, làm tai nạn thực tế tăng. HR làm thử nghiệm 6 tháng: ba vùng giữ KPI an toàn trong tính thưởng, một vùng bỏ KPI này. Vùng thứ tư báo cáo rủi ro tiềm ẩn tăng 39%, suýt tai nạn tăng 18% và tai nạn thực tế giảm 73%. Chủ doanh nghiệp tự thấy và đổi KPI sang các chỉ số phòng ngừa, bỏ thưởng gắn với tai nạn thực tế.</td><td>Communication, Analytical Aptitude</td></tr>
+<tr><td>7</td><td>HR manager kiểm tra việc chuyển dữ liệu nhân viên sang hệ thống mới và phân tích theo độ tuổi: một nửa lực lượng lao động trên 50 tuổi. Hệ quả: cần phân tích thêm về nhân sự chủ chốt và kế hoạch kế nhiệm, lưu giữ tri thức tổ chức trước khi nghỉ hưu, xác định nguy cơ thiếu hụt theo chức năng và loại việc, và có phương án giữ nhân tài sau tuổi hưu (ví dụ làm bán thời gian). HR thể hiện Analytical Aptitude bằng cách thấy tiềm năng của phân tích dữ liệu, chuyển kết quả thành tác động với tổ chức và dùng nó làm nền cho giải quyết vấn đề kiểu tư vấn.</td><td>Analytical Aptitude, Consultation</td></tr>
+<tr><td>8.4</td><td>Điều tra tỷ lệ nghỉ việc cao và hiệu suất kém ở một bộ phận: HR chuyên viên lập bảng tính từ ghi chú exit interview, cô đọng bằng mean, median, mode, percentile, tóm tắt bằng đồ họa, kiểm soát khác biệt giữa người phỏng vấn, loại vị trí, loại lý do. Báo cáo danh sách nguyên nhân có dữ liệu hỗ trợ, so sánh với các bộ phận hoạt động tốt hơn.</td><td>Analytical Aptitude (công cụ phân tích)</td></tr>
+</table></div>
+
+<p class="sub" style="margin-top:32px">Nguồn: SHRM 2025 Competencies, mục Analytical Aptitude Competency (file Project “SHRM_2025_Competencies”). Số liệu, ví dụ và Exhibit lấy từ tài liệu gốc.</p>
+</div>
+</body>
+</html>
