@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee &amp; Labor Relations · SHRM Organization</title>
+<style>
+:root{color-scheme:light;--ink:#172b30;--muted:#486368;--teal:#126559;--paper:#fff;--line:#d7e5e0;--soft:#eaf4ef}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f4;color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select{font:inherit}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #176eaa;outline-offset:3px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top,main,.controls{max-width:1080px;margin:auto}
+.top{min-height:64px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top strong{display:block;line-height:1.35}
+.top small{color:var(--muted);font-size:.76rem}
+.top select{max-width:100%;width:min(100%,370px);min-height:44px;background:white;color:var(--ink);border:1px solid #9dbab3;border-radius:8px;padding:7px}
+main{padding:22px 22px 6px}
+.slide{background:var(--paper);padding:clamp(18px,4vw,46px);border:1px solid var(--line);border-radius:16px;margin-bottom:18px}
+.slide[hidden],[hidden]{display:none}
+.eyebrow{margin:0;color:var(--teal);font-weight:750;font-size:.88rem}
+h1{font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.13;letter-spacing:-.03em;margin:.35em 0 .64em}
+p{margin:.8em 0}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+.parts a{text-decoration:none;padding:10px 12px;border-radius:8px;background:var(--soft);line-height:1.4}
+.parts a:hover{background:#d7ece3}
+.parts small{display:block;color:var(--muted);margin-top:4px}
+.flow{display:flex;flex-wrap:wrap;list-style:none;gap:8px;margin:16px 0;padding:0}
+.flow li{padding:8px 12px;border:1px solid #a7cec2;border-radius:8px;background:var(--soft);font-weight:650}
+.flow li:not(:last-child)::after{content:" →";color:var(--teal);padding-left:6px}
+.table-wrap{overflow:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.96rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:#124e45}
+tbody tr:nth-child(even){background:#f7faf8}
+td:first-child{font-weight:650}
+.note{background:#fff5df;border-left:4px solid #ad7a23;padding:9px 14px}
+.formula{background:var(--soft);padding:8px 14px;font-weight:700;border-radius:8px}
+.source{font-size:.82rem;color:var(--muted);margin:20px 0 0}
+figure{padding:14px 20px;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:#fbfdfb}
+figcaption{font-size:.87rem;color:var(--muted);margin-top:8px}
+
+.parts a{padding:17px}
+.parts small{margin-top:10px}
+.controls{position:sticky;bottom:0;background:#f4f7f4;padding-block:10px}
+@media(max-width:820px){.top select{min-width:0}td,th{overflow-wrap:anywhere}.controls{gap:5px;padding-inline:10px}button{font-size:14px;padding:6px 9px}}
+figcaption{font-size:.87rem;color:var(--muted);margin-top:8px}
+.range-row{display:grid;grid-template-columns:105px 1fr;align-items:center;gap:8px}
+.range-axis{position:relative;height:62px;margin-inline:18px}
+.band{position:absolute;top:18px;left:var(--left);right:var(--right);height:9px;border-radius:8px;background:#97cbb7}
+.marker{position:absolute;top:28px;left:var(--x);transform:translateX(-50%);white-space:nowrap;font-size:.8rem}
+.marker::before{content:"";position:absolute;top:-13px;left:50%;height:12px;border-left:2px solid #126559}
+.controls{padding:10px 12px;display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:8px}
+.counter{text-align:center;color:var(--muted);font-size:.91rem}
+progress{display:block;width:min(100%,170px);height:6px;margin:4px auto;background:var(--line);accent-color:var(--teal)}
+button,.home{min-height:44px;padding:7px 14px;border:1px solid #9dbab3;border-radius:8px;background:var(--paper);color:var(--teal);font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+button:enabled{cursor:pointer}
+button:enabled:hover,.home:hover{background:var(--soft)}
+button:disabled{opacity:.5}
+@media(max-width:520px){.top,main,.controls{padding-inline:12px}.top select{width:100%}th,td{padding:7px} }@media print{header,.controls,.parts{display:none!important}.slide[hidden]{display:block}.slide{break-after:page;border:none;margin:0;padding:10px}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div><strong>Employee &amp; Labor Relations</strong><small>SHRM Organization</small></div>
+<select id="contents" aria-label="Chọn trang trong mục lục">
+<optgroup label="The Employment Relationship">
+<option value="1">01 · Employee &amp; Labor Relations</option>
+<option value="2">02 · The Employment Relationship &amp; ILO</option>
+<option value="3">03 · Employee Relationship Strategy</option>
+<option value="4">04 · Compliance &amp; Ethics Programs</option>
+<option value="5">05 · Workplace Policies &amp; Employee Handbook</option>
+</optgroup>
+<optgroup label="Labor Relations">
+<option value="6">06 · Labor Relations &amp; Employee Representation</option>
+<option value="7">07 · Labor Unions, Collective Bargaining &amp; Agreements</option>
+<option value="8">08 · Governments &amp; Other Third Parties</option>
+</optgroup>
+<optgroup label="Organized Labor Actions & ULPs">
+<option value="9">09 · Why Collective Actions Arise</option>
+<option value="10">10 · Organized Labor Actions</option>
+<option value="11">11 · Unfair Labor Practices</option>
+<option value="12">12 · Preventing &amp; Responding to Work Actions</option>
+</optgroup>
+<optgroup label="Dispute Resolution & Employee Discipline">
+<option value="13">13 · Workplace Conflict &amp; Choosing the First Step</option>
+<option value="14">14 · Employee Discipline &amp; Due Process</option>
+<option value="15">15 · Constructive / Progressive Discipline</option>
+<option value="16">16 · PIP, Demotion &amp; Termination</option>
+<option value="17">17 · Dispute Resolution &amp; Escalation</option>
+<option value="18">18 · Retaliation Prevention &amp; Whistleblowing</option>
+<option value="19">19 · Workplace Investigation · Plan &amp; Interview</option>
+<option value="20">20 · Workplace Investigation · Findings, Action &amp; Appeal</option>
+<option value="21">21 · Alternative Dispute Resolution (ADR)</option>
+<option value="22">22 · Grievance Handling</option>
+<option value="23">23 · Knowledge Map &amp; Practice Case</option>
+</optgroup>
+</select>
+</div>
+</header>
+<main>
+<section class="slide" id="p1" aria-labelledby="title1">
+<p class="eyebrow">The Employment Relationship</p>
+<h1 id="title1" tabindex="-1">Employee &amp; Labor Relations</h1>
+<nav class="parts" aria-label="Các phần của bài"><a href="#p1"><strong>The Employment Relationship</strong><small>01–05 · Xây dựng quan hệ với nhân viên</small></a>
+<a href="#p6"><strong>Labor Relations</strong><small>06–08 · Đại diện và thương lượng tập thể</small></a>
+<a href="#p9"><strong>Organized Labor Actions & ULPs</strong><small>09–12 · Hành động tập thể và ứng phó</small></a>
+<a href="#p13"><strong>Dispute Resolution & Employee Discipline</strong><small>13–23 · Tranh chấp, xác minh và kỷ luật</small></a></nav>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tình huống mở bài</th><th scope="col">Câu hỏi đặt ra cho HR</th><th scope="col">Phần liên quan</th></tr></thead><tbody><tr><td>Một nhân viên phản ánh lịch làm thiếu nhất quán</td><td>Quản lý cần làm rõ quy tắc, lắng nghe và phản hồi thế nào?</td><td>The Employment Relationship</td></tr><tr><td>Đại diện người lao động yêu cầu thương lượng về lịch làm</td><td>Ai có thẩm quyền đại diện và thỏa ước hiện hành quy định gì?</td><td>Labor Relations</td></tr><tr><td>Một nhóm từ chối làm thêm để phản đối điều kiện làm việc</td><td>Hành động thuộc loại nào và tổ chức cần chuẩn bị gì?</td><td>Organized Labor Actions &amp; ULPs</td></tr><tr><td>Quản lý đề nghị cảnh cáo sau khi nhân viên gửi khiếu nại</td><td>Điều gì cần xác minh? Quyết định có dấu hiệu trả đũa không?</td><td>Dispute Resolution &amp; Employee Discipline</td></tr></tbody></table></div>
+<p class="source">Nguồn · SHRM Organization · PDF 215–286</p>
+
+</section>
+<section class="slide" id="p2" aria-labelledby="title2">
+<p class="eyebrow">The Employment Relationship</p>
+<h1 id="title2" tabindex="-1">The Employment Relationship &amp; ILO</h1>
+
+<p>Quan hệ việc làm bao gồm kỳ vọng và nghĩa vụ giữa người lao động và người sử dụng lao động về công việc, điều kiện làm việc và cách đối xử. HR cần hiểu cả chính sách, thỏa thuận và bối cảnh địa phương.</p>
+<p><strong>International Labour Organization (ILO)</strong> thúc đẩy quyền tại nơi làm việc, việc làm thỏa đáng, bảo trợ xã hội và đối thoại. Chương sách trình bày các nhóm chuẩn mực về tự do hiệp hội và thương lượng tập thể, lao động cưỡng bức, lao động trẻ em, trả công bình đẳng và chống phân biệt đối xử.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Khái niệm trong DOCX</th><th scope="col">Câu hỏi để phân biệt</th></tr></thead><tbody><tr><td>Minimum wage</td><td>Mức lương tối thiểu theo quy định áp dụng là bao nhiêu?</td></tr><tr><td>Living wage</td><td>Mức thu nhập nào đủ cho một mức sống phù hợp?</td></tr><tr><td>Fair wage</td><td>Mức trả có tương xứng với giá trị công việc và các yếu tố liên quan như kỹ năng, thị trường và địa điểm không?</td></tr></tbody></table></div>
+<p class="note">Trong ví dụ Hoa Kỳ của DOCX, FLSA được dùng để nhận diện chủ đề lương tối thiểu, làm thêm, lưu hồ sơ và lao động trẻ tuổi. Phạm vi áp dụng thuộc bối cảnh của từng tình huống.</p>
+<p class="source">Nguồn · PDF 219–225 · DOCX</p>
+
+</section>
+<section class="slide" id="p3" aria-labelledby="title3">
+<p class="eyebrow">The Employment Relationship</p>
+<h1 id="title3" tabindex="-1">Employee Relationship Strategy</h1>
+
+<ol class="flow"><li>Chiến lược tổ chức</li><li>Văn hóa và giá trị</li><li>Mục tiêu quan hệ nhân viên</li><li>Hành động</li><li>Đo lường và phản hồi</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Thành phần</th><th scope="col">Áp dụng vào ví dụ về lịch làm</th></tr></thead><tbody><tr><td>Mục tiêu</td><td>Xử lý sớm các phản ánh, tăng tính nhất quán khi quản lý đổi ca.</td></tr><tr><td>Giá trị và văn hóa</td><td>Trao đổi tôn trọng, giải thích tiêu chí và tạo cơ hội để nhân viên lên tiếng.</td></tr><tr><td>Sáng kiến</td><td>Thống nhất quy trình đổi ca, đào tạo quản lý và lấy phản hồi của nhân viên.</td></tr><tr><td>Chỉ số</td><td>Theo dõi thời gian phản hồi và số vấn đề lặp lại. Hỏi nhân viên xem họ có hiểu cách gửi phản ánh.</td></tr></tbody></table></div>
+<p>Lãnh đạo đặt định hướng và cấp nguồn lực. HR thiết kế cơ chế hỗ trợ và theo dõi. Quản lý trực tiếp thực hiện chính sách và phát hiện vấn đề trong công việc hằng ngày.</p>
+<p class="source">Nguồn · PDF 225–228</p>
+
+</section>
+<section class="slide" id="p4" aria-labelledby="title4">
+<p class="eyebrow">The Employment Relationship</p>
+<h1 id="title4" tabindex="-1">Compliance &amp; Ethics Programs</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Thành phần</th><th scope="col">Việc tổ chức cần làm</th></tr></thead><tbody><tr><td>Cam kết lãnh đạo</td><td>Xác định chuẩn hành vi, người chịu trách nhiệm và nguồn lực triển khai.</td></tr><tr><td>Đánh giá rủi ro</td><td>Xác định nhóm quy trình dễ sai lệch và cập nhật các yêu cầu có liên quan.</td></tr><tr><td>Thiết kế và triển khai</td><td>Truyền thông quy tắc, tập huấn theo vai trò, xây kênh phản ánh và phổ biến các thông báo bắt buộc theo bối cảnh.</td></tr><tr><td>Giám sát và cải tiến</td><td>Kiểm tra việc áp dụng, ghi nhận sai lệch và theo dõi hành động khắc phục.</td></tr></tbody></table></div>
+<p class="note">Tỷ lệ hoàn thành đào tạo cho biết độ bao phủ. Số lỗi lặp lại, tỷ lệ xử lý đúng hạn và phản hồi từ nhân viên cho biết chương trình đang vận hành ra sao.</p>
+<p class="source">Nguồn · PDF 226–228 · DOCX</p>
+
+</section>
+<section class="slide" id="p5" aria-labelledby="title5">
+<p class="eyebrow">The Employment Relationship</p>
+<h1 id="title5" tabindex="-1">Workplace Policies &amp; Employee Handbook</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Thuật ngữ</th><th scope="col">Vai trò</th><th scope="col">Ví dụ</th></tr></thead><tbody><tr><td>Policy</td><td>Nêu nguyên tắc và kỳ vọng</td><td>Bố trí lịch làm theo tiêu chí rõ ràng và nhất quán.</td></tr><tr><td>Procedure</td><td>Mô tả bước thực hiện, người phụ trách và cách chuyển cấp</td><td>Nhân viên gửi yêu cầu đổi ca, quản lý kiểm tra và phản hồi.</td></tr><tr><td>Work rule</td><td>Nêu yêu cầu cụ thể khi thực hiện công việc</td><td>Thông báo cho quản lý trước khi đổi ca.</td></tr><tr><td>Employee handbook</td><td>Tập hợp và truyền đạt các thông tin, quyền lợi, kỳ vọng và kênh hỗ trợ</td><td>Nhân viên tra cứu quy tắc, liên hệ HR và biết cách gửi khiếu nại.</td></tr></tbody></table></div>
+<p class="note">Soạn rõ, kiểm tra tính nhất quán, phổ biến, cập nhật và giải thích khi thay đổi. Trong môi trường có thỏa ước, đối chiếu văn bản áp dụng khi xử lý điều khoản được thỏa ước điều chỉnh.</p>
+<p class="source">Nguồn · PDF 228–234 · Exhibit 3-29</p>
+
+</section>
+<section class="slide" id="p6" aria-labelledby="title6">
+<p class="eyebrow">Labor Relations</p>
+<h1 id="title6" tabindex="-1">Labor Relations &amp; Employee Representation</h1>
+
+<p><strong>Employee relations</strong> bao quát quan hệ giữa tổ chức và nhân viên. <strong>Labor relations</strong> trong phần này tập trung vào quan hệ với người lao động với tư cách tập thể.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Chủ thể</th><th scope="col">Vai trò cần xác định</th></tr></thead><tbody><tr><td>Employees</td><td>Nêu quan ngại, quyền lợi và nhu cầu chung.</td></tr><tr><td>Employer / Management</td><td>Tổ chức hoạt động, xây chính sách và thực hiện các thỏa thuận.</td></tr><tr><td>Union / Trade union</td><td>Đại diện cho nhóm người lao động theo cơ chế áp dụng, thường tham gia thương lượng và quản trị thỏa ước.</td></tr><tr><td>Works council và đại diện khác</td><td>Tham vấn hoặc đại diện lợi ích người lao động trong phạm vi vai trò được xác định ở từng nơi.</td></tr></tbody></table></div>
+<p class="note">Trước cuộc gặp, HR xác định ai có thẩm quyền đại diện, phạm vi người lao động được bao phủ và văn bản nào đang điều chỉnh vấn đề.</p>
+<p class="source">Nguồn · PDF 235–238</p>
+
+</section>
+<section class="slide" id="p7" aria-labelledby="title7">
+<p class="eyebrow">Labor Relations</p>
+<h1 id="title7" tabindex="-1">Labor Unions, Collective Bargaining &amp; Agreements</h1>
+
+<p><strong>Collective bargaining</strong> là quá trình các bên đại diện thương lượng về điều kiện việc làm. <strong>Collective bargaining agreement (CBA)</strong> là thỏa ước ghi nhận các điều khoản đã thống nhất, chẳng hạn lịch làm, lương, phúc lợi và quy trình grievance.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Điều cần hiểu về công đoàn</th><th scope="col">Câu hỏi của HR</th></tr></thead><tbody><tr><td>Cấp và chủ đề thương lượng</td><td>Diễn ra ở doanh nghiệp hay cấp ngành? Những vấn đề nào được đưa lên bàn thương lượng?</td></tr><tr><td>Mật độ và thành viên</td><td>Bao nhiêu người tham gia? Ai có thể tham gia? Ai thuộc phạm vi của thỏa ước?</td></tr><tr><td>Quan hệ và nhà nước</td><td>Hai bên có lịch sử hợp tác thế nào? Cơ quan nhà nước tham gia khi nào?</td></tr></tbody></table></div>
+<p class="note">Tỷ lệ thành viên công đoàn và tỷ lệ người lao động được thỏa ước bao phủ có thể khác nhau. Với tranh chấp lịch làm, đọc điều khoản hiện hành và quy trình grievance trước khi chọn cách xử lý.</p>
+<p class="source">Nguồn · PDF 238–242</p>
+
+</section>
+<section class="slide" id="p8" aria-labelledby="title8">
+<p class="eyebrow">Labor Relations</p>
+<h1 id="title8" tabindex="-1">Governments &amp; Other Third Parties</h1>
+
+<ol class="flow"><li>Chính phủ ↔ Người sử dụng lao động ↔ Đại diện người lao động</li></ol>
+<p><strong>Tripartism</strong> là cơ chế ba bên cùng tham gia đối thoại về các vấn đề lao động. Vai trò cụ thể phụ thuộc vào quốc gia, ngành và vấn đề đang giải quyết.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bên liên quan</th><th scope="col">Ví dụ về vai trò</th></tr></thead><tbody><tr><td>Cơ quan nhà nước</td><td>Xây quy định, giám sát việc thực hiện hoặc tham gia cơ chế giải quyết tranh chấp.</td></tr><tr><td>Hiệp hội người sử dụng lao động</td><td>Đại diện lợi ích của nhiều doanh nghiệp, có thể tham gia thương lượng cấp ngành.</td></tr><tr><td>ILO, tổ chức cộng đồng và các nhóm khác</td><td>Đóng góp chuẩn mực, khuyến nghị hoặc hỗ trợ đối thoại và chương trình xã hội.</td></tr><tr><td>NLRB · Ví dụ Hoa Kỳ trong DOCX</td><td>Cơ quan tiếp nhận và xem xét cáo buộc ULP thuộc phạm vi của mình. DOCX mô tả luồng từ tiếp nhận, xác minh đến giải quyết hoặc điều trần.</td></tr></tbody></table></div>
+<p class="source">Nguồn · PDF 242–244 · DOCX</p>
+
+</section>
+<section class="slide" id="p9" aria-labelledby="title9">
+<p class="eyebrow">Organized Labor Actions & ULPs</p>
+<h1 id="title9" tabindex="-1">Why Collective Actions Arise</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Nguồn bất đồng</th><th scope="col">Ví dụ</th><th scope="col">HR cần xác minh</th></tr></thead><tbody><tr><td>Economic grievance</td><td>Các bên bế tắc khi thương lượng về lương, phúc lợi hoặc điều kiện làm việc.</td><td>Đề nghị của các bên, phạm vi thỏa thuận hiện hành, điểm còn bế tắc.</td></tr><tr><td>Cách quản lý hoặc thực hiện thỏa ước</td><td>Nhân viên phản đối lịch mới hoặc tiêu chí áp dụng trong tái cơ cấu.</td><td>Tiêu chí đã công bố, dữ liệu áp dụng và điều khoản liên quan.</td></tr><tr><td>Cáo buộc ULP</td><td>Nhân viên cho rằng quản lý đe dọa họ vì tham gia tổ chức đại diện.</td><td>Hành vi cụ thể, bối cảnh và chuẩn mực được nêu trong tài liệu áp dụng.</td></tr></tbody></table></div>
+<p class="note">Một sự việc có thể đồng thời có bất đồng kinh tế và cáo buộc ULP. Ghi riêng yêu cầu của nhóm, hành động đã xảy ra và hành vi bị cáo buộc.</p>
+<p class="source">Nguồn · PDF 248–253 · DOCX</p>
+
+</section>
+<section class="slide" id="p10" aria-labelledby="title10">
+<p class="eyebrow">Organized Labor Actions & ULPs</p>
+<h1 id="title10" tabindex="-1">Organized Labor Actions</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Hành động</th><th scope="col">Dấu hiệu nhận diện</th></tr></thead><tbody><tr><td>General strike</td><td>Người lao động ngừng việc.</td></tr><tr><td>Sit-down strike</td><td>Ngừng việc và ở lại vị trí làm việc.</td></tr><tr><td>Sympathy strike</td><td>Hành động để ủng hộ cuộc đình công của một nhóm khác.</td></tr><tr><td>Wildcat strike</td><td>Ngừng việc khi công đoàn chưa chấp thuận hành động đó.</td></tr><tr><td>Secondary action / boycott</td><td>Gây sức ép thông qua bên khác, ví dụ nhà cung cấp.</td></tr><tr><td>Work-to-rule</td><td>Làm đúng sát quy trình hoặc mô tả việc, khiến tốc độ vận hành có thể giảm.</td></tr><tr><td>Overtime ban</td><td>Từ chối làm thêm, tiếp tục làm trong giờ quy định.</td></tr><tr><td>Picketing</td><td>Tập trung tại địa điểm làm việc để phản đối. Có thể diễn ra khi công việc vẫn tiếp tục.</td></tr><tr><td>Lockout</td><td>Phía người sử dụng lao động đóng hoạt động để ngăn nhân viên vào làm.</td></tr></tbody></table></div>
+<p class="source">Nguồn · PDF 248–251 · Exhibit 3-30</p>
+
+</section>
+<section class="slide" id="p11" aria-labelledby="title11">
+<p class="eyebrow">Organized Labor Actions & ULPs</p>
+<h1 id="title11" tabindex="-1">Unfair Labor Practices</h1>
+
+<p><strong>Unfair labor practice (ULP)</strong> là hành vi vi phạm quyền lao động theo hệ thống quy định áp dụng. Ví dụ dưới đây là các dấu hiệu nhận diện trong sách.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Phía người sử dụng lao động</th><th scope="col">Phía công đoàn</th></tr></thead><tbody><tr><td>Can thiệp quyền tổ chức, đe dọa hoặc hứa lợi ích để chi phối lựa chọn của người lao động.</td><td>Ép buộc người lao động hoặc thông đồng để phân biệt đối xử theo tư cách thành viên.</td></tr><tr><td>Phân biệt đối xử vì tham gia công đoàn hoặc vì đã gửi khiếu nại.</td><td>Từ chối thương lượng thiện chí hoặc không phản hồi khiếu nại của thành viên.</td></tr><tr><td>Từ chối thương lượng với đại diện được công nhận hoặc từ chối cung cấp thông tin trọng yếu cho thương lượng.</td><td>Áp phí có tính phân biệt hoặc chỉ đạo hành động bị cấm.</td></tr></tbody></table></div>
+<p class="note">HR ghi nhận lời nói và hành vi cụ thể, vai trò của các bên, mốc thời gian và bối cảnh. Cáo buộc ULP có thể phát sinh ngay trong giai đoạn người lao động đang tổ chức đại diện.</p>
+<p class="source">Nguồn · PDF 252–254 · Exhibit 3-31 · DOCX</p>
+
+</section>
+<section class="slide" id="p12" aria-labelledby="title12">
+<p class="eyebrow">Organized Labor Actions & ULPs</p>
+<h1 id="title12" tabindex="-1">Preventing &amp; Responding to Work Actions</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Giai đoạn</th><th scope="col">Việc cần làm</th></tr></thead><tbody><tr><td>Đối thoại sớm</td><td>Lắng nghe quan ngại, xem xét việc thực hiện thỏa ước, huấn luyện quản lý về giao tiếp, chống bắt nạt và chống trả đũa.</td></tr><tr><td>Chuẩn bị</td><td>Xác định nhóm ứng phó, người phát ngôn, chức năng cần duy trì và phương án khi vận chuyển hoặc nguồn cung gián đoạn.</td></tr><tr><td>Khi có gián đoạn</td><td>Kích hoạt kế hoạch, ưu tiên an toàn, giữ kênh trao đổi với đại diện người lao động, cập nhật nhân viên và phối hợp giữa các bộ phận.</td></tr><tr><td>Sau gián đoạn</td><td>Rà điều gì làm hoạt động gián đoạn, xem lại chính sách, khả năng bàn giao và cơ chế đối thoại.</td></tr></tbody></table></div>
+<p class="note">DOCX đề cập lao động tạm thời và bảo vệ người không tham gia đình công. Khi học tình huống, xác định những điều kiện và giới hạn mà sách đặt ra cho từng phương án.</p>
+<p class="source">Nguồn · PDF 251–255 · DOCX</p>
+
+</section>
+<section class="slide" id="p13" aria-labelledby="title13">
+<p class="eyebrow">Dispute Resolution & Employee Discipline</p>
+<h1 id="title13" tabindex="-1">Workplace Conflict &amp; Choosing the First Step</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Dấu hiệu ban đầu</th><th scope="col">Điểm bắt đầu</th><th scope="col">Kết quả cần có</th></tr></thead><tbody><tr><td>Hai đồng nghiệp bất đồng về cách đổi ca</td><td>Làm rõ dữ kiện, lắng nghe từng bên, tìm cách thống nhất nếu có thể.</td><td>Thỏa thuận về cách phối hợp và thời điểm theo dõi.</td></tr><tr><td>Có phản ánh quấy rối hoặc nguy cơ bị trả đũa</td><td>Tiếp nhận, xem nhu cầu bảo vệ trước mắt và chuyển sang xác minh phù hợp.</td><td>Phạm vi sự việc và người chịu trách nhiệm xử lý.</td></tr><tr><td>Đại diện tập thể cho rằng lịch mới vi phạm thỏa ước</td><td>Kiểm tra điều khoản, cấp tiếp nhận và mốc thời gian trong quy trình grievance.</td><td>Hồ sơ đi đúng quy trình đã thống nhất.</td></tr></tbody></table></div>
+<p class="note">Khi tiếp nhận, hỏi chuyện gì đã xảy ra, ai có thông tin liên quan, vấn đề còn tiếp diễn không và người phản ánh mong muốn điều gì.</p>
+<p class="source">Nguồn · PDF 258–261, 274–275 · DOCX</p>
+
+</section>
+<section class="slide" id="p14" aria-labelledby="title14">
+<p class="eyebrow">Dispute Resolution & Employee Discipline</p>
+<h1 id="title14" tabindex="-1">Employee Discipline &amp; Due Process</h1>
+
+<p><strong>Employee discipline</strong> nhằm điều chỉnh hành vi hoặc hiệu suất theo kỳ vọng đã xác định. <strong>Due process</strong> giúp quyết định có căn cứ và tạo cơ hội để nhân viên được nghe, phản hồi và yêu cầu xem xét lại.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bảy tiêu chí của sách</th><th scope="col">Câu hỏi kiểm tra</th></tr></thead><tbody><tr><td>1. Thông báo kỳ vọng và hậu quả</td><td>Nhân viên đã được thông báo quy tắc, quy trình và hệ quả có thể xảy ra chưa?</td></tr><tr><td>2. Nhất quán và có thể dự liệu</td><td>Trường hợp tương tự đã được xử lý thế nào?</td></tr><tr><td>3. Dựa trên dữ kiện</td><td>Hồ sơ nào xác nhận sự việc?</td></tr><tr><td>4. Cơ hội phản hồi</td><td>Nhân viên đã có cơ hội chất vấn chứng cứ và trình bày tình tiết của mình chưa?</td></tr><tr><td>5. Quyền yêu cầu xem xét lại</td><td>Quy trình và người có thẩm quyền đã được thông báo chưa?</td></tr><tr><td>6. Tính xây dựng</td><td>Biện pháp có hướng đến điều chỉnh hành vi không?</td></tr><tr><td>7. Xem xét từng trường hợp</td><td>Có tình tiết, mức độ hoặc hoàn cảnh nào ảnh hưởng đến lựa chọn?</td></tr></tbody></table></div>
+<p class="source">Nguồn · PDF 261–267 · Exhibit 3-32</p>
+
+</section>
+<section class="slide" id="p15" aria-labelledby="title15">
+<p class="eyebrow">Dispute Resolution & Employee Discipline</p>
+<h1 id="title15" tabindex="-1">Constructive / Progressive Discipline</h1>
+
+<p><strong>Constructive discipline</strong> dùng phản hồi và biện pháp tăng dần để giúp nhân viên đáp ứng kỳ vọng. Trình tự cụ thể phụ thuộc vào mức độ vi phạm và quy trình áp dụng.</p>
+<ol class="flow"><li>Trao đổi và tư vấn</li><li>Cảnh báo chính thức</li><li>Hỗ trợ và theo dõi</li><li>Xem xét mức xử lý tiếp theo</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Biện pháp</th><th scope="col">Nội dung trao đổi</th></tr></thead><tbody><tr><td>Counseling</td><td>Nêu hành vi quan sát được, nghe giải thích, làm rõ kỳ vọng và thống nhất thay đổi.</td></tr><tr><td>Verbal warning</td><td>Thông báo chính thức bằng lời về vấn đề, yêu cầu cải thiện và hậu quả nếu tái diễn. Ghi nhận theo quy trình.</td></tr><tr><td>Written warning</td><td>Văn bản hóa dữ kiện, kỳ vọng, hỗ trợ, thời hạn và kết quả cần đạt.</td></tr><tr><td>Bước tiếp theo</td><td>Xem mức độ, tần suất, ảnh hưởng và hồ sơ trước khi cân nhắc biện pháp nghiêm hơn.</td></tr></tbody></table></div>
+<p class="note">Sự việc nghiêm trọng có thể cần biện pháp bảo vệ tạm thời và điều tra ngay. Người ra quyết định cần theo quy trình và kiểm tra bằng chứng.</p>
+<p class="source">Nguồn · PDF 266–271 · DOCX</p>
+
+</section>
+<section class="slide" id="p16" aria-labelledby="title16">
+<p class="eyebrow">Dispute Resolution & Employee Discipline</p>
+<h1 id="title16" tabindex="-1">PIP, Demotion &amp; Termination</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Biện pháp</th><th scope="col">Mục đích và điều cần làm rõ</th></tr></thead><tbody><tr><td>Performance Improvement Plan (PIP)</td><td>Với vấn đề hiệu suất có thể cải thiện, ghi mức nền, mức cần đạt, cách đo, hỗ trợ, mốc kiểm tra và thời điểm quyết định.</td></tr><tr><td>Demotion</td><td>Điều chuyển xuống vai trò hoặc mức trách nhiệm thấp hơn khi có căn cứ phù hợp. Làm rõ tác động đến công việc, quyền lợi và cơ chế xem xét.</td></tr><tr><td>Termination</td><td>Chấm dứt việc làm khi có căn cứ và thẩm quyền theo quy trình áp dụng. Rà bằng chứng, tính nhất quán, phê duyệt và kế hoạch thông báo.</td></tr></tbody></table></div>
+<p class="note">Ví dụ PIP. Quản lý thống nhất tiêu chí chính xác của báo cáo, cung cấp biểu mẫu và phản hồi từng tuần, rồi đối chiếu kết quả với tiêu chí tại mốc cuối. Ghi nhận cả tiến bộ và trở ngại.</p>
+<p class="source">Nguồn · PDF 267–273 · Exhibit 3-33 · DOCX</p>
+
+</section>
+<section class="slide" id="p17" aria-labelledby="title17">
+<p class="eyebrow">Dispute Resolution & Employee Discipline</p>
+<h1 id="title17" tabindex="-1">Dispute Resolution &amp; Escalation</h1>
+
+<ol class="flow"><li>Tiếp nhận</li><li>Làm rõ sự việc</li><li>Thống nhất hướng xử lý</li><li>Chuyển cấp nếu cần</li><li>Phản hồi kết quả</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Điểm quyết định</th><th scope="col">Cách xử lý</th></tr></thead><tbody><tr><td>Có thể giải quyết ở cấp trực tiếp</td><td>Nghe từng bên, xác nhận vấn đề và thống nhất bước tiếp theo. Hẹn kiểm tra lại.</td></tr><tr><td>Thiếu dữ kiện hoặc vấn đề nghiêm trọng</td><td>Thông báo phạm vi cần xác minh và thời điểm cập nhật. Xem yêu cầu bảo vệ và bảo mật.</td></tr><tr><td>Cần chuyển cấp</td><td>Chuẩn bị hồ sơ để quản lý cấp trên, hội đồng nội bộ hoặc bên trung lập xem xét theo cơ chế áp dụng.</td></tr><tr><td>Đã có kết quả</td><td>Giải thích quyết định trong phạm vi được chia sẻ, các bước tiếp theo và đường xem xét lại nếu có.</td></tr></tbody></table></div>
+<p class="source">Nguồn · PDF 274–276</p>
+
+</section>
+<section class="slide" id="p18" aria-labelledby="title18">
+<p class="eyebrow">Dispute Resolution & Employee Discipline</p>
+<h1 id="title18" tabindex="-1">Retaliation Prevention &amp; Whistleblowing</h1>
+
+<p><strong>Retaliation</strong> là hành động bất lợi do người lao động thực hiện hoạt động được bảo vệ trong bối cảnh áp dụng. <strong>Whistleblowing</strong> là báo cáo vấn đề như vi phạm hoặc điều kiện không an toàn. Phạm vi bảo vệ tùy quy định liên quan.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tín hiệu</th><th scope="col">Việc HR cần làm</th></tr></thead><tbody><tr><td>Lịch làm hoặc nhiệm vụ đổi ngay sau khi có phản ánh</td><td>Xác minh thứ tự thời gian, người quyết định, lý do và các ca tương tự.</td></tr><tr><td>Quản lý muốn áp dụng biện pháp bất lợi</td><td>Rà bằng chứng và căn cứ độc lập. Kiểm tra việc xử lý có gắn với hoạt động được bảo vệ hay không.</td></tr><tr><td>Nhân viên ngại báo cáo</td><td>Mở kênh tiếp nhận phù hợp, truyền thông chính sách chống trả đũa và trao đổi về biện pháp bảo vệ.</td></tr><tr><td>Vụ việc đã khép lại</td><td>Theo dõi thay đổi lịch, đánh giá và cách đối xử. Lưu hồ sơ và phản hồi nếu phát sinh vấn đề mới.</td></tr></tbody></table></div>
+<p class="source">Nguồn · PDF 276–278 · DOCX</p>
+
+</section>
+<section class="slide" id="p19" aria-labelledby="title19">
+<p class="eyebrow">Dispute Resolution & Employee Discipline</p>
+<h1 id="title19" tabindex="-1">Workplace Investigation · Plan &amp; Interview</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Bước</th><th scope="col">Việc người điều tra cần làm</th></tr></thead><tbody><tr><td>Bảo mật và bảo vệ</td><td>Giải thích phạm vi chia sẻ thông tin. Xem biện pháp bảo vệ tạm thời và tránh gây bất lợi cho người phản ánh.</td></tr><tr><td>Chọn người điều tra</td><td>Chọn người có kỹ năng xác minh, khách quan và không có xung đột lợi ích.</td></tr><tr><td>Lập kế hoạch</td><td>Xác định cáo buộc cần làm rõ, nhân chứng, tài liệu, trình tự phỏng vấn và cách lưu hồ sơ.</td></tr><tr><td>Phỏng vấn</td><td>Dùng câu hỏi mở. Hỏi người được phỏng vấn đã trực tiếp thấy hoặc nghe gì, vào lúc nào, và có bằng chứng nào đối chiếu được.</td></tr></tbody></table></div>
+<p class="note"><strong>Weingarten rights</strong> xuất hiện trong DOCX ở bối cảnh Hoa Kỳ. Khi học tình huống phỏng vấn điều tra có thể dẫn tới kỷ luật, kiểm tra điều kiện và yêu cầu về người đại diện theo bối cảnh của tài liệu.</p>
+<p class="source">Nguồn · PDF 278–279 · Exhibit 3-34 · DOCX</p>
+
+</section>
+<section class="slide" id="p20" aria-labelledby="title20">
+<p class="eyebrow">Dispute Resolution & Employee Discipline</p>
+<h1 id="title20" tabindex="-1">Workplace Investigation · Findings, Action &amp; Appeal</h1>
+
+<ol class="flow"><li>Đối chiếu nguồn</li><li>Viết phát hiện</li><li>Chuyển người có thẩm quyền</li><li>Thông báo và theo dõi</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Kết quả từng bước</th><th scope="col">Nội dung cần có</th></tr></thead><tbody><tr><td>Phát hiện</td><td>Với mỗi cáo buộc, ghi bằng chứng ủng hộ, bằng chứng mâu thuẫn và giới hạn thông tin. Tách dữ kiện trực tiếp khỏi lời kể lại.</td></tr><tr><td>Báo cáo</td><td>Ghi phạm vi, hoạt động xác minh, nguồn thông tin, chính sách liên quan, kết luận và đề xuất nếu được giao.</td></tr><tr><td>Quyết định xử lý</td><td>Người có thẩm quyền xem phát hiện, áp dụng chính sách và xác định hành động khắc phục hoặc kỷ luật phù hợp.</td></tr><tr><td>Khép lại / Appeal</td><td>Thông báo phần kết quả có thể chia sẻ, hướng dẫn cách yêu cầu xem xét lại nếu áp dụng và theo dõi nguy cơ tái diễn hoặc trả đũa.</td></tr></tbody></table></div>
+<p class="note">Ví dụ, phát hiện có thể xác nhận lịch bị thay đổi sau khi nhân viên phản ánh. Quyết định xử lý còn cần xem lý do, cách áp dụng tiêu chí và các bằng chứng khác.</p>
+<p class="source">Nguồn · PDF 279–280 · Exhibit 3-34 · DOCX</p>
+
+</section>
+<section class="slide" id="p21" aria-labelledby="title21">
+<p class="eyebrow">Dispute Resolution & Employee Discipline</p>
+<h1 id="title21" tabindex="-1">Alternative Dispute Resolution (ADR)</h1>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Phương thức</th><th scope="col">Ai tham gia và kết quả ra sao?</th></tr></thead><tbody><tr><td>Open-door policy</td><td>Nhân viên tiếp cận quản lý để nêu vấn đề sớm và tìm hướng xử lý.</td></tr><tr><td>Ombudsperson</td><td>Bên trung lập tiếp nhận kín đáo, hỗ trợ xem xét và chuyển vụ việc khi cần.</td></tr><tr><td>Designated / Chosen officer</td><td>Người được chỉ định hoặc được chọn theo cơ chế để xem xét vụ việc.</td></tr><tr><td>Peer review</td><td>Hội đồng được đào tạo nghe và xem xét khiếu nại trong phạm vi thẩm quyền.</td></tr><tr><td>Mediation · Hòa giải</td><td>Người trung lập hỗ trợ đàm phán. Hai bên tự quyết định có chấp nhận thỏa thuận hay không.</td></tr><tr><td>Arbitration · Trọng tài</td><td>Trọng tài nghe các bên và ra quyết định. Kết quả có thể ràng buộc hoặc không ràng buộc tùy cơ chế.</td></tr></tbody></table></div>
+<p class="note">Nếu thỏa ước đã quy định quy trình giải quyết, xác định đúng cấp xử lý và phương thức được áp dụng ở cấp đó.</p>
+<p class="source">Nguồn · PDF 280–282 · Exhibit 3-35 · DOCX</p>
+
+</section>
+<section class="slide" id="p22" aria-labelledby="title22">
+<p class="eyebrow">Dispute Resolution & Employee Discipline</p>
+<h1 id="title22" tabindex="-1">Grievance Handling</h1>
+
+<p><strong>Grievance</strong> là khiếu nại liên quan đến công việc. Trong môi trường có công đoàn, vụ việc thường liên quan đến cách hiểu hoặc thực hiện thỏa ước, chẳng hạn việc đổi lịch, áp dụng thâm niên hay kỷ luật.</p>
+<ol class="flow"><li>Tiếp nhận tại cấp trực tiếp</li><li>Chuyển hồ sơ đến cấp kế tiếp</li><li>Quản lý và đại diện cấp cao xem xét</li><li>Trọng tài nếu quy trình quy định</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Nên làm</th><th scope="col">Lỗi dễ gặp</th></tr></thead><tbody><tr><td>Xác định đúng điều khoản, mốc thời gian, sự việc và kết quả người khiếu nại mong muốn.</td><td>Bỏ hạn xử lý hoặc kết luận trước khi xem đủ thông tin.</td></tr><tr><td>Trao đổi với đại diện phù hợp và ghi lại căn cứ ở mỗi cấp.</td><td>Thỏa thuận ngoài thẩm quyền hoặc ghi nhận thiếu nhất quán.</td></tr><tr><td>Phản hồi và xác định bước tiếp theo bằng kênh đã thống nhất.</td><td>Xem việc gửi grievance như lý do để đối xử bất lợi.</td></tr></tbody></table></div>
+<p class="note">Grievance xác định vụ việc và luồng xử lý. Mediation và arbitration là những phương thức có thể được sử dụng theo cơ chế của vụ việc.</p>
+<p class="source">Nguồn · PDF 283–286 · Exhibit 3-36 · DOCX</p>
+
+</section>
+<section class="slide" id="p23" aria-labelledby="title23">
+<p class="eyebrow">Dispute Resolution & Employee Discipline</p>
+<h1 id="title23" tabindex="-1">Knowledge Map &amp; Practice Case</h1>
+
+<p>Nhân viên phản ánh quản lý đổi ca thiếu nhất quán. Sau phản ánh, quản lý đề nghị cảnh cáo vì nhân viên vắng ở ca mới. Đại diện tập thể yêu cầu rà soát theo thỏa ước.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Câu hỏi tự ôn</th><th scope="col">Gợi ý xử lý</th></tr></thead><tbody><tr><td>Điều gì cần đối chiếu đầu tiên?</td><td>Lịch trước và sau thay đổi, thông báo đến nhân viên, quy tắc đổi ca và điều khoản thỏa ước.</td></tr><tr><td>Xử lý yêu cầu của đại diện tập thể thế nào?</td><td>Xác định đúng đại diện, mốc thời gian và cấp tiếp nhận của grievance. Ghi lại cách hiểu của các bên.</td></tr><tr><td>Cần làm gì trước khi quyết định kỷ luật?</td><td>Xác minh bằng chứng, nghe giải thích, kiểm tra tính nhất quán và xem có dấu hiệu trả đũa không.</td></tr><tr><td>Khi nào dùng hòa giải hoặc trọng tài?</td><td>Chọn theo cơ chế áp dụng và mục đích. Hòa giải hỗ trợ các bên thỏa thuận. Trọng tài đưa ra quyết định.</td></tr></tbody></table></div>
+<p class="source">Nguồn · PDF 215–286 · Tình huống tổng hợp</p>
+<p><a class="home" href="https://kiotvietlnd.github.io/SHRM/homepage/">Về trang chủ SHRM</a></p>
+</section>
+</main>
+<nav class="controls" aria-label="Điều hướng trang">
+<button id="previous" type="button">Trang trước</button>
+<div class="counter"><span id="page" aria-live="polite"></span><progress aria-label="Vị trí trong bài" id="progress"></progress></div>
+<button id="next" type="button">Trang sau</button>
+</nav>
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const contents = document.querySelector('#contents');
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const page = document.querySelector('#page');
+const progress = document.querySelector('#progress');
+let current = 1;
+progress.max = slides.length;
+
+function displayPage(moveFocus) {
+  const match = location.hash.match(/^#p(\d+)$/);
+  const requested = match ? Number(match[1]) : 1;
+  current = Math.max(1, Math.min(slides.length, requested));
+  slides.forEach((slide, index) => { slide.hidden = index + 1 !== current; });
+  contents.value = String(current);
+  previous.disabled = current === 1;
+  next.hidden = current === slides.length;
+  page.textContent = current + ' / ' + slides.length;
+  progress.value = current;
+  if (moveFocus) {
+    window.scrollTo(0, 0);
+    slides[current - 1].querySelector('h1').focus({preventScroll: true});
+  }
+}
+
+function goToPage(number) {
+  if (number >= 1 && number <= slides.length) location.hash = 'p' + number;
+}
+
+previous.addEventListener('click', () => goToPage(current - 1));
+next.addEventListener('click', () => goToPage(current + 1));
+contents.addEventListener('change', () => goToPage(Number(contents.value)));
+window.addEventListener('hashchange', () => displayPage(true));
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target.closest('select, input, textarea, .table-wrap, [contenteditable]')) return;
+  if (event.key === 'ArrowLeft') goToPage(current - 1);
+  if (event.key === 'ArrowRight') goToPage(current + 1);
+});
+displayPage(false);
+</script>
+</body>
+</html>
