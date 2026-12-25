@@ -1,0 +1,492 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Managing a Global Workforce · SHRM Workplace</title>
+<style>
+:root{color-scheme:light;--ink:#1c3134;--muted:#51676b;--accent:#156459;--surface:#fff;--line:#d4e2dd;--soft:#e8f3ed;--bg:#f3f6f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+button,select{font:inherit}
+:focus-visible{outline:3px solid #287fa7;outline-offset:3px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.top,main,.controls{max-width:1120px;margin:auto}
+.top{min-height:64px;padding:10px 22px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.top strong{display:block;line-height:1.35}
+small{display:block;color:var(--muted);font-size:.82em}
+.top select{width:min(100%,420px);min-height:44px;border:1px solid #a2bab3;background:white;border-radius:8px;color:var(--ink);padding:7px 9px}
+main{padding:20px 22px 5px}
+.slide{background:var(--surface);padding:clamp(20px,3.5vw,40px);border:1px solid var(--line);border-radius:15px;margin-bottom:15px}
+[hidden]{display:none!important}
+.section-label{color:var(--accent);font-weight:750;font-size:.82rem;margin:0}
+h1{font-size:clamp(1.7rem,3.5vw,2.5rem);line-height:1.15;letter-spacing:-.025em;margin:.32em 0 .6em}
+p{margin:.65em 0}
+ul{margin:12px 0;padding-left:24px}
+li{margin:7px 0}
+blockquote{margin:14px 0;padding:9px 15px;border-left:3px solid #87aaa0;background:#f4f9f6;color:var(--muted);font-size:.92rem}
+.table-wrap{overflow:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.96rem}
+th,td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+th{background:var(--soft);color:#124e45}
+td:first-child{font-weight:650}
+td small{margin-top:3px;font-weight:400}
+tbody tr:nth-child(even){background:#f7faf8}
+.note{padding:11px 14px;margin:14px 0;background:#fff5df;border-left:4px solid #b58a38}
+.source{font-size:.82rem;color:var(--muted);margin:22px 0 0}
+.flow{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:7px;margin:15px 0}
+.flow li{background:var(--soft);border:1px solid #b3d1c4;border-radius:8px;padding:8px 12px;margin:0;font-weight:650;font-size:.94rem}
+.flow li:not(:last-child)::after{content:" →";color:var(--accent);padding-left:5px}
+figure{background:#f7faf8;margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:12px}
+/* Diagrams for the relevant models */
+.model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.model{border:1px solid var(--line);border-radius:9px;padding:10px;text-align:center;background:#fff}
+.model strong{display:block;color:var(--accent)}
+.model svg{display:block;width:100%;max-width:235px;height:auto;margin:3px auto 0}
+.model svg text{font:650 11px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:middle}
+.model svg line,.model svg path{stroke:#6a9185;stroke-width:2;fill:none;stroke-linecap:round}
+.model svg rect,.model svg circle{fill:#e1f0e7;stroke:#8dad9f;stroke-width:1.2}
+.model svg .hq{fill:#afdbc5;stroke:#4b8b73}
+.matrix{display:grid;grid-template-columns:minmax(50px,85px) repeat(2,minmax(0,1fr));gap:6px;text-align:center;align-items:stretch}
+.matrix .axis{display:flex;align-items:center;justify-content:center;font-weight:750;color:var(--muted);font-size:.84rem}
+.matrix .cell{padding:12px 9px;border-radius:7px;border:1px solid #b8cfc5;background:#edf5ef}
+.matrix .cell strong{display:block;font-size:1.03rem;color:var(--accent)}
+.matrix .global{background:#dcebe8}.matrix .trans{background:#c4e6d7}.matrix .inter{background:#f2f5f3}.matrix .multi{background:#e7edf3}
+.track{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:9px;align-items:stretch}
+.track .step{border-radius:8px;border:1px solid #adc8bc;background:#e8f3ed;padding:12px 10px;text-align:center;position:relative}
+.track .step strong{display:block;color:var(--accent);font-size:.98rem}
+.track .step small{margin-top:4px}
+.track.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.track.five .step:first-child{background:#bee3d3;border-color:#7cb397}
+.spectrum{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.spectrum div{border:1px solid var(--line);border-radius:8px;background:white;padding:12px}
+.spectrum span{font-size:1.6rem;color:var(--accent)}
+.culture-chart{width:100%;height:auto;display:block;max-width:820px;margin:auto}
+.culture-chart text{font:600 13px system-ui,sans-serif;fill:var(--ink)}
+.culture-chart .minor{font:12px system-ui,sans-serif;fill:var(--muted)}
+.controls{position:sticky;bottom:0;background:var(--bg);padding:10px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.counter{text-align:center;color:var(--muted);font-size:.89rem}
+progress{display:block;width:min(100%,200px);height:7px;margin:4px auto;accent-color:var(--accent)}
+button,.home{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #a2bab3;background:white;border-radius:8px;color:var(--accent);text-decoration:none;font-weight:700}
+button:enabled{cursor:pointer}
+button:enabled:hover,.home:hover{background:var(--soft)}
+button:disabled{opacity:.45}
+.home{background:var(--accent);color:white;border-color:var(--accent)}
+.home:hover{background:#104d44}
+.last{margin-top:20px}
+.part-link{font-weight:750}
+@media(max-width:680px){
+  body{font-size:16px}.top,main,.controls{padding-inline:12px}.top select{width:100%}.slide{padding:18px;border-radius:11px}
+  table{font-size:.93rem}th,td{padding:8px;overflow-wrap:anywhere}
+  figure{padding:10px}.model-grid{gap:5px}.model{padding:7px 3px}.matrix .cell{padding:8px 4px;font-size:.86rem}.matrix .cell strong{font-size:.9rem}.track.five{grid-template-columns:1fr}.culture-chart text{font-size:15px}
+  .controls{gap:6px}button{font-size:.86rem;padding-inline:10px}
+}
+@media print{header,.controls,.last{display:none!important}.slide[hidden]{display:block!important}.slide{break-after:page;border:none;margin:0;padding:8px}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div><strong>Managing a Global Workforce</strong><small>SHRM 2025 · Workplace</small></div>
+<select id="contents" aria-label="Mục lục bài học">
+<optgroup label="Managing a Global Workforce">
+<option value="1">01 · Managing a Global Workforce</option>
+</optgroup>
+<optgroup label="Globalization">
+<option value="2">02 · Defining Globalization</option>
+<option value="3">03 · Globalization Timeline &amp; Global Crises</option>
+<option value="4">04 · Global Forces · PESTLE</option>
+<option value="5">05 · The Global Organization &amp; Role of Global HR</option>
+</optgroup>
+<optgroup label="Global Strategy">
+<option value="6">06 · Push &amp; Pull Factors for Globalization</option>
+<option value="7">07 · Strategic Approaches to Globalization</option>
+<option value="8">08 · Perlmutter’s Four MNC Orientations</option>
+<option value="9">09 · Global Integration vs. Local Responsiveness</option>
+<option value="10">10 · GI–LR Matrix of Global Strategies</option>
+<option value="11">11 · Two Other Strategic Approaches</option>
+<option value="12">12 · Moving Work Across Borders</option>
+<option value="13">13 · Offshoring · Benefits &amp; Challenges</option>
+<option value="14">14 · Remote Teams &amp; Remote Work</option>
+<option value="15">15 · HR Due Diligence for Moving Work</option>
+<option value="16">16 · Immigration &amp; Mobility Management</option>
+<option value="17">17 · Global Job Classifications</option>
+<option value="18">18 · International Business Travel</option>
+<option value="19">19 · HR Structures &amp; Geographic Centers of Excellence</option>
+</optgroup>
+<optgroup label="Managing Global Assignments">
+<option value="20">20 · Approaches to Global Assignments</option>
+<option value="21">21 · Types of Global Assignments &amp; Allegiances</option>
+<option value="22">22 · Global Assignment Success Guidelines</option>
+<option value="23">23 · Global Assignment Process · Stage 1</option>
+<option value="24">24 · Stage 1 · Employee &amp; Family Readiness</option>
+<option value="25">25 · Stage 2 · Management &amp; Assignee Decision</option>
+<option value="26">26 · Stage 2 · Expatriate Compensation Adjustments</option>
+<option value="27">27 · Stage 3 · Pre-Departure: Immigration &amp; Visa</option>
+<option value="28">28 · Stage 3 · Cross-Cultural &amp; Language Training</option>
+<option value="29">29 · Stage 3 · Transition, Health &amp; Safety</option>
+<option value="30">30 · Stage 4 · Cultural Adjustment</option>
+<option value="31">31 · Stage 4 · HR Support &amp; Performance</option>
+<option value="32">32 · Stage 5 · Completing the Assignment</option>
+</optgroup>
+</select>
+</div>
+</header>
+<main>
+<section class="slide" id="p1" aria-labelledby="title1">
+<p class="section-label">Workplace · Managing a Global Workforce</p>
+<h1 id="title1" tabindex="-1">Managing a Global Workforce</h1>
+<blockquote lang="en">Managing a Global Workforce focuses on the role of the HR professional in managing global and mobile workforces to achieve organizational objectives.</blockquote>
+<p>Quản trị lực lượng lao động toàn cầu tập trung vào vai trò của HR trong quản lý lực lượng lao động toàn cầu và có tính dịch chuyển để đạt mục tiêu tổ chức.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mạch sách</th><th scope="col">Câu hỏi trọng tâm</th></tr></thead><tbody><tr><td><a class="part-link" href="#p2">Globalization</a><small>Trang 02–05</small></td><td>Toàn cầu hóa thay đổi môi trường kinh doanh và công việc như thế nào? HR cần đảm nhận vai trò gì?</td></tr><tr><td><a class="part-link" href="#p6">Global Strategy</a><small>Trang 06–19</small></td><td>Tại sao, bằng cách nào tổ chức mở rộng và phân bổ công việc qua các quốc gia? Chuẩn hóa hay thích nghi địa phương?</td></tr><tr><td><a class="part-link" href="#p20">Managing Global Assignments</a><small>Trang 20–32</small></td><td>Làm thế nào để lựa chọn, chuẩn bị, hỗ trợ và tái bố trí nhân viên thực hiện nhiệm vụ quốc tế thành công?</td></tr></tbody></table></div>
+<aside class="note">Logic của chương: hiểu bối cảnh → lựa chọn chiến lược và phương thức vận hành toàn cầu → quản lý con người dịch chuyển theo chiến lược đó.</aside>
+<p class="source">Tham chiếu: PDF 7–9, 24–25, 64–65</p>
+
+</section>
+<section class="slide" id="p2" aria-labelledby="title2">
+<p class="section-label">Toàn cầu hóa / Globalization</p>
+<h1 id="title2" tabindex="-1">Defining Globalization</h1>
+<p><strong>Globalization — Toàn cầu hóa:</strong> theo Thomas L. Friedman, sự hội nhập thị trường, quốc gia và công nghệ với quy mô chưa từng có giúp cá nhân, doanh nghiệp và quốc gia vươn xa hơn, nhanh hơn, sâu hơn, chi phí thấp hơn; đồng thời thế giới cũng có thể tác động ngược trở lại họ. Công nghệ là động lực chính.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">4 tác động đến công việc</th><th scope="col">Ý nghĩa với tổ chức và HR</th></tr></thead><tbody><tr><td>Communications</td><td>Kết nối Internet/di động giúp tuyển nhân tài và hợp tác không bị giới hạn bởi biên giới, tăng tốc độ làm việc.</td></tr><tr><td>Diversity</td><td>Tiếp xúc với ý tưởng, văn hóa, phương pháp và đối tác đa dạng; tăng nhu cầu đào tạo, coaching và năng lực liên văn hóa.</td></tr><tr><td>Automation</td><td>Công nghệ, AI và machine learning mở rộng tự động hóa, tăng hiệu suất và khả năng thích ứng.</td></tr><tr><td>Competition</td><td>Mở thị trường, ý tưởng, sản phẩm và khả năng dịch chuyển vốn/lao động; cũng có thể làm tăng thuê ngoài và áp lực tiền lương tại nước gốc.</td></tr></tbody></table></div>
+<p class="source">Tham chiếu: PDF 10–14</p>
+
+</section>
+<section class="slide" id="p3" aria-labelledby="title3">
+<p class="section-label">Toàn cầu hóa / Globalization</p>
+<h1 id="title3" tabindex="-1">Globalization Timeline &amp; Global Crises</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mốc minh họa trong sách</th><th scope="col">Ý nghĩa</th></tr></thead><tbody><tr><td>1944–2002</td><td>Bretton Woods; PC (1984); Bức tường Berlin (1989); web (1990); NAFTA (1994); smartphone (1996); euro (2002): hội nhập thương mại, thị trường và kết nối.</td></tr><tr><td>2003–2008</td><td>Nền tảng công nghệ, mạng xã hội; Google Maps (2005), Translate (2006) hỗ trợ kết nối và giảm rào cản ngôn ngữ; suy thoái (2008).</td></tr><tr><td>2012–2018</td><td>Dòng FDI vào nền kinh tế đang phát triển vượt nước phát triển (2012); TPP/Brexit (2016); thuế quan và GDPR (2018): thay đổi thương mại, quy định và cách vận hành toàn cầu.</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Global crises</th><th scope="col">Tác động xuyên biên giới</th></tr></thead><tbody><tr><td>Economic crisis</td><td>Khủng hoảng tài chính ở một nước có thể làm suy yếu nguồn vốn, thương mại và nhu cầu lao động ở nhiều nước khác.</td></tr><tr><td>Climate change</td><td>Tác động môi trường không dừng ở biên giới, cần phản ứng riêng hoặc phối hợp.</td></tr><tr><td>Pandemics</td><td>Dịch bệnh lan nhiều quốc gia đòi hỏi chuẩn bị, giao tiếp và phối hợp toàn cầu.</td></tr><tr><td>Changes in governmental power</td><td>Thay đổi chính quyền có thể nhanh chóng làm đổi chính sách kinh tế, thương mại và nhập cư.</td></tr></tbody></table></div>
+<aside class="note">Các khủng hoảng có thể tương tác lẫn nhau. Một sự kiện ở một quốc gia có thể làm thay đổi điều kiện vận hành của toàn doanh nghiệp.</aside>
+<p class="source">Tham chiếu: PDF 14–18 · Exhibit 4-1</p>
+
+</section>
+<section class="slide" id="p4" aria-labelledby="title4">
+<p class="section-label">Toàn cầu hóa / Globalization</p>
+<h1 id="title4" tabindex="-1">Global Forces · PESTLE</h1>
+<p>Khi phân tích lực lượng toàn cầu, HR cần lưu ý ba nguyên tắc:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Nguyên tắc</th><th scope="col">Diễn giải</th></tr></thead><tbody><tr><td>Careful analysis</td><td>Phân biệt xu hướng/lực lượng dài hạn với sự kiện tức thời. Ví dụ biến đổi khí hậu là xu hướng dài hạn, một trận bão là sự kiện cụ thể.</td></tr><tr><td>Interconnections</td><td>PESTLE (Political, Economic, Social, Technological, Legal, Environmental) không phải các yếu tố độc lập. Biến đổi khí hậu chịu ảnh hưởng kinh tế/chính trị, gây hệ quả xã hội và dẫn đến phản ứng công nghệ/pháp lý.</td></tr><tr><td>Unique cultural connotations</td><td>Cùng một lực lượng có thể tác động khác nhau đến nước phát triển/đang phát triển, ngành hoặc nền văn hóa. Ví dụ tác động đến dầu, than khác với điện gió, điện mặt trời.</td></tr></tbody></table></div>
+<ol class="flow"><li>Nhận diện xu hướng / sự kiện</li><li>Phân tích mối liên hệ PESTLE</li><li>Đánh giá ảnh hưởng theo địa bàn, ngành và chiến lược</li><li>Xác định hành động HR</li></ol>
+<p>HR xem ảnh hưởng lên HQ, từng công ty con/nước sở tại, bối cảnh cạnh tranh, mục tiêu và vai trò HR trong tối đa hóa lợi ích, giảm chi phí.</p>
+<p class="source">Tham chiếu: PDF 18–20</p>
+
+</section>
+<section class="slide" id="p5" aria-labelledby="title5">
+<p class="section-label">Toàn cầu hóa / Globalization</p>
+<h1 id="title5" tabindex="-1">The Global Organization &amp; Role of Global HR</h1>
+<p>Một tổ chức toàn cầu có thể là doanh nghiệp, cơ quan nhà nước, NGO, hiệp hội hoặc đơn vị giáo dục; không nhất thiết có nhiều công ty con. Kyle Lundby xác định bốn đặc điểm giúp tổ chức khai thác tốt phạm vi toàn cầu:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Đặc điểm</th><th scope="col">Ý nghĩa</th></tr></thead><tbody><tr><td>Physical dispersion</td><td>Hoạt động ở nhiều quốc gia.</td></tr><tr><td>Diversity</td><td>Chủ động khai thác sự đa dạng tư duy, con người và văn hóa theo mục tiêu chiến lược.</td></tr><tr><td>Unified identity</td><td>Cùng một bản sắc tổ chức rõ ràng.</td></tr><tr><td>Global for a reason</td><td>Có lý do toàn cầu hóa và tận dụng khác biệt địa lý/văn hóa để đạt mục tiêu.</td></tr></tbody></table></div>
+<p><strong>Vai trò Global HR:</strong> tham gia hoạch định chiến lược; thu hút và giữ chân nguồn nhân lực có năng lực toàn cầu; nâng cao nhận thức liên văn hóa; tăng tích hợp, chia sẻ tri thức và giao tiếp stakeholder; bảo đảm năng lực HR; điều chỉnh quy trình theo luật và văn hóa địa phương.</p>
+<aside class="note">Tình huống sách: VP HR trụ sở Mỹ áp dụng tư duy employment-at-will vào một nước có quy định bảo vệ thai sản khác. Bất đồng với Country HR làm tổn hại quan hệ và employer brand. HR cần hiểu pháp luật, văn hóa và phối hợp chuyên gia địa phương, không áp chính sách HQ máy móc.</aside>
+<p class="source">Tham chiếu: PDF 20–23</p>
+
+</section>
+<section class="slide" id="p6" aria-labelledby="title6">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title6" tabindex="-1">Push &amp; Pull Factors for Globalization</h1>
+<p>Mở rộng toàn cầu đòi hỏi đầu tư và chấp nhận rủi ro. HR phải hiểu lý do mở rộng trước khi hoạch định các giải pháp nhân lực.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Push factors — Lực đẩy</th><th scope="col">Pull factors — Lực hút</th></tr></thead><tbody><tr><td>Phản ứng với thay đổi hoặc áp lực môi trường kinh doanh.</td><td>Chủ động tìm cơ hội tạo thêm giá trị.</td></tr><tr><td><strong>New markets:</strong> cơ hội nội địa cạn dần.</td><td><strong>Strategic control:</strong> tăng kiểm soát sản xuất, thương hiệu và ngành.</td></tr><tr><td><strong>Cost pressures &amp; competition:</strong> giảm chi phí và duy trì lợi nhuận.</td><td><strong>Government policies:</strong> ưu đãi thuế, tài chính, giảm rủi ro đầu tư.</td></tr><tr><td><strong>Natural resources &amp; talent supply:</strong> cần tiếp cận nguồn lực/nhân tài khác.</td><td><strong>Trade agreements:</strong> mở thị trường, tăng dịch chuyển lao động, bảo vệ quyền lợi.</td></tr><tr><td><strong>Government policies &amp; trade agreements:</strong> quy định gây áp lực hoặc đối thủ vào thị trường nội địa.</td><td>Cùng chính sách, hiệp định cũng có thể là lực hút nếu tạo cơ hội mới.</td></tr><tr><td><strong>Globalized supply chain:</strong> theo khách hàng hoặc chuỗi cung ứng ra nước ngoài.</td><td></td></tr></tbody></table></div>
+<aside class="note">Một yếu tố có thể vừa là push vừa là pull. Ví dụ hiệp định thương mại khiến đối thủ vào thị trường nội địa (push), đồng thời mở cửa thị trường nước ngoài (pull).</aside>
+<p class="source">Tham chiếu: PDF 24–30 · Exhibit 4-2</p>
+
+</section>
+<section class="slide" id="p7" aria-labelledby="title7">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title7" tabindex="-1">Strategic Approaches to Globalization</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Phương thức</th><th scope="col">Cách thực hiện</th></tr></thead><tbody><tr><td>Turnkey operation</td><td>Mua một hoạt động đang tồn tại và sẵn sàng vận hành.</td></tr><tr><td>Greenfield operation</td><td>Xây dựng một cơ sở mới từ đầu.</td></tr><tr><td>Brownfield operation</td><td>Tái sử dụng hoặc chuyển đổi cơ sở hiện hữu đã ngừng sử dụng.</td></tr><tr><td>Merger &amp; acquisition</td><td>Mua lại công ty con sở hữu/vận hành toàn bộ.</td></tr><tr><td>Alliance or partnership</td><td>Liên minh, hợp tác với đối tác.</td></tr><tr><td>Outsourcing</td><td>Thuê nhà cung cấp ở thị trường mới thực hiện toàn bộ hoặc một phần nhiệm vụ.</td></tr><tr><td>Offshoring</td><td>Chuyển năng lực hiện có tới địa điểm ở nước khác.</td></tr></tbody></table></div>
+<p><strong>Yếu tố lựa chọn:</strong> mục tiêu chiến lược, nguồn lực kinh tế và tổ chức, khoảng cách vật lý, văn hóa, pháp lý và chính trị-xã hội. Một chuỗi quyết định ngắn hạn chỉ để giảm thuế/chi phí không thay thế được chiến lược toàn cầu tổng thể.</p>
+<p class="source">Tham chiếu: PDF 30–32</p>
+
+</section>
+<section class="slide" id="p8" aria-labelledby="title8">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title8" tabindex="-1">Perlmutter’s Four MNC Orientations</h1>
+<p>Mô hình mô tả định hướng quản trị và quan hệ giữa headquarters (HQ) và các subsidiaries (công ty con).</p>
+<figure><div class="model-grid"><div class="model"><strong>Ethnocentric</strong><svg viewBox="0 0 240 100" role="presentation"><line x1="120" y1="20" x2="45" y2="78"/><line x1="120" y1="20" x2="120" y2="78"/><line x1="120" y1="20" x2="195" y2="78"/><rect x="97.5" y="7" width="45" height="26" rx="5" class="hq"/><text x="120" y="20">HQ</text><rect x="22.5" y="65" width="45" height="26" rx="5" class=""/><text x="45" y="78">A</text><rect x="97.5" y="65" width="45" height="26" rx="5" class=""/><text x="120" y="78">B</text><rect x="172.5" y="65" width="45" height="26" rx="5" class=""/><text x="195" y="78">C</text></svg><small>HQ định hướng tập trung</small></div><div class="model"><strong>Polycentric</strong><svg viewBox="0 0 240 100" role="presentation"><rect x="97.5" y="7" width="45" height="26" rx="5" class="hq"/><text x="120" y="20">HQ</text><rect x="22.5" y="65" width="45" height="26" rx="5" class=""/><text x="45" y="78">A</text><rect x="97.5" y="65" width="45" height="26" rx="5" class=""/><text x="120" y="78">B</text><rect x="172.5" y="65" width="45" height="26" rx="5" class=""/><text x="195" y="78">C</text></svg><small>Đơn vị địa phương tự chủ</small></div><div class="model"><strong>Regiocentric</strong><svg viewBox="0 0 240 100" role="presentation"><line x1="60" y1="62" x2="25" y2="86"/><line x1="60" y1="62" x2="95" y2="86"/><line x1="180" y1="62" x2="145" y2="86"/><line x1="180" y1="62" x2="215" y2="86"/><rect x="97.5" y="3" width="45" height="26" rx="5" class="hq"/><text x="120" y="16">HQ</text><rect x="33.0" y="38" width="54" height="26" rx="5" class=""/><text x="60" y="51">Region</text><rect x="153.0" y="38" width="54" height="26" rx="5" class=""/><text x="180" y="51">Region</text><rect x="0.5" y="73" width="45" height="26" rx="5" class=""/><text x="23" y="86">A</text><rect x="73.5" y="73" width="45" height="26" rx="5" class=""/><text x="96" y="86">B</text><rect x="122.5" y="73" width="45" height="26" rx="5" class=""/><text x="145" y="86">C</text><rect x="193.5" y="73" width="45" height="26" rx="5" class=""/><text x="216" y="86">D</text></svg><small>Phối hợp trong từng vùng</small></div><div class="model"><strong>Geocentric</strong><svg viewBox="0 0 240 100" role="presentation"><line x1="120" y1="20" x2="45" y2="78"/><line x1="120" y1="20" x2="120" y2="78"/><line x1="120" y1="20" x2="195" y2="78"/><line x1="45" y1="78" x2="120" y2="78"/><line x1="120" y1="78" x2="195" y2="78"/><line x1="45" y1="78" x2="195" y2="78"/><rect x="97.5" y="7" width="45" height="26" rx="5" class="hq"/><text x="120" y="20">HQ</text><rect x="22.5" y="65" width="45" height="26" rx="5" class=""/><text x="45" y="78">A</text><rect x="97.5" y="65" width="45" height="26" rx="5" class=""/><text x="120" y="78">B</text><rect x="172.5" y="65" width="45" height="26" rx="5" class=""/><text x="195" y="78">C</text></svg><small>Mạng lưới đóng góp hai chiều</small></div></div><figcaption>Minh họa đơn giản quan hệ HQ – công ty con, dựa trên Exhibit 4-3. Đường nối biểu thị phối hợp/kiểm soát theo định hướng, không phải sơ đồ báo cáo chính thức.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Orientation</th><th scope="col">Đặc điểm</th></tr></thead><tbody><tr><td>Ethnocentric</td><td>HQ kiểm soát chặt; công ty con thực hiện chiến lược, giá trị, chính sách HQ. Quản lý thường có nền tảng giống nước trụ sở. &quot;One best way.&quot;</td></tr><tr><td>Polycentric</td><td>Công ty con tự chủ đáng kể, miễn đạt lợi nhuận; quản trị phù hợp bối cảnh từng quốc gia. &quot;Many best ways.&quot;</td></tr><tr><td>Regiocentric</td><td>Nhóm công ty con theo vùng (Europe, APAC…); phối hợp trong vùng cao hơn giữa các vùng/HQ.</td></tr><tr><td>Geocentric</td><td>HQ và công ty con cùng là thành viên của mạng lưới; mỗi bên đóng góp chuyên môn. &quot;A team way.&quot;</td></tr></tbody></table></div>
+<p class="source">Tham chiếu: PDF 32–33 · Exhibit 4-3</p>
+
+</section>
+<section class="slide" id="p9" aria-labelledby="title9">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title9" tabindex="-1">Global Integration vs. Local Responsiveness</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Global Integration (GI)</th><th scope="col">Local Responsiveness (LR)</th></tr></thead><tbody><tr><td>Nhất quán cách tiếp cận, quy trình, sản phẩm và văn hóa; tăng hiệu suất và lợi thế quy mô.</td><td>Thích nghi với thị trường, văn hóa, luật và thông lệ địa phương; linh hoạt, phản ứng nhanh.</td></tr><tr><td>People: quyết định địa phương phù hợp hướng toàn cầu; assignee truyền đạt định hướng HQ. Processes: chuẩn hóa và công nghệ chung. Performance: mục tiêu, phần thưởng theo hướng toàn cầu. Culture: tầm nhìn, giá trị chung.</td><td>Phát triển quản lý địa phương; sản phẩm, hệ thống và cơ cấu phù hợp địa bàn; dùng nguyên liệu thay thế địa phương; tuân thủ quy định sở tại. Ví dụ thực đơn fast-food theo khẩu vị từng nước.</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Four drivers</th><th scope="col">Yếu tố chi phối lựa chọn GI/LR</th></tr></thead><tbody><tr><td>Market</td><td>Nhu cầu khách hàng giống nhau, phân phối và marketing chung.</td></tr><tr><td>Cost</td><td>Lợi thế quy mô, vận tải, R&amp;D, công nghệ có thể chuyển giao.</td></tr><tr><td>Governmental</td><td>Chính sách thương mại, tiêu chuẩn kỹ thuật, môi trường quy định.</td></tr><tr><td>Competitive</td><td>Mức độ và phương thức toàn cầu hóa của đối thủ.</td></tr></tbody></table></div>
+<aside class="note">“Think globally, act locally”: cân bằng GI và LR theo ngành, nguồn lực và giai đoạn phát triển; không phải lựa chọn tuyệt đối một trong hai.</aside>
+<p class="source">Tham chiếu: PDF 33–37 · Exhibit 4-4</p>
+
+</section>
+<section class="slide" id="p10" aria-labelledby="title10">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title10" tabindex="-1">GI–LR Matrix of Global Strategies</h1>
+<figure><div class="matrix" aria-label="Ma trận Global Integration và Local Responsiveness">
+<div class="axis">GI / LR</div><div class="axis">LR thấp</div><div class="axis">LR cao</div>
+<div class="axis">GI cao</div><div class="cell global"><strong>Global</strong>Chuẩn hóa toàn cầu</div><div class="cell trans"><strong>Transnational</strong>Tích hợp + thích nghi</div>
+<div class="axis">GI thấp</div><div class="cell inter"><strong>International</strong>Xuất khẩu từ nước gốc</div><div class="cell multi"><strong>Multidomestic</strong>Công ty con thích nghi địa phương</div></div>
+<figcaption>Exhibit 4-5 · Trục dọc: Global Integration; trục ngang: Local Responsiveness. Tên chiến lược và vị trí đúng theo sách.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Strategy</th><th scope="col">Đặc điểm và ví dụ sách</th></tr></thead><tbody><tr><td>International (GI thấp, LR thấp)</td><td>Xuất khẩu sản phẩm/dịch vụ; công ty có thể mở cơ sở ở nước ngoài nhưng sản phẩm, quy trình, chiến lược phát triển từ nước gốc. Ví dụ robot công nghiệp Đức.</td></tr><tr><td>Multidomestic (GI thấp, LR cao)</td><td>Danh mục công ty con phân quyền, mục tiêu và chiến lược theo thị trường địa phương; tri thức chủ yếu chia sẻ nội bộ địa phương. Ví dụ hãng bánh kẹo có sản phẩm/chiến lược riêng từng nước.</td></tr><tr><td>Global (GI cao, LR thấp)</td><td>Xem thế giới là một thị trường; sản phẩm chuẩn hóa hoặc tùy chỉnh một phần; chiến lược, ý tưởng, quy trình đi từ HQ. Ví dụ máy giặt, máy rửa bát.</td></tr><tr><td>Transnational (GI cao, LR cao)</td><td>Bố trí hoạt động chuỗi giá trị ở địa điểm có lợi nhất; công ty con điều chỉnh sản phẩm/dịch vụ theo thị trường, chia sẻ tri thức toàn cầu. Ví dụ mỹ phẩm marketing theo vùng, tuyển dụng đa dạng.</td></tr></tbody></table></div>
+<aside class="note">Phân biệt Perlmutter (triết lý HQ–công ty con) với ma trận GI–LR (mức độ kết hợp tích hợp toàn cầu và đáp ứng địa phương).</aside>
+<p class="source">Tham chiếu: PDF 37–40 · Exhibit 4-5, 4-6</p>
+
+</section>
+<section class="slide" id="p11" aria-labelledby="title11">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title11" tabindex="-1">Two Other Strategic Approaches</h1>
+<p><strong>Upstream and Downstream Strategies</strong> (Briscoe, Schuler &amp; Tarique): quyết định được đặt ở đâu?</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Upstream</th><th scope="col">Downstream</th></tr></thead><tbody><tr><td>HQ quyết định chiến lược, phối hợp, chuẩn hóa và tích hợp nguồn lực. HR căn chỉnh workforce, phát triển tổ chức, chia sẻ kiến thức và kinh nghiệm.</td><td>Địa phương điều chỉnh chiến lược/kế hoạch theo thực tế. HR thỏa thuận với nhóm lao động địa phương, điều chỉnh ngày nghỉ, giờ nghỉ và chính sách theo văn hóa/pháp luật.</td></tr></tbody></table></div>
+<p><strong>Identity Alignment and Process Alignment</strong> (Lundby &amp; Jolton): tổ chức thống nhất điều gì?</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Khía cạnh</th><th scope="col">Bản chất</th><th scope="col">Thách thức</th></tr></thead><tbody><tr><td>Identity alignment</td><td>Mức độ đón nhận đa dạng trong quản trị con người, sản phẩm/dịch vụ và thương hiệu.</td><td>Bản sắc cốt lõi có thể bị loãng nếu thương hiệu chưa vững.</td></tr><tr><td>Process alignment</td><td>Mức tích hợp hoạt động nền tảng IT, tài chính, HR; cùng hệ thống, công nghệ, chỉ số.</td><td>Đơn vị sau mua bán/sáp nhập có xu hướng giữ quy trình riêng.</td></tr></tbody></table></div>
+<aside class="note">Một chuỗi fast-food có thể địa phương hóa thực đơn (identity) nhưng dùng chung hệ thống và chính sách HR nền tảng (process).</aside>
+<p class="source">Tham chiếu: PDF 40–43 · Exhibit 4-7, 4-8</p>
+
+</section>
+<section class="slide" id="p12" aria-labelledby="title12">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title12" tabindex="-1">Moving Work Across Borders</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Phương thức</th><th scope="col">Bản chất và ví dụ</th></tr></thead><tbody><tr><td>Outsourcing</td><td>Chuyển một phần công việc cho nhà cung cấp bên ngoài thay vì nội bộ; không nhất thiết ra nước ngoài. Ví dụ thuê vendor chăm sóc khách hàng để giảm chi phí vận hành.</td></tr><tr><td>Offshoring</td><td>Chuyển quy trình/sản xuất sang nước khác. Ví dụ ngân hàng UK mở cơ sở tại Thái Lan xử lý back-office.</td></tr><tr><td>Onshoring</td><td>Theo sách: chuyển hoạt động tới địa điểm chi phí thấp trong cùng quốc gia (có thể home-shoring); DOCX cũng dùng nghĩa chuyển về nước gốc. Hữu ích khi cần gần khách hàng, hiểu quy trình và ngôn ngữ.</td></tr><tr><td>Near-shoring</td><td>Chuyển/thuê ngoài tới quốc gia gần, thường cùng vùng (ví dụ Mỹ tới Mexico/Canada); thuận lợi hơn về múi giờ, văn hóa, đi lại và ràng buộc pháp lý.</td></tr><tr><td>Co-sourcing</td><td>Kết hợp nhân viên nội bộ với nguồn lực bên ngoài để cung cấp dịch vụ.</td></tr></tbody></table></div>
+<aside class="note">Câu hỏi phân biệt: outsourcing nói tới <strong>ai thực hiện</strong> (bên ngoài); shoring nhấn mạnh <strong>ở đâu</strong>. Sách thảo luận các hình thức shoring trong bối cảnh outsourcing, nhưng chuyển địa điểm cũng có thể thực hiện bằng đơn vị của chính doanh nghiệp.</aside>
+<p class="source">Tham chiếu: PDF 43–45, 48–49 · DOCX: Methods for Moving Work</p>
+
+</section>
+<section class="slide" id="p13" aria-labelledby="title13">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title13" tabindex="-1">Offshoring · Benefits &amp; Challenges</h1>
+<p><strong>Lý do:</strong> tiết kiệm chi phí lao động/cơ sở, gần nguồn lực, thuế và ưu đãi tài chính có lợi; tiếp cận nhân tài, chuyên môn, thị trường mới; tăng tốc độ thực hiện.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Phương thức khai thác múi giờ</th><th scope="col">Ý nghĩa</th></tr></thead><tbody><tr><td>Round-the-clock shifts</td><td>Tổ chức các ca làm để duy trì dịch vụ/vận hành 24 giờ (ví dụ call center).</td></tr><tr><td>Follow the sun</td><td>Bàn giao cùng dự án giữa các nhóm ở múi giờ khác nhau để công việc tiếp tục sau khi nhóm trước kết thúc ngày làm.</td></tr></tbody></table></div>
+<figure><div class="track "><div class="step"><strong>Nhóm A</strong><small>Kết thúc ngày làm → bàn giao</small></div><div class="step"><strong>Nhóm B</strong><small>Tiếp tục cùng dự án → bàn giao</small></div><div class="step"><strong>Nhóm C</strong><small>Tiếp tục tiến độ</small></div></div><figcaption>Follow the sun · Bàn giao công việc giữa các múi giờ, không chỉ kéo dài giờ phục vụ.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Rủi ro</th><th scope="col">Thách thức</th></tr></thead><tbody><tr><td>Workforce &amp; operations</td><td>Khác biệt ngôn ngữ, văn hóa, múi giờ; turnover; khó kiểm soát chất lượng; bằng cấp chưa phản ánh năng lực; đào tạo và chuyển giao tri thức.</td></tr><tr><td>Security, political &amp; reputation</td><td>Sở hữu trí tuệ; bất ổn chính trị; quản lý địa phương phi đạo đức; phản ứng ở nước gốc do chuyển việc làm ra nước ngoài.</td></tr></tbody></table></div>
+<aside class="note">Không chỉ so mức lương. Sách lưu ý thay đổi lương, quy mô/hiệu suất và chuỗi cung ứng, chi phí vận chuyển, tự động hóa và phản ứng chính trị có thể làm bài toán tiết kiệm thay đổi.</aside>
+<p class="source">Tham chiếu: PDF 44–48 · DOCX: Off-shoring</p>
+
+</section>
+<section class="slide" id="p14" aria-labelledby="title14">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title14" tabindex="-1">Remote Teams &amp; Remote Work</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Thách thức</th><th scope="col">Cách hỗ trợ theo sách</th></tr></thead><tbody><tr><td>Communication</td><td>Lập kế hoạch theo ngôn ngữ, công nghệ, múi giờ; rà soát phương tiện, tần suất, xác nhận hiểu đúng thay vì họp quá nhiều.</td></tr><tr><td>Engagement</td><td>Tạo kênh kết nối với đội ngũ/lãnh đạo, bảo đảm đóng góp và phản hồi đến đúng người.</td></tr><tr><td>Building trust</td><td>Tránh micromanagement từ xa; đầu tư kết nối và site visits hai chiều.</td></tr><tr><td>Alignment</td><td>Làm rõ mục tiêu cá nhân/tổ chức, vai trò, nguồn lực, kỳ vọng phối hợp.</td></tr></tbody></table></div>
+<p><strong>Giải pháp:</strong> communication reviews, đào tạo giao tiếp liên văn hóa và đa dạng, site visits để hiểu điều kiện làm việc và văn hóa của nhau.</p>
+<p><strong>Khi chuyển sang remote work (DOCX):</strong> xem tác động tuyển dụng/giữ chân và tính phù hợp công việc, văn hóa, hỗ trợ quản lý; quản trị theo kết quả, nhiệm vụ và deadline thay vì giám sát thời gian liên tục khi không cần thiết; đào tạo quản lý về hỗ trợ và quản lý hiệu suất từ xa.</p>
+<p class="source">Tham chiếu: PDF 49–52 · DOCX: Remote Work</p>
+
+</section>
+<section class="slide" id="p15" aria-labelledby="title15">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title15" tabindex="-1">HR Due Diligence for Moving Work</h1>
+<p>HR thẩm định phương án trước khi quyết định địa điểm; mục tiêu kinh doanh, lợi ích và rủi ro cần được làm rõ.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Nhóm thẩm định</th><th scope="col">Nội dung</th></tr></thead><tbody><tr><td>Cost &amp; quality</td><td>Lương so với phương án khác, thuế, bất động sản, hạ tầng viễn thông/vận tải/năng lượng.</td></tr><tr><td>Sociopolitical environment</td><td>Mức độ cởi mở của chính phủ, quy định, đạo đức trong chính trị/kinh doanh, chất lượng sống, khả năng tiếp cận.</td></tr><tr><td>Risk levels</td><td>Bất ổn chính trị/lao động, thiên tai, an toàn IT, cá nhân và tài sản, sở hữu trí tuệ, ổn định kinh tế/tỷ giá và quy định.</td></tr><tr><td>Talent pool</td><td>Ngôn ngữ, văn hóa, quy mô lực lượng lao động có kỹ năng, quy mô ngành offshore/xuất khẩu, vendor chuyên môn.</td></tr></tbody></table></div>
+<aside class="note">Ví dụ sách: công ty Mỹ sản xuất một phần tại Malaysia để xuất ngược về Mỹ. Chi phí sản xuất giảm nhưng chi phí quản lý, đi lại và làm lại vì chất lượng/hiểu nhầm có thể bù trừ khoản tiết kiệm.</aside>
+<p>Tình huống khác trong sách (PDF 26–28): HQ chuyển nửa đơn vị hỗ trợ sản xuất sang nước khác, tự động hóa nửa còn lại mà không trao đổi Country HR. Xử lý thư giới thiệu của lao động bán thời gian thiếu nhất quán gây tổn hại employer brand. Cần dự báo tác động, huy động HR địa phương và truyền thông trước thay đổi.</p>
+<p class="source">Tham chiếu: PDF 26–28, 52–55 · Exhibit 4-9</p>
+
+</section>
+<section class="slide" id="p16" aria-labelledby="title16">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title16" tabindex="-1">Immigration &amp; Mobility Management</h1>
+<p>Nhập cư và dịch chuyển liên quan tuyển người nước ngoài, cử người đi làm/công tác, thuê contractor quốc tế hoặc làm việc từ xa. Quy định từng quốc gia khác nhau, có thể thay đổi nhanh.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Thực hành HR</th><th scope="col">Nội dung</th></tr></thead><tbody><tr><td>Stay connected</td><td>Cập nhật quy định, thay đổi và kết nối chuyên gia.</td></tr><tr><td>Track employees</td><td>Theo dõi vai trò, nơi làm việc, trạng thái nhập cư, thời hạn/giới hạn visa và quyền làm việc.</td></tr><tr><td>Conduct self-audits</td><td>Rà soát hồ sơ, thủ tục, trải nghiệm người lao động để phát hiện và khắc phục sai sót.</td></tr><tr><td>Consider legal advice</td><td>Tham vấn chuyên gia pháp lý địa phương khi yêu cầu phức tạp hoặc không rõ.</td></tr></tbody></table></div>
+<p><strong>Immigration &amp; mobility specialists:</strong> cá nhân/nhóm chuyên gia về nhập cư, thuế và luật HR sở tại; quản lý nhiệm vụ ngắn/dài hạn, phối hợp vendor địa phương, làm đầu mối giữa nhân viên/gia đình, HR và cơ quan liên quan.</p>
+<aside class="note">DOCX nêu ví dụ Hoa Kỳ về chống phân biệt dựa trên nguồn gốc quốc gia và xác minh quyền làm việc (INA, IRCA). Cần xem thêm thuế, accommodation và nguy cơ phân biệt đối xử khi lao động dịch chuyển. Đây là khái niệm ôn tập, không phải hướng dẫn tuân thủ pháp luật hiện hành.</aside>
+<p class="source">Tham chiếu: PDF 55–57 · DOCX: Immigration and Mobility Specialists, Laws</p>
+
+</section>
+<section class="slide" id="p17" aria-labelledby="title17">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title17" tabindex="-1">Global Job Classifications</h1>
+<p><strong>Job classification structure</strong> là hệ thống phân nhóm jobs, job families, pay grades, pay ranges và các cấp độ công việc. Tên chức danh giống hoặc khác nhau giữa các nước không nhất thiết phản ánh đúng giá trị tương đối.</p>
+<ol class="flow"><li>Phân tích công việc</li><li>So sánh kỹ năng, trách nhiệm, mức đãi ngộ</li><li>Xây dựng classification và job leveling</li><li>Rà soát khi mở rộng</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Giá trị</th><th scope="col">HR sử dụng vào</th></tr></thead><tbody><tr><td>Consistency &amp; clarity</td><td>Hiểu tương quan vị trí, tránh trùng lặp cấu trúc và chi phí thừa.</td></tr><tr><td>Fairness</td><td>Chính sách tuyển dụng, lương thưởng, thăng tiến nhất quán và công bằng giữa các địa bàn.</td></tr><tr><td>Mobility &amp; talent</td><td>Di chuyển nội bộ thuận lợi, hoạch định nhân lực, hồ sơ ứng viên, đào tạo và kế nhiệm.</td></tr><tr><td>Data comparability</td><td>Có cơ sở so sánh số liệu nhân sự và hiệu suất theo nhóm công việc.</td></tr></tbody></table></div>
+<p><strong>ISCO (International Standard Classification of Occupations)</strong> của ILO phân nhóm nghề nghiệp theo nhiệm vụ và trách nhiệm. HR có thể dùng chuẩn ngành hoặc xây hệ thống phù hợp tổ chức.</p>
+<p class="source">Tham chiếu: PDF 57–58 · DOCX</p>
+
+</section>
+<section class="slide" id="p18" aria-labelledby="title18">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title18" tabindex="-1">International Business Travel</h1>
+<p>Chính sách công tác quốc tế quy định đối tượng, mục đích, địa điểm, thời điểm, phê duyệt, chi phí (vé, lưu trú, di chuyển, ăn uống, phát sinh), quà tặng và bảo vệ con người/tài sản. Hai công cụ chính trong sách:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Travel risk management plan</th><th scope="col">Mục đích</th></tr></thead><tbody><tr><td>Communication</td><td>Cung cấp thông tin trước, trong, sau chuyến đi; cập nhật chính sách.</td></tr><tr><td>Legal considerations</td><td>Visa/giấy phép, hạn chế công tác, hoạt động có thể phát sinh nghĩa vụ pháp lý/thuế.</td></tr><tr><td>Duty of care</td><td>Bảo đảm nguồn lực, sức khỏe, an toàn của người đi và gia đình nếu đi cùng, bắt đầu trước khi khởi hành.</td></tr><tr><td>Compliance checks</td><td>Kiểm tra người đi và tổ chức tuân thủ hồ sơ, thủ tục, chính sách.</td></tr><tr><td>Travel reviews</td><td>Rà soát sau chuyến đi để cải thiện chính sách và hỗ trợ.</td></tr></tbody></table></div>
+<p><strong>Travel orientation:</strong> Logistics (hộ chiếu, lịch trình, lưu trú); Medical (bảo hiểm, bệnh viện, liên hệ khẩn); Security (tình hình địa phương, môi trường, đại sứ quán); Expectations (hành vi, trách nhiệm công việc, đi cá nhân kết hợp nếu cho phép). </p>
+<p class="source">Tham chiếu: PDF 58–62 · DOCX: International Business Travel Policies</p>
+
+</section>
+<section class="slide" id="p19" aria-labelledby="title19">
+<p class="section-label">Chiến lược toàn cầu / Global Strategy</p>
+<h1 id="title19" tabindex="-1">HR Structures &amp; Geographic Centers of Excellence</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mô hình HR toàn cầu (DOCX)</th><th scope="col">Đặc điểm</th></tr></thead><tbody><tr><td>Centralized</td><td>Quản trị, quyết định tập trung; chung chính sách và quy trình, nhất quán.</td></tr><tr><td>Decentralized</td><td>HR từng địa phương quyết định; linh hoạt theo quy định, văn hóa và nhu cầu địa bàn.</td></tr><tr><td>Hybrid</td><td>Phân quyền quản lý cho địa phương, HR corporate hỗ trợ, hướng dẫn và phối hợp.</td></tr></tbody></table></div>
+<p><strong>Center of Excellence (CoE):</strong> nhóm chuyên môn sâu phát triển dịch vụ và năng lực chiến lược, dẫn dắt, chia sẻ tri thức và thu phản hồi để cải tiến. Geographic CoE tổ chức chuyên môn theo khu vực, kết hợp mục tiêu toàn tổ chức với quy định địa phương.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">CoE HR có thể phụ trách</th><th scope="col">Ví dụ</th></tr></thead><tbody><tr><td>Compensation &amp; welfare</td><td>Payroll, lương, incentive, nghỉ phép, chăm sóc sức khỏe, bảo vệ thu nhập, hưu trí.</td></tr><tr><td>Labor relations</td><td>Chính sách và quan hệ lao động công bằng, tôn trọng, phù hợp quy định.</td></tr><tr><td>Employee development</td><td>Đào tạo, phát triển, engagement, retention; DOCX còn nêu TA và HR data analytics.</td></tr></tbody></table></div>
+<aside class="note">Dù chọn cấu trúc nào cũng phải làm rõ quyền quyết định. CoE không chỉ xử lý hành chính: nhiệm vụ là xây chuyên môn, chuẩn hóa phù hợp và liên tục cải tiến.</aside>
+<p class="source">Tham chiếu: PDF 62–63 · DOCX: HR Structures, Geographic CoEs</p>
+
+</section>
+<section class="slide" id="p20" aria-labelledby="title20">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title20" tabindex="-1">Approaches to Global Assignments</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Strategic-Systematic</th><th scope="col">Tactical-Reactive</th></tr></thead><tbody><tr><td>Xem nhiệm vụ toàn cầu là đầu tư dài hạn.</td><td>Xem là chi phí ngắn hạn.</td></tr><tr><td>Phát triển lãnh đạo tương lai có kinh nghiệm/góc nhìn toàn cầu.</td><td>Khắc phục nhanh một vấn đề tại hoạt động nước ngoài.</td></tr><tr><td>Phối hợp, kiểm soát giữa HQ và đơn vị; lan tỏa thông tin, công nghệ và giá trị.</td><td>Xử lý thiếu hệ thống khi vấn đề phát sinh; không tích hợp giá trị, công nghệ, sản phẩm và thương hiệu.</td></tr></tbody></table></div>
+<p>Tổ chức theo hướng international/multidomestic có thể cử người đủ năng lực để hoàn thành dự án; tổ chức có định hướng transnational thường dùng nhiều loại nhiệm vụ, lựa chọn lãnh đạo/nhân tài tiềm năng cao và coi đó là cơ hội phát triển tổ chức, sự nghiệp.</p>
+<aside class="note">Tình huống sách: mobility team thường chuyển 6–10 người/tháng, nay phải chuyển hơn 80 quản lý về HQ trong 3 tháng. HR phối hợp IT/Marketing tạo email chung, minisite đa ngôn ngữ, FAQ, lịch tư vấn thuế/y tế/phúc lợi, thay vì xử lý từng câu hỏi riêng lẻ.</aside>
+<p class="source">Tham chiếu: PDF 64–70 · Exhibit 4-10</p>
+
+</section>
+<section class="slide" id="p21" aria-labelledby="title21">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title21" tabindex="-1">Types of Global Assignments &amp; Allegiances</h1>
+<p><strong>International assignee (IA)</strong> là nhân viên được bố trí lại làm việc tại địa bàn quốc tế. Expatriate (expat) theo nghĩa hiện nay thường chỉ người sống ở nước không mang quốc tịch và không định cư vĩnh viễn; truyền thống chỉ nhân viên được cử đi dài hạn.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Assignment type</th><th scope="col">Đặc điểm trong sách</th></tr></thead><tbody><tr><td>Globalists</td><td>Cả sự nghiệp làm việc qua nhiều nhiệm vụ quốc tế.</td></tr><tr><td>Local hires (HCs/HCNs)</td><td>Tuyển người tại nước sở tại của công ty con.</td></tr><tr><td>Short-term assignees</td><td>Vài tuần trở lên đến dưới 1 năm, thường không đưa gia đình đi.</td></tr><tr><td>International assignees</td><td>Chuyển nơi cư trú toàn bộ, thường 1–3 năm.</td></tr><tr><td>Commuters</td><td>Thường xuyên đi qua biên giới để làm việc.</td></tr><tr><td>Just-in-time expatriates</td><td>Người làm theo hợp đồng hoặc ad hoc cho một nhiệm vụ cụ thể.</td></tr></tbody></table></div>
+<p><strong>Managing allegiances:</strong> có thể phát sinh căng thẳng giữa gắn bó với home country/HQ và host country; mức độ tùy thời gian, nguồn gốc, tuổi và trải nghiệm.</p>
+<figure><div class="spectrum"><div><strong>Homebound</strong><small>Ít hòa nhập, bám vào văn hóa nước gốc</small></div><span>↔</span><div><strong>Go native</strong><small>Gắn bó mạnh với văn hóa và cách làm sở tại</small></div></div><figcaption>Phổ allegiances mô tả mức độ gắn bó với nước gốc và sở tại.</figcaption></figure>
+<p>HR hiểu mức gắn bó để chọn người phù hợp, chuẩn bị ứng phó với áp lực và dự liệu nhu cầu hồi hương.</p>
+<p class="source">Tham chiếu: PDF 70–74 · Exhibit 4-11</p>
+
+</section>
+<section class="slide" id="p22" aria-labelledby="title22">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title22" tabindex="-1">Global Assignment Success Guidelines</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Nguyên tắc (Exhibit 4-12)</th><th scope="col">Hoạt động HR</th></tr></thead><tbody><tr><td>View as a process</td><td>Gắn nhiệm vụ với chiến lược và phát triển lãnh đạo; không xem là sự kiện đơn lẻ.</td></tr><tr><td>Consider all dimensions</td><td>Gia đình, hậu cần, pháp lý, văn hóa, tổ chức, sức khỏe/an ninh.</td></tr><tr><td>Thorough assessment</td><td>Đúng tiêu chí, đúng người đánh giá, đủ thời gian; không chỉ năng lực kỹ thuật.</td></tr><tr><td>Realistic expectations</td><td>Nêu cả lợi ích/thách thức, cho ứng viên trao đổi với người đã hồi hương.</td></tr><tr><td>Training</td><td>Đào tạo văn hóa cho gia đình, ngôn ngữ.</td></tr><tr><td>Health &amp; safety</td><td>Chuẩn bị bảo vệ, chăm sóc y tế, liên lạc, sơ tán khi cần.</td></tr><tr><td>Ongoing support</td><td>Dự báo khó khăn, phương án dự phòng, tiếp tục đào tạo.</td></tr><tr><td>Repatriation</td><td>Lập kế hoạch và chăm sóc trở về như khi đi; giữ chân, tận dụng kinh nghiệm.</td></tr><tr><td>Responsive problem solving</td><td>Xử lý kịp thời, tìm nguyên nhân sau khi giải quyết.</td></tr></tbody></table></div>
+<p><strong>Management knowledge (4-13):</strong> quốc gia sở tại, công việc/mục tiêu nhiệm vụ, trải nghiệm phát triển, quá trình thích nghi, chiều cạnh văn hóa và vấn đề tiềm ẩn. Checklist 4-14 nhấn mạnh tiêu chí linh hoạt, đào tạo gia đình, chính sách rõ, mentor, debriefing, quản trị tri thức, đạo đức/trách nhiệm xã hội và tuân thủ.</p>
+<p class="source">Tham chiếu: PDF 74–78 · Exhibit 4-12, 4-13, 4-14</p>
+
+</section>
+<section class="slide" id="p23" aria-labelledby="title23">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title23" tabindex="-1">Global Assignment Process · Stage 1</h1>
+<figure><div class="track five"><div class="step"><strong>1. Assess &amp; select</strong><small>Đúng người</small></div><div class="step"><strong>2. Decision</strong><small>Đánh giá &amp; thống nhất</small></div><div class="step"><strong>3. Pre-departure</strong><small>Chuẩn bị</small></div><div class="step"><strong>4. On assignment</strong><small>Hỗ trợ &amp; hiệu suất</small></div><div class="step"><strong>5. Completing</strong><small>Hồi hương / tái bố trí</small></div></div><figcaption>Exhibit 4-15 · Quy trình 5 giai đoạn; bắt đầu từ lựa chọn, kết thúc bằng khai thác kinh nghiệm quốc tế.</figcaption></figure>
+<p><strong>Stage 1: Assessment &amp; Selection — Đánh giá và lựa chọn.</strong> Mục tiêu: đúng người, đúng vị trí, đúng thời điểm.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Hoạt động (4-16)</th><th scope="col">Cách thực hiện</th></tr></thead><tbody><tr><td>Develop selection criteria</td><td>Tiêu chí riêng cho nhiệm vụ và xây talent pool ứng viên quốc tế.</td></tr><tr><td>Involve the right people</td><td>Xác định ứng viên; mời các quản lý home/host, vendor/consultant; trao đổi với gia đình nếu phù hợp và được phép.</td></tr><tr><td>Selection methods &amp; tools</td><td>Nhiều công cụ thu thập dữ liệu, phỏng vấn, khảo sát và đánh giá.</td></tr><tr><td>Assess &amp; recommend</td><td>Phân tích dữ liệu, vòng đánh giá bổ sung nếu cần, đề xuất và lựa chọn.</td></tr></tbody></table></div>
+<p class="source">Tham chiếu: PDF 79–80 · Exhibit 4-15, 4-16</p>
+
+</section>
+<section class="slide" id="p24" aria-labelledby="title24">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title24" tabindex="-1">Stage 1 · Employee &amp; Family Readiness</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Corporate assessment</th><th scope="col">Employee / family self-assessment</th></tr></thead><tbody><tr><td>Thành tích, năng lực chuyên môn/kỹ thuật, kiến thức, lãnh đạo, quản trị, uy tín và trải nghiệm quốc tế trước đó.</td><td>Khả năng chịu stress và mơ hồ, linh hoạt và thích nghi văn hóa.</td></tr><tr><td>Động lực, sẵn sàng, khả năng học, cởi mở, chịu sự không chắc chắn, óc hài hước, EQ.</td><td>Nhận biết unconscious bias; sự trưởng thành về EQ.</td></tr><tr><td>Hiểu biết nước sở tại và nhu cầu đào tạo trước khi đi.</td><td>Sự vững vàng của quan hệ gia đình, mức sẵn sàng thay đổi môi trường, trường học/công việc của thành viên.</td></tr></tbody></table></div>
+<p><strong>Family adjustment:</strong> việc làm và cơ hội nghề nghiệp của vợ/chồng, nhà ở, trường học cho trẻ, dịch vụ y tế/nha khoa ảnh hưởng đến sự ổn định. Cung cấp thông tin, tư vấn và nguồn lực hỗ trợ; không dùng hoàn cảnh gia đình làm tiêu chí phân biệt đối xử.</p>
+<aside class="note">Năng lực chuyên môn cao không đủ bảo đảm thành công. Sự thích nghi và đồng thuận của người được cử đi/gia đình là yếu tố cần được chuẩn bị, không phải chỉ đánh giá sau khi đã triển khai.</aside>
+<p class="source">Tham chiếu: PDF 74–77, 80 · DOCX: Criteria, Readiness</p>
+
+</section>
+<section class="slide" id="p25" aria-labelledby="title25">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title25" tabindex="-1">Stage 2 · Management &amp; Assignee Decision</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Quyết định của tổ chức</th><th scope="col">Quyết định của ứng viên</th></tr></thead><tbody><tr><td>Phân tích cost/benefit, ROI, logistics và tính khả thi. Lợi ích cụ thể phải đủ để biện minh cho đầu tư.</td><td>Đánh giá giá trị nghề nghiệp lâu dài, cơ hội học hỏi/phát triển, mức đãi ngộ, sức hấp dẫn địa điểm, tác động đến gia đình và việc học/công việc người thân.</td></tr><tr><td>Assignment plan: làm rõ mục tiêu, kỳ vọng của hai bên, thời gian, hoạt động và hỗ trợ.</td><td>Được tiếp cận thông tin, chuyên gia, người đã trải qua nhiệm vụ; có đủ cơ sở chấp nhận hoặc từ chối.</td></tr></tbody></table></div>
+<p><strong>Global letter of assignment</strong> thường là memorandum of understanding (MoU): ghi rõ các vấn đề kinh doanh, lương/phúc lợi, quy tắc làm việc địa phương và yêu cầu pháp lý cần đáp ứng.</p>
+<aside class="note">Không biến giai đoạn này thành chiến dịch &quot;bán&quot; nhiệm vụ quốc tế. Cần thông tin thực tế để cả hai bên ra quyết định có cơ sở.</aside>
+<p class="source">Tham chiếu: PDF 81–82 · DOCX</p>
+
+</section>
+<section class="slide" id="p26" aria-labelledby="title26">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title26" tabindex="-1">Stage 2 · Expatriate Compensation Adjustments</h1>
+<p>Đãi ngộ phải gắn với global compensation, mobility và chiến lược kinh doanh; cân bằng kiểm soát chi phí, động lực, tính công bằng, nhà ở, chi phí và thuế.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Phương pháp (DOCX)</th><th scope="col">Căn cứ</th></tr></thead><tbody><tr><td>Home-country-based</td><td>Dựa vào tiêu chuẩn sống và mặt bằng đãi ngộ của nước gốc của nhân viên.</td></tr><tr><td>Host-country-based</td><td>Dựa vào mức trả địa phương tại nước sở tại.</td></tr><tr><td>Headquarters-based</td><td>Dựa vào mặt bằng của nước đặt trụ sở tổ chức, có thể khác nước gốc nhân viên.</td></tr><tr><td>Balance sheet approach</td><td>Lấy mức trả nước gốc, tính các khoản phụ cấp, khấu trừ, hoàn trả rồi quy đổi sang tiền tệ sở tại để cân bằng sức mua/điều kiện sinh hoạt.</td></tr></tbody></table></div>
+<figure><div class="track "><div class="step"><strong>Home country pay</strong><small>Điểm xuất phát</small></div><div class="step"><strong>Adjustments</strong><small>Phụ cấp, khấu trừ, hoàn trả</small></div><div class="step"><strong>Host currency</strong><small>Quy đổi / thực hiện</small></div></div><figcaption>Balance sheet approach · Logic điều chỉnh dựa trên DOCX.</figcaption></figure>
+<aside class="note">Ví dụ minh họa: người thuộc nước A, HQ ở nước B, đi làm tại nước C. Home-based lấy A; host-based lấy C; HQ-based lấy B; balance sheet bắt đầu từ A rồi điều chỉnh các khoản liên quan nhiệm vụ.</aside>
+<p class="source">Tham chiếu: PDF 81–82, 87–88 · DOCX: Compensation Adjustments</p>
+
+</section>
+<section class="slide" id="p27" aria-labelledby="title27">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title27" tabindex="-1">Stage 3 · Pre-Departure: Immigration &amp; Visa</h1>
+<p>Mục tiêu trước khi đi: assignee và gia đình có kiến thức thực tế, kỹ năng sống và điều kiện cần để thích nghi những tháng đầu. Có thể dùng vendor chuyên môn hoặc checklist nội bộ.</p>
+<p><strong>Visas &amp; work permits:</strong> quy định khác nhau theo quốc gia; xác định loại chứng từ, quyền làm việc, thời gian xin, ngày hết hạn, giới hạn, nghĩa vụ của tổ chức và chi phí bảo lãnh. Cần dự trù thời gian và chi phí, phối hợp chuyên gia để tuân thủ.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Ví dụ ôn tập Hoa Kỳ từ DOCX</th><th scope="col">Nội dung</th></tr></thead><tbody><tr><td>Temporary nonimmigrant visa</td><td>Làm việc có thời hạn; DOCX liệt kê H-1B, H-2A, H-3 và I/L/O/P/R/TN. Mỗi loại có nghĩa vụ và điều kiện riêng.</td></tr><tr><td>Permanent immigrant worker</td><td>Employment-based green card theo nhóm EB-1 đến EB-5; yêu cầu phụ thuộc nhóm và tình huống.</td></tr><tr><td>Sponsorship expenses</td><td>Chi phí luật sư, lệ phí hồ sơ, chứng từ, hợp đồng/offer và chứng nhận cần thiết; DOCX nêu ví dụ 4.000–9.000 USD, không phải mức chi phí hiện hành.</td></tr></tbody></table></div>
+<aside class="note">Các mã visa và chi phí là ví dụ của tài liệu cung cấp, không phải hướng dẫn nhập cư cập nhật. Mỗi nước cần được đánh giá riêng.</aside>
+<p class="source">Tham chiếu: PDF 83–84 · DOCX: Visa Processes, Sponsorship Expenses</p>
+
+</section>
+<section class="slide" id="p28" aria-labelledby="title28">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title28" tabindex="-1">Stage 3 · Cross-Cultural &amp; Language Training</h1>
+<p><strong>Cross-cultural counseling</strong> trước và trong nhiệm vụ: đánh giá tình huống/nhu cầu, thông tin quốc gia và đời sống, bối cảnh kinh doanh, nhận thức văn hóa cá nhân, vấn đề gia đình, tình huống địa phương và hỗ trợ ổn định cuộc sống.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Hình thức đào tạo từ DOCX</th><th scope="col">Cách thực hiện</th></tr></thead><tbody><tr><td>Documentary training</td><td>Lớp học, tài liệu về khác biệt văn hóa, chuẩn mực, kỳ vọng, phong tục; duy trì tài nguyên.</td></tr><tr><td>Cultural simulation</td><td>Role-play và mô phỏng tương tác tại môi trường sở tại; kết nối người địa phương.</td></tr><tr><td>Field simulation</td><td>Thực hành tại nước đến: ngôn ngữ, tương tác, đi lại, sinh hoạt thực tế.</td></tr></tbody></table></div>
+<p><strong>Language training:</strong> bắt đầu sớm và tiếp tục khi ở nước sở tại; gồm ngôn ngữ chuyên môn và giao tiếp xã hội. <strong>Culturegram / culture assimilator:</strong> hướng dẫn tình huống văn hóa, chào hỏi, quan niệm thời gian, trang phục, tôn giáo, ăn uống và ứng xử. Đưa gia đình vào chương trình để hỗ trợ socialization.</p>
+<p class="source">Tham chiếu: PDF 83–85 · DOCX: Culture, Language, Expatriate Socialization</p>
+
+</section>
+<section class="slide" id="p29" aria-labelledby="title29">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title29" tabindex="-1">Stage 3 · Transition, Health &amp; Safety</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Transition plan</th><th scope="col">Nội dung</th></tr></thead><tbody><tr><td>Communication &amp; contacts</td><td>Kênh HQ/host/management/support; thông tin người liên hệ và quyền truy cập cần thiết.</td></tr><tr><td>Duties &amp; resources</td><td>Trách nhiệm, kỳ vọng rõ; nguồn lực thực hiện công việc, văn phòng, đi lại.</td></tr><tr><td>Change management</td><td>Bàn giao vai trò cũ, chuẩn bị người/đơn vị đón nhận, dịch vụ hỗ trợ hai đầu.</td></tr></tbody></table></div>
+<p><strong>Health &amp; safety:</strong> briefing về an toàn cá nhân/gia đình và tài sản/IP của tổ chức; kế hoạch khẩn cấp cho tai nạn, bệnh, bất ổn, sơ tán khi cần; liên hệ khẩn cấp, bảo hiểm và mạng lưới y tế phù hợp từng nơi, chuẩn bị y tế cần thiết.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Hỗ trợ bổ sung (DOCX)</th><th scope="col">Ý nghĩa</th></tr></thead><tbody><tr><td>Rental subsidies</td><td>Hỗ trợ thuê nhà tạm thời; áp dụng nhất quán trường hợp tương đương, chính sách rõ, rà soát pháp lý. DOCX phân biệt trợ cấp thuê với mua nhà và rủi ro tự mua.</td></tr><tr><td>Education travel grants</td><td>DOCX minh họa chương trình đi học hỏi ngắn hạn cho giáo viên/nhà giáo dục: trải nghiệm văn hóa, phương pháp, trao đổi trong trường địa phương, có thể có dự án tổng kết.</td></tr></tbody></table></div>
+<p class="source">Tham chiếu: PDF 75–78, 83–85 · DOCX: Transition Plans, Travel Grants, Rental Subsidies, Health &amp; Safety</p>
+
+</section>
+<section class="slide" id="p30" aria-labelledby="title30">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title30" tabindex="-1">Stage 4 · Cultural Adjustment</h1>
+<p>Sự thích nghi của assignee có thể kéo dài một năm hoặc hơn; thường trải qua bốn pha. Đây là quá trình học hỏi và thích nghi, không diễn ra tự động hay giống nhau ở mọi người.</p>
+<figure>
+<svg class="culture-chart" viewBox="0 0 780 228" role="img" aria-label="Honeymoon, culture shock, adjustment, mastery: đường thích nghi đi xuống khi sốc văn hóa và dần đi lên">
+<path d="M 35 35 V 190 H 755" stroke="#9db5ad" fill="none" stroke-width="1.5"/>
+<path d="M 55 85 C 120 15, 175 32, 235 120 S 310 188, 365 150 S 455 106, 510 86 S 635 50, 740 40" stroke="#156459" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g fill="#156459"><circle cx="128" cy="50" r="5"/><circle cx="290" cy="166" r="5"/><circle cx="485" cy="96" r="5"/><circle cx="700" cy="44" r="5"/></g>
+<g text-anchor="middle"><text x="128" y="28">Honeymoon</text><text x="290" y="215">Culture shock</text><text x="485" y="122">Adjustment</text><text x="700" y="24">Mastery</text></g>
+<text class="minor" x="745" y="185" text-anchor="end">Thời gian →</text>
+</svg><figcaption>Minh họa quá trình thích nghi được mô tả ở Stage 4. Đường cong mang tính khái niệm, không phải số liệu hoặc thời gian cố định.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Giai đoạn</th><th scope="col">Trải nghiệm</th></tr></thead><tbody><tr><td>Honeymoon</td><td>Mới mẻ, hào hứng; thường có nhiều hỗ trợ ban đầu.</td></tr><tr><td>Culture shock</td><td>Khó khăn sống/làm việc bộc lộ, sự hào hứng giảm, hỗ trợ ban đầu thu hẹp.</td></tr><tr><td>Adjustment</td><td>Cuộc sống và công việc dần quen; học cách ứng xử và thực hiện công việc tại nước sở tại.</td></tr><tr><td>Mastery / biculturalism</td><td>Sau quá trình học hỏi đủ dài, có thể tham gia đầy đủ, thoải mái vào văn hóa sở tại.</td></tr></tbody></table></div>
+<aside class="note">Nhân viên có thể trải nghiệm chu kỳ này lần nữa khi trở về hoặc sang nước khác. <strong>Reverse culture shock</strong> có thể khó khăn không kém sốc văn hóa ban đầu.</aside>
+<p class="source">Tham chiếu: PDF 85–86</p>
+
+</section>
+<section class="slide" id="p31" aria-labelledby="title31">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title31" tabindex="-1">Stage 4 · HR Support &amp; Performance</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">HR Support During International Assignment</th><th scope="col">Hoạt động</th></tr></thead><tbody><tr><td>Host-country settlement</td><td>Mã số thuế, giấy phép lái xe, ngân hàng/thẻ, orientation sở tại, thuê nhà và tiền đặt cọc.</td></tr><tr><td>Pay, benefits &amp; compliance</td><td>Cập nhật phụ cấp/khấu trừ theo điều kiện thay đổi, trợ cấp nhà ở/giáo dục/đi lại; theo dõi thuế, dữ liệu báo cáo home country; gia hạn visa/permit.</td></tr><tr><td>Ongoing support</td><td>Liên lạc định kỳ với mentor nước gốc; hỗ trợ nghỉ khẩn cấp, về thăm nhà, đào tạo và tháo gỡ rào cản; bắt đầu thực hiện hồi hương ít nhất 6 tháng trước kết thúc.</td></tr></tbody></table></div>
+<p><strong>Performance management (DOCX):</strong> mục tiêu SMART, tiêu chí/cách đánh giá thống nhất trước khi làm; theo dõi và phản hồi định kỳ. Cá nhân hóa theo nhiệm vụ và điều kiện văn hóa, môi trường, múi giờ, khoảng cách với HQ và điều kiện kinh tế địa phương. Bảo đảm nguồn lực, điều kiện sống/làm việc và hỗ trợ khi có vấn đề.</p>
+<p class="source">Tham chiếu: PDF 86–87 · Exhibit 4-17 · DOCX: Performance Expectations</p>
+
+</section>
+<section class="slide" id="p32" aria-labelledby="title32">
+<p class="section-label">Quản lý nhiệm vụ quốc tế / Managing Global Assignments</p>
+<h1 id="title32" tabindex="-1">Stage 5 · Completing the Assignment</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Khái niệm</th><th scope="col">Định nghĩa</th></tr></thead><tbody><tr><td>Repatriation — Hồi hương</td><td>Tái hòa nhập vào nước gốc, công việc mới và văn hóa/điều kiện quê nhà; có thể gặp reverse culture shock.</td></tr><tr><td>Redeployment — Tái bố trí</td><td>Nhiệm vụ tiếp theo không nhất thiết là về nước gốc; có thể ở nước khác hoặc vị trí mới tại nước sở tại.</td></tr></tbody></table></div>
+<figure><div class="track "><div class="step"><strong>Before departure</strong><small>Lập kế hoạch hồi hương</small></div><div class="step"><strong>During assignment</strong><small>Giữ kết nối &amp; phát triển</small></div><div class="step"><strong>Before completion</strong><small>Chuẩn bị vai trò / hỗ trợ</small></div><div class="step"><strong>After return</strong><small>Tái hòa nhập &amp; chuyển giao tri thức</small></div></div><figcaption>Repatriation được chuẩn bị xuyên suốt, không đợi đến ngày hoàn thành nhiệm vụ.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Thời điểm</th><th scope="col">Hành động HR</th></tr></thead><tbody><tr><td>Trước khi đi, tiếp tục ít nhất 1 năm trước kết thúc (4-14)</td><td>Lập kế hoạch hồi hương, kế nhiệm và phát triển nghề nghiệp; giữ kết nối mentor, email, home visits.</td></tr><tr><td>Ít nhất 6 tháng trước kết thúc (4-17)</td><td>Triển khai tích cực hồi hương; thông báo sớm, tìm vị trí sử dụng kỹ năng mới, hậu cần, lương/phúc lợi.</td></tr><tr><td>Trước và sau khi trở về</td><td>Debriefing, chia sẻ tri thức, hỗ trợ tái hòa nhập nhân viên/gia đình, mentoring/counseling, đào tạo lại và hỗ trợ nghề nghiệp người thân.</td></tr></tbody></table></div>
+<aside class="note">DOCX dẫn ước tính khoảng 30% expat rời tổ chức sau hồi hương; đây là số liệu được nêu trong tài liệu, không phải thống kê cập nhật. Tổ chức mất khoản đầu tư và tri thức nếu người hồi hương rời đi vì không có vị trí phù hợp. Việc lập kế hoạch hoàn thành nhiệm vụ cần bắt đầu trước cả khi cử người đi, không phải đợi họ quay về.</aside>
+<p class="source">Tham chiếu: PDF 78, 87–88 · DOCX: Employee Repatriation</p>
+<div class="last"><a class="home" href="https://kiotvietlnd.github.io/SHRM/homepage/">Về trang chủ SHRM</a></div>
+</section>
+</main>
+<nav class="controls" aria-label="Điều hướng trang">
+<button id="previous" type="button">Trang trước</button>
+<div class="counter"><span id="page" aria-live="polite"></span><progress aria-label="Vị trí trong bài" id="progress"></progress></div>
+<button id="next" type="button">Trang sau</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const contents=document.querySelector('#contents');
+const previous=document.querySelector('#previous');
+const next=document.querySelector('#next');
+const page=document.querySelector('#page');
+const progress=document.querySelector('#progress');
+let current=1;
+progress.max=slides.length;
+function show(focus=false){
+  const match=location.hash.match(/^#p(\d+)$/);
+  current=Math.max(1,Math.min(slides.length,match?Number(match[1]):1));
+  slides.forEach((slide,i)=>slide.hidden=i!==current-1);
+  contents.value=String(current);
+  previous.disabled=current===1;
+  next.disabled=current===slides.length;
+  page.textContent=current+' / '+slides.length;
+  progress.value=current;
+  if(focus){window.scrollTo(0,0);slides[current-1].querySelector('h1').focus({preventScroll:true});}
+}
+function go(n){if(n>=1&&n<=slides.length)location.hash='p'+n;}
+previous.addEventListener('click',()=>go(current-1));
+next.addEventListener('click',()=>go(current+1));
+contents.addEventListener('change',()=>go(Number(contents.value)));
+window.addEventListener('hashchange',()=>show(true));
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('select,input,textarea,.table-wrap,[contenteditable]'))return;
+  if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}
+  if(e.key==='ArrowRight'){e.preventDefault();go(current+1);}
+});
+show();
+</script>
+</body>
+</html>
+
+
+
