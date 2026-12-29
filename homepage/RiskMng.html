@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risk Management · SHRM Workplace</title>
+<style>
+:root{color-scheme:light;--ink:#1c3134;--muted:#51676b;--accent:#156459;--surface:#fff;--line:#d4e2dd;--soft:#e8f3ed;--bg:#f3f6f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+button,select{font:inherit}
+:focus-visible{outline:3px solid #287fa7;outline-offset:3px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.top,main,.controls{max-width:1120px;margin:auto}
+.top{min-height:64px;padding:10px 22px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.top strong{display:block;line-height:1.35}
+small{display:block;color:var(--muted);font-size:.82em}
+.top select{width:min(100%,420px);min-height:44px;border:1px solid #a2bab3;background:white;border-radius:8px;color:var(--ink);padding:7px 9px}
+main{padding:20px 22px 5px}
+.slide{background:var(--surface);padding:clamp(20px,3.5vw,40px);border:1px solid var(--line);border-radius:15px;margin-bottom:15px}
+[hidden]{display:none!important}
+.section-label{color:var(--accent);font-weight:750;font-size:.82rem;margin:0}
+h1{font-size:clamp(1.7rem,3.5vw,2.5rem);line-height:1.15;letter-spacing:-.025em;margin:.32em 0 .6em}
+p{margin:.65em 0}
+ul{margin:12px 0;padding-left:24px}
+li{margin:7px 0}
+blockquote{margin:14px 0;padding:9px 15px;border-left:3px solid #87aaa0;background:#f4f9f6;color:var(--muted);font-size:.92rem}
+.table-wrap{overflow:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.96rem}
+th,td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+th{background:var(--soft);color:#124e45}
+td:first-child{font-weight:650}
+td small{margin-top:3px;font-weight:400}
+tbody tr:nth-child(even){background:#f7faf8}
+.note{padding:11px 14px;margin:14px 0;background:#fff5df;border-left:4px solid #b58a38}
+.source{font-size:.82rem;color:var(--muted);margin:22px 0 0}
+.flow{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:7px;margin:15px 0}
+.flow li{background:var(--soft);border:1px solid #b3d1c4;border-radius:8px;padding:8px 12px;margin:0;font-weight:650;font-size:.94rem}
+.flow li:not(:last-child)::after{content:" →";color:var(--accent);padding-left:5px}
+figure{background:#f7faf8;margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:12px}
+/* Diagrams for the relevant models */
+.model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.model{border:1px solid var(--line);border-radius:9px;padding:10px;text-align:center;background:#fff}
+.model strong{display:block;color:var(--accent)}
+.model svg{display:block;width:100%;max-width:235px;height:auto;margin:3px auto 0}
+.model svg text{font:650 11px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:middle}
+.model svg line,.model svg path{stroke:#6a9185;stroke-width:2;fill:none;stroke-linecap:round}
+.model svg rect,.model svg circle{fill:#e1f0e7;stroke:#8dad9f;stroke-width:1.2}
+.model svg .hq{fill:#afdbc5;stroke:#4b8b73}
+.matrix{display:grid;grid-template-columns:minmax(50px,85px) repeat(2,minmax(0,1fr));gap:6px;text-align:center;align-items:stretch}
+.matrix .axis{display:flex;align-items:center;justify-content:center;font-weight:750;color:var(--muted);font-size:.84rem}
+.matrix .cell{padding:12px 9px;border-radius:7px;border:1px solid #b8cfc5;background:#edf5ef}
+.matrix .cell small{margin-top:5px;line-height:1.4}.matrix .cell strong{display:block;font-size:1.03rem;color:var(--accent)}
+.matrix .global{background:#dcebe8}.matrix .trans{background:#c4e6d7}.matrix .inter{background:#f2f5f3}.matrix .multi{background:#e7edf3}
+.track{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:9px;align-items:stretch}
+.track .step{border-radius:8px;border:1px solid #adc8bc;background:#e8f3ed;padding:12px 10px;text-align:center;position:relative}
+.track .step strong{display:block;color:var(--accent);font-size:.98rem}
+.track .step small{margin-top:4px}
+.track.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.track.five .step:first-child{background:#bee3d3;border-color:#7cb397}
+.spectrum{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.spectrum div{border:1px solid var(--line);border-radius:8px;background:white;padding:12px}
+.spectrum span{font-size:1.6rem;color:var(--accent)}
+.culture-chart{width:100%;height:auto;display:block;max-width:820px;margin:auto}
+.culture-chart text{font:600 13px system-ui,sans-serif;fill:var(--ink)}
+.culture-chart .minor{font:12px system-ui,sans-serif;fill:var(--muted)}
+.controls{position:sticky;bottom:0;background:var(--bg);padding:10px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.counter{text-align:center;color:var(--muted);font-size:.89rem}
+progress{display:block;width:min(100%,200px);height:7px;margin:4px auto;accent-color:var(--accent)}
+button,.home{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #a2bab3;background:white;border-radius:8px;color:var(--accent);text-decoration:none;font-weight:700}
+button:enabled{cursor:pointer}
+button:enabled:hover,.home:hover{background:var(--soft)}
+button:disabled{opacity:.45}
+.home{background:var(--accent);color:white;border-color:var(--accent)}
+.home:hover{background:#104d44}
+.last{margin-top:20px}
+.part-link{font-weight:750}
+
+/* Risk models: accessible text and restrained color; fit narrow screens. */
+.matrix .high{background:#f7dbd5;border-color:#d8a398}.matrix .medium{background:#f9eed3;border-color:#d5bb79}.matrix .low{background:#e0f2e9;border-color:#9dc6b0}
+.matrix .high strong{color:#963e31}.matrix .medium strong{color:#875b19}.matrix .low strong{color:#155943}
+.matrix .cell{text-align:left;padding:13px;line-height:1.4}.matrix .cell strong{text-align:center;margin-bottom:6px}
+.cycle-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:auto;text-align:center}
+.cycle-grid .step{border-radius:9px;border:1px solid #9bbfb0;padding:13px;background:#e8f3ed;color:var(--accent);font-weight:700}
+.cycle-grid .core{grid-column:1/-1;background:#156459;color:white;padding:10px;border-radius:8px;font-weight:700}
+.cycle-grid .step small{font-weight:400}
+.formula{display:flex;gap:8px;align-items:stretch;justify-content:center;flex-wrap:wrap}
+.formula>*{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:white;text-align:center;font-weight:700}
+.formula .symbol{border:none;background:transparent;padding-inline:0;align-self:center;color:var(--accent)}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.branch>div{background:white;border:1px solid var(--line);border-radius:8px;padding:12px}
+.branch strong{color:var(--accent)}
+.branch .crisis{border-color:#d7aa9e;background:#fff0eb}
+.branch .crisis strong{color:#963e31}
+@media(max-width:680px){
+  body{font-size:16px}.top,main,.controls{padding-inline:12px}.top select{width:100%}.slide{padding:18px;border-radius:11px}
+  table{font-size:.93rem}th,td{padding:8px;overflow-wrap:anywhere}
+  figure{padding:10px}.model-grid{gap:5px}.model{padding:7px 3px}.matrix .cell{padding:8px 4px;font-size:.86rem}.matrix .cell strong{font-size:.9rem}.track.five{grid-template-columns:1fr}.culture-chart text{font-size:15px}
+  .controls{gap:6px}button{font-size:.86rem;padding-inline:10px}
+}
+@media print{header,.controls,.last{display:none!important}.slide[hidden]{display:block!important}.slide{break-after:page;border:none;margin:0;padding:8px}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div><strong>Risk Management</strong><small>SHRM 2025 · Workplace</small></div>
+<select id="contents" aria-label="Mục lục bài học">
+<optgroup label="Risk Management">
+<option value="1">01 · Risk Management</option>
+</optgroup>
+<optgroup label="Risk and Risk Management">
+<option value="2">02 · Risk là gì?</option>
+<option value="3">03 · Categories of risk — mức độ hiểu biết</option>
+<option value="4">04 · Kaplan &amp; Mikes — ba nhóm rủi ro</option>
+<option value="5">05 · Enterprise risk — 4 Risk Quadrants</option>
+<option value="6">06 · Benefits &amp; barriers</option>
+<option value="7">07 · ISO 31000 — 11 principles và framework</option>
+<option value="8">08 · Risk Management Process — Exhibit 4-20</option>
+</optgroup>
+<optgroup label="Understanding the Organizational Risk Context">
+<option value="9">09 · Establish the context — hiểu tổ chức</option>
+<option value="10">10 · Risk position — Appetite — Tolerance — Capacity</option>
+<option value="11">11 · Qualitative vs. Quantitative risk assessment</option>
+<option value="12">12 · Misaligned risks — ba khái niệm dễ nhầm</option>
+<option value="13">13 · Effectiveness of current controls</option>
+</optgroup>
+<optgroup label="Identifying and Analyzing Risk">
+<option value="14">14 · Identifying risks — MECE &amp; Duty of care</option>
+<option value="15">15 · Risk identification approaches</option>
+<option value="16">16 · Risk analysis — Risk level và 5 câu hỏi</option>
+<option value="17">17 · Risk Scorecard — Exhibit 4-21</option>
+<option value="18">18 · Risk Matrix — Exhibit 4-22</option>
+<option value="19">19 · PAPA Model — Exhibit 4-23</option>
+<option value="20">20 · Risk Matrix vs. Risk Scorecard vs. PAPA</option>
+<option value="21">21 · KRI &amp; Risk Register</option>
+</optgroup>
+<optgroup label="Managing Risk">
+<option value="22">22 · Risk treatments — 4 × 2 tactics</option>
+<option value="23">23 · Optimize vs. Avoid</option>
+<option value="24">24 · Share vs. Transfer</option>
+<option value="25">25 · Enhance vs. Mitigate</option>
+<option value="26">26 · Ignore vs. Accept — Residual risk</option>
+<option value="27">27 · Implement risk management plan</option>
+<option value="28">28 · Emergency preparedness, BCP và DRP</option>
+<option value="29">29 · Emergency scenarios — chuẩn bị theo bối cảnh</option>
+<option value="30">30 · Crisis Management &amp; Readiness — Exhibit 4-25</option>
+<option value="31">31 · Managing workplace risk — Insider threats</option>
+<option value="32">32 · Illness, injury &amp; environmental health hazards</option>
+<option value="33">33 · Communicable diseases &amp; drug-free workplace</option>
+<option value="34">34 · Man-made disasters — hành vi tổ chức</option>
+</optgroup>
+<optgroup label="Evaluating Risk Management Effectiveness">
+<option value="35">35 · Evaluating risk management effectiveness</option>
+<option value="36">36 · After-action debrief vs. Incident investigation</option>
+<option value="37">37 · Whistleblowing và Compliance audit</option>
+<option value="38">38 · Preventive vs. Corrective action</option>
+<option value="39">39 · Quality Assurance &amp; Continuous Improvement</option>
+</optgroup>
+<optgroup label="Review">
+<option value="40">40 · Tổng kết — Risk management đi thi SHRM</option>
+</optgroup>
+</select>
+</div>
+</header>
+<main>
+<section class="slide" id="p1" aria-labelledby="title1">
+<p class="section-label">Workplace · Risk Management</p>
+<h1 id="title1" tabindex="-1">Risk Management</h1>
+<p>Risk Management là năng lực nhận diện, đánh giá, ưu tiên và triển khai nguồn lực để quản trị <strong>xác suất và tác động của sự bất định đối với mục tiêu tổ chức</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Nội dung theo sách</th><th scope="col">Câu hỏi cần trả lời</th></tr></thead><tbody><tr><td><a class="part-link" href="#p2">Risk and Risk Management</a><small>Trang 02–08</small></td><td>Rủi ro là gì? Vì sao cần quản trị rủi ro như một phần của chiến lược?</td></tr><tr><td><a class="part-link" href="#p9">Understanding the Organizational Risk Context</a><small>Trang 09–13</small></td><td>Tổ chức sẵn lòng, có khả năng chịu bao nhiêu rủi ro?</td></tr><tr><td><a class="part-link" href="#p14">Identifying and Analyzing Risk</a><small>Trang 14–21</small></td><td>Rủi ro nào tồn tại, nghiêm trọng đến đâu và ưu tiên thế nào?</td></tr><tr><td><a class="part-link" href="#p22">Managing Risk</a><small>Trang 22–34</small></td><td>Chọn phương án xử lý nào? Chuẩn bị để ứng phó và duy trì hoạt động ra sao?</td></tr><tr><td><a class="part-link" href="#p35">Evaluating Risk Management Effectiveness</a><small>Trang 35–39</small></td><td>Làm sao biết biện pháp đã hiệu quả và cần điều chỉnh gì?</td></tr></tbody></table></div>
+<aside class="note">Phần trình bày sử dụng cấu trúc, mô hình, thuật ngữ và ví dụ chính trong SHRM 2025 Workplace; nội dung hữu ích riêng từ DOCX được ghi rõ là ghi chú bổ trợ. Số trang là số trang PDF, không phải số trang in của DOCX.</aside>
+<p class="source">Tham chiếu: Workplace, PDF tr. 89–208; DOCX Risk management (pending)</p>
+
+</section>
+<section class="slide" id="p2" aria-labelledby="title2">
+<p class="section-label">Rủi ro và quản trị rủi ro / Risk and Risk Management</p>
+<h1 id="title2" tabindex="-1">Risk là gì?</h1>
+<blockquote lang="en">Risk (ISO 31000): the effect of uncertainty on objectives.</blockquote>
+<p>Risk không mặc định là mất mát. <strong>Risk = tác động của sự bất định lên mục tiêu</strong>. Quản trị rủi ro bao gồm cả nắm bắt cơ hội lẫn phòng ngừa đe dọa.</p>
+<figure><div class="track"><div class="step"><strong>Uncertainty</strong><small>Sự bất định đối với mục tiêu</small></div></div><div class="branch"><div><strong>Upside → Opportunity</strong><p>Doanh số tăng ngoài kỳ vọng</p></div><div class="crisis"><strong>Downside → Threat</strong><p>Thiếu lao động và nguồn cung</p></div></div><figcaption>Một sự kiện có thể đồng thời tạo ra giá trị và đe dọa.</figcaption></figure>
+<p>Ví dụ sách: quảng cáo thành công hơn dự kiến đem lại doanh số, nhận diện thương hiệu cao hơn (upside), song kéo theo áp lực sản xuất, thiếu lao động và nguồn cung (downside). Có thể mở ra cơ hội tìm nguồn lao động và nhà cung ứng mới.</p>
+<p><strong>Antifragility</strong> (Taleb): không chỉ chịu đựng và phục hồi trước cú sốc mà còn học hỏi, cải thiện và hưởng lợi từ chúng.</p>
+<aside class="note">Risk management không chỉ là giảm chi phí hay tuân thủ. Nó giúp tổ chức ra quyết định tốt hơn, bảo vệ và tạo giá trị.</aside>
+<p class="source">Tham chiếu: PDF tr. 89–99</p>
+
+</section>
+<section class="slide" id="p3" aria-labelledby="title3">
+<p class="section-label">Rủi ro và quản trị rủi ro / Risk and Risk Management</p>
+<h1 id="title3" tabindex="-1">Categories of risk — mức độ hiểu biết</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Loại</th><th scope="col">Mô tả</th><th scope="col">Ví dụ minh họa</th></tr></thead><tbody><tr><td>Known knowns</td><td>Biết sự kiện sẽ xảy ra, ít bất định</td><td>Mùa cao điểm tuyển dụng định kỳ</td></tr><tr><td>Known unknowns</td><td>Biết có rủi ro nhưng chưa biết xác suất hay tác động</td><td>Biết có thể mất nhân sự chủ chốt nhưng không biết khi nào</td></tr><tr><td>Unknown unknowns</td><td>Chưa biết rủi ro tồn tại; rất khó dự đoán</td><td>Thay đổi công nghệ hoặc biến động xã hội bất ngờ</td></tr><tr><td>Unknown knowns</td><td>Tưởng rằng đã hiểu rủi ro nhưng thực tế hiểu sai; cách phân loại bổ sung được sách đề cập</td><td>Tin rằng kiểm soát đang hoạt động tốt mà không có bằng chứng</td></tr></tbody></table></div>
+<p><strong>Black swan:</strong> một biến cố hiếm, bất ngờ, tác động lớn và nhìn lại thì có thể lý giải là có thể dự đoán được. Không đồng nhất với mọi sự kiện có xác suất thấp.</p>
+<aside class="note">Không thể dự đoán hết mọi rủi ro; xây dựng khả năng cảnh giác, nguồn lực dự phòng, bảo hiểm và contingency plans để tăng năng lực ứng phó.</aside>
+<p class="source">Tham chiếu: PDF tr. 99–101</p>
+
+</section>
+<section class="slide" id="p4" aria-labelledby="title4">
+<p class="section-label">Rủi ro và quản trị rủi ro / Risk and Risk Management</p>
+<h1 id="title4" tabindex="-1">Kaplan &amp; Mikes — ba nhóm rủi ro</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Loại</th><th scope="col">Bản chất</th><th scope="col">Cách nhìn quản trị</th></tr></thead><tbody><tr><td>Internal and preventable</td><td>Phát sinh bên trong, có thể phòng ngừa; sai quy trình, vi phạm đạo đức</td><td>Kiểm soát, chính sách, giám sát</td></tr><tr><td>Strategy</td><td>Chủ động chấp nhận bất định để theo đuổi mục tiêu và lợi ích chiến lược</td><td>Cân bằng risk–reward; đánh giá và quản trị</td></tr><tr><td>External</td><td>Nguồn từ môi trường ngoài, ngoài tầm kiểm soát trực tiếp</td><td>Theo dõi, chuẩn bị và tăng khả năng thích ứng</td></tr></tbody></table></div>
+<p>Ví dụ sách: tổ chức chấp nhận bất định về khả năng hoàn trả khoản vay hoặc khả năng thành công của dự án khi thực hiện chiến lược; luật mới, biến động kinh tế và công nghệ đột phá là rủi ro bên ngoài.</p>
+<p class="source">Tham chiếu: PDF tr. 100–101</p>
+
+</section>
+<section class="slide" id="p5" aria-labelledby="title5">
+<p class="section-label">Rủi ro và quản trị rủi ro / Risk and Risk Management</p>
+<h1 id="title5" tabindex="-1">Enterprise risk — 4 Risk Quadrants</h1>
+<figure><div class="model-grid"><div class="model"><strong>Strategic</strong>Đạt được mục tiêu?</div><div class="model"><strong>Operational</strong>Tạo ra giá trị?</div><div class="model"><strong>Financial</strong>Thông tin tài chính đáng tin cậy?</div><div class="model"><strong>Hazard</strong>Con người và tài sản an toàn?</div></div><figcaption>4 nhóm theo phạm vi tác động, không phải ma trận likelihood × impact.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Loại</th><th scope="col">Tác động chủ yếu</th><th scope="col">Nguồn rủi ro và vai trò HR theo Exhibit 4-18</th></tr></thead><tbody><tr><td>Strategic</td><td>Khả năng đạt mục tiêu</td><td>Hành vi cạnh tranh, đổi mới, engagement; workforce planning, succession, talent management</td></tr><tr><td>Operational</td><td>Hoạt động tạo giá trị</td><td>Supply chain, privacy, quy trình, thiếu nguồn lực; job design, performance, L&amp;D, contingency</td></tr><tr><td>Financial</td><td>Độ chính xác và kịp thời của thông tin về tình hình và kết quả tài chính</td><td>Tăng trưởng tài sản, sử dụng sai tài sản; đo lường workforce data, analytics, bảo mật dữ liệu</td></tr><tr><td>Hazard</td><td>Thiệt hại vật chất đối với con người hoặc tài sản</td><td>Bệnh, thương tích, môi trường; safety training, hazard assessment, duty of care</td></tr></tbody></table></div>
+<p>Ghi chú bổ trợ DOCX: People, Processes, Technology, Facility là các nguồn rủi ro thường gặp; thiếu nguồn lực và thất bại dự án cần chú ý. Một nguồn có thể sinh nhiều loại rủi ro; không nhầm nguồn với loại.</p>
+<p class="source">Tham chiếu: PDF tr. 102–104, Exhibit 4-18; DOCX mục Risk Sources</p>
+
+</section>
+<section class="slide" id="p6" aria-labelledby="title6">
+<p class="section-label">Rủi ro và quản trị rủi ro / Risk and Risk Management</p>
+<h1 id="title6" tabindex="-1">Benefits &amp; barriers</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Lợi ích của quản trị rủi ro</th><th scope="col">Rào cản cần tháo gỡ</th></tr></thead><tbody><tr><td>Bảo vệ uy tín, tăng engagement và thu hút nhân tài</td><td>Structural: silo, thiếu phối hợp và bỏ qua sự phụ thuộc liên phòng ban</td></tr><tr><td>Hạn chế gián đoạn, tổn thất và mất tài sản</td><td>Cognitive: chỉ tập trung vào việc đã biết và compliance, không dám đặt câu hỏi what-if</td></tr><tr><td>Hỗ trợ tuân thủ và trách nhiệm xã hội</td><td>Cultural: thái độ với risk, hành vi được khuyến khích và phần thưởng không phù hợp</td></tr><tr><td>Resilience trước rủi ro mới; năng lực quản trị có thể tạo cơ hội kinh doanh</td><td>Cần truyền thông risk appetite, phát triển risk awareness và risk intelligence</td></tr></tbody></table></div>
+<p>Ví dụ sách: DuPont chuyển kinh nghiệm quản trị an toàn thành dịch vụ tư vấn; một nhà sản xuất đồ chơi chuyển từ các silo quản trị riêng lẻ sang ERM tích hợp toàn doanh nghiệp.</p>
+<p class="source">Tham chiếu: PDF tr. 104–108</p>
+
+</section>
+<section class="slide" id="p7" aria-labelledby="title7">
+<p class="section-label">Rủi ro và quản trị rủi ro / Risk and Risk Management</p>
+<h1 id="title7" tabindex="-1">ISO 31000 — 11 principles và framework</h1>
+<p>Exhibit 4-19 trong tài liệu SHRM liệt kê 11 nguyên tắc của ISO 31000 theo phiên bản được sách trình bày:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Nhóm ghi nhớ</th><th scope="col">Các nguyên tắc</th></tr></thead><tbody><tr><td>Giá trị &amp; quyết định</td><td>Tạo và bảo vệ giá trị; tích hợp mọi quy trình; là một phần của ra quyết định</td></tr><tr><td>Phương pháp</td><td>Xử lý rõ sự bất định; hệ thống, có cấu trúc, kịp thời; dựa trên thông tin tốt nhất hiện có</td></tr><tr><td>Con người &amp; bối cảnh</td><td>Phù hợp môi trường rủi ro và kiểm soát; tính đến yếu tố con người/văn hóa; minh bạch và bao trùm</td></tr><tr><td>Thích ứng</td><td>Linh hoạt, lặp lại và phản ứng với thay đổi; cải tiến liên tục</td></tr></tbody></table></div>
+<p><strong>Organizational framework:</strong> cam kết lãnh đạo → thiết kế governance (policy, process, ethics, culture) → triển khai → monitor/review → cải tiến framework.</p>
+<aside class="note">Framework là hệ thống quản trị bảo đảm quy trình risk management vận hành bền vững, không phải bản thân một risk assessment.</aside>
+<p class="source">Tham chiếu: PDF tr. 108–110, Exhibit 4-19</p>
+
+</section>
+<section class="slide" id="p8" aria-labelledby="title8">
+<p class="section-label">Rủi ro và quản trị rủi ro / Risk and Risk Management</p>
+<h1 id="title8" tabindex="-1">Risk Management Process — Exhibit 4-20</h1>
+<figure><svg viewBox="0 0 720 355" style="display:block;width:100%;max-width:800px;margin:auto" role="img" aria-label="Bốn giai đoạn quản trị rủi ro tạo thành chu trình. Communication and Consultation, Monitor and Review xuyên suốt">
+<defs><marker id="arrCycle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#156459"/></marker></defs>
+<g fill="none" stroke="#156459" stroke-width="2.5" marker-end="url(#arrCycle)"><path d="M502 52 Q661 65 661 132"/><path d="M661 222 Q653 303 502 303"/><path d="M218 303 Q60 303 60 222"/><path d="M60 132 Q60 62 218 52"/></g>
+<g fill="#e8f3ed" stroke="#88b7a7" stroke-width="1.5"><rect x="218" y="14" width="284" height="76" rx="10"/><rect x="538" y="132" width="176" height="90" rx="10"/><rect x="218" y="265" width="284" height="76" rx="10"/><rect x="6" y="132" width="176" height="90" rx="10"/></g>
+<g font-family="system-ui,sans-serif" text-anchor="middle" font-size="19" font-weight="700" fill="#156459"><text x="360" y="44">Establish context</text><text x="360" y="67" font-size="15" font-weight="500">Appetite &amp; objectives</text><text x="626" y="163">Identify &amp;</text><text x="626" y="186">Analyze risks</text><text x="626" y="208" font-size="14" font-weight="500">Evaluate / prioritize</text><text x="360" y="295">Manage risks</text><text x="360" y="318" font-size="15" font-weight="500">Responses &amp; implementation</text><text x="94" y="168">Evaluate</text><text x="94" y="194" font-size="14" font-weight="500">Audit &amp; review</text></g>
+<rect x="205" y="133" width="310" height="89" rx="45" fill="#156459"/>
+<g fill="white" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="650" font-size="17"><text x="360" y="169">Communication &amp; Consultation</text><text x="360" y="195">Monitor &amp; Review</text></g>
+<g stroke="#769e91" stroke-width="1.5" stroke-dasharray="5 4"><path d="M360 90V133"/><path d="M182 178H205"/><path d="M515 178H538"/><path d="M360 222V265"/></g>
+</svg><figcaption>Exhibit 4-20 — vẽ lại bốn giai đoạn và hai hoạt động xuyên suốt.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Giai đoạn</th><th scope="col">Đầu ra cốt lõi</th></tr></thead><tbody><tr><td>Establish the context of risk</td><td>Risk appetite, tolerance và mục tiêu quản trị</td></tr><tr><td>Identify and analyze risks</td><td>Danh mục rủi ro, phân tích, đánh giá và thứ tự ưu tiên</td></tr><tr><td>Manage risks</td><td>Chiến lược/biện pháp xử lý, owner và triển khai</td></tr><tr><td>Evaluate</td><td>Audit controls, xác định hiệu quả và theo dõi thay đổi rủi ro</td></tr></tbody></table></div>
+<p><strong>Hai hoạt động xuyên suốt:</strong> Communication and Consultation; Monitor and Review. Sự tham gia của stakeholders giúp nhận diện đủ, thiết kế control phù hợp và tạo ownership.</p>
+<aside class="note">Risk management là vòng lặp, không kết thúc khi lập xong danh sách rủi ro. Bắt đầu từ context, không phải từ việc lập danh sách.</aside>
+<p class="source">Tham chiếu: PDF tr. 110–111, 556</p>
+
+</section>
+<section class="slide" id="p9" aria-labelledby="title9">
+<p class="section-label">Bối cảnh rủi ro / Understanding the Organizational Risk Context</p>
+<h1 id="title9" tabindex="-1">Establish the context — hiểu tổ chức</h1>
+<p>Bắt đầu từ chiến lược, mục tiêu, nguồn lực, stakeholder và những phụ thuộc giữa các bộ phận. Xác định tổ chức đang đối diện rủi ro nào và kỳ vọng về quản trị rủi ro.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Công cụ</th><th scope="col">Phân tích</th></tr></thead><tbody><tr><td>SWOT</td><td>Năng lực nội bộ và threats/opportunities bên ngoài</td></tr><tr><td>PESTLE</td><td>Political, Economic, Social, Technological, Legal, Environmental</td></tr><tr><td>Stakeholder analysis</td><td>Kỳ vọng và hệ quả với từng nhóm; làm rõ rủi ro liên chức năng</td></tr></tbody></table></div>
+<p>Ví dụ sách: đại học phân tích ngân sách (ban điều hành), giữ chân giảng viên (faculty), chất lượng giảng dạy (sinh viên/phụ huynh), an toàn và cơ sở vật chất, quan hệ chính phủ/cộng đồng. Cắt ngân sách nghiên cứu có thể gây mất giảng viên giỏi, ảnh hưởng sinh viên và doanh thu.</p>
+<p class="source">Tham chiếu: PDF tr. 114–121; DOCX mục Understanding Context</p>
+
+</section>
+<section class="slide" id="p10" aria-labelledby="title10">
+<p class="section-label">Bối cảnh rủi ro / Understanding the Organizational Risk Context</p>
+<h1 id="title10" tabindex="-1">Risk position — Appetite — Tolerance — Capacity</h1>
+<figure><div class="track"><div class="step"><strong>Appetite</strong><small>Muốn chấp nhận bao nhiêu?</small></div><div class="step"><strong>Tolerance</strong><small>Biên độ nào chấp nhận?</small></div><div class="step"><strong>Capacity</strong><small>Có đủ khả năng chịu đựng?</small></div></div><figcaption>Định hướng → giới hạn cụ thể → khả năng thực tế; cần phù hợp lẫn nhau.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Thuật ngữ</th><th scope="col">Câu hỏi</th><th scope="col">Ví dụ</th></tr></thead><tbody><tr><td>Risk position</td><td>Mức lợi ích mong muốn hoặc tổn thất chấp nhận được?</td><td>Bảo đảm có quản lý cho các vị trí trọng yếu</td></tr><tr><td>Risk appetite</td><td>Sẵn lòng theo đuổi/chấp nhận mức bất định nào ở cấp chiến lược?</td><td>Không chấp nhận để trống vị trí quản lý do tuyển dụng kém</td></tr><tr><td>Risk tolerance</td><td>Biên dao động được chấp nhận quanh mục tiêu?</td><td>Vị trí quản lý được lấp trong 30–45 ngày (ví dụ sách)</td></tr><tr><td>Risk capacity</td><td>Có đủ nguồn lực chịu đựng rủi ro không?</td><td>Nguồn lực tài chính và năng lực ứng phó thực tế</td></tr></tbody></table></div>
+<p>Risk appetite/tolerance chịu ảnh hưởng bởi strategic goals, risk attitude (risk-averse hoặc risk-seeking), capacity và yêu cầu bên ngoài như pháp lý, bảo hiểm, chuẩn kiểm soát.</p>
+<aside class="note">Appetite thiên về định hướng; tolerance là phạm vi cụ thể; capacity là khả năng thực tế. Không đánh đồng willingness và ability.</aside>
+<p class="source">Tham chiếu: PDF tr. 121–124</p>
+
+</section>
+<section class="slide" id="p11" aria-labelledby="title11">
+<p class="section-label">Bối cảnh rủi ro / Understanding the Organizational Risk Context</p>
+<h1 id="title11" tabindex="-1">Qualitative vs. Quantitative risk assessment</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Qualitative</th><th scope="col">Quantitative</th></tr></thead><tbody><tr><td>Dùng mô tả hoặc mức độ (low/medium/high); có thể chấm điểm thứ bậc</td><td>Quy đổi thành giá trị tiền hoặc đại lượng định lượng phù hợp</td></tr><tr><td>Dùng khi khó ước lượng chính xác xác suất/thiệt hại</td><td>Dùng để so sánh expected loss và chi phí biện pháp</td></tr><tr><td>Ví dụ: mất dữ liệu gây ảnh hưởng nghiêm trọng đến uy tín</td><td>Ví dụ: tính tổn thất kỳ vọng theo năm</td></tr></tbody></table></div>
+<figure><div class="formula"><div>Asset Value (AV)</div><div class="symbol">×</div><div>Exposure Factor (EF)</div><div class="symbol">=</div><div>Single Loss Expectancy (SLE)</div></div><div class="formula" style="margin-top:12px"><div>SLE</div><div class="symbol">×</div><div>Annualized Rate of Occurrence (ARO)</div><div class="symbol">=</div><div>Annualized Loss Expectancy (ALE)</div></div><figcaption>SLE = tổn thất cho một sự kiện; ALE = tổn thất tiền kỳ vọng trong một năm. EF là tỷ lệ tổn thất, ARO là số lần kỳ vọng mỗi năm.</figcaption></figure>
+<p>Ví dụ minh họa tính toán: tài sản 100.000 USD, exposure factor 20%, ARO 0,5 lần/năm. SLE = 20.000 USD; ALE = 10.000 USD/năm.</p>
+<aside class="note">Không chỉ quyết định theo ALE: tổ chức có thể đầu tư biện pháp đắt hơn expected loss nếu bảo vệ mục tiêu, an toàn hoặc đáp ứng tolerance.</aside>
+<p class="source">Tham chiếu: PDF tr. 124–125; DOCX mục Risk Assessment</p>
+
+</section>
+<section class="slide" id="p12" aria-labelledby="title12">
+<p class="section-label">Bối cảnh rủi ro / Understanding the Organizational Risk Context</p>
+<h1 id="title12" tabindex="-1">Misaligned risks — ba khái niệm dễ nhầm</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Khái niệm</th><th scope="col">Dấu hiệu nhận biết</th><th scope="col">Ví dụ sách</th></tr></thead><tbody><tr><td>Moral hazard</td><td>Người chấp nhận rủi ro được bảo vệ khỏi tổn thất do bên khác gánh chịu</td><td>Quản lý báo thiếu tai nạn để nhận thưởng; sales nhận bonus khi khách hàng mới ký, ngân hàng gánh mất vốn</td></tr><tr><td>Principal-agent problem</td><td>Agent ra quyết định cho principal nhưng lợi ích cá nhân không phù hợp lợi ích chủ sở hữu</td><td>Nhân viên được thưởng theo chỉ tiêu không phản ánh kết quả dài hạn của tổ chức</td></tr><tr><td>Conflict of interest</td><td>Hai lợi ích hoặc động cơ đối lập có thể ảnh hưởng đến sự khách quan</td><td>Người phụ trách chọn vendor do bạn mình sở hữu</td></tr></tbody></table></div>
+<p>Moral hazard và principal-agent có thể cùng tồn tại và đều có thể là conflict of interest. HR cần căn chỉnh incentive, accountability và risk–reward, không chỉ tăng thưởng.</p>
+<p class="source">Tham chiếu: PDF tr. 93–95, 126–129</p>
+
+</section>
+<section class="slide" id="p13" aria-labelledby="title13">
+<p class="section-label">Bối cảnh rủi ro / Understanding the Organizational Risk Context</p>
+<h1 id="title13" tabindex="-1">Effectiveness of current controls</h1>
+<p><strong>Risk control:</strong> hành động nhằm quản trị rủi ro bằng cách thay đổi xác suất và/hoặc tác động.</p>
+<figure><div class="track"><div class="step"><strong>Control exists?</strong><small>Có kiểm soát hay chưa?</small></div><div class="step"><strong>Effective?</strong><small>Dữ liệu chứng minh hiệu quả?</small></div><div class="step"><strong>Adjust</strong><small>Điều chỉnh nếu thiếu hoặc không hiệu quả</small></div></div><figcaption>Hai câu hỏi trọng tâm tại PDF tr. 130.</figcaption></figure>
+<ul><li>Kiểm tra control đã tồn tại chưa; thiết kế có phù hợp mục tiêu và bối cảnh không.</li><li>Dùng bằng chứng về mức độ thực hiện và kết quả; không coi sự tồn tại của policy là bằng chứng hiệu quả.</li><li>Đánh giá khoảng trống, điều chỉnh control và xác định rủi ro còn lại.</li></ul>
+<p>Ví dụ ứng dụng HR: có quy định đào tạo an toàn nhưng chỉ đo tỷ lệ hoàn thành chưa đủ; cần xem hành vi tuân thủ và xu hướng sự cố.</p>
+<p class="source">Tham chiếu: PDF tr. 129–131</p>
+
+</section>
+<section class="slide" id="p14" aria-labelledby="title14">
+<p class="section-label">Nhận diện và phân tích / Identifying and Analyzing Risk</p>
+<h1 id="title14" tabindex="-1">Identifying risks — MECE &amp; Duty of care</h1>
+<p>MECE trong sách: mutually exclusive and comprehensively exhaustive. Nhận diện <strong>đủ phạm vi, không trùng lặp</strong>.</p>
+<ul><li>Thiếu rủi ro: không thể phân tích hoặc xử lý.</li><li>Trùng lặp: lãng phí nguồn lực, báo cáo phức tạp.</li><li>Rủi ro giao thoa nhiều nhóm: phối hợp owner, không tự xử lý riêng lẻ. Ví dụ data breach tác động compliance, reputation và financial integrity.</li></ul>
+<p><strong>Duty of care:</strong> thực hiện mọi bước hợp lý để bảo vệ sức khỏe, an toàn, wellbeing của nhân viên trước tổn hại có thể dự báo. Xuyên suốt employment relationship, có thể mở rộng tới người làm việc từ xa, global assignees và gia đình tùy bối cảnh.</p>
+<p class="source">Tham chiếu: PDF tr. 134–137</p>
+
+</section>
+<section class="slide" id="p15" aria-labelledby="title15">
+<p class="section-label">Nhận diện và phân tích / Identifying and Analyzing Risk</p>
+<h1 id="title15" tabindex="-1">Risk identification approaches</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Phương pháp</th><th scope="col">Giá trị</th><th scope="col">Ví dụ trong duty of care</th></tr></thead><tbody><tr><td>Expert consultation &amp; data/document review</td><td>Tri thức chuyên môn, dữ liệu lịch sử</td><td>Hồ sơ bồi thường, chuyên gia bảo hiểm, tài liệu máy móc</td></tr><tr><td>Focus groups &amp; interviews</td><td>Khai thác bối cảnh và làm rõ nguyên nhân</td><td>Nhân viên ở các cơ sở, quản lý và lãnh đạo</td></tr><tr><td>Surveys</td><td>Mở rộng phạm vi, có dữ liệu tổng hợp</td><td>Xác thực tần suất và mức độ quan ngại</td></tr><tr><td>Process analysis</td><td>Tìm điểm có thể phát sinh thất bại</td><td>Flowchart quy trình, xác định yêu cầu tại critical points</td></tr><tr><td>Direct observation</td><td>Phát hiện điều kiện thực tế</td><td>Quan sát điều kiện làm việc, kiểm soát an toàn</td></tr></tbody></table></div>
+<p>Ghi chú bổ trợ DOCX: survey nhanh nhưng khó hỏi sâu; interview giàu thông tin nhưng tốn thời gian; data mining tổng hợp dữ liệu tài chính, nhân sự, vận hành, compliance.</p>
+<p class="source">Tham chiếu: PDF tr. 137–140; DOCX mục Identifying Risks</p>
+
+</section>
+<section class="slide" id="p16" aria-labelledby="title16">
+<p class="section-label">Nhận diện và phân tích / Identifying and Analyzing Risk</p>
+<h1 id="title16" tabindex="-1">Risk analysis — Risk level và 5 câu hỏi</h1>
+<figure><div class="formula"><div>Probability</div><div class="symbol">×</div><div>Magnitude of impact</div><div class="symbol">=</div><div>Risk level</div></div><figcaption>Phương trình cơ bản trong sách, tr. 141.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Yếu tố</th><th scope="col">Hỏi gì?</th></tr></thead><tbody><tr><td>Probability</td><td>Khả năng xảy ra?</td></tr><tr><td>Impact</td><td>Tác động đến mục tiêu nếu xảy ra?</td></tr><tr><td>Speed of onset</td><td>Bao nhanh rủi ro sẽ trở thành hiện thực?</td></tr><tr><td>Existing controls/preparedness</td><td>Đã có control không, hiệu quả đến đâu?</td></tr><tr><td>Root cause</td><td>Vì sao rủi ro tồn tại?</td></tr></tbody></table></div>
+<p>Ghi chú DOCX đề cập các cách chấm khác (P+I, P+I–Preparedness, forced ranking) nhưng mô hình trọng tâm SHRM là P × I và scorecard đa yếu tố. Số thứ bậc là chỉ số ưu tiên, không phải tổn thất tiền.</p>
+<p class="source">Tham chiếu: PDF tr. 140–142; DOCX mục Risk Analysis</p>
+
+</section>
+<section class="slide" id="p17" aria-labelledby="title17">
+<p class="section-label">Nhận diện và phân tích / Identifying and Analyzing Risk</p>
+<h1 id="title17" tabindex="-1">Risk Scorecard — Exhibit 4-21</h1>
+<p>Scorecard thu thập nhiều đánh giá về risk; có thể gán trọng số theo tầm quan trọng chiến lược. Trong ví dụ sách, Threat Ranking Index = A × B × C × D.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Rating</th><th scope="col">A: Probability</th><th scope="col">B: Speed</th><th scope="col">C: Mitigation</th><th scope="col">D: Impact</th></tr></thead><tbody><tr><td>1</td><td>Unlikely</td><td>Very slow</td><td>Strong</td><td>Little</td></tr><tr><td>2</td><td>Possible</td><td>Gradual</td><td>Average</td><td>Considerable</td></tr><tr><td>3</td><td>Probable</td><td>Sudden</td><td>Weak/none</td><td>Severe</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Event (HR, Country X)</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">Index</th></tr></thead><tbody><tr><td>Mất nước trên 4 giờ</td><td>1</td><td>3</td><td>3</td><td>2</td><td>18</td></tr><tr><td>Tràn hóa chất</td><td>1</td><td>3</td><td>2</td><td>1</td><td>6</td></tr><tr><td>Mất điện trên 4 giờ</td><td>2</td><td>3</td><td>2</td><td>2</td><td>24</td></tr><tr><td>Bão</td><td>3</td><td>2</td><td>2</td><td>2</td><td>24</td></tr><tr><td>Mất database trên 4 giờ</td><td>2</td><td>3</td><td>2</td><td>2</td><td>24</td></tr><tr><td>Thời tiết mùa đông cản trở đi làm</td><td>3</td><td>2</td><td>1</td><td>1</td><td>6</td></tr><tr><td>Mất nhân sự chủ chốt đột ngột</td><td>2</td><td>3</td><td>3</td><td>3</td><td>54</td></tr></tbody></table></div>
+<aside class="note">Mất key talent được ưu tiên cao nhất trong ví dụ. Điểm C càng cao nghĩa là kiểm soát hiện tại càng yếu, không phải mức sẵn sàng cao hơn.</aside>
+<p class="source">Tham chiếu: PDF tr. 141–144</p>
+
+</section>
+<section class="slide" id="p18" aria-labelledby="title18">
+<p class="section-label">Nhận diện và phân tích / Identifying and Analyzing Risk</p>
+<h1 id="title18" tabindex="-1">Risk Matrix — Exhibit 4-22</h1>
+<figure><div class="matrix" role="group" aria-label="Exhibit 4-22 — Ví dụ giả định trong bối cảnh chính trị/kinh tế ổn định, không phải xếp loại áp dụng cho mọi doanh nghiệp."><div class="axis">Impact / Probability</div><div class="axis">Probability thấp</div><div class="axis">Probability cao</div><div class="axis">Impact cao</div><div class="cell medium"><strong>MEDIUM</strong><small>Mất nơi làm việc dài hạn; dịch bệnh; trộm cắp; sự cố chăm sóc trẻ; bạo lực nhân viên; thất bại succession/workforce plan.</small></div><div class="cell high"><strong>HIGH</strong><small>Kiện tụng; noncompliance; không vào được văn phòng do thời tiết; mất HRIS/data.</small></div><div class="axis">Impact thấp</div><div class="cell low"><strong>LOW</strong><small>Bất ổn xã hội hoặc ô nhiễm gây nguy hại (tại doanh nghiệp giả định).</small></div><div class="cell medium"><strong>MEDIUM</strong><small>Mất nơi làm việc trong thời gian ngắn.</small></div></div><figcaption>Exhibit 4-22 — Ví dụ giả định trong bối cảnh chính trị/kinh tế ổn định, không phải xếp loại áp dụng cho mọi doanh nghiệp.</figcaption></figure>
+<p>Trục ngang = Probability; trục dọc = Impact. Ưu tiên cao nhất thường là tác động cao và khả năng xảy ra cao. Rủi ro thấp–thấp có thể monitor, chưa đầu tư mạnh.</p>
+<p><strong>Ví dụ sách:</strong> risk mất HRIS/data ở ô High; mất nơi làm việc dài hạn ở ô Medium (impact cao, probability thấp); mất nơi làm việc ngắn hạn ở ô Medium còn lại.</p>
+<aside class="note">Risk Matrix không thể hiện mức độ bảo vệ bởi current controls hoặc tốc độ xuất hiện. Hai rủi ro cùng một ô vẫn có thể cần cách xử lý khác nhau.</aside>
+<p class="source">Tham chiếu: PDF tr. 144–146, 558</p>
+
+</section>
+<section class="slide" id="p19" aria-labelledby="title19">
+<p class="section-label">Nhận diện và phân tích / Identifying and Analyzing Risk</p>
+<h1 id="title19" tabindex="-1">PAPA Model — Exhibit 4-23</h1>
+<figure><div class="matrix" role="group" aria-label="Exhibit 4-23 — Tốc độ thay đổi (dọc) × khả năng xảy ra (ngang)."><div class="axis">Speed / Likelihood</div><div class="axis">Likelihood thấp</div><div class="axis">Likelihood cao</div><div class="axis">Speed nhanh</div><div class="cell medium"><strong>PREPARE</strong><small>Ít khả năng, diễn biến nhanh. Chuẩn bị contingency &amp; indicators.</small></div><div class="cell high"><strong>ACT</strong><small>Khả năng cao, diễn biến nhanh. Đáp ứng ngay.</small></div><div class="axis">Speed chậm</div><div class="cell low"><strong>PARK</strong><small>Ít khả năng, diễn biến chậm. Theo dõi.</small></div><div class="cell global"><strong>ADAPT</strong><small>Khả năng cao, diễn biến chậm. Thích ứng từng bước.</small></div></div><figcaption>Exhibit 4-23 — Tốc độ thay đổi (dọc) × khả năng xảy ra (ngang).</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Hành động</th><th scope="col">Ví dụ trong sách</th></tr></thead><tbody><tr><td>Prepare</td><td>Bão hiếm nhưng có thể nhanh gây thiệt hại → chuẩn bị backup, remote work và liên lạc</td></tr><tr><td>Act</td><td>Tai nạn trong ngành khai khoáng có khả năng cao và diễn biến nhanh → hành động ngay, đào tạo và có thiết bị phù hợp</td></tr><tr><td>Park</td><td>Bullying ít khả năng xuất hiện trong bối cảnh cụ thể → theo dõi, duy trì open-door để phát hiện thay đổi</td></tr><tr><td>Adapt</td><td>Tuyển ngày càng nhiều người khuyết tật → điều chỉnh không gian và quy trình từng bước</td></tr></tbody></table></div>
+<aside class="note">PAPA sử dụng <strong>Speed of change</strong>, không phải Impact. Dùng để chọn tốc độ/kiểu đáp ứng sau khi hiểu mức độ rủi ro; dùng được cả opportunity và threat.</aside>
+<p class="source">Tham chiếu: PDF tr. 147–150, 560</p>
+
+</section>
+<section class="slide" id="p20" aria-labelledby="title20">
+<p class="section-label">Nhận diện và phân tích / Identifying and Analyzing Risk</p>
+<h1 id="title20" tabindex="-1">Risk Matrix vs. Risk Scorecard vs. PAPA</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Công cụ</th><th scope="col">Thành phần chính</th><th scope="col">Dùng để</th></tr></thead><tbody><tr><td>Risk equation / Matrix</td><td>Probability × Impact; trực quan hai trục</td><td>Rủi ro nào lớn hơn, ưu tiên phân tích/nguồn lực</td></tr><tr><td>Risk Scorecard</td><td>Nhiều chiều, trong ví dụ gồm probability, speed, mitigation, impact</td><td>Chấm điểm và xếp hạng có xem xét hiện trạng control</td></tr><tr><td>PAPA</td><td>Likelihood và Speed of change</td><td>Chọn hành động Prepare, Act, Park, Adapt</td></tr></tbody></table></div>
+<p><strong>Evaluating risks</strong> trong giai đoạn Identify &amp; Analyze = so sánh kết quả phân tích, ưu tiên và chọn rủi ro cần quản trị. Không phải Evaluate Effectiveness (giai đoạn cuối).</p>
+<p>Rủi ro tác động rất lớn có thể cần phân tích scenario ở nhiều mức độ nghiêm trọng trước khi quyết định.</p>
+<p class="source">Tham chiếu: PDF tr. 141–150</p>
+
+</section>
+<section class="slide" id="p21" aria-labelledby="title21">
+<p class="section-label">Nhận diện và phân tích / Identifying and Analyzing Risk</p>
+<h1 id="title21" tabindex="-1">KRI &amp; Risk Register</h1>
+<p><strong>Key Risk Indicator (KRI)</strong> là chỉ báo cảnh báo sớm rằng mức phơi nhiễm rủi ro đang tăng. Xác định từ root cause, intermediate events và mục tiêu chiến lược; phải theo dõi cảnh báo và có phản ứng.</p>
+<p><strong>Risk Register</strong> ghi thông tin và trách nhiệm của từng rủi ro, tăng transparency và accountability.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Trường trong register</th><th scope="col">Ví dụ minh họa</th></tr></thead><tbody><tr><td>Category / Event / Classification</td><td>Strategic / Mất key talent / mức cao</td></tr><tr><td>KRI</td><td>Số vị trí trọng yếu không có successor sẵn sàng</td></tr><tr><td>Controls</td><td>Succession plan, phát triển nguồn kế cận</td></tr><tr><td>Risk owner(s)</td><td>HR và lãnh đạo chức năng chịu trách nhiệm theo phân công</td></tr><tr><td>Reporting requirements</td><td>Báo cáo định kỳ, cảnh báo khi vượt ngưỡng</td></tr></tbody></table></div>
+<aside class="note">KRI báo trước nguy cơ; KPI theo dõi kết quả/mức thực hiện. Một chỉ số có thể phục vụ cả hai mục đích tùy cách sử dụng.</aside>
+<p class="source">Tham chiếu: PDF tr. 150–151</p>
+
+</section>
+<section class="slide" id="p22" aria-labelledby="title22">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title22" tabindex="-1">Risk treatments — 4 × 2 tactics</h1>
+<figure><div class="branch" style="margin:0"><div><strong>UPSIDES</strong><p>Tận dụng cơ hội</p>Optimize / Share / Enhance / Ignore</div><div class="crisis"><strong>DOWNSIDES</strong><p>Quản trị đe dọa</p>Avoid / Transfer / Mitigate / Accept</div></div><figcaption>Các lựa chọn song song theo bản chất upside/downside, không phải thứ tự bắt buộc.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Cách tiếp cận</th><th scope="col">Upside risk (opportunity)</th><th scope="col">Downside risk (threat)</th></tr></thead><tbody><tr><td>Eliminate uncertainty</td><td>Optimize — tìm cách bảo đảm cơ hội xảy ra</td><td>Avoid — tránh rủi ro</td></tr><tr><td>Redefine ownership</td><td>Share — chia sẻ để tối đa cơ hội</td><td>Transfer — chuyển giao phần trách nhiệm/tổn thất</td></tr><tr><td>Increase/decrease effect</td><td>Enhance — tăng xác suất hoặc hiệu quả cơ hội</td><td>Mitigate — giảm xác suất hoặc tác động</td></tr><tr><td>Take no action</td><td>Ignore — không đầu tư thêm</td><td>Accept — chấp nhận</td></tr></tbody></table></div>
+<p>Tên gọi cổ điển trong SHRM: avoidance; reduction; sharing; retention. Chọn chiến lược theo mục tiêu, cost–benefit, khả năng thành công và risk tolerance.</p>
+<p class="source">Tham chiếu: PDF tr. 156–158, Exhibit 4-24</p>
+
+</section>
+<section class="slide" id="p23" aria-labelledby="title23">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title23" tabindex="-1">Optimize vs. Avoid</h1>
+<p><strong>Eliminate uncertainty:</strong> với upside, làm cơ hội gần chắc chắn xảy ra; với downside, tránh tham gia hoặc rút khỏi tình huống rủi ro.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Optimize</th><th scope="col">Avoid</th></tr></thead><tbody><tr><td>Ví dụ sách: guaranteed income trong global assignment policy để chương trình hấp dẫn với ứng viên phù hợp</td><td>Ví dụ sách: chuyển hồ sơ ứng viên có lịch sử việc làm chưa rõ sang nhóm cân nhắc sau</td></tr><tr><td>Tăng độ chắc chắn của lợi ích mong muốn</td><td>Không thực hiện hoặc trì hoãn lựa chọn gây rủi ro</td></tr></tbody></table></div>
+<p>Ghi chú DOCX: bỏ hoặc hoãn tính năng chưa sẵn sàng khỏi product launch là một phương án avoidance.</p>
+<p class="source">Tham chiếu: PDF tr. 158–159</p>
+
+</section>
+<section class="slide" id="p24" aria-labelledby="title24">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title24" tabindex="-1">Share vs. Transfer</h1>
+<p><strong>Redefine ownership:</strong> sử dụng bên khác để chia sẻ lợi ích hoặc gánh một phần tổn thất và trách nhiệm.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Share (upside)</th><th scope="col">Transfer (downside)</th></tr></thead><tbody><tr><td>Ví dụ sách: nhà bán lẻ ký thỏa thuận với staffing agency để bổ sung lao động khi mùa cao điểm bán vượt dự kiến</td><td>Ví dụ sách: hợp đồng bảo hiểm trách nhiệm nghề nghiệp (E&amp;O) hoặc bảo hiểm rủi ro cho người làm nhiệm vụ quốc tế</td></tr><tr><td>Hợp tác để tối đa hóa cơ hội</td><td>Bên thứ ba nhận một phần nghĩa vụ/tổn thất khi sự kiện xảy ra</td></tr></tbody></table></div>
+<aside class="note">Transfer không xóa hoàn toàn trách nhiệm của doanh nghiệp (uy tín, đạo đức, duty of care). Chỉ chuyển địa điểm phát sinh risk không phải risk sharing.</aside>
+<p class="source">Tham chiếu: PDF tr. 159–160</p>
+
+</section>
+<section class="slide" id="p25" aria-labelledby="title25">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title25" tabindex="-1">Enhance vs. Mitigate</h1>
+<p><strong>Increase/decrease effect:</strong> thay đổi mức độ bất định bằng các đòn bẩy.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Enhance</th><th scope="col">Mitigate</th></tr></thead><tbody><tr><td>Ví dụ sách: tăng ca để tăng khả năng giao hàng sớm và nhận tiền thưởng; đào tạo supervisor để tăng cơ hội engagement</td><td>Ví dụ sách: đào tạo và safety committees giúp phòng ngừa tai nạn; sprinkler giúp giảm mức tổn thất khi cháy</td></tr><tr><td>Tăng xác suất hoặc lợi ích của cơ hội</td><td>Giảm xác suất hoặc tác động của đe dọa</td></tr></tbody></table></div>
+<p><strong>Secondary risk:</strong> rủi ro mới do chính control tạo ra. Ví dụ background screening giảm hiring risk nhưng kéo dài tuyển dụng, khiến mất ứng viên tốt. Kiểm nghiệm, đánh giá cost–benefit và quản trị rủi ro phát sinh.</p>
+<p class="source">Tham chiếu: PDF tr. 161–164</p>
+
+</section>
+<section class="slide" id="p26" aria-labelledby="title26">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title26" tabindex="-1">Ignore vs. Accept — Residual risk</h1>
+<p><strong>Take no action:</strong> không đầu tư thêm khi lợi ích/tổn thất không tương xứng chi phí hành động hoặc không còn biện pháp hữu hiệu.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Ignore (opportunity)</th><th scope="col">Accept (threat)</th></tr></thead><tbody><tr><td>Ví dụ sách: đạt diversity goals là đủ, không đầu tư thêm chỉ để vượt mục tiêu</td><td>Chấp nhận threat có khả năng thấp hoặc đã có phương án ứng phó chung</td></tr><tr><td>Không chủ động tăng lợi ích</td><td>Không tránh, mitigate hoặc transfer thêm; vẫn có thể monitor hoặc lập quỹ contingency</td></tr></tbody></table></div>
+<p><strong>Residual risk:</strong> mức bất định còn lại sau các nỗ lực quản trị. Không nhầm với secondary risk (rủi ro mới do biện pháp xử lý).</p>
+<p class="source">Tham chiếu: PDF tr. 165–166</p>
+
+</section>
+<section class="slide" id="p27" aria-labelledby="title27">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title27" tabindex="-1">Implement risk management plan</h1>
+<figure><div class="track"><div class="step"><strong>Assign owner</strong><small>Rõ trách nhiệm</small></div><div class="step"><strong>Set targets</strong><small>Metrics đo kết quả</small></div><div class="step"><strong>Integrate</strong><small>Phối hợp chức năng</small></div><div class="step"><strong>Communicate</strong><small>Chuyển đổi hành vi</small></div><div class="step"><strong>Monitor</strong><small>Điều chỉnh theo risk</small></div></div><figcaption>Triển khai risk plan như một dự án thay đổi tổ chức.</figcaption></figure>
+<ul><li>Chỉ định risk owner đủ năng lực, uy tín, hỗ trợ của lãnh đạo; cập nhật risk register với response, metrics và reporting.</li><li>Tích hợp enterprise-wide: HR với IT (backup, privacy), Facilities (địa điểm, thiết bị thay thế), Security (bảo vệ nhân viên).</li><li>Communication: giải thích tại sao cần thay đổi, nhân viên phải làm gì; đào tạo, hướng dẫn phù hợp văn hóa; kênh báo cáo không sợ retaliation.</li></ul>
+<div class="table-wrap"><table><thead><tr><th scope="col">Performance targets</th><th scope="col">Ví dụ sách</th></tr></thead><tbody><tr><td>Strategically focused</td><td>Xác định vị trí trọng yếu và successor</td></tr><tr><td>Activities + results</td><td>Số safety inspections (activity), số tai nạn (result)</td></tr><tr><td>Leading + lagging</td><td>Quan hệ với nguồn đào tạo kỹ sư (leading), vacancy rate/time to hire (lagging)</td></tr></tbody></table></div>
+<p class="source">Tham chiếu: PDF tr. 166–172</p>
+
+</section>
+<section class="slide" id="p28" aria-labelledby="title28">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title28" tabindex="-1">Emergency preparedness, BCP và DRP</h1>
+<figure><div class="track"><div class="step"><strong>Emergency response</strong><small>Bảo vệ ngay con người và tài sản</small></div><div class="step"><strong>Business continuity</strong><small>Duy trì chức năng thiết yếu</small></div><div class="step"><strong>Disaster recovery</strong><small>Khôi phục hệ thống và hạ tầng</small></div></div><figcaption>Minh họa ba trọng tâm; các hoạt động có thể diễn ra đồng thời, không phải trình tự cứng.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Kế hoạch</th><th scope="col">Mục tiêu chính</th></tr></thead><tbody><tr><td>Contingency plan</td><td>Protocol được kích hoạt khi một risk event xác định xảy ra</td></tr><tr><td>Emergency response / action plan</td><td>Bảo vệ con người, tài sản ngay trong tình huống khẩn cấp; vai trò, liên lạc, sơ tán và hỗ trợ</td></tr><tr><td>Business continuity plan (BCP)</td><td>Duy trì hoặc nhanh chóng khôi phục mức hoạt động chấp nhận được của các chức năng trọng yếu</td></tr><tr><td>Disaster recovery plan (DRP)</td><td>Khôi phục hệ thống, dữ liệu, hạ tầng và năng lực sau gián đoạn; thường là một phần hỗ trợ BCP (ghi chú bổ trợ DOCX)</td></tr></tbody></table></div>
+<p>Ví dụ: khi văn phòng không thể sử dụng, HR bảo đảm an toàn và liên lạc trước; kích hoạt làm việc từ xa, duy trì payroll, khôi phục dữ liệu và nơi làm việc.</p>
+<p class="source">Tham chiếu: PDF tr. 172–174, 177–182, 185–186; DOCX mục Business Continuity</p>
+
+</section>
+<section class="slide" id="p29" aria-labelledby="title29">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title29" tabindex="-1">Emergency scenarios — chuẩn bị theo bối cảnh</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tình huống</th><th scope="col">Trọng tâm kế hoạch</th></tr></thead><tbody><tr><td>Natural disaster / severe weather</td><td>Theo dõi cảnh báo, xác minh an toàn, chuẩn bị địa điểm làm việc thay thế, liên lạc từ xa và nguồn lực dự phòng</td></tr><tr><td>Communicable disease</td><td>Phối hợp chuyên gia, đánh giá nguy cơ, hỗ trợ nhân viên, phương án duy trì công việc</td></tr><tr><td>Fire / man-made disaster</td><td>Fire prevention plan nhằm phòng ngừa; emergency action/response plan hướng dẫn phối hợp ứng phó, sơ tán và kiểm đếm người</td></tr><tr><td>Security incident / terrorism</td><td>Phối hợp lực lượng chuyên trách và cơ quan phù hợp; bảo vệ nhân viên, hỗ trợ người bị ảnh hưởng và khôi phục</td></tr></tbody></table></div>
+<p><strong>Communication mechanisms:</strong> đầu mối, chain of command, ai nhận thông tin gì, kênh liên lạc hai chiều và kênh dự phòng; duy trì thông tin liên hệ cập nhật. Mọi plan cần được truyền thông, diễn tập, đánh giá và điều chỉnh.</p>
+<p>Ghi chú bổ trợ DOCX: fire prevention tập trung ngăn ngừa, emergency action tập trung hành động khi có sự kiện, disaster recovery tập trung khôi phục. Không đồng nhất các loại plan.</p>
+<p class="source">Tham chiếu: PDF tr. 172–182; DOCX mục Emergency and Disaster Preparation</p>
+
+</section>
+<section class="slide" id="p30" aria-labelledby="title30">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title30" tabindex="-1">Crisis Management &amp; Readiness — Exhibit 4-25</h1>
+<figure><div class="track"><div class="step"><strong>Identify &amp; manage risks</strong></div><div class="step"><strong>Develop crisis management plan</strong></div></div><div class="branch"><div><strong>Readiness path</strong><p>Train, test, drill → Learn</p></div><div class="crisis"><strong>Crisis management path</strong><p>Crisis → Activate plans → Recover, learn, improve</p></div></div><div class="track" style="margin-top:10px"><div class="step"><strong>Evaluate &amp; revise plans as needed ↺</strong></div></div><figcaption>Exhibit 4-25 — Hai nhánh cùng quay về đánh giá, điều chỉnh và quản trị risk.</figcaption></figure>
+<p>Hai nhánh có cùng xuất phát điểm: nhận diện và quản trị risk, phát triển crisis plan. Readiness chủ động train, test, drill và learn; khi crisis thực xảy ra thì activate, recover, learn, improve. Cả hai dẫn đến evaluate/revise.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Vai trò HR</th><th scope="col">Ứng dụng</th></tr></thead><tbody><tr><td>Policies &amp; roles</td><td>Đưa trách nhiệm crisis vào job description và performance</td></tr><tr><td>Evacuation &amp; relocation</td><td>Danh sách người cần hỗ trợ, phương án tiếp cận bao trùm nhân viên khuyết tật và khách</td></tr><tr><td>Communication &amp; training</td><td>Liên lạc hai chiều, danh sách cập nhật, diễn tập vai trò</td></tr><tr><td>Continuity</td><td>Bảo toàn payroll, hồ sơ, nhân lực thay thế và cross-training</td></tr></tbody></table></div>
+<p>Ví dụ sách: sau động đất tại Nhật, ngân hàng phát hiện hệ thống nhắn tin phụ thuộc hạ tầng di động và dữ liệu liên hệ chưa cập nhật. Diễn tập và sự kiện thực giúp nhận diện điểm yếu.</p>
+<p class="source">Tham chiếu: PDF tr. 174–182, 562</p>
+
+</section>
+<section class="slide" id="p31" aria-labelledby="title31">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title31" tabindex="-1">Managing workplace risk — Insider threats</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Nhóm</th><th scope="col">Mục tiêu phòng ngừa/giảm tác động</th></tr></thead><tbody><tr><td>Physical security / workplace violence</td><td>Chính sách rõ, kênh báo cáo, phản ứng phối hợp, hỗ trợ nhân viên và diễn tập an toàn</td></tr><tr><td>Cyber threats / data breaches</td><td>HR + IT: chính sách sử dụng công nghệ, training, phân quyền, bảo vệ dữ liệu và backup; phối hợp ứng phó</td></tr><tr><td>Espionage</td><td>Bảo vệ thông tin sở hữu trí tuệ, quy định bảo mật và quyền tiếp cận phù hợp</td></tr><tr><td>Sabotage</td><td>Quy tắc ứng xử, phát hiện dấu hiệu bất thường và kiểm soát phù hợp</td></tr><tr><td>Theft &amp; fraud</td><td>Kiểm tra hồ sơ, kiểm soát và phân định trách nhiệm; không suy diễn khi chưa có evidence</td></tr></tbody></table></div>
+<p>Insider threat có thể từ nhân viên, vendor, supplier hoặc người có quyền tiếp cận. Bảo vệ an toàn, bảo mật, điều tra công bằng và hỗ trợ người bị ảnh hưởng. Chuẩn bị kế hoạch ứng phó nhanh và BCP, rà soát thường xuyên.</p>
+<p class="source">Tham chiếu: PDF tr. 182–186; DOCX mục Security Concerns</p>
+
+</section>
+<section class="slide" id="p32" aria-labelledby="title32">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title32" tabindex="-1">Illness, injury &amp; environmental health hazards</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Nhóm hazard</th><th scope="col">Dấu hiệu theo Exhibit 4-26</th></tr></thead><tbody><tr><td>Physical</td><td>Nhiệt, tiếng ồn, rung, thông gió, vệ sinh, thiết kế nơi làm việc</td></tr><tr><td>Chemical</td><td>Bụi, hơi, khí, hóa chất độc hại, khói</td></tr><tr><td>Biological</td><td>Vi khuẩn, nấm, côn trùng</td></tr></tbody></table></div>
+<p><strong>Hazard</strong> là nguồn/điều kiện có khả năng gây hại; <strong>risk</strong> là bất định về xác suất và tác động của tác hại tới mục tiêu.</p>
+<figure><div class="track"><div class="step"><strong>Identify hazards</strong><small>Nhận diện nguồn nguy hại</small></div><div class="step"><strong>Assess</strong><small>Xác suất và tác động</small></div><div class="step"><strong>Control</strong><small>Loại bỏ/giảm nguy cơ, đào tạo</small></div><div class="step"><strong>Investigate &amp; review</strong><small>Học từ sự cố &amp; near miss</small></div></div><figcaption>Tổng hợp nguyên tắc phòng ngừa và điều tra.</figcaption></figure>
+<p>Ghi chú bổ trợ DOCX: kiểm tra môi trường, duy trì sổ hazard, ưu tiên control, xác định nhu cầu đào tạo an toàn → mục tiêu → triển khai → đánh giá. Khi có thương tích, thu thập thông tin từ nhân viên và người chứng kiến, kiểm tra điều kiện làm việc, ghi nhận bằng biểu mẫu thống nhất, xác định nguyên nhân và cách ngăn tái diễn. Đáp ứng yêu cầu báo cáo tại nơi làm việc.</p>
+<p class="source">Tham chiếu: PDF tr. 186–187, Exhibit 4-26; DOCX mục Workplace Injury</p>
+
+</section>
+<section class="slide" id="p33" aria-labelledby="title33">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title33" tabindex="-1">Communicable diseases &amp; drug-free workplace</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Communicable disease risk</th><th scope="col">Substance abuse risk</th></tr></thead><tbody><tr><td>Xác minh cảnh báo, hiểu bệnh và nguồn hỗ trợ</td><td>Tập trung trên bằng chứng về hành vi, hiệu suất và an toàn; dấu hiệu không phải kết luận sử dụng chất</td></tr><tr><td>Xác định phạm vi phơi nhiễm và employer risk</td><td>Đào tạo quản lý nhận biết/ứng phó phù hợp</td></tr><tr><td>Xử lý vấn đề HR/compliance, phối hợp chuyên gia và truyền thông</td><td>Chính sách performance, kỷ luật, hỗ trợ phục hồi và EAP</td></tr><tr><td>Bảo vệ quyền riêng tư, hỗ trợ nhân viên và gia đình</td><td>Trước drug testing, rà soát yêu cầu pháp lý, bảo mật, công bằng và quy trình áp dụng</td></tr></tbody></table></div>
+<aside class="note">Bài này học nguyên tắc SHRM; không đưa quy định OSHA, ADA, FMLA hay drug testing theo từng bang từ DOCX vào nội dung ôn chính. Các luật tùy thẩm quyền áp dụng.</aside>
+<p class="source">Tham chiếu: PDF tr. 186–190; DOCX mục Drug-Free Workplace</p>
+
+</section>
+<section class="slide" id="p34" aria-labelledby="title34">
+<p class="section-label">Quản trị rủi ro / Managing Risk</p>
+<h1 id="title34" tabindex="-1">Man-made disasters — hành vi tổ chức</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Term</th><th scope="col">Cách nhận diện</th><th scope="col">HR response</th></tr></thead><tbody><tr><td>Groupthink</td><td>Chấp nhận ý kiến được cho là đồng thuận dù thành viên có thể không đồng ý</td><td>Thu thập dữ kiện trước ý kiến, khuyến khích phản biện</td></tr><tr><td>Normalization of deviance</td><td>Sai lệch lặp lại tới mức được coi là bình thường</td><td>Phản hồi cảnh báo, duy trì chuẩn mực và xử lý sai lệch</td></tr><tr><td>Risk incubation</td><td>Rủi ro đã được nhận diện nhưng không xử lý, tiếp tục tích tụ</td><td>Ưu tiên, học từ near miss và làm rõ trách nhiệm</td></tr></tbody></table></div>
+<p>Ví dụ sách: normalization of deviance được minh họa bằng việc cảnh báo về lỗi đã được xem nhẹ trước thảm họa tàu con thoi Challenger. Sách cũng nhấn mạnh poor leadership có thể tạo các hành vi này; HR cần theo dõi turnover và phản ánh về bullying, favoritism.</p>
+<p class="source">Tham chiếu: PDF tr. 190–193</p>
+
+</section>
+<section class="slide" id="p35" aria-labelledby="title35">
+<p class="section-label">Đánh giá hiệu quả / Evaluating Risk Management Effectiveness</p>
+<h1 id="title35" tabindex="-1">Evaluating risk management effectiveness</h1>
+<p>Giai đoạn cuối phải đánh giá <strong>control riêng lẻ và toàn bộ framework</strong>, không chỉ kết quả sau sự cố.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mục tiêu</th><th scope="col">Cách xác định</th></tr></thead><tbody><tr><td>Transparency &amp; accountability</td><td>Đo, báo cáo kết quả và trách nhiệm</td></tr><tr><td>Compliance</td><td>Quy trình có đúng yêu cầu và được thực hiện không?</td></tr><tr><td>Effectiveness</td><td>Control có đạt mục tiêu bảo vệ/tạo giá trị không?</td></tr><tr><td>Framework</td><td>Governance, culture, policy, process có hỗ trợ quản trị risk không?</td></tr><tr><td>Continuous improvement</td><td>Phát hiện cơ hội cải thiện từ audit, debrief và incident</td></tr></tbody></table></div>
+<p>Đánh giá sau sự cố lớn và định kỳ; so với mục tiêu, báo cáo lãnh đạo để điều chỉnh đầu tư, cập nhật rủi ro và kế hoạch.</p>
+<p class="source">Tham chiếu: PDF tr. 195–198</p>
+
+</section>
+<section class="slide" id="p36" aria-labelledby="title36">
+<p class="section-label">Đánh giá hiệu quả / Evaluating Risk Management Effectiveness</p>
+<h1 id="title36" tabindex="-1">After-action debrief vs. Incident investigation</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">After-action debrief</th><th scope="col">Incident investigation</th></tr></thead><tbody><tr><td>Đánh giá hiệu quả phản ứng, kế hoạch và sự phối hợp sau một sự kiện hoặc diễn tập</td><td>Phạm vi thường hẹp hơn: xác định sự việc, điều kiện, nguyên nhân (thương tích, vi phạm, xung đột...)</td></tr><tr><td>Thảo luận tập thể, áp dụng học hỏi để cải tiến plan</td><td>Phỏng vấn, quan sát, tài liệu và bằng chứng; khách quan, bảo mật</td></tr></tbody></table></div>
+<figure><div class="track"><div class="step"><strong>What happened?</strong><small>Sự kiện, nguyên nhân, hệ quả</small></div><div class="step"><strong>What did we do?</strong><small>Đã theo kế hoạch chưa?</small></div><div class="step"><strong>What worked?</strong><small>So mục tiêu, liên lạc, điều bất ngờ</small></div><div class="step"><strong>What to improve?</strong><small>Điều chỉnh và theo dõi</small></div></div><figcaption>Tóm lược các câu hỏi debrief trong sách tr. 200.</figcaption></figure>
+<p>Cả false alarm và near miss đều có thể mang lại bài học. Kết luận cần dựa trên evidence, đưa ra đề xuất có sức thuyết phục, owner và theo dõi.</p>
+<p class="source">Tham chiếu: PDF tr. 198–201; DOCX mục After-Action Analysis</p>
+
+</section>
+<section class="slide" id="p37" aria-labelledby="title37">
+<p class="section-label">Đánh giá hiệu quả / Evaluating Risk Management Effectiveness</p>
+<h1 id="title37" tabindex="-1">Whistleblowing và Compliance audit</h1>
+<p>Whistleblowing là báo cáo hành vi vi phạm chính sách/quy trình. Dùng để nhận diện risk chưa được quản lý, noncompliance hoặc thông tin sai lệch. HR xây dựng kênh tiếp cận decision makers, phổ biến quy trình, bảo vệ người báo cáo khỏi retaliation.</p>
+<p><strong>Audit:</strong> người đánh giá khách quan và có chuyên môn kiểm tra policy/control có đầy đủ, được thực hiện đúng, và đạt kết quả kỳ vọng không.</p>
+<ol class="flow"><li>Scope &amp; standards</li><li>Evidence</li><li>Gaps &amp; root cause</li><li>Report &amp; action plan</li><li>Follow-up</li></ol>
+<p>Ghi chú bổ trợ DOCX: audit plan gồm phạm vi, tiêu chuẩn, previous findings, thay đổi tổ chức, nhóm thực hiện, phỏng vấn và timeline. Ví dụ sách: audit tuyển dụng kiểm tra screening data, guide phỏng vấn và tài liệu tuyển dụng để đánh giá công bằng/tuân thủ.</p>
+<p class="source">Tham chiếu: PDF tr. 201–203; DOCX mục Audit or Investigation Plan</p>
+
+</section>
+<section class="slide" id="p38" aria-labelledby="title38">
+<p class="section-label">Đánh giá hiệu quả / Evaluating Risk Management Effectiveness</p>
+<h1 id="title38" tabindex="-1">Preventive vs. Corrective action</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Preventive action</th><th scope="col">Corrective action</th></tr></thead><tbody><tr><td>Phòng tránh risk được dự báo, trước khi nonconformity xảy ra</td><td>Giải quyết vấn đề hiện có, kèm biện pháp không để tái diễn</td></tr><tr><td>Ví dụ sách: đào tạo công nghệ/quy trình mới để tránh skills gap</td><td>Ví dụ sách: xử lý quy trình viết sai hoặc vấn đề vi phạm; tìm cách ngăn tái diễn</td></tr></tbody></table></div>
+<p>Ghi chú bổ trợ DOCX: khi ghi corrective action có thể dùng 5W — Who (owner), What (nonconformity), Where (nơi phát sinh), When (deadline), Why (lý do cần sửa); bổ sung xác nhận hiệu quả khi theo dõi.</p>
+<aside class="note">Không dừng tại phát hiện và sửa biểu hiện. Cần cam kết lãnh đạo, đủ nguồn lực và kiểm tra kết quả.</aside>
+<p class="source">Tham chiếu: PDF tr. 202–203; DOCX mục Corrective Actions</p>
+
+</section>
+<section class="slide" id="p39" aria-labelledby="title39">
+<p class="section-label">Đánh giá hiệu quả / Evaluating Risk Management Effectiveness</p>
+<h1 id="title39" tabindex="-1">Quality Assurance &amp; Continuous Improvement</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Khái niệm</th><th scope="col">Trọng tâm</th></tr></thead><tbody><tr><td>Quality assurance (QA)</td><td>Bảo đảm công việc theo chuẩn và quy trình được thực hiện đúng, đủ; chủ động, preventive, predictive, preemptive</td></tr><tr><td>Continuous improvement</td><td>Cải thiện và duy trì chất lượng hệ thống quản trị risk khi mục tiêu, công nghệ, cấu trúc, văn hóa thay đổi</td></tr><tr><td>Industry-specific standards</td><td>Hiểu chuẩn phù hợp ngành và đơn vị quản lý; cập nhật best practices, không sao chép chuẩn ngành khác thiếu căn cứ</td></tr></tbody></table></div>
+<p>Ví dụ kiểm tra định kỳ theo sách: talent acquisition (fair screening), onboarding (đào tạo đầy đủ), L&amp;D (chuẩn bị vai trò mới), safety (đào tạo, trang bị, drill), conduct/performance (policy, supervision, records), exiting employees (thu hồi tài sản và quyền truy cập).</p>
+<p class="source">Tham chiếu: PDF tr. 204–208; DOCX mục Quality Assurance</p>
+
+</section>
+<section class="slide" id="p40" aria-labelledby="title40">
+<p class="section-label">Ôn tập / Review</p>
+<h1 id="title40" tabindex="-1">Tổng kết — Risk management đi thi SHRM</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Khi đề nhắc đến...</th><th scope="col">Nghĩ đến...</th></tr></thead><tbody><tr><td>Willingness / acceptable range / resources</td><td>Appetite / Tolerance / Capacity</td></tr><tr><td>Probability × Impact</td><td>Risk equation / Risk Matrix</td></tr><tr><td>Probability × Speed × mitigation × impact</td><td>Risk Scorecard (Exhibit 4-21)</td></tr><tr><td>Likelihood × speed of change</td><td>PAPA</td></tr><tr><td>Early warning / ownership &amp; reporting</td><td>KRI / Risk Register</td></tr><tr><td>Threat / opportunity response</td><td>Avoid–Transfer–Mitigate–Accept / Optimize–Share–Enhance–Ignore</td></tr><tr><td>New risk due to control / uncertainty remaining</td><td>Secondary risk / residual risk</td></tr><tr><td>Crisis readiness, recovery</td><td>Contingency, readiness drills, BCP/DRP</td></tr><tr><td>Verify effectiveness / learn after incident</td><td>Audit, debrief, corrective/preventive action, QA</td></tr></tbody></table></div>
+<aside class="note">Mindset: Business first (gắn risk với strategy); stakeholder &amp; duty of care; evidence-based (đánh giá bằng dữ liệu); ethics &amp; compliance; continuous improvement.</aside>
+<p class="source">Tham chiếu: PDF tr. 89–208; bảng hệ thống hóa</p>
+<div class="last"><a class="home" href="https://kiotvietlnd.github.io/SHRM/homepage/">Về trang chủ SHRM</a></div>
+</section>
+</main>
+<nav class="controls" aria-label="Điều hướng trang">
+<button id="previous" type="button">Trang trước</button>
+<div class="counter"><span id="page" aria-live="polite"></span><progress aria-label="Vị trí trong bài" id="progress"></progress></div>
+<button id="next" type="button">Trang sau</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const contents=document.querySelector('#contents');
+const previous=document.querySelector('#previous');
+const next=document.querySelector('#next');
+const page=document.querySelector('#page');
+const progress=document.querySelector('#progress');
+let current=1;
+progress.max=slides.length;
+function show(focus=false){
+  const match=location.hash.match(/^#p(\d+)$/);
+  current=Math.max(1,Math.min(slides.length,match?Number(match[1]):1));
+  slides.forEach((slide,i)=>slide.hidden=i!==current-1);
+  contents.value=String(current);
+  previous.disabled=current===1;
+  next.disabled=current===slides.length;
+  page.textContent=current+' / '+slides.length;
+  progress.value=current;
+  if(focus){window.scrollTo(0,0);slides[current-1].querySelector('h1').focus({preventScroll:true});}
+}
+function go(n){if(n>=1&&n<=slides.length)location.hash='p'+n;}
+previous.addEventListener('click',()=>go(current-1));
+next.addEventListener('click',()=>go(current+1));
+contents.addEventListener('change',()=>go(Number(contents.value)));
+window.addEventListener('hashchange',()=>show(true));
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('select,input,textarea,.table-wrap,[contenteditable]'))return;
+  if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}
+  if(e.key==='ArrowRight'){e.preventDefault();go(current+1);}
+});
+show();
+</script>
+</body>
+</html>
