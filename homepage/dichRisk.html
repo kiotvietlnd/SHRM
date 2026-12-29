@@ -2793,3 +2793,6 @@ let pending=false;
 function highlight(){const top=document.getElementById('top').offsetHeight+30;let index=0;targets.forEach((s,i)=>{if(s.getBoundingClientRect().top<=top)index=i});links.forEach((a,i)=>{a.classList.toggle('on',i===index);if(i===index)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});pending=false}
 window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(highlight)}},{passive:true});highlight();update();sync();
 </script></body></html>
+
+
+
