@@ -79,17 +79,23 @@ pre { overflow-x:auto;font-size:.82rem; }
 figure { margin-inline:0; }
 thead th:first-child, tbody th { min-width:135px; }
 .original pre { white-space:pre; overflow-x:auto; }
+
+#quiz .q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}#quiz .qt{font-weight:600}#quiz .qn{color:var(--muted)}
+#quiz .opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer}#quiz .opt.ok{background:#E6F4EA;border-color:#1D7A45;color:#14502E}#quiz .opt.no{background:var(--red-bg);border-color:var(--red)}
+#quiz .exp{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--surface2);font-size:15px}#quiz .q.done .exp{display:block}
+#quiz .score{position:sticky;bottom:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-align:center;font-weight:600}#quiz .btn{font-family:var(--fh);background:var(--red);color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:700}
+#quiz .btn{font-family:inherit;font-size:14px} #quiz .opt:focus-visible,#quiz .btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 </style>
 </head>
 <body>
 <header id="top"><div class="wrap">
 <a class="brand" href="#start">SHRM-CP · ER</a>
-<nav class="nav" aria-label="Mục chính"><ul><li><a href="#overview">Tổng quan</a></li><li><a href="#employment">Quan hệ việc làm</a></li><li><a href="#labor">Quan hệ lao động</a></li><li><a href="#actions">Hành động tập thể và ULP</a></li><li><a href="#disputes">Tranh chấp và kỷ luật</a></li></ul></nav>
+<nav class="nav" aria-label="Mục chính"><ul><li><a href="#overview">Tổng quan</a></li><li><a href="#employment">Quan hệ việc làm</a></li><li><a href="#labor">Quan hệ lao động</a></li><li><a href="#actions">Hành động tập thể và ULP</a></li><li><a href="#disputes">Tranh chấp và kỷ luật</a></li><li><a href="#quiz">Quiz</a></li></ul></nav>
 </div><div id="bar" aria-hidden="true"></div></header>
 <main class="wrap" id="start">
 <header class="hero"><p class="crumb">SHRM 2025 · ORGANIZATION · PDF 215–286</p>
 <h1 lang="en">Employee &amp; Labor Relations<span class="vi" lang="vi">Quan hệ nhân viên và quan hệ lao động</span></h1></header>
-<details class="toc"><summary>Mục lục</summary><a href="#overview">Overview · Tổng quan <small>PDF 215–216</small></a><a href="#employment">The Employment Relationship · Quan hệ việc làm <small>PDF 217–234</small></a><a href="#labor">Labor Relations · Quan hệ lao động <small>PDF 235–244</small></a><a href="#actions">Organized Labor Actions and Unfair Labor Practices · Hành động tập thể và ULP <small>PDF 245–255</small></a><a href="#disputes">Dispute Resolution and Employee Discipline · Tranh chấp và kỷ luật <small>PDF 256–286</small></a></details>
+<details class="toc"><summary>Mục lục</summary><a href="#overview">Overview · Tổng quan <small>PDF 215–216</small></a><a href="#employment">The Employment Relationship · Quan hệ việc làm <small>PDF 217–234</small></a><a href="#labor">Labor Relations · Quan hệ lao động <small>PDF 235–244</small></a><a href="#actions">Organized Labor Actions and Unfair Labor Practices · Hành động tập thể và ULP <small>PDF 245–255</small></a><a href="#disputes">Dispute Resolution and Employee Discipline · Tranh chấp và kỷ luật <small>PDF 256–286</small></a><a href="#quiz">Quiz · 21 câu ôn tập</a></details>
 <section id="overview"><span class="sbig">PDF 215–216</span><h2>Tổng quan<span class="vi" lang="en">Overview</span></h2>
 <article class="page" id="pdf-215">
 <a class="page-number" href="#pdf-215">PDF 215</a>
@@ -1414,6 +1420,7 @@ meetings; take copious notes.       Don’t establish a pattern of
 </details>
 </article>
 </section>
+<section id="quiz"><span class="sbig">QUIZ</span><br><h2>21-question quiz<span class="vi">21 câu quiz</span></h2><p>Questions are my own, written in the SHRM style from the content above. Click an answer to see the explanation.<span class="vi">Câu hỏi do mình soạn theo kiểu SHRM dựa trên nội dung trên. Bấm vào đáp án để xem giải thích.</span></p><div id="qs"></div><div class="score" id="score">Score: 0 / 21 · <button class="btn" id="reset" type="button">Reset</button></div></section>
 <a href="#start" style="color:var(--red)">Về đầu trang</a>
 </main>
 <script>
@@ -1431,5 +1438,42 @@ function update() {
 addEventListener('scroll', update, { passive:true });
 addEventListener('resize', update);
 update();
+</script>
+<script>
+(() => {
+const Q=[
+["Under ILO procedures, a labor standard becomes a convention when it is adopted by:",["A simple majority of the governing body","At least two-thirds of member nations","Every member nation unanimously","The UN Security Council"],1,"Chuẩn ILO được thông qua thành convention khi có ít nhất 2/3 nước thành viên. Sau đó các nước phải đưa ra cơ quan lập pháp để phê chuẩn hoặc ban hành luật."],
+["Workers at a unionized plant stop work, but the union did not approve it. This is a:",["Sympathy strike","Wildcat strike","Sit-down strike","Work-to-rule"],1,"Wildcat strike là ngừng việc tại nơi có hợp đồng công đoàn nhưng không được công đoàn cho phép."],
+["A union pressures a supplier to stop delivering to the employer it is in dispute with. This is:",["Picketing","An overtime ban","Secondary action or boycott","A lockout"],2,"Secondary action hoặc boycott: gây sức ép lên một chủ khác (ví dụ nhà cung cấp) để tác động lên chủ mục tiêu."],
+["What distinguishes picketing from a strike?",["Picketing is always legal","Picketing involves no work stoppage","Picketing is done by employers","Picketing needs a contract"],1,"Picketing là đứng tại nơi làm việc để phản đối mà không ngừng việc. Tài liệu còn nói người biểu tình có thể cản trở thương mại bất hợp pháp, nên không phải lúc nào cũng hợp pháp."],
+["An employer shuts down operations so employees cannot work. This employer action is a:",["Work-to-rule","Lockout","Sympathy strike","Secondary boycott"],1,"Lockout là hình thức hành động chính của chủ sử dụng."],
+["Which statement about unfair labor practices (ULPs) is correct?",["Only unions can commit them","They require a recognized union to exist","Employers and unions can commit them, even where no union exists","They are only heard in civil court"],2,"ULP có thể do chủ hoặc công đoàn thực hiện và có thể xảy ra khi chưa có công đoàn, ví dụ chủ cản trở người lao động nói về việc tổ chức."],
+["Which is NOT one of the seven tests of due process in discipline?",["Employee may question the evidence","Employee may appeal the decision","Decision is based on factual evidence","Employee must first agree in writing to the penalty"],3,"Không có yêu cầu nhân viên phải đồng ý trước bằng văn bản về mức phạt. Nhân viên chỉ cần được báo trước, được bảo vệ mình và được kháng nghị."],
+["In a typical constructive discipline sequence, which step is optional?",["Verbal counseling","First formal warning","Second warning","Final written warning"],2,"Second warning là tùy chọn; một số hệ thống không có bước này."],
+["Which Skinner technique does the source say is NOT recommended for problem behavior at work?",["Positive punishment","Negative punishment","Extinction (ignoring the behavior)","Performance improvement plan"],2,"Extinction (lờ đi, không thưởng) không được khuyến nghị vì tạo rủi ro đạo đức và pháp lý đáng kể."],
+["A supervisor catches an employee in what looks like a dischargeable offense. The best first action is to:",["Terminate on the spot to set an example","Investigate thoroughly; possibly suspend pending investigation","Wait until the next review cycle","Issue a verbal counseling only"],1,"Không sa thải ngay tại chỗ. Cần điều tra kỹ và khách quan, có thể đình chỉ chờ điều tra."],
+["When giving a first formal warning, a manager should:",["Deliver it in front of the team for impact","Deliver it in private and be specific about the issue and the fix","Avoid specifics to prevent a dispute","Skip it if the employee is a high performer"],1,"Khiển trách công khai gây xấu hổ và làm quản lý mất lòng tin; nên nói riêng và cụ thể."],
+["A final written warning should include:",["No deadline, to keep options open","A deadline for improvement, a statement that continuation leads to termination, and the employee’s signed acknowledgment","Only an oral reminder","A request that the employee agree with the content"],1,"Cảnh cáo cuối cần có thời hạn cải thiện, nêu rõ hậu quả là chấm dứt hợp đồng và chữ ký xác nhận đã đọc, hiểu, dù không đồng ý."],
+["A union has 30% density in an industry. Why is this figure alone an unreliable measure of its influence?",["Density has no link to unions","Non-members may still be covered by a collective bargaining agreement","Density counts only managers","Density is set by governments"],1,"Người không là thành viên vẫn có thể thuộc diện thỏa ước tập thể, nên số thành viên không phản ánh trực tiếp quyền lực."],
+["Tripartism refers to cooperation among:",["HR, legal and finance","Government, employers and unions","Employers, suppliers and customers","Three unions in one industry"],1,"Tripartism là sự hợp tác của chính phủ, chủ sử dụng và công đoàn, phổ biến ở nhiều nước."],
+["In mediation, the neutral person:",["Imposes a binding decision","Facilitates a voluntary settlement; no settlement can be imposed","Must be an employee of the company","Decides only about discharges"],1,"Mediator là người hỗ trợ đạt thỏa thuận tự nguyện, không phải thẩm phán. Arbitrator mới là người ra quyết định cuối cùng."],
+["An ombudsperson is usually:",["Empowered to settle grievances","A neutral who investigates confidentially but usually cannot settle grievances","Chosen by the employee from a list","A panel of peers"],1,"Ombudsperson điều tra bảo mật, có thể hòa giải, đưa ý kiến cho quản lý nhưng thường không có quyền giải quyết. Chosen officer mới là người do nhân viên chọn."],
+["In the general grievance process, the first step is filing with:",["An outside arbitrator","The immediate supervisor","The union president","A government agency"],1,"Bước đầu là nộp khiếu nại cho quản lý trực tiếp, thường làm cùng đại diện công đoàn; cuối cùng mới đến trọng tài."],
+["Which is a “don’t” when handling a union grievance?",["Document every meeting","Treat the union representative as an equal","Settle on the basis of what seems “fair” instead of the labor agreement","Meet contractual time limits"],2,"Chỉ dùng thỏa ước làm chuẩn, không giải quyết theo cảm nhận “công bằng”, và không thương lượng vấn đề hợp đồng không đề cập."],
+["An employee who filed a harassment complaint is moved to a less desirable shift soon after. What should HR do?",["Nothing, shift changes are routine","Scrutinize the change for a legitimate non-retaliatory reason and investigate if needed","Ask the employee to withdraw the complaint","Wait for a lawsuit"],1,"Cần theo dõi cách đối xử với người khiếu nại, xem xét kỹ mọi hành động bất lợi và điều tra, sửa sai kịp thời, kể cả khi chưa nghiêm trọng đến mức vi phạm luật."],
+["In a workplace with a collective bargaining agreement, the employee handbook:",["Overrides the agreement","Is superseded by the agreement, but may clarify expectations","Must be removed","Applies only to managers"],1,"Hợp đồng công đoàn thay thế sổ tay nhưng sổ tay vẫn thường được dùng để làm rõ kỳ vọng."],
+["In the investigation process (Exhibit 3-34), which step comes immediately after ensuring confidentiality?",["Conduct interviews","Select the investigator","Provide interim protection against harassment or retaliation","Write the summary"],2,"Thứ tự: bảo mật, bảo vệ tạm thời, chọn điều tra viên, lập kế hoạch, soạn câu hỏi, phỏng vấn, quyết định, kết thúc, báo cáo."]
+];
+let done=0,ok=0;const box=document.getElementById('qs'),sc=document.getElementById('score');
+function upd(){sc.firstChild.textContent='Score: '+ok+' / '+Q.length+' · '}
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+d.innerHTML='<div class="qt"><span class="qn">'+(i+1)+'.</span> '+q[0]+'</div>';
+q[1].forEach((o,j)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;
+b.onclick=()=>{if(d.classList.contains('done'))return;d.classList.add('done');done++;
+if(j===q[2]){b.classList.add('ok');ok++}else{b.classList.add('no');d.querySelectorAll('.opt')[q[2]].classList.add('ok')}upd()};d.appendChild(b)});
+const e=document.createElement('div');e.className='exp';e.textContent=q[3];d.appendChild(e);box.appendChild(d)});
+document.getElementById('reset').onclick=()=>{ok=0;done=0;document.querySelectorAll('.q').forEach(d=>{d.classList.remove('done');d.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','no'))});upd()};
+sc.firstChild.textContent='Score: 0 / 21 · ';
+})();
 </script>
 </body></html>
