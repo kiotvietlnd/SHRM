@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corporate Social Responsibility · SHRM Workplace</title>
+<style>
+:root{color-scheme:light;--ink:#1c3134;--muted:#51676b;--accent:#156459;--surface:#fff;--line:#d4e2dd;--soft:#e8f3ed;--bg:#f3f6f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+button,select{font:inherit}
+:focus-visible{outline:3px solid #287fa7;outline-offset:3px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.top,main,.controls{max-width:1120px;margin:auto}
+.top{min-height:64px;padding:10px 22px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.top strong{display:block;line-height:1.35}
+small{display:block;color:var(--muted);font-size:.82em}
+.top select{width:min(100%,420px);min-height:44px;border:1px solid #a2bab3;background:white;border-radius:8px;color:var(--ink);padding:7px 9px}
+main{padding:20px 22px 5px}
+.slide{background:var(--surface);padding:clamp(20px,3.5vw,40px);border:1px solid var(--line);border-radius:15px;margin-bottom:15px}
+[hidden]{display:none!important}
+.section-label{color:var(--accent);font-weight:750;font-size:.82rem;margin:0}
+h1{font-size:clamp(1.7rem,3.5vw,2.5rem);line-height:1.15;letter-spacing:-.025em;margin:.32em 0 .6em}
+p{margin:.65em 0}
+ul{margin:12px 0;padding-left:24px}
+li{margin:7px 0}
+blockquote{margin:14px 0;padding:9px 15px;border-left:3px solid #87aaa0;background:#f4f9f6;color:var(--muted);font-size:.92rem}
+.table-wrap{overflow:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.96rem}
+th,td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+th{background:var(--soft);color:#124e45}
+td:first-child{font-weight:650}
+td small{margin-top:3px;font-weight:400}
+tbody tr:nth-child(even){background:#f7faf8}
+.note{padding:11px 14px;margin:14px 0;background:#fff5df;border-left:4px solid #b58a38}
+.source{font-size:.82rem;color:var(--muted);margin:22px 0 0}
+.flow{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:7px;margin:15px 0}
+.flow li{background:var(--soft);border:1px solid #b3d1c4;border-radius:8px;padding:8px 12px;margin:0;font-weight:650;font-size:.94rem}
+.flow li:not(:last-child)::after{content:" →";color:var(--accent);padding-left:5px}
+figure{background:#f7faf8;margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:12px}
+/* Diagrams for the relevant models */
+.model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.model{border:1px solid var(--line);border-radius:9px;padding:10px;text-align:center;background:#fff}
+.model strong{display:block;color:var(--accent)}
+.model svg{display:block;width:100%;max-width:235px;height:auto;margin:3px auto 0}
+.model svg text{font:650 11px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:middle}
+.model svg line,.model svg path{stroke:#6a9185;stroke-width:2;fill:none;stroke-linecap:round}
+.model svg rect,.model svg circle{fill:#e1f0e7;stroke:#8dad9f;stroke-width:1.2}
+.model svg .hq{fill:#afdbc5;stroke:#4b8b73}
+.matrix{display:grid;grid-template-columns:minmax(50px,85px) repeat(2,minmax(0,1fr));gap:6px;text-align:center;align-items:stretch}
+.matrix .axis{display:flex;align-items:center;justify-content:center;font-weight:750;color:var(--muted);font-size:.84rem}
+.matrix .cell{padding:12px 9px;border-radius:7px;border:1px solid #b8cfc5;background:#edf5ef}
+.matrix .cell small{margin-top:5px;line-height:1.4}.matrix .cell strong{display:block;font-size:1.03rem;color:var(--accent)}
+.matrix .global{background:#dcebe8}.matrix .trans{background:#c4e6d7}.matrix .inter{background:#f2f5f3}.matrix .multi{background:#e7edf3}
+.track{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:9px;align-items:stretch}
+.track .step{border-radius:8px;border:1px solid #adc8bc;background:#e8f3ed;padding:12px 10px;text-align:center;position:relative}
+.track .step strong{display:block;color:var(--accent);font-size:.98rem}
+.track .step small{margin-top:4px}
+.track.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.track.five .step:first-child{background:#bee3d3;border-color:#7cb397}
+.spectrum{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.spectrum div{border:1px solid var(--line);border-radius:8px;background:white;padding:12px}
+.spectrum span{font-size:1.6rem;color:var(--accent)}
+.culture-chart{width:100%;height:auto;display:block;max-width:820px;margin:auto}
+.culture-chart text{font:600 13px system-ui,sans-serif;fill:var(--ink)}
+.culture-chart .minor{font:12px system-ui,sans-serif;fill:var(--muted)}
+.controls{position:sticky;bottom:0;background:var(--bg);padding:10px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.counter{text-align:center;color:var(--muted);font-size:.89rem}
+progress{display:block;width:min(100%,200px);height:7px;margin:4px auto;accent-color:var(--accent)}
+button,.home{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #a2bab3;background:white;border-radius:8px;color:var(--accent);text-decoration:none;font-weight:700}
+button:enabled{cursor:pointer}
+button:enabled:hover,.home:hover{background:var(--soft)}
+button:disabled{opacity:.45}
+.home{background:var(--accent);color:white;border-color:var(--accent)}
+.home:hover{background:#104d44}
+.last{margin-top:20px}
+.part-link{font-weight:750}
+
+/* CSR models: accessible text and restrained color; fit narrow screens. */
+.matrix .high{background:#f7dbd5;border-color:#d8a398}.matrix .medium{background:#f9eed3;border-color:#d5bb79}.matrix .low{background:#e0f2e9;border-color:#9dc6b0}
+.matrix .high strong{color:#963e31}.matrix .medium strong{color:#875b19}.matrix .low strong{color:#155943}
+.matrix .cell{text-align:left;padding:13px;line-height:1.4}.matrix .cell strong{text-align:center;margin-bottom:6px}
+.cycle-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:auto;text-align:center}
+.cycle-grid .step{border-radius:9px;border:1px solid #9bbfb0;padding:13px;background:#e8f3ed;color:var(--accent);font-weight:700}
+.cycle-grid .core{grid-column:1/-1;background:#156459;color:white;padding:10px;border-radius:8px;font-weight:700}
+.cycle-grid .step small{font-weight:400}
+.formula{display:flex;gap:8px;align-items:stretch;justify-content:center;flex-wrap:wrap}
+.formula>*{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:white;text-align:center;font-weight:700}
+.formula .symbol{border:none;background:transparent;padding-inline:0;align-self:center;color:var(--accent)}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.branch>div{background:white;border:1px solid var(--line);border-radius:8px;padding:12px}
+.branch strong{color:var(--accent)}
+.branch .crisis{border-color:#d7aa9e;background:#fff0eb}
+.branch .crisis strong{color:#963e31}
+@media(max-width:680px){
+  body{font-size:16px}.top,main,.controls{padding-inline:12px}.top select{width:100%}.slide{padding:18px;border-radius:11px}
+  table{font-size:.93rem}th,td{padding:8px;overflow-wrap:anywhere}
+  figure{padding:10px}.model-grid{gap:5px}.model{padding:7px 3px}.matrix .cell{padding:8px 4px;font-size:.86rem}.matrix .cell strong{font-size:.9rem}.track.five{grid-template-columns:1fr}.culture-chart text{font-size:15px}
+  .controls{gap:6px}button{font-size:.86rem;padding-inline:10px}
+}
+@media print{header,.controls,.last{display:none!important}.slide[hidden]{display:block!important}.slide{break-after:page;border:none;margin:0;padding:8px}body{background:white}}
+
+.csr-bars{display:grid;gap:10px;max-width:700px;margin:auto}
+.csr-bar{display:grid;grid-template-columns:minmax(110px,160px) 1fr 52px;align-items:center;gap:10px}
+.csr-bar .bar-track{height:28px;background:#e6eae6;border-radius:5px;overflow:hidden}
+.csr-bar .bar-fill{height:100%;background:#5b9f87;border-radius:5px}
+.csr-bar:nth-child(2) .bar-fill{background:#36876f}.csr-bar:nth-child(3) .bar-fill{background:#155e50}
+.csr-bar b{text-align:right;font-variant-numeric:tabular-nums}
+.csr-venn{display:block;width:100%;max-width:590px;height:auto;margin:0 auto}
+.csr-venn text{font-family:system-ui,sans-serif;fill:#153933;text-anchor:middle}
+.csr-venn .major{font-size:17px;font-weight:750}
+.csr-venn .minor{font-size:13px;font-weight:550}
+.csr-venn .center{font-size:13px;font-weight:800;fill:#153933;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.stakeholders{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.stakeholders div{background:#e6f2eb;border:1px solid #a3c4b5;border-radius:8px;padding:8px;max-width:100%}
+.stakeholders div:nth-child(1){background:#b9ddcb}.stakeholders div:nth-child(5){background:#f7faf8}
+.stakeholders strong{display:block;color:#155e50}
+.csr-cycle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:840px;margin:auto}
+.csr-cycle .cycle-item{padding:13px;background:#e6f2eb;border:1px solid #a3c4b5;border-radius:8px;min-height:100px;display:flex;flex-direction:column;justify-content:center}
+.csr-cycle .cycle-item strong{color:#155e50}
+.csr-cycle .cycle-item small{margin-top:5px}
+.csr-cycle .cycle-return{grid-column:1/-1;text-align:center;background:#155e50;color:#fff;border-radius:8px;padding:10px;font-weight:650}
+@media(max-width:600px){.csr-cycle{grid-template-columns:1fr}.csr-cycle .cycle-item{min-height:0}.csr-bar{grid-template-columns:100px 1fr 36px;gap:6px;font-size:.82rem}.csr-venn{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div><strong>Corporate Social Responsibility</strong><small>SHRM 2025 · Workplace</small></div>
+<select id="contents" aria-label="Mục lục bài học">
+<optgroup label="Corporate Social Responsibility">
+<option value="1">01 · Corporate Social Responsibility (CSR)</option>
+</optgroup>
+<optgroup label="Corporate Social Responsibility Today">
+<option value="2">02 · CSR Today — từ thiện không phải toàn bộ CSR</option>
+<option value="3">03 · Exhibit 4-27 — PESTLE Forces Shaping CSR Efforts</option>
+<option value="4">04 · CSR Maturity Curve — 3 mức trưởng thành</option>
+<option value="5">05 · Exhibit 4-28 — Corporate Positions on Sustainability Maturity Curve</option>
+<option value="6">06 · CSR và vai trò chiến lược của HR</option>
+<option value="7">07 · CSR tác động tới 7 chức năng HR</option>
+<option value="8">08 · Organizational Philosophies and Policies</option>
+<option value="9">09 · Competency Connection — tình huống đạo đức toàn cầu</option>
+</optgroup>
+<optgroup label="Corporate Social Responsibility, Ethics, and Compliance">
+<option value="10">10 · Ethics, Compliance &amp; Governance — phân biệt</option>
+<option value="11">11 · Ethical universalism vs. Cultural relativism</option>
+<option value="12">12 · Exhibit 4-29 — Ethics in the Supply Chain</option>
+<option value="13">13 · Sustainable Supply Chain — 3 cách tiếp cận</option>
+</optgroup>
+<optgroup label="Sustainability">
+<option value="14">14 · Sustainability — Exhibit 4-30: Three Spheres</option>
+<option value="15">15 · Sustainability Sweet Spot — làm tốt bằng việc tạo điều tốt</option>
+<option value="16">16 · Exhibit 4-31 — Sustainability Stakeholders</option>
+<option value="17">17 · Exhibit 4-32 — Triple Bottom Line (TBL)</option>
+<option value="18">18 · Báo cáo CSR vs. Social Audit</option>
+<option value="19">19 · Exhibit 4-33 — Social Audit Areas of Examination</option>
+<option value="20">20 · HR Activities that Support Sustainability</option>
+<option value="21">21 · Creating Shared Value (CSV) — 3 con đường</option>
+<option value="22">22 · CSR · Sustainability · Sweet Spot · TBL · CSV</option>
+</optgroup>
+<optgroup label="Creating a Corporate Social Responsibility Strategy">
+<option value="23">23 · Exhibit 4-34 — CSR Strategic Process</option>
+<option value="24">24 · Step 1 — Executive Commitment</option>
+<option value="25">25 · Step 2 — Assessment &amp; Selecting Recipients</option>
+<option value="26">26 · Step 3 &amp; 4 — Infrastructure Creation và Plan Implementation</option>
+<option value="27">27 · Step 5 &amp; 6 — Measurement, Reporting, Evaluation &amp; Revision</option>
+<option value="28">28 · Competency Connection — hãng hàng không</option>
+<option value="29">29 · Approaches to Community Inclusion &amp; Engagement</option>
+<option value="30">30 · Philanthropy &amp; Employee Volunteerism</option>
+<option value="31">31 · Exhibit 4-35 — Global Integration vs. Local Responsiveness</option>
+</optgroup>
+<optgroup label="Review">
+<option value="32">32 · Review — phân biệt nhanh khi làm đề SHRM</option>
+</optgroup>
+</select>
+</div>
+</header>
+<main>
+<section class="slide" id="p1" aria-labelledby="title1">
+<p class="section-label">Workplace · Corporate Social Responsibility</p>
+<h1 id="title1" tabindex="-1">Corporate Social Responsibility (CSR)</h1>
+<p>CSR là cam kết vận hành có đạo đức, đóng góp vào phát triển kinh tế và cải thiện chất lượng cuộc sống của người lao động, gia đình họ, cộng đồng địa phương và toàn cầu.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Nội dung</th><th scope="col">Câu hỏi cần trả lời</th></tr></thead><tbody><tr><td><a class="part-link" href="#p2">Corporate Social Responsibility Today</a><small>Trang 02–09</small></td><td>CSR đã chuyển từ hoạt động bên lề thành chiến lược như thế nào?</td></tr><tr><td><a class="part-link" href="#p10">Corporate Social Responsibility, Ethics, and Compliance</a><small>Trang 10–13</small></td><td>Tổ chức phải tuân luật, hành xử đúng và tự quản trị ra sao?</td></tr><tr><td><a class="part-link" href="#p14">Sustainability</a><small>Trang 14–22</small></td><td>Làm thế nào tạo và đo lường giá trị dài hạn cho con người, môi trường, kinh tế?</td></tr><tr><td><a class="part-link" href="#p23">Creating a Corporate Social Responsibility Strategy</a><small>Trang 23–31</small></td><td>Biến cam kết thành chương trình, mục tiêu, chỉ số và cải tiến như thế nào?</td></tr><tr><td><a class="part-link" href="#p32">Review</a><small>Trang 32–32</small></td><td>Phân biệt các khái niệm trọng tâm khi làm đề.</td></tr></tbody></table></div>
+<aside class="note">Nội dung chính đi theo PDF và bản dịch; phần bổ sung từ CSR.docx được ghi rõ. Không bao gồm US Employment Laws and Regulations.</aside>
+<p class="source">Tham chiếu: SHRM 2025 Workplace, PDF tr. 209–267; CSR.docx, tr. 213–220; CSR_ban_dich.html</p>
+
+</section>
+<section class="slide" id="p2" aria-labelledby="title2">
+<p class="section-label">CSR ngày nay / Corporate Social Responsibility Today</p>
+<h1 id="title2" tabindex="-1">CSR Today — từ thiện không phải toàn bộ CSR</h1>
+<p>CSR hiện đại đưa trách nhiệm xã hội vào cấu trúc, quy trình và văn hóa tổ chức, không chỉ phản ứng với sự cố hoặc làm việc tốt bên ngoài hoạt động kinh doanh.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Trước đây (trọng tâm truyền thống)</th><th scope="col">Ngày nay (trọng tâm chiến lược)</th></tr></thead><tbody><tr><td>Ethics, governance, philanthropy, volunteerism và tuân thủ</td><td>Mở rộng thêm sustainability; xem xét tác động đến nhiều stakeholder</td></tr><tr><td>Hoạt động riêng lẻ, chiến thuật hoặc phòng thủ</td><td>Tích hợp CSR vào mission, chiến lược và vận hành</td></tr><tr><td>Tặng tiền, bảo vệ danh tiếng, tránh vi phạm</td><td>Tạo giá trị, đổi mới, thu hút và giữ nhân tài, quản trị rủi ro</td></tr></tbody></table></div>
+<p><strong>Ví dụ trong sách:</strong> chương trình tình nguyện gắn với mục tiêu bền vững; đánh giá nhà cung cấp cả lịch sử môi trường; code of conduct nêu kỳ vọng về hành vi của cả doanh nghiệp lẫn nhân viên.</p>
+<aside class="note">CSR có thể bao gồm từ thiện, nhưng một doanh nghiệp quyên góp nhiều chưa chắc đã vận hành có trách nhiệm.</aside>
+<p class="source">Tham chiếu: PDF tr. 209–217; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p3" aria-labelledby="title3">
+<p class="section-label">CSR ngày nay / Corporate Social Responsibility Today</p>
+<h1 id="title3" tabindex="-1">Exhibit 4-27 — PESTLE Forces Shaping CSR Efforts</h1>
+<p>Các lực môi trường vĩ mô làm thay đổi cả mức độ quan trọng và nội dung ưu tiên của CSR. Sách nhóm các lực thành 4 cụm.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Lực tác động</th><th scope="col">Vì sao thúc đẩy hoặc cản trở CSR?</th></tr></thead><tbody><tr><td>Technology (T)</td><td>Truyền thông toàn cầu tức thời; dữ liệu giúp đo tác động; quyền riêng tư và work/life balance phức tạp hơn.</td></tr><tr><td>Environmental concerns (E)</td><td>Biến đổi khí hậu thúc đẩy yêu cầu quản lý, danh tiếng bền vững và cơ hội đổi mới năng lượng.</td></tr><tr><td>Economic pressures (E)</td><td>Tiết kiệm tài nguyên giảm chi phí; CSR giúp thu hút nhân tài khi lương, phúc lợi bị hạn chế; áp lực kinh tế cũng có thể giảm đầu tư CSR.</td></tr><tr><td>Sociopolitical forces (S, P)</td><td>Phong trào quyền dân sự và xã hội dễ thu hút chú ý; thái độ công chúng thay đổi ưu tiên CSR.</td></tr></tbody></table></div>
+<aside class="note">Legal (L) đan xen trong các nhóm, ví dụ yêu cầu môi trường. Exhibit không chia thành 6 hàng PESTLE riêng biệt.</aside>
+<p class="source">Tham chiếu: PDF tr. 217–219; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p4" aria-labelledby="title4">
+<p class="section-label">CSR ngày nay / Corporate Social Responsibility Today</p>
+<h1 id="title4" tabindex="-1">CSR Maturity Curve — 3 mức trưởng thành</h1>
+<figure><div class="track"><div class="step"><strong>1. Compliance</strong><small>Bắt buộc · bảo vệ</small></div><div class="step"><strong>2. Integration</strong><small>Tích hợp · cải thiện</small></div><div class="step"><strong>3. Transformation</strong><small>Bản sắc · khác biệt</small></div></div><figcaption>Maturity curve: mức trưởng thành tăng dần từ phản ứng sang chủ động chiến lược.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mức</th><th scope="col">Cách tổ chức nhìn CSR</th><th scope="col">Ví dụ nhận diện (minh họa)</th></tr></thead><tbody><tr><td>Compliance</td><td>Chi phí cần thiết, phản ứng với luật hoặc truyền thông xấu; có thể chưa gắn chiến lược.</td><td>Chỉ cải thiện an toàn sau khi thanh tra.</td></tr><tr><td>Integration</td><td>Tích hợp vào hoạt động thường xuyên, thiết kế lại sản phẩm/quy trình.</td><td>Đổi quy trình sản xuất tiết kiệm năng lượng.</td></tr><tr><td>Transformation</td><td>Định nghĩa lại giá trị cốt lõi, bản sắc, thương hiệu để tạo khác biệt.</td><td>Định vị thương hiệu dựa trên sản phẩm bền vững.</td></tr></tbody></table></div>
+<p><strong>Cách nhớ:</strong> Phải làm → làm cùng công việc → trở thành bản sắc.</p>
+<aside class="note">HR xác định tổ chức đang ở mức nào và bước tiếp theo khả thi là gì; không mặc định phải nhảy thẳng lên Transformation.</aside>
+<p class="source">Tham chiếu: PDF tr. 219–221; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p5" aria-labelledby="title5">
+<p class="section-label">CSR ngày nay / Corporate Social Responsibility Today</p>
+<h1 id="title5" tabindex="-1">Exhibit 4-28 — Corporate Positions on Sustainability Maturity Curve</h1>
+<figure><div class="csr-bars"><div class="csr-bar"><strong>Compliance</strong><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:48%"></div></div><b>48%</b></div><div class="csr-bar"><strong>Integration</strong><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:45%"></div></div><b>45%</b></div><div class="csr-bar"><strong>Transformation</strong><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:7%"></div></div><b>7%</b></div><div class="csr-bar"><strong>Other</strong><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:1%"></div></div><b>1%</b></div></div><figcaption>Exhibit 4-28 — khảo sát SHRM, n = 490 doanh nghiệp Mỹ; tỷ lệ làm tròn, không gồm trường hợp không áp dụng hoặc chưa xác định sustainability. Số liệu lịch sử trong sách.</figcaption></figure>
+<p>Sách ghi nhận ví dụ Transformation: nhà sản xuất thực phẩm xây dựng thương hiệu quanh nguồn cung địa phương để giảm vận chuyển, bao bì tái chế, đóng góp cho cộng đồng và chứng nhận B Corp.</p>
+<p><strong>B Corp Certification:</strong> chứng nhận của B Lab dựa trên các tiêu chí về tác động xã hội, môi trường, trách nhiệm giải trình và minh bạch. Đây là minh họa cho nỗ lực hướng tới Transformation, không phải điều kiện bắt buộc của mức này.</p>
+<aside class="note">Đừng hiểu tỷ lệ khảo sát là tỷ lệ doanh nghiệp hiện nay; số liệu chỉ minh họa vị trí trên maturity curve trong sách.</aside>
+<p class="source">Tham chiếu: PDF tr. 220–221 và Long description; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p6" aria-labelledby="title6">
+<p class="section-label">CSR ngày nay / Corporate Social Responsibility Today</p>
+<h1 id="title6" tabindex="-1">CSR và vai trò chiến lược của HR</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">4 cơ hội chiến lược của HR</th><th scope="col">HR đóng góp thế nào?</th></tr></thead><tbody><tr><td>Culture change</td><td>Thay đổi hành vi, huy động stakeholder và xây văn hóa trách nhiệm.</td></tr><tr><td>Corporate strategy</td><td>Thu thập ý kiến stakeholder; đưa CSR vào xây dựng chiến lược và triển khai.</td></tr><tr><td>Organization effectiveness</td><td>Thiết kế cơ cấu, quy trình và cách điều phối CSR phù hợp tổ chức.</td></tr><tr><td>Human capital development</td><td>Giúp nhân viên hiểu công việc liên quan sứ mệnh; xây năng lực thực hiện chiến lược.</td></tr></tbody></table></div>
+<p>CSR tăng vai trò chiến lược của HR; ngược lại, CSR cũng làm thay đổi các chức năng HR hiện có.</p>
+<p class="source">Tham chiếu: PDF tr. 222–225; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p7" aria-labelledby="title7">
+<p class="section-label">CSR ngày nay / Corporate Social Responsibility Today</p>
+<h1 id="title7" tabindex="-1">CSR tác động tới 7 chức năng HR</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Chức năng</th><th scope="col">Tích hợp CSR</th></tr></thead><tbody><tr><td>Employee contract</td><td>Gắn cam kết quan hệ lao động với công việc có ý nghĩa và văn hóa trách nhiệm.</td></tr><tr><td>Recruiting</td><td>Tích hợp hồ sơ sustainability vào EVP.</td></tr><tr><td>Brand</td><td>Củng cố thương hiệu tuyển dụng bằng giá trị thực tế và cơ hội tạo tác động.</td></tr><tr><td>Engagement</td><td>Tạo cơ hội để nhân viên thực hiện giá trị xã hội, môi trường.</td></tr><tr><td>How people work</td><td>Làm việc từ xa, giờ linh hoạt, công nghệ thích hợp khi có lợi cho mục tiêu bền vững.</td></tr><tr><td>Accountability and measurement</td><td>Đưa CSR vào KPI, cơ chế báo cáo và trách nhiệm giải trình.</td></tr><tr><td>Training and leadership development</td><td>Tích hợp sustainability vào đào tạo và phát triển lãnh đạo.</td></tr></tbody></table></div>
+<aside class="note"><strong>EVP (Employee Value Proposition):</strong> lý do nhân tài muốn làm việc và gắn bó với doanh nghiệp. CSR là một phần giá trị phi tài chính, phải phù hợp mission và strategy.</aside>
+<p class="source">Tham chiếu: PDF tr. 223–225; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p8" aria-labelledby="title8">
+<p class="section-label">CSR ngày nay / Corporate Social Responsibility Today</p>
+<h1 id="title8" tabindex="-1">Organizational Philosophies and Policies</h1>
+<p>Organizational philosophy là hệ giá trị, niềm tin, chuẩn mực định hướng cách tổ chức hoạt động và quan hệ với stakeholder.</p>
+<ol class="flow"><li>Philosophy (niềm tin, lý do tồn tại)</li><li>Mission &amp; Vision (mục đích, đích đến)</li><li>Shared values (nguyên tắc ứng xử)</li><li>Strategy (lựa chọn hành động)</li><li>Policies &amp; practices (thực thi)</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Nội dung trong Word</th><th scope="col">Ý nghĩa</th></tr></thead><tbody><tr><td>Development</td><td>CEO và board làm rõ lý do tồn tại, giá trị, mục tiêu, trạng thái tương lai, cách nhìn nhận bản thân và thế giới, cách kinh doanh.</td></tr><tr><td>Integration</td><td>Kết nối philosophy với mission/vision, strategy và policies; quản lý phản hồi để nhân viên thấy ý nghĩa công việc.</td></tr><tr><td>Creating shared values</td><td>Xây hệ giá trị chung, truyền thông tới ứng viên, nhân viên và cổ đông để định hướng hành vi.</td></tr></tbody></table></div>
+<aside class="note">Shared values (các giá trị văn hóa chung) không đồng nghĩa với Creating Shared Value – CSV (tạo giá trị kinh tế và xã hội đồng thời, tr. 250–252).</aside>
+<p class="source">Tham chiếu: CSR.docx, tr. 215–216; PDF tr. 212, 253–254</p>
+
+</section>
+<section class="slide" id="p9" aria-labelledby="title9">
+<p class="section-label">CSR ngày nay / Corporate Social Responsibility Today</p>
+<h1 id="title9" tabindex="-1">Competency Connection — tình huống đạo đức toàn cầu</h1>
+<p><strong>Tình huống trong sách:</strong> CHRO của doanh nghiệp may mặc phát hiện trẻ em làm việc ở một nhà máy tại nước đang phát triển. Quản lý địa phương giải thích họ là nguồn thu nhập của gia đình và việc làm được luật địa phương cho phép, theo giả định tình huống. CHRO thấy điều này trái với giá trị doanh nghiệp.</p>
+<p>CHRO đề xuất với lãnh đạo chương trình giáo dục cơ bản và kỹ thuật tại chỗ, trả công cho thời gian học; doanh nghiệp chấp nhận giảm một phần lợi nhuận để hỗ trợ trẻ em và cộng đồng.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Competency</th><th scope="col">Biểu hiện</th></tr></thead><tbody><tr><td>Ethical Practice</td><td>Nhận diện vấn đề đạo đức, không chỉ nhìn vào luật.</td></tr><tr><td>Global Mindset</td><td>Hiểu điều kiện kinh tế, hệ quả đối với cộng đồng.</td></tr><tr><td>Consultation</td><td>Tìm giải pháp có sự tham gia của quản lý và lãnh đạo.</td></tr></tbody></table></div>
+<aside class="note">Đây là tình huống giả định lịch sử trong sách về cân nhắc stakeholder, không phải hướng dẫn cho phép sử dụng lao động trẻ em. Mục tiêu thực tế là bảo vệ quyền, an toàn, giáo dục và tuân thủ các chuẩn mực áp dụng.</aside>
+<p class="source">Tham chiếu: PDF tr. 213–214; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p10" aria-labelledby="title10">
+<p class="section-label">CSR, đạo đức và tuân thủ / Corporate Social Responsibility, Ethics, and Compliance</p>
+<h1 id="title10" tabindex="-1">Ethics, Compliance &amp; Governance — phân biệt</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Khái niệm</th><th scope="col">Câu hỏi trọng tâm</th><th scope="col">Hệ quả/ý nghĩa</th></tr></thead><tbody><tr><td>Compliance (Tuân thủ)</td><td>Có đáp ứng luật, quy định và yêu cầu cơ quan có thẩm quyền tại mọi nơi hoạt động?</td><td>Tránh hạn chế kinh doanh, phạt, tố tụng.</td></tr><tr><td>Ethics (Đạo đức)</td><td>Hành vi có trung thực, tôn trọng, công bằng và có trách nhiệm không?</td><td>Bảo vệ niềm tin, thương hiệu và quan hệ stakeholder.</td></tr><tr><td>Governance (Quản trị)</td><td>Hệ thống quy tắc, quy trình và trách nhiệm nào bảo đảm tuân thủ và đạo đức?</td><td>Minh bạch, accountability, kiểm soát từ trên xuống.</td></tr></tbody></table></div>
+<figure><div class="track"><div class="step"><strong>Board &amp; Executives</strong><small>Định hướng, giám sát, chịu trách nhiệm</small></div><div class="step"><strong>Rules &amp; processes</strong><small>Code of conduct, chính sách, kiểm soát</small></div><div class="step"><strong>Managers &amp; employees</strong><small>Hành vi, báo cáo, thực thi</small></div><div class="step"><strong>Stakeholders</strong><small>Minh bạch, trách nhiệm giải trình</small></div></div><figcaption>Governance chuyển cam kết đạo đức và tuân thủ thành hệ thống có thể thực thi.</figcaption></figure>
+<aside class="note">Đúng luật chưa chắc đã đúng về đạo đức. Ethics và Compliance giao nhau ở quyền lao động, môi trường, chống hối lộ, minh bạch, xung đột lợi ích, chống phân biệt đối xử.</aside>
+<p class="source">Tham chiếu: PDF tr. 226–232; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p11" aria-labelledby="title11">
+<p class="section-label">CSR, đạo đức và tuân thủ / Corporate Social Responsibility, Ethics, and Compliance</p>
+<h1 id="title11" tabindex="-1">Ethical universalism vs. Cultural relativism</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Cách tiếp cận</th><th scope="col">Trọng tâm</th></tr></thead><tbody><tr><td>Ethical universalism (standardization)</td><td>Một số chuẩn mực chung cần được áp dụng nhất quán xuyên biên giới.</td></tr><tr><td>Cultural relativism (localization)</td><td>Xem xét văn hóa, giá trị, thực hành và điều kiện kinh tế địa phương khi đưa chuẩn mực vào thực tế.</td></tr></tbody></table></div>
+<p><strong>Tình huống trong sách:</strong> công ty xây cơ sở ở quốc gia có giám sát điều kiện làm việc yếu. Nhà thầu đề xuất kéo dài giờ làm và bỏ bớt thủ tục an toàn để hoàn thành nhanh.</p>
+<p>HR thuyết phục đội dự án bảo đảm trả công công bằng, lịch làm hợp lý, an toàn cho cả lao động trực tiếp và gián tiếp; truyền đạt cam kết đến nhà thầu và giám sát thực hiện.</p>
+<aside class="note">SHRM nhấn mạnh Leadership &amp; Navigation, Business Acumen, Global Mindset. Tôn trọng địa phương không phải lý do bỏ qua luật áp dụng hoặc quyền và an toàn cơ bản.</aside>
+<p class="source">Tham chiếu: PDF tr. 227–232; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p12" aria-labelledby="title12">
+<p class="section-label">CSR, đạo đức và tuân thủ / Corporate Social Responsibility, Ethics, and Compliance</p>
+<h1 id="title12" tabindex="-1">Exhibit 4-29 — Ethics in the Supply Chain</h1>
+<p>Đạo đức không dừng lại ở biên giới pháp lý của doanh nghiệp. Extended organization phải quan tâm hành vi nhà cung cấp, không chỉ giá, chất lượng và giao hàng.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Focus area</th><th scope="col">Điều cần kiểm tra</th></tr></thead><tbody><tr><td>Workplace safety</td><td>Tiêu chuẩn an toàn và điều kiện làm việc trong toàn chuỗi.</td></tr><tr><td>Child labor</td><td>Quyền, an toàn và giáo dục trẻ em; xác định vi phạm và tác động khi khắc phục.</td></tr><tr><td>Sustainability</td><td>Tác động tài nguyên, phát thải, chất thải và tiêu chuẩn bền vững toàn chuỗi.</td></tr></tbody></table></div>
+<p><strong>Ví dụ trong sách:</strong> nhà bán lẻ Anh truy xuất xuất xứ hàng hóa, đặt và đánh giá chuẩn nơi làm việc, hợp tác nhà cung cấp–chính phủ–NGO, hỗ trợ nhà máy đạt chuẩn; mỗi đơn vị triển khai và giám sát code dựa trên chuẩn ILO.</p>
+<ol class="flow"><li>Code of conduct</li><li>Due diligence &amp; đánh giá</li><li>Hỗ trợ cải thiện</li><li>Giám sát kết quả</li></ol>
+<p class="source">Tham chiếu: PDF tr. 232–234; CSR.docx, tr. 215</p>
+
+</section>
+<section class="slide" id="p13" aria-labelledby="title13">
+<p class="section-label">CSR, đạo đức và tuân thủ / Corporate Social Responsibility, Ethics, and Compliance</p>
+<h1 id="title13" tabindex="-1">Sustainable Supply Chain — 3 cách tiếp cận</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Cách tiếp cận (Word)</th><th scope="col">Đặc điểm khác biệt</th><th scope="col">Ví dụ minh họa</th></tr></thead><tbody><tr><td>Green supply chain</td><td>Tích hợp nguyên tắc môi trường vào sourcing, sản xuất, logistics.</td><td>Chọn vận chuyển ít phát thải, giảm năng lượng.</td></tr><tr><td>Transparency supply chain</td><td>Minh bạch nguồn gốc hàng hóa, vật liệu và lao động.</td><td>Truy xuất nhà cung cấp và điều kiện sản xuất.</td></tr><tr><td>Circular supply chain</td><td>Thu hồi, tái sử dụng hoặc tháo rời sản phẩm để tạo nguyên liệu/sản phẩm mới.</td><td>Thu hồi thiết bị cũ, tái chế vật liệu.</td></tr></tbody></table></div>
+<aside class="note">Ba cách có thể cùng tồn tại. Green nhấn mạnh tác động môi trường; Transparency nhấn mạnh khả năng biết và kiểm chứng; Circular nhấn mạnh dòng tài nguyên khép kín. Đây là phần mở rộng của Word, không phải ba loại trong Exhibit 4-29.</aside>
+<p class="source">Tham chiếu: CSR.docx, tr. 215; PDF tr. 232–234</p>
+
+</section>
+<section class="slide" id="p14" aria-labelledby="title14">
+<p class="section-label">Phát triển bền vững / Sustainability</p>
+<h1 id="title14" tabindex="-1">Sustainability — Exhibit 4-30: Three Spheres</h1>
+<p>Sustainability — đáp ứng nhu cầu hiện tại mà không làm giảm khả năng đáp ứng nhu cầu của thế hệ tương lai; đánh giá cả ba phạm vi (3 Ps).</p>
+<figure><svg class="csr-venn" viewBox="0 0 450 330" role="img" aria-label="Ba vòng tròn People, Planet, Profits; vùng giao cả ba là sustainability sweet spot.">
+<circle cx="225" cy="116" r="106" fill="#b4dbda" fill-opacity=".7" stroke="#548b88" stroke-width="2"/>
+<circle cx="147" cy="213" r="106" fill="#b9ddaa" fill-opacity=".7" stroke="#71945c" stroke-width="2"/>
+<circle cx="303" cy="213" r="106" fill="#f1d7a0" fill-opacity=".65" stroke="#b79b56" stroke-width="2"/>
+<text x="225" y="67" class="major">People</text><text x="225" y="86" class="minor">Xã hội</text>
+<text x="99" y="232" class="major">Planet</text><text x="99" y="252" class="minor">Môi trường</text>
+<text x="347" y="232" class="major">Profits</text><text x="347" y="252" class="minor">Kinh tế</text>
+<text x="225" y="188" class="center">Sweet spot</text><text x="225" y="204" class="center">Cả 3 cùng có lợi</text>
+</svg><figcaption>Exhibit 4-30 — ba phạm vi sustainability, vùng giao nhau là sustainability sweet spot.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">3 Ps</th><th scope="col">Điều cần bảo đảm</th></tr></thead><tbody><tr><td>People — Social equity</td><td>Sức khỏe, an toàn, quyền và chất lượng sống.</td></tr><tr><td>Planet — Environmental protection</td><td>Sử dụng tài nguyên hợp lý, giảm ô nhiễm và tác động môi trường.</td></tr><tr><td>Profits — Economic viability</td><td>Doanh nghiệp có lợi nhuận để tiếp tục hoạt động, tạo việc làm, đáp ứng nghĩa vụ nhà đầu tư.</td></tr></tbody></table></div>
+<aside class="note">Sustainability không chỉ là bảo vệ môi trường; cần cả khả năng kinh tế và công bằng xã hội.</aside>
+<p class="source">Tham chiếu: PDF tr. 236–240; CSR.docx, tr. 213</p>
+
+</section>
+<section class="slide" id="p15" aria-labelledby="title15">
+<p class="section-label">Phát triển bền vững / Sustainability</p>
+<h1 id="title15" tabindex="-1">Sustainability Sweet Spot — làm tốt bằng việc tạo điều tốt</h1>
+<p>Sweet spot là điểm một quyết định đem lại lợi ích đồng thời cho People, Planet và Profits. Đây có thể là nguồn đổi mới, sản phẩm, thị trường và mô hình kinh doanh mới.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Ví dụ sách</th><th scope="col">People</th><th scope="col">Planet</th><th scope="col">Profits</th></tr></thead><tbody><tr><td>GE Ecomagination</td><td>Khách hàng có công nghệ đáp ứng nhu cầu giảm tiêu hao</td><td>Động cơ tiết kiệm nhiên liệu, công nghệ năng lượng sạch</td><td>Doanh thu từ công nghệ mới</td></tr><tr><td>PepsiCo</td><td>Danh mục sản phẩm có lựa chọn lành mạnh hơn; lợi ích cho đối tác, cộng đồng</td><td>Giảm năng lượng, chất thải, bao bì, cải thiện quản lý nước</td><td>Giảm chi phí dài hạn, cải thiện kết quả kinh doanh</td></tr></tbody></table></div>
+<aside class="note">Các ví dụ và kết quả được mô tả theo sách, không phải thông tin cập nhật về doanh nghiệp.</aside>
+<p class="source">Tham chiếu: PDF tr. 239–241; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p16" aria-labelledby="title16">
+<p class="section-label">Phát triển bền vững / Sustainability</p>
+<h1 id="title16" tabindex="-1">Exhibit 4-31 — Sustainability Stakeholders</h1>
+<figure><div class="stakeholders"><div style="width:38%"><strong>Employees</strong>Nhân viên</div><div style="width:50%"><strong>Managers</strong>Quản lý</div><div style="width:64%"><strong>Executive team</strong>Ban điều hành</div><div style="width:80%"><strong>Internal departments</strong>Phòng ban nội bộ</div><div style="width:100%"><strong>External stakeholders</strong>Cổ đông, khách hàng, nhà cung cấp, cơ quan quản lý, cộng đồng và các bên khác</div></div><figcaption>Exhibit 4-31 — trình bày lại các tầng từ trung tâm (nhân viên) mở rộng ra bên ngoài.</figcaption></figure>
+<p>Sustainability mở rộng góc nhìn từ shareholder (cổ đông) sang stakeholder: mọi cá nhân/tổ chức ảnh hưởng hoặc chịu ảnh hưởng bởi tác động kinh tế, xã hội và môi trường.</p>
+<p>Ngoài các bên trên: ERG, công đoàn, truyền thông, chuyên gia, tổ chức cộng đồng, tổ chức tài chính, cơ quan nghiên cứu và các nhóm quan tâm.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Cách tương tác</th><th scope="col">Vai trò</th></tr></thead><tbody><tr><td>Consult</td><td>Chủ động hỏi kỳ vọng, mối quan tâm và ý tưởng từ stakeholder.</td></tr><tr><td>Partner</td><td>Hợp tác NGO, chính phủ, tổ chức cộng đồng và doanh nghiệp khác; tận dụng chuyên môn, uy tín, hiểu biết địa phương, hạ tầng.</td></tr></tbody></table></div>
+<p><strong>Ví dụ sách:</strong> Dole hợp tác với 11 tổ chức sản xuất địa phương tại Peru để hỗ trợ nông dân hữu cơ đạt yêu cầu công nghệ, chứng nhận và cung ứng. Patagonia kết nối các nhóm môi trường qua Patagonia Action Works.</p>
+<p class="source">Tham chiếu: PDF tr. 241–244; Long description; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p17" aria-labelledby="title17">
+<p class="section-label">Phát triển bền vững / Sustainability</p>
+<h1 id="title17" tabindex="-1">Exhibit 4-32 — Triple Bottom Line (TBL)</h1>
+<p>P&amp;L truyền thống chủ yếu đo lợi nhuận tài chính; TBL mở rộng đo hiệu quả kinh tế, môi trường và xã hội, bao gồm chi phí/lợi ích thường bị bỏ qua.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Dimension</th><th scope="col">Thước đo trong sách</th></tr></thead><tbody><tr><td>Economic (Profits)</td><td>Việc làm mới, dòng tiền, doanh số, lợi nhuận, ROI, quan hệ nhà cung cấp, thuế.</td></tr><tr><td>Environmental (Planet)</td><td>Carbon footprint, chất gây ô nhiễm, tác động sản phẩm, recycling/reuse, nước và năng lượng.</td></tr><tr><td>Social (People)</td><td>Tác động cộng đồng, quan hệ nhân viên, sức khỏe/an toàn, quyền con người, quyền riêng tư, trách nhiệm sản phẩm.</td></tr><tr><td>HR&#x27;s Role (xuyên cả 3 chiều)</td><td>Quản trị thay đổi, truyền thông, employer branding, I&amp;D, engagement, bảo mật, đào tạo, wellness, human rights, labor relations, năng lực tổ chức, an toàn, chuẩn hóa báo cáo, supply chain.</td></tr></tbody></table></div>
+<aside class="note">TBL là khung đo lường hiệu quả CSR/sustainability; có thể tổ chức scorecard và đánh giá dự án. Không phải yêu cầu quy đổi mọi kết quả xã hội, môi trường thành tiền.</aside>
+<p class="source">Tham chiếu: PDF tr. 244–247; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p18" aria-labelledby="title18">
+<p class="section-label">Phát triển bền vững / Sustainability</p>
+<h1 id="title18" tabindex="-1">Báo cáo CSR vs. Social Audit</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tiêu chí</th><th scope="col">Annual CSR / Sustainability Report</th><th scope="col">Social Audit</th></tr></thead><tbody><tr><td>Mục đích chính</td><td>Trình bày kết quả, tăng minh bạch và hỗ trợ so sánh.</td><td>Tự đánh giá chính sách, thực hành; phát hiện thiếu sót, cải tiến.</td></tr><tr><td>Đối tượng</td><td>Nhà đầu tư, cơ quan quản lý, ứng viên và stakeholder khác.</td><td>Nội bộ và stakeholder tham gia đánh giá.</td></tr><tr><td>Cách thực hiện</td><td>Thu thập, chuẩn hóa và công bố chỉ số (TBL).</td><td>Phỏng vấn stakeholder trong/ngoài, xác minh, đo lường, công bố kết quả cho người tham gia.</td></tr></tbody></table></div>
+<p>Ba yếu tố thúc đẩy báo cáo: thay đổi thái độ đối với CSR; khả năng khai thác/phân tích dữ liệu; chuẩn hóa thước đo và phương pháp báo cáo.</p>
+<aside class="note"><strong>Cách nhớ:</strong> Report = cho thấy kết quả; Audit = tìm hiểu thực trạng và cách cải thiện. Audit vẫn có thể công bố kết quả.</aside>
+<p class="source">Tham chiếu: PDF tr. 246–249; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p19" aria-labelledby="title19">
+<p class="section-label">Phát triển bền vững / Sustainability</p>
+<h1 id="title19" tabindex="-1">Exhibit 4-33 — Social Audit Areas of Examination</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">7 phạm vi</th><th scope="col">Câu hỏi kiểm tra</th></tr></thead><tbody><tr><td>Ethics</td><td>Hành vi có công bằng, trung thực, minh bạch? Hoạt động từ thiện/tình nguyện?</td></tr><tr><td>Staffing</td><td>Thưởng, đào tạo, phát triển, công bằng và I&amp;D thế nào?</td></tr><tr><td>Environment</td><td>Sử dụng năng lượng, xử lý chất thải, tác động dự án?</td></tr><tr><td>Human rights</td><td>Ngăn vi phạm quyền con người và giao dịch với bên vi phạm thế nào?</td></tr><tr><td>Community</td><td>Tham gia cộng đồng, thực hiện cam kết địa phương ra sao?</td></tr><tr><td>Society</td><td>Doanh nghiệp đóng góp gì cho xã hội qua chính sách và hành động?</td></tr><tr><td>Compliance</td><td>Hệ thống nào bảo đảm tuân thủ yêu cầu pháp lý, an toàn, lao động, môi trường, tài chính?</td></tr></tbody></table></div>
+<p>HR có quan hệ với nhiều stakeholder nên phù hợp điều phối social audit và chuyển kết quả thành ưu tiên CSR.</p>
+<p class="source">Tham chiếu: PDF tr. 248–249; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p20" aria-labelledby="title20">
+<p class="section-label">Phát triển bền vững / Sustainability</p>
+<h1 id="title20" tabindex="-1">HR Activities that Support Sustainability</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Hoạt động HR</th><th scope="col">Cách hỗ trợ sustainability (Word)</th></tr></thead><tbody><tr><td>Human rights</td><td>Tích hợp quyền và cơ hội bình đẳng vào tuyển dụng, đào tạo, văn hóa, mục tiêu hiệu suất.</td></tr><tr><td>Safety practices</td><td>Phối hợp chuyên gia an toàn, đào tạo, đo kết quả, ghi nhận hành vi tích cực.</td></tr><tr><td>Labor standards</td><td>Ngăn lao động trẻ em, cưỡng bức, phân biệt đối xử; thúc đẩy đối xử bình đẳng và quyền thương lượng tập thể.</td></tr><tr><td>Performance development</td><td>Môi trường tích cực, trao quyền ra quyết định, minh bạch chiến lược, phản hồi và phát triển dài hạn.</td></tr><tr><td>Inclusion &amp; diversity (I&amp;D)</td><td>Dự báo thay đổi lực lượng lao động; xây chính sách thúc đẩy hòa nhập, công bằng.</td></tr><tr><td>Compensation</td><td>Đãi ngộ công bằng và dài hạn; có thể liên kết incentive với mục tiêu bảo tồn, I&amp;D, carbon.</td></tr><tr><td>Supply chain management</td><td>Lựa chọn và giám sát đối tác phù hợp quyền con người, an toàn và môi trường.</td></tr></tbody></table></div>
+<aside class="note">Đây là 7 nhóm hoạt động hỗ trợ sustainability, khác với 7 chức năng HR chịu ảnh hưởng của CSR (trang 7).</aside>
+<p class="source">Tham chiếu: PDF tr. 212, 226, 235, 245–246; CSR.docx, tr. 213–215</p>
+
+</section>
+<section class="slide" id="p21" aria-labelledby="title21">
+<p class="section-label">Phát triển bền vững / Sustainability</p>
+<h1 id="title21" tabindex="-1">Creating Shared Value (CSV) — 3 con đường</h1>
+<p>Porter và Kramer: tạo giá trị kinh tế thông qua việc giải quyết nhu cầu và thách thức xã hội, gồm cả môi trường.</p>
+<figure><div class="track"><div class="step"><strong>Products &amp; markets</strong><small>Giải quyết nhu cầu qua sản phẩm/thị trường</small></div><div class="step"><strong>Value chain</strong><small>Tăng năng suất và giảm tác hại</small></div><div class="step"><strong>Local cluster</strong><small>Phát triển hệ sinh thái hỗ trợ doanh nghiệp</small></div></div><figcaption>Ba hướng tạo giá trị chung (Porter & Kramer).</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Hướng đi</th><th scope="col">Ví dụ trong sách</th></tr></thead><tbody><tr><td>Reconceiving products and markets</td><td>Điện thoại giá thấp hỗ trợ mobile banking cho người thu nhập thấp ở thị trường mới nổi.</td></tr><tr><td>Redefining productivity in the value chain</td><td>Walmart giảm bao bì, tối ưu tuyến xe; Nestlé hỗ trợ người trồng cà phê; Johnson &amp; Johnson cải thiện chăm sóc sức khỏe nhân viên.</td></tr><tr><td>Enabling local cluster development</td><td>Phát triển cụm nhà cung cấp, doanh nghiệp, trường học và hạ tầng để nâng cao năng lực cộng đồng lẫn doanh nghiệp.</td></tr></tbody></table></div>
+<aside class="note"><strong>CSV không phải shared values văn hóa.</strong> CSV là lựa chọn kinh doanh theo hướng win–win, gắn với lợi nhuận và năng lực cạnh tranh.</aside>
+<p class="source">Tham chiếu: PDF tr. 250–252; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p22" aria-labelledby="title22">
+<p class="section-label">Phát triển bền vững / Sustainability</p>
+<h1 id="title22" tabindex="-1">CSR · Sustainability · Sweet Spot · TBL · CSV</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Khái niệm</th><th scope="col">Câu hỏi để nhận diện</th><th scope="col">Ví dụ minh họa cùng một doanh nghiệp</th></tr></thead><tbody><tr><td>CSR</td><td>Doanh nghiệp cam kết chịu trách nhiệm với ai, như thế nào?</td><td>Áp dụng nguyên tắc trách nhiệm xã hội trong toàn công ty.</td></tr><tr><td>Sustainability</td><td>Hoạt động có đáp ứng hiện tại mà không đánh đổi tương lai?</td><td>Duy trì sản xuất hợp lý về 3 Ps.</td></tr><tr><td>Sweet spot</td><td>Quyết định nào cùng có lợi cả 3 Ps?</td><td>Đổi công nghệ giảm ô nhiễm, cải thiện sức khỏe, giảm chi phí.</td></tr><tr><td>Triple Bottom Line</td><td>Đo hiệu quả trên 3 chiều bằng gì?</td><td>Theo dõi lợi nhuận, lượng phát thải, chỉ số an toàn.</td></tr><tr><td>Creating Shared Value</td><td>Mô hình kinh doanh giải quyết nhu cầu xã hội để tạo giá trị kinh tế ra sao?</td><td>Phát triển sản phẩm giá phù hợp, tiếp cận cộng đồng chưa được phục vụ.</td></tr></tbody></table></div>
+<aside class="note">CSV đối chiếu với CSR truyền thống (thiện nguyện xa rời kinh doanh), không có nghĩa CSR hiện đại không thể tích hợp vào chiến lược.</aside>
+<p class="source">Tham chiếu: PDF tr. 209–210, 238–252; bản dịch CSR; CSR.docx</p>
+
+</section>
+<section class="slide" id="p23" aria-labelledby="title23">
+<p class="section-label">Xây dựng chiến lược CSR / Creating a Corporate Social Responsibility Strategy</p>
+<h1 id="title23" tabindex="-1">Exhibit 4-34 — CSR Strategic Process</h1>
+<figure><div class="csr-cycle"><div class="cycle-item"><strong>1. Executive commitment</strong><small>Cam kết cấp điều hành</small></div><div class="cycle-item"><strong>2. Assessment</strong><small>Đánh giá hiện trạng</small></div><div class="cycle-item"><strong>3. Infrastructure creation</strong><small>Xây hệ thống triển khai</small></div><div class="cycle-item"><strong>4. Plan implementation</strong><small>Thực hiện kế hoạch</small></div><div class="cycle-item"><strong>5. Measurement, reporting &amp; evaluation</strong><small>Đo lường, báo cáo, đánh giá</small></div><div class="cycle-item"><strong>6. Reassessment &amp; revision</strong><small>Đánh giá lại, điều chỉnh</small></div><div class="cycle-return">6 → 1 · Điều chỉnh chiến lược và tiếp tục chu kỳ</div></div><figcaption>Exhibit 4-34 — 6 bước tuần hoàn; một số bước có thể diễn ra đồng thời.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Quy trình 6 bước sách</th><th scope="col">Hoạt động triển khai tương ứng trong CSR.docx</th></tr></thead><tbody><tr><td>1. Executive commitment</td><td>Developing a business case; obtaining executive approval</td></tr><tr><td>2. Assessment</td><td>Selecting recipients (đánh giá và lựa chọn đối tác/thụ hưởng nếu phù hợp)</td></tr><tr><td>3. Infrastructure creation</td><td>Tổ chức cơ chế, phân vai; chuẩn bị đối tác và người tham gia</td></tr><tr><td>4. Plan implementation</td><td>Recruiting and organizing participants; xác định KPI và trách nhiệm trong kế hoạch</td></tr><tr><td>5. Measurement, reporting, and evaluation</td><td>Identifying and analyzing performance indicators (phân tích kết quả, thông tin minh bạch)</td></tr><tr><td>6. Reassessment and revision</td><td>Dùng phản hồi/kết quả để cải tiến, điều chỉnh</td></tr></tbody></table></div>
+<aside class="note">5 hoạt động được Word liệt kê không phải 5 bước thay thế. Chúng được lồng vào quy trình 6 bước của sách, KPI cần xác định từ lúc lập kế hoạch.</aside>
+<p class="source">Tham chiếu: PDF tr. 253–263; Long description; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p24" aria-labelledby="title24">
+<p class="section-label">Xây dựng chiến lược CSR / Creating a Corporate Social Responsibility Strategy</p>
+<h1 id="title24" tabindex="-1">Step 1 — Executive Commitment</h1>
+<p>Mục đích: thuyết phục cấp điều hành cam kết CSR vì có giá trị đạo đức và kinh doanh.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Developing a Business Case</th><th scope="col">Obtaining Executive Approval</th></tr></thead><tbody><tr><td>Nối với mission, vision, strategy và hiệu quả tài chính.</td><td>Dùng case study, dữ liệu, minh chứng kết quả.</td></tr><tr><td>Giảm rủi ro và chi phí; tăng cạnh tranh, đổi mới, thu hút/giữ nhân tài; nâng danh tiếng.</td><td>Làm rõ cả giá trị phi tài chính; chỉ ra cơ hội cải thiện nội bộ.</td></tr><tr><td>Thể hiện stewardship — kết nối mục tiêu xã hội và tài chính, sự phụ thuộc giữa doanh nghiệp và xã hội.</td><td>Cho thấy chi phí của việc không có trách nhiệm; xin sự ủng hộ và nguồn lực.</td></tr></tbody></table></div>
+<aside class="note">Business case giải thích <strong>tại sao đáng làm</strong>, executive commitment bảo đảm <strong>cấp lãnh đạo thực sự ủng hộ</strong>.</aside>
+<p class="source">Tham chiếu: PDF tr. 258; CSR.docx, tr. 216–217</p>
+
+</section>
+<section class="slide" id="p25" aria-labelledby="title25">
+<p class="section-label">Xây dựng chiến lược CSR / Creating a Corporate Social Responsibility Strategy</p>
+<h1 id="title25" tabindex="-1">Step 2 — Assessment &amp; Selecting Recipients</h1>
+<ol class="flow"><li>Rà soát framework, benchmark</li><li>Đánh giá nội bộ (hệ thống, quy trình, các nước, chuỗi cung ứng)</li><li>Thu thập ý kiến stakeholder</li><li>Xác định khoảng cách và ưu tiên</li></ol>
+<p>Nếu chiến lược có hoạt động quyên góp/tài trợ, cần đánh giá thụ hưởng hoặc đối tác.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tiêu chí lựa chọn từ Word</th><th scope="col">Câu hỏi thực tế</th></tr></thead><tbody><tr><td>Alignment</td><td>Mission, vision và mục tiêu CSR có phù hợp?</td></tr><tr><td>Collaboration</td><td>Có thể phối hợp bổ sung thế mạnh, cam kết dài hạn?</td></tr><tr><td>Track record</td><td>Thành tích, năng lực và tính hiệu quả?</td></tr><tr><td>Local value &amp; needs</td><td>Có đáp ứng nhu cầu cộng đồng, mang tác động thực?</td></tr><tr><td>Due diligence</td><td>Đánh giá và xếp hạng theo tiêu chí; quy mô cam kết thời gian, tiền phù hợp năng lực tổ chức.</td></tr></tbody></table></div>
+<aside class="note">Recipient có thể là người, tổ chức hay sự nghiệp thụ hưởng; partner là bên hợp tác triển khai. Có thể trùng, nhưng không hoàn toàn đồng nghĩa.</aside>
+<p class="source">Tham chiếu: PDF tr. 259–260; CSR.docx, tr. 217–218</p>
+
+</section>
+<section class="slide" id="p26" aria-labelledby="title26">
+<p class="section-label">Xây dựng chiến lược CSR / Creating a Corporate Social Responsibility Strategy</p>
+<h1 id="title26" tabindex="-1">Step 3 &amp; 4 — Infrastructure Creation và Plan Implementation</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Step 3: Xây hạ tầng thực hiện</th><th scope="col">Step 4: Triển khai kế hoạch</th></tr></thead><tbody><tr><td>Ai lãnh đạo, điều phối, giám sát, quản trị, champion CSR?</td><td>Làm gì, ưu tiên nào, ai chịu trách nhiệm, khi nào?</td></tr><tr><td>HR xây năng lực đạo đức, tuyển dụng, đào tạo; kết nối cộng đồng, đối tác, nhà cung cấp.</td><td>Xây mục tiêu, kế hoạch hành động, mục tiêu trung gian, chỉ số và người accountable; tuyển, tổ chức người tham gia.</td></tr><tr><td>Xây cơ chế xử lý vi phạm, hỗ trợ hiểu và tuân theo code.</td><td>Triển khai và liên kết hoạt động với mục tiêu dài hạn.</td></tr></tbody></table></div>
+<p><strong>Recruiting &amp; organizing participants (Word):</strong> khảo sát ý kiến nhân viên, thông tin về đối tác/kết quả, tạo cơ hội tình nguyện tự nguyện, lãnh đạo làm gương, ghi nhận đóng góp, hỏi cộng đồng về kiến thức, nhu cầu và phản hồi.</p>
+<aside class="note">Infrastructure = hệ thống giúp chiến lược vận hành; implementation = sử dụng hệ thống đó để thực hiện.</aside>
+<p class="source">Tham chiếu: PDF tr. 260–262; CSR.docx, tr. 218</p>
+
+</section>
+<section class="slide" id="p27" aria-labelledby="title27">
+<p class="section-label">Xây dựng chiến lược CSR / Creating a Corporate Social Responsibility Strategy</p>
+<h1 id="title27" tabindex="-1">Step 5 &amp; 6 — Measurement, Reporting, Evaluation &amp; Revision</h1>
+<p>Mọi mục tiêu đặt tại bước 4 cần metrics. Word bổ sung benchmark, nhận xét nhân viên, tuân thủ chính sách xã hội, số người hưởng lợi, mức hài lòng, minh bạch, đánh giá của cộng đồng.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Mục tiêu (minh họa scorecard)</th><th scope="col">Chỉ số</th><th scope="col">Ai theo dõi</th></tr></thead><tbody><tr><td>Nâng khả năng tiếp cận việc làm</td><td>Số học viên hoàn thành, % có việc làm</td><td>HR/L&amp;D và trường</td></tr><tr><td>Cải thiện an toàn</td><td>Tỷ lệ sự cố, % nguy cơ được khắc phục</td><td>Safety &amp; operations</td></tr><tr><td>Bảo vệ môi trường</td><td>Năng lượng/đơn vị sản phẩm, chất thải</td><td>Operations</td></tr><tr><td>Tăng gắn kết</td><td>% tham gia tự nguyện, điểm phản hồi, retention</td><td>HR</td></tr></tbody></table></div>
+<p>Step 5: đo, báo cáo kết quả cho stakeholder và các chức năng có thể tận dụng dữ liệu. Step 6: điều chỉnh chiến thuật, mục tiêu và đánh giá vị trí trên maturity curve; thông tin tiến độ và bước kế tiếp.</p>
+<aside class="note">Không dừng ở số giờ tình nguyện hoặc số tiền đã chi (output); cần đánh giá tác động thật (outcome), bên hưởng lợi và giá trị kinh doanh.</aside>
+<p class="source">Tham chiếu: PDF tr. 262–263; CSR.docx, tr. 217–218</p>
+
+</section>
+<section class="slide" id="p28" aria-labelledby="title28">
+<p class="section-label">Xây dựng chiến lược CSR / Creating a Corporate Social Responsibility Strategy</p>
+<h1 id="title28" tabindex="-1">Competency Connection — hãng hàng không</h1>
+<p><strong>Tình huống trong sách:</strong> hãng muốn mở thêm tuyến tại Nam Mỹ nhưng thiếu kỹ thuật viên và kỹ sư hàng không. HR VP đưa ra sáng kiến giáo dục phối hợp trường đại học, trường kỹ thuật và đối tác ngành.</p>
+<ol class="flow"><li>Thiếu kỹ năng</li><li>Hợp tác đào tạo &amp; học bổng</li><li>Nguồn nhân lực đáp ứng mở rộng</li><li>Đánh giá chung với stakeholder</li></ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bên liên quan</th><th scope="col">Phần việc</th></tr></thead><tbody><tr><td>Trường đại học</td><td>Chuyên ngành hàng không, học bổng.</td></tr><tr><td>Trường kỹ thuật</td><td>Traineeship, trang thiết bị và công cụ đào tạo.</td></tr><tr><td>Operations &amp; training</td><td>Cải tiến chương trình thực tập, chọn chuyên gia nội bộ làm trainer/coach.</td></tr><tr><td>Industry partners</td><td>Tư vấn kỹ thuật, workshop chuyên sâu.</td></tr></tbody></table></div>
+<p>HR VP sử dụng phân tích dữ liệu thị trường lao động, business acumen, consultation và năng lực lãnh đạo, relationship management để kết nối các bên; sau một năm, tổ chức họp đánh giá và lên kế hoạch tiếp theo.</p>
+<aside class="note">Ví dụ kết hợp CSR, workforce planning và CSV theo hướng local cluster development: cộng đồng có cơ hội học tập/việc làm, doanh nghiệp có nguồn nhân lực.</aside>
+<p class="source">Tham chiếu: PDF tr. 236–238, 255–257; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p29" aria-labelledby="title29">
+<p class="section-label">Xây dựng chiến lược CSR / Creating a Corporate Social Responsibility Strategy</p>
+<h1 id="title29" tabindex="-1">Approaches to Community Inclusion &amp; Engagement</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Hình thức</th><th scope="col">Cách tham gia</th><th scope="col">Phân biệt</th></tr></thead><tbody><tr><td>Representation on community boards</td><td>Cử lãnh đạo/chuyên gia đóng góp chính sách, quyết định chiến lược và giám sát cộng đồng.</td><td>Tham gia như đối tác; tư vấn, không chi phối hội đồng.</td></tr><tr><td>Joint community projects</td><td>Cộng đồng và doanh nghiệp cùng xác định vấn đề, phối hợp dự án, nguồn lực.</td><td>Cùng thực hiện chương trình có mục tiêu chung.</td></tr><tr><td>Employee volunteerism</td><td>Nhân viên tự nguyện dùng thời gian, kỹ năng phục vụ cộng đồng.</td><td>Tập trung tham gia trực tiếp của con người.</td></tr><tr><td>Corporate philanthropy &amp; charitable giving</td><td>Đóng góp tiền, nguồn lực hoặc chương trình thiện nguyện.</td><td>Tập trung tài trợ/hỗ trợ; có thể phối hợp tình nguyện.</td></tr></tbody></table></div>
+<aside class="note">Cộng đồng không chỉ là bên nhận trợ giúp: họ cung cấp kiến thức, xác định nhu cầu, đánh giá tác động và đồng tạo giải pháp.</aside>
+<p class="source">Tham chiếu: CSR.docx, tr. 218–220; PDF tr. 235, 263–266</p>
+
+</section>
+<section class="slide" id="p30" aria-labelledby="title30">
+<p class="section-label">Xây dựng chiến lược CSR / Creating a Corporate Social Responsibility Strategy</p>
+<h1 id="title30" tabindex="-1">Philanthropy &amp; Employee Volunteerism</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Philanthropy — thiện nguyện/tài trợ</th><th scope="col">Employee Volunteerism — nhân viên tình nguyện</th></tr></thead><tbody><tr><td>Quyên góp cho cause có sẵn; lập foundation, học bổng; hợp tác nonprofit; lập chương trình riêng.</td><td>Hỗ trợ giờ nghỉ tình nguyện, ngày phục vụ cộng đồng, nhóm dự án, chia sẻ chuyên môn.</td></tr><tr><td>Ví dụ sách: Google Made with Code kết nối các tổ chức để khuyến khích nữ sinh học computer science.</td><td>Bốn loại lợi ích sách: cá nhân (kỹ năng, ghi nhận), nhóm (teamwork), tổ chức (văn hóa), kinh doanh (danh tiếng, brand).</td></tr></tbody></table></div>
+<figure><div class="track"><div class="step"><strong>Individual</strong><small>Tự nguyện, không hỗ trợ từ công ty</small></div><div class="step"><strong>Supported / sponsored / planned</strong><small>Công ty hỗ trợ, tài trợ hoặc tổ chức</small></div><div class="step"><strong>Strategically integrated</strong><small>Hoạt động gắn chiến lược doanh nghiệp</small></div></div><figcaption>Continuum: mức độ tổ chức tham gia tăng dần, không làm mất tính tự nguyện của nhân viên.</figcaption></figure>
+<aside class="note">Từ Word: HR truyền thông cách đăng ký và tiêu chí; có thể hỗ trợ payroll giving, matching contributions và sắp xếp thời gian. Tuyệt đối không gây áp lực tham gia tình nguyện hoặc quyên góp.</aside>
+<p class="source">Tham chiếu: PDF tr. 263–266; CSR.docx, tr. 219–220</p>
+
+</section>
+<section class="slide" id="p31" aria-labelledby="title31">
+<p class="section-label">Xây dựng chiến lược CSR / Creating a Corporate Social Responsibility Strategy</p>
+<h1 id="title31" tabindex="-1">Exhibit 4-35 — Global Integration vs. Local Responsiveness</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Globally integrated programs</th><th scope="col">Locally responsive programs</th></tr></thead><tbody><tr><td>Ít đối tác và đầu mối, giảm chi phí.</td><td>Quản lý địa phương hiểu nhu cầu stakeholder.</td></tr><tr><td>Một trọng tâm chung, chia sẻ bài học, khuếch đại tác động.</td><td>Tác động đúng nhu cầu từng quốc gia; tăng thiện cảm của chính phủ, người tiêu dùng địa phương.</td></tr><tr><td>Quan hệ tập trung có thể củng cố brand, giảm cảm giác lợi dụng cause.</td><td>Đối thủ khó sao chép; nhiều đối tác giảm donor fatigue.</td></tr><tr><td>Hạn chế thiên vị dự án theo sở thích quản lý; giảm rủi ro từ nhiều cause ít được biết.</td><td>Phân tán rủi ro qua các đối tác nonprofit.</td></tr></tbody></table></div>
+<p><strong>Ví dụ minh họa:</strong> chương trình toàn cầu cùng hỗ trợ đào tạo nghề vs. chi nhánh chọn vấn đề ưu tiên khác nhau (nước sạch, giáo dục, sinh kế).</p>
+<aside class="note">Liên hệ Global Workforce: Global integration nhấn mạnh nhất quán; local responsiveness nhấn mạnh thích ứng. Đây là lựa chọn thiết kế chương trình CSR, không phải 4 orientations của Perlmutter.</aside>
+<p class="source">Tham chiếu: PDF tr. 266–267; bản dịch CSR</p>
+
+</section>
+<section class="slide" id="p32" aria-labelledby="title32">
+<p class="section-label">Ôn tập / Review</p>
+<h1 id="title32" tabindex="-1">Review — phân biệt nhanh khi làm đề SHRM</h1>
+<div class="table-wrap"><table><thead><tr><th scope="col">Từ khóa tình huống</th><th scope="col">Chọn khái niệm</th></tr></thead><tbody><tr><td>Đúng quy định / hành xử đúng / hệ thống giám sát</td><td>Compliance / Ethics / Governance</td></tr><tr><td>Phản ứng → tích hợp → bản sắc</td><td>Compliance → Integration → Transformation</td></tr><tr><td>Bền vững hiện tại và tương lai / cả 3 Ps cùng có lợi / đo 3 chiều</td><td>Sustainability / Sweet Spot / Triple Bottom Line</td></tr><tr><td>Công khai KPI / kiểm tra thiếu sót và cải tiến</td><td>CSR Report / Social Audit</td></tr><tr><td>Tạo lợi nhuận bằng cách giải quyết nhu cầu xã hội</td><td>Creating Shared Value (CSV)</td></tr><tr><td>Cam kết → hiểu hiện trạng → xây hệ thống → hành động → đo → sửa</td><td>CSR Strategic Process (6 steps)</td></tr><tr><td>Hỗ trợ bằng nguồn lực / nhân viên trực tiếp tự nguyện</td><td>Philanthropy / Employee Volunteerism</td></tr></tbody></table></div>
+<aside class="note">Khi triển khai CSR, ưu tiên alignment với chiến lược, lấy ý kiến stakeholder, xác định thước đo và bảo đảm tính tự nguyện. </aside>
+<p class="source">Tham chiếu: PDF tr. 209–267; CSR.docx, tr. 213–220; bản dịch CSR</p>
+<div class="last"><a class="home" href="https://kiotvietlnd.github.io/SHRM/homepage/">Về trang chủ SHRM</a></div>
+</section>
+</main>
+<nav class="controls" aria-label="Điều hướng trang">
+<button id="previous" type="button">Trang trước</button>
+<div class="counter"><span id="page" aria-live="polite"></span><progress aria-label="Vị trí trong bài" id="progress"></progress></div>
+<button id="next" type="button">Trang sau</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const contents=document.querySelector('#contents');
+const previous=document.querySelector('#previous');
+const next=document.querySelector('#next');
+const page=document.querySelector('#page');
+const progress=document.querySelector('#progress');
+let current=1;
+progress.max=slides.length;
+function show(focus=false){
+  const match=location.hash.match(/^#p(\d+)$/);
+  current=Math.max(1,Math.min(slides.length,match?Number(match[1]):1));
+  slides.forEach((slide,i)=>slide.hidden=i!==current-1);
+  contents.value=String(current);
+  previous.disabled=current===1;
+  next.disabled=current===slides.length;
+  page.textContent=current+' / '+slides.length;
+  progress.value=current;
+  if(focus){window.scrollTo(0,0);slides[current-1].querySelector('h1').focus({preventScroll:true});}
+}
+function go(n){if(n>=1&&n<=slides.length)location.hash='p'+n;}
+previous.addEventListener('click',()=>go(current-1));
+next.addEventListener('click',()=>go(current+1));
+contents.addEventListener('change',()=>go(Number(contents.value)));
+window.addEventListener('hashchange',()=>show(true));
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('select,input,textarea,.table-wrap,[contenteditable]'))return;
+  if(e.key==='ArrowLeft'){e.preventDefault();go(current-1);}
+  if(e.key==='ArrowRight'){e.preventDefault();go(current+1);}
+});
+show();
+</script>
+</body>
+</html>
